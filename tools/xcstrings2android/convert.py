@@ -166,13 +166,11 @@ def main() -> int:
 
     catalog = json.loads(args.catalog.read_text())
     source = catalog.get("sourceLanguage", "en")
-    # Stale keys are no longer in the iOS code; they stay out of Android too, except the ones listed in
-    # `android_keeps.json`: screens Android hasn't caught up on yet still use them.
-    keeps = set(json.loads((Path(__file__).parent / "android_keeps.json").read_text()))
+    # Stale keys are no longer in the iOS code; they stay out of Android too.
     strings = {
         k: v
         for k, v in catalog["strings"].items()
-        if k.strip() and v.get("shouldTranslate", True) and (v.get("extractionState") != "stale" or k in keeps)
+        if k.strip() and v.get("shouldTranslate", True) and v.get("extractionState") != "stale"
     }
     names = assign_names(list(strings))
 

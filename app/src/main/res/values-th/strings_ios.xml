@@ -54,7 +54,6 @@
     <string name="at_least_one_letter">มีตัวอักษรอย่างน้อยหนึ่งตัว</string>
     <string name="at_least_one_number">มีตัวเลขอย่างน้อยหนึ่งตัว</string>
     <string name="at_most_72_characters">ไม่เกิน 72 ตัวอักษร</string>
-    <string name="at_start">ตอนเริ่ม</string>
     <string name="audio_didn_t_play">เสียงไม่เล่น</string>
     <string name="audio_unavailable">ไม่มีเสียง</string>
     <string name="avatar">อวตาร</string>
@@ -182,7 +181,6 @@
     <string name="current_password">รหัสผ่านปัจจุบัน</string>
     <string name="current_tier">Tier ปัจจุบัน</string>
     <string name="daily_lessons_and_reviews">บทเรียนและการทบทวนรายวัน</string>
-    <string name="days_learned">วันที่เรียน</string>
     <string name="decrease_new_words_per_day">ลดจำนวนคำใหม่ต่อวัน</string>
     <string name="decrease_new_words_per_session">ลดคำใหม่ต่อรอบ</string>
     <string name="decrease_reviews_per_session">ลดจำนวนคำทบทวนต่อเซสชัน</string>
@@ -200,7 +198,6 @@
     <string name="dining_out">กินข้าวนอกบ้าน</string>
     <string name="done">เสร็จ</string>
     <string name="double_tap_to_wake_him_up">แตะสองครั้งเพื่อปลุก Syllie</string>
-    <string name="each_finished_learning_or_review_part_counts_as">การเรียนหรือทบทวนแต่ละช่วงที่จบแล้วนับเป็นหนึ่งครั้ง</string>
     <string name="each_session">แต่ละรอบ</string>
     <string name="each_session_adds_up_to_3_more_meanings_of_words">แต่ละรอบจะเพิ่มความหมายอื่นของคำที่คุณจำได้แม่นสูงสุด 3 ความหมาย</string>
     <string name="each_session_reviews_x_words_so_some_words_will">แต่ละเซสชันทบทวนได้ %1$d คำ บางคำจึงกลับมาทบทวนช้ากว่าแผนและลืมง่ายขึ้น</string>
@@ -402,7 +399,6 @@
     <string name="match_x_pairs_no_timer">จับคู่ %1$d คู่ ไม่จับเวลา</string>
     <string name="matched">จับคู่แล้ว</string>
     <string name="meaning">ความหมาย</string>
-    <string name="meaning_reviews">รอบทบทวนความหมาย</string>
     <string name="meaning_to_find">ความหมายที่ต้องหา</string>
     <string name="meaning_x">ความหมาย: %1$s</string>
     <string name="meanings">ความหมาย</string>
@@ -453,9 +449,7 @@
     <string name="nice_work_2">ทำได้ดีมาก</string>
     <string name="nicely_done">เยี่ยมมาก!</string>
     <string name="no_ads">ไม่มีโฆษณา</string>
-    <string name="no_learning_yet_in_this_period">ยังไม่มีการเรียนในช่วงนี้</string>
     <string name="no_longer_available">ไม่พร้อมใช้งานอีกต่อไป</string>
-    <string name="no_new_words_in_this_period">ไม่มีคำใหม่ในช่วงนี้</string>
     <string name="no_new_words_left_in_your_topics_x_words_you_add">ไม่มีคำใหม่เหลือในหัวข้อของคุณแล้ว ยังมี %1$d คำที่คุณเพิ่มเองรอให้เรียน</string>
     <string name="no_new_words_this_month_yet">เดือนนี้ยังไม่มีคำใหม่</string>
     <string name="no_new_words_this_week_yet">สัปดาห์นี้ยังไม่มีคำใหม่</string>
@@ -503,7 +497,6 @@
     <string name="nothing_to_practise_right_now">ตอนนี้ยังไม่มีอะไรให้ฝึก</string>
     <string name="nothing_to_review">ไม่มีอะไรให้ทบทวน</string>
     <string name="noun">คำนาม</string>
-    <string name="now">ตอนนี้</string>
     <string name="now_fluent_x">พูดคล่องแล้ว (%1$d)</string>
     <string name="now_for_new_words_from_x">ต่อไปเป็นคำใหม่จาก %1$s</string>
     <string name="off">ปิด</string>
@@ -694,7 +687,6 @@
     <string name="session_details">รายละเอียดเซสชัน</string>
     <string name="session_ended">เซสชันสิ้นสุดแล้ว</string>
     <string name="session_x">เซสชันที่ %1$d</string>
-    <string name="sessions_completed">การเรียนที่เสร็จแล้ว</string>
     <string name="set_new_password">ตั้งรหัสผ่านใหม่</string>
     <string name="settings">การตั้งค่า</string>
     <string name="shopping">ช้อปปิ้ง</string>
@@ -706,9 +698,6 @@
     <string name="show_me_on_the_leaderboard">แสดงฉันบนอันดับ</string>
     <string name="show_password">แสดงรหัสผ่าน</string>
     <string name="show_word_now">แสดงคำเลย</string>
-    <plurals name="show_x_more_topics">
-        <item quantity="other">ดูเพิ่มอีก %1$d หัวข้อ</item>
-    </plurals>
     <string name="shows_all_topics">แสดงหัวข้อทั้งหมด</string>
     <string name="shows_every_meaning_of_the_word">แสดงทุกความหมายของคำนี้</string>
     <string name="shows_the_results_screen">แสดงหน้าจอผลลัพธ์</string>
@@ -850,7 +839,6 @@
     <string name="used_a_hint">ใช้คำใบ้</string>
     <string name="verb">คำกริยา</string>
     <string name="vietnamese_meaning_x">ความหมายภาษาเวียดนาม: %1$s</string>
-    <string name="vocabulary_grew_from_x_to_x_words">คำศัพท์เพิ่มจาก %1$d เป็น %2$d คำ</string>
     <string name="we_couldn_t_check_this_run">เราตรวจสอบรอบเล่นนี้ไม่ได้</string>
     <string name="we_couldn_t_confirm_this_purchase_please_try_aga">ยืนยันการซื้อนี้ไม่ได้ โปรดลองอีกครั้ง</string>
     <string name="we_couldn_t_hear_you_clearly">เราได้ยินเสียงคุณไม่ชัด</string>

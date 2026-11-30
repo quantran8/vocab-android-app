@@ -54,7 +54,6 @@
     <string name="at_least_one_letter">At least one letter</string>
     <string name="at_least_one_number">At least one number</string>
     <string name="at_most_72_characters">At most 72 characters</string>
-    <string name="at_start">At start</string>
     <string name="audio_didn_t_play">audio didn’t play</string>
     <string name="audio_unavailable">Audio unavailable</string>
     <string name="avatar">Avatar</string>
@@ -184,7 +183,6 @@
     <string name="current_password">Current password</string>
     <string name="current_tier">Current Tier</string>
     <string name="daily_lessons_and_reviews">Daily lessons and reviews</string>
-    <string name="days_learned">Days learned</string>
     <string name="decrease_new_words_per_day">Decrease new words per day</string>
     <string name="decrease_new_words_per_session">Decrease new words per session</string>
     <string name="decrease_reviews_per_session">Decrease reviews per session</string>
@@ -202,7 +200,6 @@
     <string name="dining_out">Dining out</string>
     <string name="done">Done</string>
     <string name="double_tap_to_wake_him_up">Double-tap to wake him up</string>
-    <string name="each_finished_learning_or_review_part_counts_as">Each finished learning or review part counts as one session.</string>
     <string name="each_session">Each session</string>
     <string name="each_session_adds_up_to_3_more_meanings_of_words">Each session adds up to 3 more meanings of words you know well.</string>
     <string name="each_session_reviews_x_words_so_some_words_will">Each session reviews %1$d words, so some words will come back later than planned and are easier to forget.</string>
@@ -405,7 +402,6 @@
     <string name="match_x_pairs_no_timer">Match %1$d pairs. No timer.</string>
     <string name="matched">Matched</string>
     <string name="meaning">Meaning</string>
-    <string name="meaning_reviews">Meaning reviews</string>
     <string name="meaning_to_find">Meaning to find</string>
     <string name="meaning_x">Meaning: %1$s</string>
     <string name="meanings">Meanings</string>
@@ -456,9 +452,7 @@
     <string name="nice_work_2">Nice work.</string>
     <string name="nicely_done">Nicely done!</string>
     <string name="no_ads">No ads</string>
-    <string name="no_learning_yet_in_this_period">No learning yet in this period.</string>
     <string name="no_longer_available">No longer available</string>
-    <string name="no_new_words_in_this_period">No new words in this period.</string>
     <string name="no_new_words_left_in_your_topics_x_words_you_add">No new words left in your topics. %1$d words you added are still to learn.</string>
     <string name="no_new_words_this_month_yet">No new words this month yet.</string>
     <string name="no_new_words_this_week_yet">No new words this week yet.</string>
@@ -506,7 +500,6 @@
     <string name="nothing_to_practise_right_now">Nothing to practise right now</string>
     <string name="nothing_to_review">Nothing to review</string>
     <string name="noun">noun</string>
-    <string name="now">Now</string>
     <string name="now_fluent_x">Now fluent (%1$d)</string>
     <string name="now_for_new_words_from_x">Now for new words from %1$s</string>
     <string name="off">Off</string>
@@ -701,7 +694,6 @@
     <string name="session_details">Session details</string>
     <string name="session_ended">Session ended</string>
     <string name="session_x">Session %1$d</string>
-    <string name="sessions_completed">Sessions completed</string>
     <string name="set_new_password">Set new password</string>
     <string name="settings">Settings</string>
     <string name="shopping">Shopping</string>
@@ -713,10 +705,6 @@
     <string name="show_me_on_the_leaderboard">Show me on the leaderboard</string>
     <string name="show_password">Show password</string>
     <string name="show_word_now">Show word now</string>
-    <plurals name="show_x_more_topics">
-        <item quantity="one">Show %1$d more topic</item>
-        <item quantity="other">Show %1$d more topics</item>
-    </plurals>
     <string name="shows_all_topics">Shows all topics</string>
     <string name="shows_every_meaning_of_the_word">Shows every meaning of the word</string>
     <string name="shows_the_results_screen">Shows the results screen.</string>
@@ -860,7 +848,6 @@
     <string name="used_a_hint">Used a hint</string>
     <string name="verb">verb</string>
     <string name="vietnamese_meaning_x">Vietnamese meaning: %1$s</string>
-    <string name="vocabulary_grew_from_x_to_x_words">Vocabulary grew from %1$d to %2$d words</string>
     <string name="we_couldn_t_check_this_run">We couldn’t check this run</string>
     <string name="we_couldn_t_confirm_this_purchase_please_try_aga">We couldn’t confirm this purchase. Please try again.</string>
     <string name="we_couldn_t_hear_you_clearly">We couldn’t hear you clearly.</string>

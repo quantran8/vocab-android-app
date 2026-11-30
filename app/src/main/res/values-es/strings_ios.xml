@@ -54,7 +54,6 @@
     <string name="at_least_one_letter">Al menos una letra</string>
     <string name="at_least_one_number">Al menos un número</string>
     <string name="at_most_72_characters">Máximo 72 caracteres</string>
-    <string name="at_start">Al inicio</string>
     <string name="audio_didn_t_play">el audio no se reprodujo</string>
     <string name="audio_unavailable">Audio no disponible</string>
     <string name="avatar">Avatar</string>
@@ -184,7 +183,6 @@
     <string name="current_password">Contraseña actual</string>
     <string name="current_tier">Rango actual</string>
     <string name="daily_lessons_and_reviews">Lecciones y repasos diarios</string>
-    <string name="days_learned">Días de estudio</string>
     <string name="decrease_new_words_per_day">Reducir palabras nuevas al día</string>
     <string name="decrease_new_words_per_session">Reducir palabras nuevas por sesión</string>
     <string name="decrease_reviews_per_session">Reducir repasos por sesión</string>
@@ -202,7 +200,6 @@
     <string name="dining_out">Comer fuera</string>
     <string name="done">Listo</string>
     <string name="double_tap_to_wake_him_up">Toca dos veces para despertarlo</string>
-    <string name="each_finished_learning_or_review_part_counts_as">Cada parte de aprendizaje o repaso completada cuenta como una sesión.</string>
     <string name="each_session">Cada sesión</string>
     <string name="each_session_adds_up_to_3_more_meanings_of_words">Cada sesión añade hasta 3 significados más de palabras que ya dominas.</string>
     <string name="each_session_reviews_x_words_so_some_words_will">Cada sesión repasa %1$d palabras, así que algunas volverán más tarde de lo previsto y serán más fáciles de olvidar.</string>
@@ -406,7 +403,6 @@
     <string name="match_x_pairs_no_timer">Empareja %1$d pares. Sin temporizador.</string>
     <string name="matched">Emparejado</string>
     <string name="meaning">Significado</string>
-    <string name="meaning_reviews">Repasos de significados</string>
     <string name="meaning_to_find">Significado por encontrar</string>
     <string name="meaning_x">Significado: %1$s</string>
     <string name="meanings">Significados</string>
@@ -457,9 +453,7 @@
     <string name="nice_work_2">Buen trabajo.</string>
     <string name="nicely_done">¡Bien hecho!</string>
     <string name="no_ads">Sin anuncios</string>
-    <string name="no_learning_yet_in_this_period">Aún no hay aprendizaje en este periodo.</string>
     <string name="no_longer_available">Ya no está disponible</string>
-    <string name="no_new_words_in_this_period">No hay palabras nuevas en este periodo.</string>
     <string name="no_new_words_left_in_your_topics_x_words_you_add">No quedan palabras nuevas en tus temas. Aún te quedan %1$d palabras que añadiste por aprender.</string>
     <string name="no_new_words_this_month_yet">Aún no hay palabras nuevas este mes.</string>
     <string name="no_new_words_this_week_yet">Aún no hay palabras nuevas esta semana.</string>
@@ -507,7 +501,6 @@
     <string name="nothing_to_practise_right_now">Nada que practicar ahora mismo</string>
     <string name="nothing_to_review">Nada que repasar</string>
     <string name="noun">sustantivo</string>
-    <string name="now">Ahora</string>
     <string name="now_fluent_x">Ya con fluidez (%1$d)</string>
     <string name="now_for_new_words_from_x">Ahora, palabras nuevas de %1$s</string>
     <string name="off">Desactivado</string>
@@ -702,7 +695,6 @@
     <string name="session_details">Detalles de la sesión</string>
     <string name="session_ended">Sesión terminada</string>
     <string name="session_x">Sesión %1$d</string>
-    <string name="sessions_completed">Sesiones completadas</string>
     <string name="set_new_password">Guardar contraseña nueva</string>
     <string name="settings">Ajustes</string>
     <string name="shopping">Compras</string>
@@ -714,11 +706,6 @@
     <string name="show_me_on_the_leaderboard">Mostrarme en la clasificación</string>
     <string name="show_password">Mostrar contraseña</string>
     <string name="show_word_now">Mostrar palabra ahora</string>
-    <plurals name="show_x_more_topics">
-        <item quantity="one">Ver %1$d tema más</item>
-        <item quantity="many">Ver %1$d temas más</item>
-        <item quantity="other">Ver %1$d temas más</item>
-    </plurals>
     <string name="shows_all_topics">Muestra todos los temas</string>
     <string name="shows_every_meaning_of_the_word">Muestra todos los significados de la palabra</string>
     <string name="shows_the_results_screen">Muestra la pantalla de resultados.</string>
@@ -860,7 +847,6 @@
     <string name="used_a_hint">Usaste una pista</string>
     <string name="verb">verbo</string>
     <string name="vietnamese_meaning_x">Significado en vietnamita: %1$s</string>
-    <string name="vocabulary_grew_from_x_to_x_words">Tu vocabulario pasó de %1$d a %2$d palabras</string>
     <string name="we_couldn_t_check_this_run">No pudimos comprobar esta partida</string>
     <string name="we_couldn_t_confirm_this_purchase_please_try_aga">No pudimos confirmar esta compra. Inténtalo de nuevo.</string>
     <string name="we_couldn_t_hear_you_clearly">No te oímos con claridad.</string>

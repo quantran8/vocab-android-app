@@ -109,6 +109,9 @@ object TopicCatalog {
 
     fun collection(id: String): VocabCollection? = collections.firstOrNull { it.id == id }
 
+    /** A topic's symbol: the backend's `iosIcon`, else the catalog's (or the bundled one) for that id, else "tag". */
+    fun symbol(iosIcon: String?, topicId: String?): String = iosIcon ?: topicId?.let(::topic)?.icon ?: "tag"
+
     fun topic(id: String): Topic? = collections.asSequence().flatMap { it.topics }.firstOrNull { it.id == id }
 
     /** Selected topics in catalog order. */

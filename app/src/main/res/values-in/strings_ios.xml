@@ -54,7 +54,6 @@
     <string name="at_least_one_letter">Minimal satu huruf</string>
     <string name="at_least_one_number">Minimal satu angka</string>
     <string name="at_most_72_characters">Maksimal 72 karakter</string>
-    <string name="at_start">Di awal</string>
     <string name="audio_didn_t_play">audio tidak diputar</string>
     <string name="audio_unavailable">Audio tidak tersedia</string>
     <string name="avatar">Avatar</string>
@@ -182,7 +181,6 @@
     <string name="current_password">Kata sandi saat ini</string>
     <string name="current_tier">Tier saat ini</string>
     <string name="daily_lessons_and_reviews">Pelajaran dan ulasan harian</string>
-    <string name="days_learned">Hari belajar</string>
     <string name="decrease_new_words_per_day">Kurangi kata baru per hari</string>
     <string name="decrease_new_words_per_session">Kurangi kata baru per sesi</string>
     <string name="decrease_reviews_per_session">Kurangi ulasan per sesi</string>
@@ -200,7 +198,6 @@
     <string name="dining_out">Makan di luar</string>
     <string name="done">Selesai</string>
     <string name="double_tap_to_wake_him_up">Ketuk dua kali untuk membangunkannya</string>
-    <string name="each_finished_learning_or_review_part_counts_as">Setiap bagian belajar atau pengulangan yang selesai dihitung satu sesi.</string>
     <string name="each_session">Setiap sesi</string>
     <string name="each_session_adds_up_to_3_more_meanings_of_words">Setiap sesi menambah hingga 3 arti lain dari kata yang sudah kamu kuasai.</string>
     <string name="each_session_reviews_x_words_so_some_words_will">Setiap sesi mengulas %1$d kata, jadi beberapa kata akan muncul lebih lambat dari jadwal dan lebih mudah terlupa.</string>
@@ -402,7 +399,6 @@
     <string name="match_x_pairs_no_timer">Cocokkan %1$d pasang. Tanpa batas waktu.</string>
     <string name="matched">Cocok</string>
     <string name="meaning">Arti</string>
-    <string name="meaning_reviews">Pengulangan makna</string>
     <string name="meaning_to_find">Arti yang dicari</string>
     <string name="meaning_x">Arti: %1$s</string>
     <string name="meanings">Arti</string>
@@ -453,9 +449,7 @@
     <string name="nice_work_2">Kerja bagus.</string>
     <string name="nicely_done">Bagus sekali!</string>
     <string name="no_ads">Tanpa iklan</string>
-    <string name="no_learning_yet_in_this_period">Belum ada kegiatan belajar di periode ini.</string>
     <string name="no_longer_available">Tidak tersedia lagi</string>
-    <string name="no_new_words_in_this_period">Belum ada kata baru di periode ini.</string>
     <string name="no_new_words_left_in_your_topics_x_words_you_add">Tidak ada kata baru lagi di topikmu. Masih ada %1$d kata yang kamu tambahkan untuk dipelajari.</string>
     <string name="no_new_words_this_month_yet">Belum ada kata baru bulan ini.</string>
     <string name="no_new_words_this_week_yet">Belum ada kata baru minggu ini.</string>
@@ -503,7 +497,6 @@
     <string name="nothing_to_practise_right_now">Belum ada yang perlu dilatih saat ini</string>
     <string name="nothing_to_review">Tidak ada yang perlu diulas</string>
     <string name="noun">kata benda</string>
-    <string name="now">Sekarang</string>
     <string name="now_fluent_x">Sekarang lancar (%1$d)</string>
     <string name="now_for_new_words_from_x">Sekarang kata baru dari %1$s</string>
     <string name="off">Mati</string>
@@ -694,7 +687,6 @@
     <string name="session_details">Detail sesi</string>
     <string name="session_ended">Sesi berakhir</string>
     <string name="session_x">Sesi %1$d</string>
-    <string name="sessions_completed">Sesi selesai</string>
     <string name="set_new_password">Atur kata sandi baru</string>
     <string name="settings">Pengaturan</string>
     <string name="shopping">Belanja</string>
@@ -706,9 +698,6 @@
     <string name="show_me_on_the_leaderboard">Tampilkan aku di papan peringkat</string>
     <string name="show_password">Tampilkan kata sandi</string>
     <string name="show_word_now">Tampilkan kata sekarang</string>
-    <plurals name="show_x_more_topics">
-        <item quantity="other">Lihat %1$d topik lagi</item>
-    </plurals>
     <string name="shows_all_topics">Menampilkan semua topik</string>
     <string name="shows_every_meaning_of_the_word">Menampilkan semua arti kata ini</string>
     <string name="shows_the_results_screen">Menampilkan layar hasil.</string>
@@ -850,7 +839,6 @@
     <string name="used_a_hint">Memakai petunjuk</string>
     <string name="verb">kata kerja</string>
     <string name="vietnamese_meaning_x">Arti dalam bahasa Vietnam: %1$s</string>
-    <string name="vocabulary_grew_from_x_to_x_words">Kosakata bertambah dari %1$d menjadi %2$d kata</string>
     <string name="we_couldn_t_check_this_run">Kami tidak dapat memeriksa ronde ini</string>
     <string name="we_couldn_t_confirm_this_purchase_please_try_aga">Pembelian ini belum bisa dikonfirmasi. Coba lagi.</string>
     <string name="we_couldn_t_hear_you_clearly">Kami tidak mendengarmu dengan jelas.</string>

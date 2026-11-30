@@ -54,7 +54,6 @@
     <string name="at_least_one_letter">حرف واحد على الأقل</string>
     <string name="at_least_one_number">رقم واحد على الأقل</string>
     <string name="at_most_72_characters">72 حرفًا كحد أقصى</string>
-    <string name="at_start">في البداية</string>
     <string name="audio_didn_t_play">لم يتم تشغيل الصوت</string>
     <string name="audio_unavailable">الصوت غير متاح</string>
     <string name="avatar">الصورة الرمزية</string>
@@ -182,7 +181,6 @@
     <string name="current_password">كلمة المرور الحالية</string>
     <string name="current_tier">الفئة الحالية</string>
     <string name="daily_lessons_and_reviews">دروس ومراجعات يومية</string>
-    <string name="days_learned">أيام التعلّم</string>
     <string name="decrease_new_words_per_day">تقليل الكلمات الجديدة يوميًا</string>
     <string name="decrease_new_words_per_session">تقليل الكلمات الجديدة لكل جلسة</string>
     <string name="decrease_reviews_per_session">تقليل المراجعات في كل جلسة</string>
@@ -200,7 +198,6 @@
     <string name="dining_out">تناول الطعام خارج المنزل</string>
     <string name="done">تم</string>
     <string name="double_tap_to_wake_him_up">انقر مرتين لإيقاظه</string>
-    <string name="each_finished_learning_or_review_part_counts_as">كل جزء تعلّم أو مراجعة مكتمل يُحسب جلسة واحدة.</string>
     <string name="each_session">كل جلسة</string>
     <string name="each_session_adds_up_to_3_more_meanings_of_words">تضيف كل جلسة حتى 3 معانٍ أخرى لكلمات تعرفها جيدًا.</string>
     <string name="each_session_reviews_x_words_so_some_words_will">كل جلسة تراجع %1$d كلمة، لذا ستعود بعض الكلمات متأخرة عن الموعد المخطط وتصبح أسهل نسيانًا.</string>
@@ -402,7 +399,6 @@
     <string name="match_x_pairs_no_timer">طابق %1$d أزواج. بلا مؤقت.</string>
     <string name="matched">تمت المطابقة</string>
     <string name="meaning">المعنى</string>
-    <string name="meaning_reviews">مراجعات المعاني</string>
     <string name="meaning_to_find">المعنى المطلوب</string>
     <string name="meaning_x">المعنى: %1$s</string>
     <string name="meanings">المعاني</string>
@@ -453,9 +449,7 @@
     <string name="nice_work_2">عمل جيد.</string>
     <string name="nicely_done">أحسنت!</string>
     <string name="no_ads">بلا إعلانات</string>
-    <string name="no_learning_yet_in_this_period">لا يوجد تعلّم في هذه الفترة بعد.</string>
     <string name="no_longer_available">لم تعد متاحة</string>
-    <string name="no_new_words_in_this_period">لا توجد كلمات جديدة في هذه الفترة.</string>
     <string name="no_new_words_left_in_your_topics_x_words_you_add">لا كلمات جديدة متبقية في مواضيعك. الكلمات التي أضفتها وما زالت للتعلّم: %1$d.</string>
     <string name="no_new_words_this_month_yet">لا توجد كلمات جديدة هذا الشهر بعد.</string>
     <string name="no_new_words_this_week_yet">لا توجد كلمات جديدة هذا الأسبوع بعد.</string>
@@ -503,7 +497,6 @@
     <string name="nothing_to_practise_right_now">لا شيء للتدرّب عليه الآن</string>
     <string name="nothing_to_review">لا شيء للمراجعة</string>
     <string name="noun">اسم</string>
-    <string name="now">الآن</string>
     <string name="now_fluent_x">أصبحت بطلاقة (%1$d)</string>
     <string name="now_for_new_words_from_x">والآن كلمات جديدة من %1$s</string>
     <string name="off">متوقف</string>
@@ -694,7 +687,6 @@
     <string name="session_details">تفاصيل الجلسة</string>
     <string name="session_ended">انتهت الجلسة</string>
     <string name="session_x">الجلسة %1$d</string>
-    <string name="sessions_completed">الجلسات المكتملة</string>
     <string name="set_new_password">تعيين كلمة مرور جديدة</string>
     <string name="settings">الإعدادات</string>
     <string name="shopping">التسوق</string>
@@ -706,14 +698,6 @@
     <string name="show_me_on_the_leaderboard">أظهرني في لوحة الصدارة</string>
     <string name="show_password">إظهار كلمة المرور</string>
     <string name="show_word_now">إظهار الكلمة الآن</string>
-    <plurals name="show_x_more_topics">
-        <item quantity="zero">عرض المزيد من المواضيع: %1$d</item>
-        <item quantity="one">عرض موضوع آخر (%1$d)</item>
-        <item quantity="two">عرض موضوعين آخرين (%1$d)</item>
-        <item quantity="few">عرض %1$d مواضيع أخرى</item>
-        <item quantity="many">عرض %1$d موضوعًا آخر</item>
-        <item quantity="other">عرض %1$d موضوع آخر</item>
-    </plurals>
     <string name="shows_all_topics">يعرض كل المواضيع</string>
     <string name="shows_every_meaning_of_the_word">يعرض كل معاني الكلمة</string>
     <string name="shows_the_results_screen">يعرض شاشة النتائج.</string>
@@ -855,7 +839,6 @@
     <string name="used_a_hint">استخدمت تلميحًا</string>
     <string name="verb">فعل</string>
     <string name="vietnamese_meaning_x">المعنى بالفيتنامية: %1$s</string>
-    <string name="vocabulary_grew_from_x_to_x_words">زادت المفردات من %1$d إلى %2$d</string>
     <string name="we_couldn_t_check_this_run">تعذّر فحص هذه الجولة</string>
     <string name="we_couldn_t_confirm_this_purchase_please_try_aga">تعذّر تأكيد عملية الشراء. حاول مرة أخرى.</string>
     <string name="we_couldn_t_hear_you_clearly">لم نسمعك بوضوح.</string>

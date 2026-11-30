@@ -54,7 +54,6 @@
     <string name="at_least_one_letter">Có ít nhất một chữ cái</string>
     <string name="at_least_one_number">Có ít nhất một chữ số</string>
     <string name="at_most_72_characters">Tối đa 72 ký tự</string>
-    <string name="at_start">Đầu kỳ</string>
     <string name="audio_didn_t_play">âm thanh không phát</string>
     <string name="audio_unavailable">Không có âm thanh</string>
     <string name="avatar">Ảnh đại diện</string>
@@ -183,7 +182,6 @@
     <string name="current_password">Mật khẩu hiện tại</string>
     <string name="current_tier">Bậc hiện tại</string>
     <string name="daily_lessons_and_reviews">Bài học và ôn tập hằng ngày</string>
-    <string name="days_learned">Ngày đã học</string>
     <string name="decrease_new_words_per_day">Giảm số từ mới mỗi ngày</string>
     <string name="decrease_new_words_per_session">Giảm số từ mới mỗi buổi</string>
     <string name="decrease_reviews_per_session">Giảm số từ ôn mỗi buổi</string>
@@ -201,7 +199,6 @@
     <string name="dining_out">Ăn ngoài</string>
     <string name="done">Xong</string>
     <string name="double_tap_to_wake_him_up">Chạm hai lần để đánh thức Syllie</string>
-    <string name="each_finished_learning_or_review_part_counts_as">Mỗi phần học hoặc ôn đã hoàn thành được tính là một buổi.</string>
     <string name="each_session">Mỗi buổi học</string>
     <string name="each_session_adds_up_to_3_more_meanings_of_words">Mỗi buổi thêm tối đa 3 nghĩa khác của những từ bạn đã nhớ chắc.</string>
     <string name="each_session_reviews_x_words_so_some_words_will">Mỗi buổi ôn được %1$d từ, nên một số từ sẽ ôn trễ hơn lịch và dễ quên hơn.</string>
@@ -403,7 +400,6 @@
     <string name="match_x_pairs_no_timer">Ghép %1$d cặp. Không giới hạn thời gian.</string>
     <string name="matched">Đã ghép</string>
     <string name="meaning">Nghĩa</string>
-    <string name="meaning_reviews">Lượt ôn nghĩa</string>
     <string name="meaning_to_find">Nghĩa cần tìm</string>
     <string name="meaning_x">Nghĩa: %1$s</string>
     <string name="meanings">Các nghĩa</string>
@@ -452,9 +448,7 @@
     <string name="nice_work_2">Làm tốt lắm.</string>
     <string name="nicely_done">Tuyệt lắm!</string>
     <string name="no_ads">Không quảng cáo</string>
-    <string name="no_learning_yet_in_this_period">Chưa có buổi học nào trong khoảng này.</string>
     <string name="no_longer_available">Không còn khả dụng</string>
-    <string name="no_new_words_in_this_period">Chưa có từ mới trong khoảng này.</string>
     <string name="no_new_words_left_in_your_topics_x_words_you_add">Hết từ mới trong Topic. Còn %1$d từ bạn tự thêm.</string>
     <string name="no_new_words_this_month_yet">Chưa có từ mới tháng này.</string>
     <string name="no_new_words_this_week_yet">Chưa có từ mới tuần này.</string>
@@ -502,7 +496,6 @@
     <string name="nothing_to_practise_right_now">Hiện chưa có gì để luyện</string>
     <string name="nothing_to_review">Không có gì cần ôn</string>
     <string name="noun">danh từ</string>
-    <string name="now">Hiện tại</string>
     <string name="now_fluent_x">Đã nói thành thạo (%1$d)</string>
     <string name="now_for_new_words_from_x">Giờ đến từ mới của %1$s</string>
     <string name="off">Tắt</string>
@@ -695,7 +688,6 @@
     <string name="session_details">Chi tiết buổi học</string>
     <string name="session_ended">Buổi học đã kết thúc</string>
     <string name="session_x">Phiên học %1$d</string>
-    <string name="sessions_completed">Buổi đã hoàn thành</string>
     <string name="set_new_password">Đặt mật khẩu mới</string>
     <string name="settings">Cài đặt</string>
     <string name="shopping">Mua sắm</string>
@@ -707,9 +699,6 @@
     <string name="show_me_on_the_leaderboard">Hiện tôi trên bảng xếp hạng</string>
     <string name="show_password">Hiện mật khẩu</string>
     <string name="show_word_now">Hiện từ ngay</string>
-    <plurals name="show_x_more_topics">
-        <item quantity="other">Xem thêm %1$d chủ đề</item>
-    </plurals>
     <string name="shows_all_topics">Hiện tất cả chủ đề</string>
     <string name="shows_every_meaning_of_the_word">Hiện mọi nghĩa của từ</string>
     <string name="shows_the_results_screen">Xem màn kết quả.</string>
@@ -852,7 +841,6 @@
     <string name="used_a_hint">Dùng gợi ý</string>
     <string name="verb">động từ</string>
     <string name="vietnamese_meaning_x">Nghĩa tiếng Việt: %1$s</string>
-    <string name="vocabulary_grew_from_x_to_x_words">Vốn từ tăng từ %1$d lên %2$d từ</string>
     <string name="we_couldn_t_check_this_run">Chúng tôi không kiểm tra được lượt chơi này</string>
     <string name="we_couldn_t_confirm_this_purchase_please_try_aga">Chưa xác nhận được giao dịch này. Vui lòng thử lại.</string>
     <string name="we_couldn_t_hear_you_clearly">Chúng tôi chưa nghe rõ bạn nói.</string>

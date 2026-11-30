@@ -127,10 +127,12 @@ class LearningJourneyStoreTest {
     }
 
     @Test
-    fun theChartStartsAtTheBaselineAndReplacesIt() {
-        val period = journey.period.copy(points = listOf(LearningJourney.Point("2026-11-23", 246), LearningJourney.Point("2026-11-25", 248)))
-        assertEquals(listOf(246, 248), samples(period).map { it.second })
-        val later = journey.period.copy(points = listOf(LearningJourney.Point("2026-11-24", 246)))
-        assertEquals(listOf(241, 246), samples(later).map { it.second })
+    fun theWholePeriodsWordsAskForNoTopic() = runBlocking {
+        api.journeyWordPages += com.syll.domain.journey.JourneyWordsPage(1, listOf(word("a")))
+        val store = LearningJourneyStore(api)
+        val key = LearningJourneyStore.TopicWordsKey(JourneyPeriod.MONTH, null)
+        store.loadTopicWords(key)
+        assertEquals(listOf("a"), store.topicWords[key]?.map { it.wordId })
+        assertEquals(listOf<String?>(null), api.journeyWordTopics)
     }
 }

@@ -234,11 +234,7 @@ fun OtherMeaningsSheet(lemma: String, meanings: List<WordDetail.Meaning>, onDism
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text(item.meaning.text, style = Typography.tile, color = SyllColors.ink, modifier = Modifier.weight(1f))
-                                if (item.learnedAt != null) {
-                                    StatusPill(stringResource(R.string.learned), StatusPillTone.SUCCESS, Icons.Filled.Check)
-                                } else {
-                                    StatusPill(stringResource(R.string.not_learned))
-                                }
+                                MeaningStatusPill(item)
                                 SymbolReplace(isOpen) { open ->
                                     Icon(if (open) Icons.Outlined.KeyboardArrowUp else Icons.Outlined.KeyboardArrowDown, null, tint = SyllColors.mutedInk)
                                 }

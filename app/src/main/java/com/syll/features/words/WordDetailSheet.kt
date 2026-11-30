@@ -54,6 +54,7 @@ import com.syll.designsystem.components.FullScreenDialog
 import com.syll.domain.report.ContentReportTarget
 import com.syll.features.report.ContentReportSheet
 import com.syll.features.report.ReportLink
+import com.syll.designsystem.components.CardDivider
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.rememberCoroutineScope
@@ -310,14 +311,7 @@ private fun MeaningCard(
                 modifier = Modifier.width(Spacing.m),
             )
             Text(item.meaning.text, style = Typography.emphasis, color = SyllColors.ink, modifier = Modifier.weight(1f))
-            if (item.learnedAt != null) {
-                StatusPill(stringResource(R.string.learned), StatusPillTone.SUCCESS, Icons.Filled.Check)
-            } else if (isQueued) {
-                // Picked with "Learn this meaning": taught in the next Daily.
-                StatusPill(stringResource(R.string.next_session), StatusPillTone.ACCENT, Icons.Outlined.Schedule)
-            } else {
-                StatusPill(stringResource(R.string.not_learned))
-            }
+            MeaningStatusPill(item, isQueued)
             SymbolReplace(isExpanded) { open ->
                 Icon(
                     if (open) Icons.Outlined.KeyboardArrowUp else Icons.Outlined.KeyboardArrowDown,
@@ -339,9 +333,7 @@ private fun MeaningCard(
             exit = shrinkVertically(motion.animation(MotionTokens.snap), shrinkTowards = Alignment.Top) + fadeOut(motion.animation(MotionTokens.snap)),
         ) {
             Column(Modifier.padding(start = Spacing.xl + Spacing.s, end = Spacing.m, bottom = Spacing.s)) {
-                ExpandedMeaning(lemma, item, Modifier, isQueued, onLearnMeaning, queueError)
-                // The learner's own edit can't be reported (backend docs/content-reports.md).
-                if (item.edited != true) ReportLink(onReport)
+                ExpandedMeaning(lemma, item, Modifier, isQueued, onLearnMeaning, queueError, onReport)
             }
         }
     }
@@ -375,6 +367,7 @@ private fun ExpandedMeaning(
     isQueued: Boolean = false,
     onLearnMeaning: (() -> Unit)? = null,
     queueError: UserMessage? = null,
+    onReport: () -> Unit = {},
 ) {
     val sense = item.meaning
     val locale = LocalConfiguration.current.locales[0]
@@ -392,15 +385,15 @@ private fun ExpandedMeaning(
                 }
             }
         }
+        // Report sits right under what it reports (definition, example), above the learner's own progress. The
+        // learner's own edit can't be reported (backend docs/content-reports.md).
+        if (item.edited != true) ReportLink(onReport)
+        // The word's content above, the learner's progress below.
+        CardDivider()
         val learnedAt = item.learnedAt
         if (learnedAt != null) {
             item.memory?.let { memory ->
-                Field(stringResource(R.string.memory)) {
-                    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                        MemoryStrengthRow(memory, ::date)
-                        if (item.needsPractice == true) StatusPill(stringResource(R.string.needs_practice), StatusPillTone.ERROR)
-                    }
-                }
+                Field(stringResource(R.string.memory)) { MemoryStrengthRow(memory, ::date) }
             }
             item.speaking?.let { Field(stringResource(R.string.speaking)) { SpeakingCell(it) } }
             Text(stringResource(R.string.learned_x, date(learnedAt)), style = Typography.micro, color = SyllColors.mutedInk)
@@ -476,5 +469,20 @@ private fun SpeakingCell(speaking: MeaningSpeaking) {
             val best = (speaking.bestScore ?: last).roundToInt()
             Text(stringResource(R.string.last_score_x_best_x, last.roundToInt(), best), style = Typography.caption, color = ink.copy(alpha = 0.9f))
         }
+    }
+}
+
+/**
+ * iOS `MeaningStatusPill`: a meaning's one status pill: Not learned · Learned · Needs practice (latest answer missed,
+ * the Weak Words definition), or Next session once picked with "Learn this meaning". Sits on the meaning's row so it
+ * shows on a closed card too; plain text, not a button.
+ */
+@Composable
+internal fun MeaningStatusPill(item: WordDetail.Meaning, isQueued: Boolean = false) {
+    when {
+        item.learnedAt == null && isQueued -> StatusPill(stringResource(R.string.next_session), StatusPillTone.ACCENT, Icons.Outlined.Schedule)
+        item.learnedAt == null -> StatusPill(stringResource(R.string.not_learned))
+        item.needsPractice == true -> StatusPill(stringResource(R.string.needs_practice), StatusPillTone.ERROR)
+        else -> StatusPill(stringResource(R.string.learned), StatusPillTone.SUCCESS, Icons.Filled.Check)
     }
 }

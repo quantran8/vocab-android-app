@@ -54,7 +54,6 @@
     <string name="at_least_one_letter">至少包含一個字母</string>
     <string name="at_least_one_number">至少包含一個數字</string>
     <string name="at_most_72_characters">最多 72 個字元</string>
-    <string name="at_start">期初</string>
     <string name="audio_didn_t_play">音訊沒有播放</string>
     <string name="audio_unavailable">無法播放音訊</string>
     <string name="avatar">頭像</string>
@@ -182,7 +181,6 @@
     <string name="current_password">目前的密碼</string>
     <string name="current_tier">目前段位</string>
     <string name="daily_lessons_and_reviews">每日課程與複習</string>
-    <string name="days_learned">學習天數</string>
     <string name="decrease_new_words_per_day">減少每天的新單字數</string>
     <string name="decrease_new_words_per_session">減少每次的新單字</string>
     <string name="decrease_reviews_per_session">減少每次練習的複習數</string>
@@ -200,7 +198,6 @@
     <string name="dining_out">外出用餐</string>
     <string name="done">完成</string>
     <string name="double_tap_to_wake_him_up">點兩下叫醒他</string>
-    <string name="each_finished_learning_or_review_part_counts_as">每完成一段學習或複習算一次。</string>
     <string name="each_session">每次學習</string>
     <string name="each_session_adds_up_to_3_more_meanings_of_words">每次最多加入 3 個你已熟記單字的其他詞義。</string>
     <string name="each_session_reviews_x_words_so_some_words_will">每次練習會複習 %1$d 個單字，所以有些單字會比預定時間更晚才回來，也比較容易忘記。</string>
@@ -402,7 +399,6 @@
     <string name="match_x_pairs_no_timer">配對 %1$d 組，不計時。</string>
     <string name="matched">已配對</string>
     <string name="meaning">詞義</string>
-    <string name="meaning_reviews">意思複習次數</string>
     <string name="meaning_to_find">要找的詞義</string>
     <string name="meaning_x">詞義：%1$s</string>
     <string name="meanings">詞義</string>
@@ -453,9 +449,7 @@
     <string name="nice_work_2">做得好。</string>
     <string name="nicely_done">做得漂亮！</string>
     <string name="no_ads">無廣告</string>
-    <string name="no_learning_yet_in_this_period">這段期間還沒有學習紀錄。</string>
     <string name="no_longer_available">已無法使用</string>
-    <string name="no_new_words_in_this_period">這段期間沒有新單字。</string>
     <string name="no_new_words_left_in_your_topics_x_words_you_add">你的主題裡已經沒有新單字了。你新增的 %1$d 個單字還沒學。</string>
     <string name="no_new_words_this_month_yet">本月還沒有新單字。</string>
     <string name="no_new_words_this_week_yet">本週還沒有新單字。</string>
@@ -503,7 +497,6 @@
     <string name="nothing_to_practise_right_now">目前沒有需要練習的內容</string>
     <string name="nothing_to_review">沒有需要複習的內容</string>
     <string name="noun">名詞</string>
-    <string name="now">現在</string>
     <string name="now_fluent_x">已經說得流利 (%1$d)</string>
     <string name="now_for_new_words_from_x">接下來是來自 %1$s 的新單字</string>
     <string name="off">關閉</string>
@@ -694,7 +687,6 @@
     <string name="session_details">練習詳情</string>
     <string name="session_ended">練習已結束</string>
     <string name="session_x">第 %1$d 次練習</string>
-    <string name="sessions_completed">完成的學習次數</string>
     <string name="set_new_password">設定新密碼</string>
     <string name="settings">設定</string>
     <string name="shopping">購物</string>
@@ -706,9 +698,6 @@
     <string name="show_me_on_the_leaderboard">在排行榜上顯示我</string>
     <string name="show_password">顯示密碼</string>
     <string name="show_word_now">立即顯示單字</string>
-    <plurals name="show_x_more_topics">
-        <item quantity="other">再顯示 %1$d 個主題</item>
-    </plurals>
     <string name="shows_all_topics">顯示所有主題</string>
     <string name="shows_every_meaning_of_the_word">顯示這個單字的所有詞義</string>
     <string name="shows_the_results_screen">顯示結果畫面。</string>
@@ -850,7 +839,6 @@
     <string name="used_a_hint">用了提示</string>
     <string name="verb">動詞</string>
     <string name="vietnamese_meaning_x">越南語詞義：%1$s</string>
-    <string name="vocabulary_grew_from_x_to_x_words">詞彙量從 %1$d 個增加到 %2$d 個</string>
     <string name="we_couldn_t_check_this_run">我們無法檢查這一局</string>
     <string name="we_couldn_t_confirm_this_purchase_please_try_aga">無法確認此筆購買。請再試一次。</string>
     <string name="we_couldn_t_hear_you_clearly">我們沒有聽清楚。</string>

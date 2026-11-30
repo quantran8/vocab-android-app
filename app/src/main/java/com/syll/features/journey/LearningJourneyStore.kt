@@ -36,7 +36,7 @@ class LearningJourneyStore(private val api: VocabApi, private val now: () -> Ins
         private set
     var periodLoads by mutableStateOf<Map<JourneyPeriod, Load>>(emptyMap())
         private set
-    /** One topic's new words in a period (the topic sheet), as many pages as were loaded, newest first. */
+    /** The period's new words (all, or one topic's), as many pages as were loaded, newest first. */
     var topicWords by mutableStateOf<Map<TopicWordsKey, List<JourneyWord>>>(emptyMap())
         private set
     var topicWordTotals by mutableStateOf<Map<TopicWordsKey, Int>>(emptyMap())
@@ -44,8 +44,8 @@ class LearningJourneyStore(private val api: VocabApi, private val now: () -> Ins
     var topicWordLoads by mutableStateOf<Map<TopicWordsKey, Load>>(emptyMap())
         private set
 
-    /** [topic] is `TopicNewWords.wordsQueryKey`: the topic id, or "none" for the learner's own words. */
-    data class TopicWordsKey(val period: JourneyPeriod, val topic: String)
+    /** [topic] is `TopicNewWords.wordsQueryKey` (the topic id, or "none" for the learner's own words); null is every word. */
+    data class TopicWordsKey(val period: JourneyPeriod, val topic: String?)
 
     /** Bumped by [reset] and [invalidate], so an answer for the previous account or an older state is dropped. */
     private var generation = 0
@@ -95,7 +95,10 @@ class LearningJourneyStore(private val api: VocabApi, private val now: () -> Ins
         }
     }
 
-    /** The first page of a topic's new words, or the next one with [more]. A failure keeps what was loaded. */
+    /**
+     * The first page of the period's new words (topic null) or of one topic's, or the next one with [more]. [force]
+     * reloads the first page but keeps the loaded rows on screen until it answers. A failure keeps what was loaded.
+     */
     suspend fun loadTopicWords(key: TopicWordsKey, more: Boolean = false, force: Boolean = false) {
         val loaded = topicWords[key].orEmpty()
         if (!more && !force && topicWords[key] != null) return
@@ -110,6 +113,10 @@ class LearningJourneyStore(private val api: VocabApi, private val now: () -> Ins
             topicWordTotals = topicWordTotals + (key to page.total)
             topicWordLoads = topicWordLoads + (key to Load.Loaded)
         } catch (e: CancellationException) {
+            // A closed sheet cancels its load; leave nothing stuck on Loading for the next open.
+            if (started == generation) {
+                topicWordLoads = topicWordLoads + (key to if (topicWords[key] == null) Load.Idle else Load.Loaded)
+            }
             throw e
         } catch (e: Exception) {
             if (started == generation) topicWordLoads = topicWordLoads + (key to Load.Failed(UserMessage.Api(e.asApiError)))
@@ -156,10 +163,12 @@ class LearningJourneyStore(private val api: VocabApi, private val now: () -> Ins
         return Duration.between(loadedAt, current) > FRESH_FOR || loadedAt.atZone(zone).toLocalDate() != current.atZone(zone).toLocalDate()
     }
 
-    private companion object {
+    companion object {
         /** Reloaded after this long, or once the day changes. */
-        val FRESH_FOR: Duration = Duration.ofMinutes(5)
-        /** A topic's words arrive this many at a time; the sheet asks for the next page near its end. */
+        private val FRESH_FOR: Duration = Duration.ofMinutes(5)
+        /** Words arrive this many at a time; the sheet asks for the next page near its end. */
         const val WORD_PAGE = 30
+        /** The journey page's word tiles: the newest few, then "+N". */
+        const val PREVIEW_WORDS = 11
     }
 }

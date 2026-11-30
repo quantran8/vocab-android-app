@@ -54,7 +54,6 @@
     <string name="at_least_one_letter">कम से कम एक अक्षर</string>
     <string name="at_least_one_number">कम से कम एक अंक</string>
     <string name="at_most_72_characters">अधिकतम 72 अक्षर</string>
-    <string name="at_start">शुरुआत में</string>
     <string name="audio_didn_t_play">ऑडियो नहीं चला</string>
     <string name="audio_unavailable">ऑडियो उपलब्ध नहीं</string>
     <string name="avatar">अवतार</string>
@@ -182,7 +181,6 @@
     <string name="current_password">मौजूदा पासवर्ड</string>
     <string name="current_tier">मौजूदा टियर</string>
     <string name="daily_lessons_and_reviews">रोज़ के पाठ और दोहराव</string>
-    <string name="days_learned">पढ़ाई के दिन</string>
     <string name="decrease_new_words_per_day">रोज़ के नए शब्द घटाएँ</string>
     <string name="decrease_new_words_per_session">हर सत्र के नए शब्द घटाएँ</string>
     <string name="decrease_reviews_per_session">हर सत्र के दोहराव घटाएँ</string>
@@ -200,7 +198,6 @@
     <string name="dining_out">बाहर खाना</string>
     <string name="done">हो गया</string>
     <string name="double_tap_to_wake_him_up">Syllie को जगाने के लिए दो बार टैप करें</string>
-    <string name="each_finished_learning_or_review_part_counts_as">सीखने या दोहराने का हर पूरा हिस्सा एक सत्र गिना जाता है।</string>
     <string name="each_session">हर सत्र</string>
     <string name="each_session_adds_up_to_3_more_meanings_of_words">हर सत्र में आपके अच्छी तरह याद शब्दों के अधिकतम 3 और अर्थ जुड़ते हैं।</string>
     <string name="each_session_reviews_x_words_so_some_words_will">हर सत्र में %1$d शब्द दोहराए जाते हैं, इसलिए कुछ शब्द योजना से देर में लौटेंगे और उन्हें भूलना आसान होगा।</string>
@@ -402,7 +399,6 @@
     <string name="match_x_pairs_no_timer">%1$d जोड़े मिलाएँ। कोई टाइमर नहीं।</string>
     <string name="matched">मिलाए गए</string>
     <string name="meaning">अर्थ</string>
-    <string name="meaning_reviews">अर्थ दोहराव</string>
     <string name="meaning_to_find">खोजने वाला अर्थ</string>
     <string name="meaning_x">अर्थ: %1$s</string>
     <string name="meanings">अर्थ</string>
@@ -453,9 +449,7 @@
     <string name="nice_work_2">शाबाश।</string>
     <string name="nicely_done">बहुत खूब!</string>
     <string name="no_ads">कोई विज्ञापन नहीं</string>
-    <string name="no_learning_yet_in_this_period">इस अवधि में अभी कोई पढ़ाई नहीं हुई।</string>
     <string name="no_longer_available">अब उपलब्ध नहीं</string>
-    <string name="no_new_words_in_this_period">इस अवधि में कोई नया शब्द नहीं।</string>
     <string name="no_new_words_left_in_your_topics_x_words_you_add">आपके विषयों में कोई नया शब्द नहीं बचा। आपके जोड़े %1$d शब्द अभी सीखने बाकी हैं।</string>
     <string name="no_new_words_this_month_yet">इस महीने अभी कोई नया शब्द नहीं।</string>
     <string name="no_new_words_this_week_yet">इस सप्ताह अभी कोई नया शब्द नहीं।</string>
@@ -503,7 +497,6 @@
     <string name="nothing_to_practise_right_now">अभी अभ्यास के लिए कुछ नहीं है</string>
     <string name="nothing_to_review">दोहराने के लिए कुछ नहीं</string>
     <string name="noun">संज्ञा</string>
-    <string name="now">अभी</string>
     <string name="now_fluent_x">अब धाराप्रवाह (%1$d)</string>
     <string name="now_for_new_words_from_x">अब %1$s के नए शब्द</string>
     <string name="off">बंद</string>
@@ -694,7 +687,6 @@
     <string name="session_details">सत्र का ब्योरा</string>
     <string name="session_ended">सत्र खत्म हुआ</string>
     <string name="session_x">सत्र %1$d</string>
-    <string name="sessions_completed">पूरे किए गए सत्र</string>
     <string name="set_new_password">नया पासवर्ड सेट करें</string>
     <string name="settings">सेटिंग्स</string>
     <string name="shopping">खरीदारी</string>
@@ -706,10 +698,6 @@
     <string name="show_me_on_the_leaderboard">मुझे लीडरबोर्ड पर दिखाएँ</string>
     <string name="show_password">पासवर्ड दिखाएँ</string>
     <string name="show_word_now">शब्द अभी दिखाएँ</string>
-    <plurals name="show_x_more_topics">
-        <item quantity="one">%1$d और विषय देखें</item>
-        <item quantity="other">%1$d और विषय देखें</item>
-    </plurals>
     <string name="shows_all_topics">सभी विषय दिखाता है</string>
     <string name="shows_every_meaning_of_the_word">शब्द के सभी अर्थ दिखाता है</string>
     <string name="shows_the_results_screen">नतीजे की स्क्रीन दिखाता है।</string>
@@ -851,7 +839,6 @@
     <string name="used_a_hint">संकेत इस्तेमाल किया</string>
     <string name="verb">क्रिया</string>
     <string name="vietnamese_meaning_x">वियतनामी अर्थ: %1$s</string>
-    <string name="vocabulary_grew_from_x_to_x_words">शब्दावली %1$d से बढ़कर %2$d शब्द हुई</string>
     <string name="we_couldn_t_check_this_run">हम इस राउंड को जाँच नहीं सके</string>
     <string name="we_couldn_t_confirm_this_purchase_please_try_aga">हम इस खरीद की पुष्टि नहीं कर सके। कृपया फिर से कोशिश करें।</string>
     <string name="we_couldn_t_hear_you_clearly">हमें आपकी आवाज़ साफ़ सुनाई नहीं दी।</string>

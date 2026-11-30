@@ -3,7 +3,12 @@ package com.syll.domain.journey
 import com.syll.domain.Iso8601InstantSerializer
 import kotlinx.serialization.Serializable
 import java.time.Instant
+import java.time.DayOfWeek
 import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.format.TextStyle
+import java.time.temporal.TemporalAdjusters
+import java.util.Locale
 
 /** iOS `JourneyPeriod`: the period the journey detail shows. Home always shows the current week. */
 enum class JourneyPeriod(val raw: String) { WEEK("week"), MONTH("month"), ALL("all") }
@@ -66,6 +71,12 @@ data class LearningJourney(
     data class RecentWord(val wordId: String, val lemma: String)
 
     @Serializable
+    data class PeakDay(val date: String, val sessions: Int)
+
+    @Serializable
+    data class GoalWeeks(val reached: Int, val total: Int)
+
+    @Serializable
     data class Point(
         /** The bucket's last day (today for the bucket in progress). */
         val date: String,
@@ -87,6 +98,16 @@ data class LearningJourney(
         val activeDays: Int? = null,
         val completedSessions: Int? = null,
         val reviewedMeanings: Int? = null,
+        /** Distinct words with a reviewed meaning in the period. Null from an older backend: the row is left out. */
+        val reviewedWords: Int? = null,
+        /** Sessions as the learner sees them: one per results screen, a Daily's review → new words chain is one. */
+        val studySessions: Int? = null,
+        /** The day with the most sessions; shown only when it beats [typicalDaySessions]. */
+        val peakDay: PeakDay? = null,
+        /** The most common sessions-per-day among the period's study days. */
+        val typicalDaySessions: Int? = null,
+        /** Weeks that met the study-day goal; null without a goal. Ignored for `week` (the week's days say it). */
+        val goalWeeks: GoalWeeks? = null,
         val points: List<Point> = emptyList(),
         /** The period's new words by topic, most first. Null from an older backend: the page hides the card. */
         val newWordsByTopic: List<TopicNewWords>? = null,
@@ -115,29 +136,21 @@ data class LearningJourney(
         val wordsQueryKey: String get() = topicId ?: OWN_WORDS_KEY
         /** 0xRRGGBB, or null when the row falls back to the neutral colour. */
         val markHex: Int? get() = if (isOwnWords) null else com.syll.domain.HexColor.parse(color)
-        /** The newest words, with "…" only when the topic has more than those. */
-        val recentLine: String? get() {
-            if (recentLemmas.isEmpty()) return null
-            val joined = recentLemmas.joinToString(", ")
-            return if (count > recentLemmas.size) "$joined…" else joined
-        }
-
+        /** The chip icon's colour: [markHex] darkened a quarter so light colours read on white; null draws Ink 600. */
+        val iconHex: Int? get() = markHex?.let(::darkened)
         companion object {
             const val OWN_WORDS_KEY = "none"
-            /** Rows shown before "Show N more topics". */
-            const val COLLAPSED_LIMIT = 4
 
-            /** The rows on screen: the first [COLLAPSED_LIMIT] unless expanded. */
-            fun visible(topics: List<TopicNewWords>, expanded: Boolean): List<TopicNewWords> =
-                if (expanded) topics else topics.take(COLLAPSED_LIMIT)
-
-            /** How many rows "Show N more topics" opens; 0 hides the row. */
-            fun hiddenCount(topics: List<TopicNewWords>): Int = maxOf(0, topics.size - COLLAPSED_LIMIT)
+            /** Each channel three quarters of the way from black. */
+            fun darkened(hex: Int): Int {
+                fun channel(shift: Int) = (Math.round(((hex shr shift) and 0xFF) * 0.75).toInt() and 0xFF) shl shift
+                return channel(16) or channel(8) or channel(0)
+            }
         }
     }
 }
 
-/** iOS `JourneyWordsPage`: `GET /me/learning-journey/words`, one topic's new words in the period, newest first. */
+/** iOS `JourneyWordsPage`: `GET /me/learning-journey/words`, the period's new words (all, or one topic's), newest first. */
 @Serializable
 data class JourneyWordsPage(val total: Int, val items: List<JourneyWord>)
 
@@ -150,5 +163,150 @@ data class JourneyWord(
     /** The local day the word was first learned. */
     val learnedOn: String,
 ) {
-    val meaningText: String get() = meaningTexts.joinToString("; ")
+    /** Every meaning as one line, for TalkBack (never clamped); a meaning's own synonyms keep their commas. */
+    val glossary: String get() = meaningTexts.joinToString(MEANING_SEPARATOR)
+
+    companion object {
+        const val MEANING_SEPARATOR = " · "
+    }
 }
+
+/**
+ * iOS `JourneyBar`: one bar of the vocabulary card, the new words of one bucket of the period. Built from the
+ * cumulative `points`, so every backend that drew the old line also draws the bars.
+ */
+data class JourneyBar(
+    /** The bucket's first day. */
+    val start: LocalDate,
+    /** "T2", "3/11", "2025"; empty when the bar goes unlabelled (All, between years). */
+    val label: String,
+    /** Null for a bucket still ahead (drawn as its label only). */
+    val words: Int?,
+    /** The bucket in progress, today's. */
+    val isCurrent: Boolean,
+) {
+    companion object {
+        /**
+         * Week → one bar per day (all seven, the days ahead empty); Month → one per week (Monday start); All → one per
+         * backend bucket (month up to 24, then quarter, then year), never more than 24 bars.
+         */
+        fun make(period: LearningJourney.Period, kind: JourneyPeriod, locale: Locale): List<JourneyBar> {
+            val startDate = parse(period.startDate) ?: return emptyList()
+            val endDate = parse(period.endDateExclusive) ?: return emptyList()
+            val cumulative = period.points.mapNotNull { point -> parse(point.date)?.let { it to point.cumulativeWords } }
+            val baseline = period.wordsAtStart ?: cumulative.firstOrNull()?.second ?: 0
+            val today = cumulative.lastOrNull()?.first
+            // New words learned in [from, to): the last cumulative before `to` minus the last before `from`.
+            fun words(from: LocalDate, to: LocalDate): Int {
+                val before = cumulative.lastOrNull { it.first < from }?.second ?: baseline
+                val upTo = cumulative.lastOrNull { it.first < to }?.second ?: before
+                return maxOf(0, upTo - before)
+            }
+            return when (kind) {
+                JourneyPeriod.WEEK -> (0L until 7L).mapNotNull { offset ->
+                    val day = startDate.plusDays(offset)
+                    if (day >= endDate) return@mapNotNull null
+                    val ahead = today?.let { day > it } ?: true
+                    JourneyBar(day, JourneyLabels.weekday(day, locale), if (ahead) null else words(day, day.plusDays(1)), today == day)
+                }
+                JourneyPeriod.MONTH -> buildList {
+                    var weekStart = startDate
+                    while (weekStart < endDate) {
+                        var next = weekStart.plusDays(1)
+                        while (next < endDate && next.dayOfWeek != DayOfWeek.MONDAY) next = next.plusDays(1)
+                        val ahead = today?.let { weekStart > it } ?: true
+                        val current = today?.let { it >= weekStart && it < next } ?: false
+                        add(JourneyBar(weekStart, JourneyLabels.axis(weekStart, "day", locale), if (ahead) null else words(weekStart, next), current))
+                        weekStart = next
+                    }
+                }
+                JourneyPeriod.ALL -> buildList {
+                    // Each point closes its bucket; the bucket starts the day after the previous point.
+                    var from = startDate
+                    var lastYear: Int? = null
+                    cumulative.forEachIndexed { index, (date, _) ->
+                        val to = date.plusDays(1)
+                        val year = from.year
+                        // Few bars: every one labelled; many: only each year's first.
+                        val label = when {
+                            cumulative.size <= 8 -> JourneyLabels.axis(from, period.bucketGranularity, locale)
+                            year != lastYear -> year.toString()
+                            else -> ""
+                        }
+                        lastYear = year
+                        add(JourneyBar(from, label, words(from, to), index == cumulative.size - 1))
+                        from = to
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** iOS `JourneyWordGroup`: the period's word sheet groups its rows by time: Week → day, Month → week (Monday), All → month. */
+data class JourneyWordGroup(
+    /** The group's first day. */
+    val start: LocalDate,
+    /** "Thu, 26 Nov", "23–29/11", "November 2026". */
+    val title: String,
+    val words: List<JourneyWord>,
+) {
+    companion object {
+        /** Groups newest-first words, keeping their order; a group may be cut short by paging. */
+        fun make(words: List<JourneyWord>, kind: JourneyPeriod, locale: Locale): List<JourneyWordGroup> {
+            val groups = mutableListOf<JourneyWordGroup>()
+            for (word in words) {
+                val day = parse(word.learnedOn) ?: continue
+                val start = when (kind) {
+                    JourneyPeriod.WEEK -> day
+                    JourneyPeriod.MONTH -> day.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+                    JourneyPeriod.ALL -> day.withDayOfMonth(1)
+                }
+                val last = groups.lastOrNull()
+                if (last?.start == start) {
+                    groups[groups.size - 1] = last.copy(words = last.words + word)
+                } else {
+                    groups += JourneyWordGroup(start, title(start, kind, locale), listOf(word))
+                }
+            }
+            return groups
+        }
+
+        private fun title(start: LocalDate, kind: JourneyPeriod, locale: Locale): String = when (kind) {
+            JourneyPeriod.WEEK -> JourneyLabels.dayTitle(start, locale)
+            JourneyPeriod.MONTH -> JourneyLabels.range(start, start.plusDays(6), locale)
+            JourneyPeriod.ALL -> JourneyLabels.monthTitle(start, locale)
+        }
+    }
+}
+
+/** iOS `JourneyDate`'s labels. The journey's days are calendar days, so they never shift with the device zone. */
+object JourneyLabels {
+    /** "Mon", "T2": a stamp's day and a Week bar's label. */
+    fun weekday(day: LocalDate, locale: Locale): String = day.dayOfWeek.getDisplayName(TextStyle.SHORT, locale)
+
+    /** A bar label: day and month for daily buckets, else month and year, or the year alone. */
+    fun axis(date: LocalDate, granularity: String, locale: Locale): String {
+        val pattern = when (granularity) {
+            "day" -> "d/M"
+            "year" -> "yyyy"
+            else -> "MMM yy"
+        }
+        return DateTimeFormatter.ofPattern(pattern, locale).format(date)
+    }
+
+    /** "Thu, 26 Nov". */
+    fun dayTitle(day: LocalDate, locale: Locale): String = DateTimeFormatter.ofPattern("EEE, d MMM", locale).format(day)
+
+    /** "November 2026". */
+    fun monthTitle(day: LocalDate, locale: Locale): String = DateTimeFormatter.ofPattern("LLLL yyyy", locale).format(day)
+
+    /** "23–29/11", or "30/11–6/12" across months. */
+    fun range(start: LocalDate, end: LocalDate, locale: Locale): String {
+        val dayMonth = DateTimeFormatter.ofPattern("d/M", locale)
+        return if (start.month == end.month) "${DateTimeFormatter.ofPattern("d", locale).format(start)}–${dayMonth.format(end)}"
+        else "${dayMonth.format(start)}–${dayMonth.format(end)}"
+    }
+}
+
+private fun parse(day: String): LocalDate? = runCatching { LocalDate.parse(day) }.getOrNull()

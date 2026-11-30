@@ -110,7 +110,8 @@ import com.syll.features.plan.displayName
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.syll.domain.report.ContentReportTarget
-import com.syll.features.report.ContentReportButton
+import com.syll.features.report.ContentReportAction
+import com.syll.features.report.LocalContentReportAction
 import com.syll.features.report.ContentReportSheet
 import java.util.Locale
 
@@ -500,13 +501,14 @@ private fun PracticeFlowView() {
             closeLabel = stringResource(R.string.exit_flow),
             onClose = { isConfirmingExit = true },
             modifier = Modifier.padding(horizontal = Spacing.screenGutter).padding(top = Spacing.xxs, bottom = Spacing.s),
-            // The flag captures what's on screen when tapped; off in the Lab and checkpoint challenge.
-            leading = if (store.contentReportTarget != null) {
-                { ContentReportButton(enabled = store.canOpenContentReport, onClick = { reportTarget = store.contentReportTarget }) }
-            } else {
-                null
-            },
         )
+        // The step's report flag (beside the question, or in a Learn card's details row); it captures what's on screen
+        // when tapped. Null where reporting is off (the Lab, the checkpoint challenge).
+        val reportAction = if (store.contentReportTarget != null) {
+            ContentReportAction(store.canOpenContentReport) { reportTarget = store.contentReportTarget }
+        } else {
+            null
+        }
         CompositionLocalProvider(LocalStepActionBarHost provides host) {
             AnimatedContent(
                 targetState = store.stepIndex,
@@ -515,7 +517,7 @@ private fun PracticeFlowView() {
                 label = "practiceStep",
                 modifier = Modifier.weight(1f).fillMaxWidth(),
             ) { index ->
-                CompositionLocalProvider(LocalStepIndex provides index) {
+                CompositionLocalProvider(LocalStepIndex provides index, LocalContentReportAction provides reportAction) {
                     store.steps.getOrNull(index)?.let { StepView(it) }
                 }
             }

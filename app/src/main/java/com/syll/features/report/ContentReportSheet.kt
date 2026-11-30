@@ -198,11 +198,6 @@ fun ContentReportSheet(target: ContentReportTarget, onDismiss: () -> Unit, onSen
                 enabled = requirement == null && !store.isSubmitting,
                 modifier = Modifier.padding(top = Spacing.l),
             )
-            SecondaryButton(
-                stringResource(R.string.cancel),
-                onClick = { if (!store.isSubmitting) onDismiss() },
-                modifier = Modifier.padding(top = Spacing.s),
-            )
         }
     }
 }
@@ -217,6 +212,19 @@ fun ContentReportReason.title(isRecording: Boolean): Int = when (this) {
     ContentReportReason.AUDIO_ISSUE -> R.string.problem_with_the_audio_or_pronunciation
     ContentReportReason.OTHER -> R.string.something_else
 }
+
+/**
+ * iOS `ContentReportAction`: the live session's report action, read by the views that show a step's content:
+ * `TaskScaffold` puts the flag at the end of the question's first line, the Learn card in its "See details" row. Null
+ * wherever reporting is off (Practice Lab, the checkpoint challenge, previews), so those screens show no flag.
+ */
+class ContentReportAction(
+    /** Off while the mic is recording or uploading: the sheet never opens over a live mic. */
+    val isEnabled: Boolean,
+    val open: () -> Unit,
+)
+
+val LocalContentReportAction = androidx.compose.runtime.staticCompositionLocalOf<ContentReportAction?> { null }
 
 /** iOS `ContentReportButton`: the flag that opens the report sheet, Ink 400 in a 44 dp target. */
 @Composable

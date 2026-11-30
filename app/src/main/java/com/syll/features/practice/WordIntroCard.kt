@@ -1,5 +1,8 @@
 package com.syll.features.practice
 
+import com.syll.features.report.ContentReportButton
+import com.syll.features.report.LocalContentReportAction
+import androidx.compose.foundation.layout.offset
 import com.syll.domain.practice.IntroductionPresentation
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
@@ -118,6 +121,7 @@ fun WordIntroCard(card: LearnCard, playAudio: (() -> Unit)?, isPlayingAudio: Boo
                     }
                 }
             }
+            val report = LocalContentReportAction.current
             card.definition?.let { definition ->
                 AnimatedVisibility(showsDetails, enter = fadeIn(), exit = fadeOut()) {
                     Column {
@@ -128,25 +132,44 @@ fun WordIntroCard(card: LearnCard, playAudio: (() -> Unit)?, isPlayingAudio: Boo
                         }
                     }
                 }
+            }
+            // Live session only: the report flag at the trailing end of the card's last row.
+            if (card.definition != null || report != null) {
                 CardDivider()
                 Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .defaultMinSize(minHeight = Spacing.minTouchTarget + Spacing.xxs)
-                        .clickable(remember { MutableInteractionSource() }, indication = null, role = Role.Button) { showsDetails = !showsDetails },
+                    Modifier.fillMaxWidth().defaultMinSize(minHeight = Spacing.minTouchTarget + Spacing.xxs),
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.s),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(
-                        stringResource(if (showsDetails) R.string.show_less else R.string.see_details),
-                        style = Typography.secondary.copy(fontWeight = FontWeight.SemiBold),
-                        color = SyllColors.mutedInk,
-                    )
-                    Spacer(Modifier.weight(1f))
-                    Icon(
-                        if (showsDetails) Icons.Outlined.KeyboardArrowUp else Icons.Outlined.KeyboardArrowDown,
-                        contentDescription = null,
-                        tint = SyllColors.mutedInk,
-                    )
+                    if (card.definition != null) {
+                        // With a report flag in the row, the chevron follows the label so the row's two controls stay apart.
+                        Row(
+                            Modifier
+                                .weight(1f)
+                                .defaultMinSize(minHeight = Spacing.minTouchTarget)
+                                .clickable(remember { MutableInteractionSource() }, indication = null, role = Role.Button) { showsDetails = !showsDetails },
+                            horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                stringResource(if (showsDetails) R.string.show_less else R.string.see_details),
+                                style = Typography.secondary.copy(fontWeight = FontWeight.SemiBold),
+                                color = SyllColors.mutedInk,
+                            )
+                            if (report == null) Spacer(Modifier.weight(1f))
+                            Icon(
+                                if (showsDetails) Icons.Outlined.KeyboardArrowUp else Icons.Outlined.KeyboardArrowDown,
+                                contentDescription = null,
+                                tint = SyllColors.mutedInk,
+                            )
+                        }
+                    } else {
+                        Spacer(Modifier.weight(1f))
+                    }
+                    report?.let {
+                        // Its own 44 dp target, apart from the toggle: the glyph sits on the card's inner edge.
+                        ContentReportButton(enabled = it.isEnabled, onClick = it.open, modifier = Modifier.offset(x = Spacing.s))
+                    }
                 }
             }
         }

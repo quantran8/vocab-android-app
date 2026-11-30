@@ -54,7 +54,6 @@
     <string name="at_least_one_letter">Pelo menos uma letra</string>
     <string name="at_least_one_number">Pelo menos um número</string>
     <string name="at_most_72_characters">No máximo 72 caracteres</string>
-    <string name="at_start">No início</string>
     <string name="audio_didn_t_play">o áudio não tocou</string>
     <string name="audio_unavailable">Áudio indisponível</string>
     <string name="avatar">Avatar</string>
@@ -184,7 +183,6 @@
     <string name="current_password">Senha atual</string>
     <string name="current_tier">Divisão atual</string>
     <string name="daily_lessons_and_reviews">Lições e revisões diárias</string>
-    <string name="days_learned">Dias de estudo</string>
     <string name="decrease_new_words_per_day">Diminuir palavras novas por dia</string>
     <string name="decrease_new_words_per_session">Diminuir palavras novas por sessão</string>
     <string name="decrease_reviews_per_session">Diminuir revisões por sessão</string>
@@ -202,7 +200,6 @@
     <string name="dining_out">Comer fora</string>
     <string name="done">Concluído</string>
     <string name="double_tap_to_wake_him_up">Toque duas vezes para acordá-lo</string>
-    <string name="each_finished_learning_or_review_part_counts_as">Cada parte de estudo ou revisão concluída conta como uma sessão.</string>
     <string name="each_session">Cada sessão</string>
     <string name="each_session_adds_up_to_3_more_meanings_of_words">Cada sessão adiciona até 3 significados a mais de palavras que você já sabe bem.</string>
     <string name="each_session_reviews_x_words_so_some_words_will">Cada sessão revisa %1$d palavras, então algumas palavras voltarão mais tarde que o planejado e ficam mais fáceis de esquecer.</string>
@@ -406,7 +403,6 @@
     <string name="match_x_pairs_no_timer">Combine %1$d pares. Sem cronômetro.</string>
     <string name="matched">Combinados</string>
     <string name="meaning">Significado</string>
-    <string name="meaning_reviews">Revisões de significados</string>
     <string name="meaning_to_find">Significado a encontrar</string>
     <string name="meaning_x">Significado: %1$s</string>
     <string name="meanings">Significados</string>
@@ -457,9 +453,7 @@
     <string name="nice_work_2">Bom trabalho.</string>
     <string name="nicely_done">Muito bem!</string>
     <string name="no_ads">Sem anúncios</string>
-    <string name="no_learning_yet_in_this_period">Ainda não há estudo neste período.</string>
     <string name="no_longer_available">Não está mais disponível</string>
-    <string name="no_new_words_in_this_period">Nenhuma palavra nova neste período.</string>
     <string name="no_new_words_left_in_your_topics_x_words_you_add">Não há mais palavras novas nos seus temas. Ainda faltam aprender %1$d palavras que você adicionou.</string>
     <string name="no_new_words_this_month_yet">Ainda não há palavras novas neste mês.</string>
     <string name="no_new_words_this_week_yet">Ainda não há palavras novas nesta semana.</string>
@@ -507,7 +501,6 @@
     <string name="nothing_to_practise_right_now">Nada para praticar agora</string>
     <string name="nothing_to_review">Nada para revisar</string>
     <string name="noun">substantivo</string>
-    <string name="now">Agora</string>
     <string name="now_fluent_x">Agora com fluência (%1$d)</string>
     <string name="now_for_new_words_from_x">Agora, palavras novas de %1$s</string>
     <string name="off">Desativado</string>
@@ -702,7 +695,6 @@
     <string name="session_details">Detalhes da sessão</string>
     <string name="session_ended">Sessão encerrada</string>
     <string name="session_x">Sessão %1$d</string>
-    <string name="sessions_completed">Sessões concluídas</string>
     <string name="set_new_password">Definir nova senha</string>
     <string name="settings">Ajustes</string>
     <string name="shopping">Compras</string>
@@ -714,11 +706,6 @@
     <string name="show_me_on_the_leaderboard">Mostrar-me no ranking</string>
     <string name="show_password">Mostrar senha</string>
     <string name="show_word_now">Mostrar palavra agora</string>
-    <plurals name="show_x_more_topics">
-        <item quantity="one">Ver mais %1$d tema</item>
-        <item quantity="many">Ver mais %1$d temas</item>
-        <item quantity="other">Ver mais %1$d temas</item>
-    </plurals>
     <string name="shows_all_topics">Mostra todos os temas</string>
     <string name="shows_every_meaning_of_the_word">Mostra todos os significados da palavra</string>
     <string name="shows_the_results_screen">Mostra a tela de resultados.</string>
@@ -860,7 +847,6 @@
     <string name="used_a_hint">Usou uma dica</string>
     <string name="verb">verbo</string>
     <string name="vietnamese_meaning_x">Significado em vietnamita: %1$s</string>
-    <string name="vocabulary_grew_from_x_to_x_words">O vocabulário passou de %1$d para %2$d palavras</string>
     <string name="we_couldn_t_check_this_run">Não foi possível verificar esta partida</string>
     <string name="we_couldn_t_confirm_this_purchase_please_try_aga">Não conseguimos confirmar esta compra. Tente de novo.</string>
     <string name="we_couldn_t_hear_you_clearly">Não conseguimos ouvir você com clareza.</string>

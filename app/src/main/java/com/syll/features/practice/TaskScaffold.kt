@@ -22,6 +22,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import com.syll.features.report.ContentReportButton
+import com.syll.features.report.LocalContentReportAction
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
@@ -177,6 +179,8 @@ fun TaskScaffold(
         shownMood = mascot
     }
 
+    val report = LocalContentReportAction.current
+    Box(Modifier.fillMaxSize()) {
     Column(
         Modifier
             .fillMaxSize()
@@ -192,7 +196,7 @@ fun TaskScaffold(
             .padding(top = Spacing.m, bottom = Spacing.l),
         verticalArrangement = Arrangement.spacedBy(Spacing.l),
     ) {
-        attempt.task.question?.let { ExerciseHeading(it) }
+        attempt.task.question?.let { ReportableHeading(it) }
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             TaskPromptView(attempt, promptStyle)
             // Recording: which of the word's sounds to read.
@@ -215,6 +219,16 @@ fun TaskScaffold(
         )
     }
 
+    // A task without a question line (Match): the flag takes the same top-right corner, over nothing.
+    if (attempt.task.question == null && report != null) {
+        ContentReportButton(
+            enabled = report.isEnabled,
+            onClick = report.open,
+            modifier = Modifier.align(Alignment.TopEnd).padding(top = Spacing.m - Spacing.s, end = Spacing.practiceGutter - Spacing.s),
+        )
+    }
+    }
+
     StepActionBar {
         FeedbackActionPanel(shownFeedback, shownMood ?: mascot, showsHeading = feedbackShowsHeading, detail = feedbackDetail, action = action)
     }
@@ -228,6 +242,24 @@ private fun Modifier.blockTouches(): Modifier = pointerInput(Unit) {
         while (true) {
             awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() }
         }
+    }
+}
+
+/**
+ * The question, with the report flag at the end of its first line in a live session. A long question wraps in the room
+ * left; the flag stays on the first line.
+ */
+@Composable
+private fun ReportableHeading(title: String) {
+    val report = LocalContentReportAction.current
+    if (report == null) {
+        ExerciseHeading(title)
+        return
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalAlignment = Alignment.Top) {
+        Box(Modifier.weight(1f)) { ExerciseHeading(title) }
+        // The 44 dp target is centred on the heading's first line; the glyph sits near the content edge.
+        ContentReportButton(enabled = report.isEnabled, onClick = report.open, modifier = Modifier.offset(x = Spacing.s, y = -Spacing.s))
     }
 }
 

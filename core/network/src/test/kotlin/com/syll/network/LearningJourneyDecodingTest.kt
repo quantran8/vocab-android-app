@@ -1,6 +1,11 @@
 package com.syll.network
 
+import com.syll.domain.journey.JourneyBar
+import com.syll.domain.journey.JourneyPeriod
+import com.syll.domain.journey.JourneyWord
+import com.syll.domain.journey.JourneyWordGroup
 import com.syll.domain.journey.LearningJourney
+import java.util.Locale
 import com.syll.domain.report.ContentReportReason
 import com.syll.domain.report.ContentReportRequest
 import com.syll.domain.report.ContentReportTarget
@@ -48,12 +53,12 @@ class LearningJourneyDecodingTest {
         val page = ApiJson.decodeFromString(
             com.syll.domain.journey.JourneyWordsPage.serializer(),
             """{"total":3,"items":[
-              {"wordId":"a","lemma":"resilient","meaningTexts":["kiên cường","đàn hồi"],"learnedOn":"2026-11-26"},
+              {"wordId":"a","lemma":"in","meaningTexts":["trong, ở trong","bằng"],"learnedOn":"2026-11-26"},
               {"wordId":"c","lemma":"clarify","learnedOn":"2026-11-24"}]}""",
         )
         assertEquals(3, page.total)
-        assertEquals("kiên cường; đàn hồi", page.items[0].meaningText)
-        assertTrue(page.items[1].meaningTexts.isEmpty())
+        assertEquals("meanings join with a dot and keep their commas", "trong, ở trong · bằng", page.items[0].glossary)
+        assertEquals("", page.items[1].glossary)
     }
 
     @Test
@@ -77,13 +82,11 @@ class LearningJourneyDecodingTest {
         assertEquals(listOf("t1", null, "t3"), topics.map { it.topicId })
         assertTrue(topics[0].finishedInPeriod)
         assertEquals(0x3E68DB, topics[0].markHex)
-        assertEquals("itinerary, layover, customs…", topics[0].recentLine)
         assertTrue(topics[1].isOwnWords)
         assertEquals("none", topics[1].wordsQueryKey)
         assertEquals("t1", topics[0].wordsQueryKey)
-        assertEquals("all of the topic's words are named: no ellipsis", "mine, ours", topics[1].recentLine)
         assertNull(topics[2].color)
-        assertNull(topics[2].recentLine)
+        assertEquals("missing fields fall back", emptyList<String>(), topics[2].recentLemmas)
         assertFalse(topics[2].finishedInPeriod)
         assertEquals("the period's own count wins", 7, period.topicNewWordsTotal)
         assertEquals(8, period.copy(newWords = null).topicNewWordsTotal)
@@ -96,16 +99,88 @@ class LearningJourneyDecodingTest {
         assertNull(topic("t", "3E68DB").markHex)
         assertNull(topic("t", "#3E68DBFF").markHex)
         assertNull(topic("t", "#GGGGGG").markHex)
+        assertNull("a sign isn't a hex digit", topic("t", "#+2387D").markHex)
         assertEquals(0x1FA857, topic("t", "#1fa857").markHex)
     }
 
     @Test
-    fun fourTopicRowsThenShowMore() {
-        val topics = (1..6).map { LearningJourney.TopicNewWords(topicId = "t$it", count = 10 - it) }
-        assertEquals(listOf("t1", "t2", "t3", "t4"), LearningJourney.TopicNewWords.visible(topics, expanded = false).map { it.topicId })
-        assertEquals(6, LearningJourney.TopicNewWords.visible(topics, expanded = true).size)
-        assertEquals(2, LearningJourney.TopicNewWords.hiddenCount(topics))
-        assertEquals(0, LearningJourney.TopicNewWords.hiddenCount(topics.take(4)))
+    fun topicIconsAreDarkenedAQuarter() {
+        assertEquals(0xBF8A00, LearningJourney.TopicNewWords.darkened(0xFFB800))
+        assertEquals(0x000000, LearningJourney.TopicNewWords.darkened(0x000000))
+        assertNull("own words draw Ink 600", LearningJourney.TopicNewWords(topicId = null, color = "#FFB800", count = 1).iconHex)
+    }
+
+    @Test
+    fun decodesTheActivityHighlights() {
+        val json = JSON.replace(
+            "\"reviewedMeanings\":12,",
+            """"reviewedMeanings":12,"reviewedWords":9,"studySessions":2,"peakDay":{"date":"2026-11-23","sessions":2},"typicalDaySessions":1,"goalWeeks":{"reached":0,"total":0},""",
+        )
+        val period = ApiJson.decodeFromString(LearningJourney.serializer(), json).period
+        assertEquals(9, period.reviewedWords)
+        assertEquals(2, period.studySessions)
+        assertEquals(LearningJourney.PeakDay("2026-11-23", 2), period.peakDay)
+        assertEquals(1, period.typicalDaySessions)
+        assertEquals(LearningJourney.GoalWeeks(0, 0), period.goalWeeks)
+        val older = ApiJson.decodeFromString(LearningJourney.serializer(), JSON).period
+        assertNull("an older backend sends none: the row is left out", older.reviewedWords)
+        assertNull(older.peakDay)
+        assertNull(older.goalWeeks)
+    }
+
+    @Test
+    fun theWeekHasOneBarPerDayAndNoneAhead() {
+        val bars = JourneyBar.make(ApiJson.decodeFromString(LearningJourney.serializer(), JSON).period, JourneyPeriod.WEEK, Locale.US)
+        assertEquals(7, bars.size)
+        assertEquals("241 at the start, 246 on Monday, 248 on Wednesday", listOf(5, 0, 2, null, null, null, null), bars.map { it.words })
+        assertEquals(listOf(false, false, true, false, false, false, false), bars.map { it.isCurrent })
+        assertEquals("Mon", bars[0].label)
+    }
+
+    @Test
+    fun theMonthHasOneBarPerWeek() {
+        // November 2026 starts on a Sunday: weeks 1, 2–8, 9–15, 16–22, 23–29, 30; today is the 25th.
+        val period = ApiJson.decodeFromString(
+            LearningJourney.Period.serializer(),
+            """{"kind":"month","startDate":"2026-11-01","endDateExclusive":"2026-12-01","bucketGranularity":"day",
+             "wordsAtStart":100,"wordsAtEnd":130,"newWords":30,"activeDays":3,"completedSessions":3,"reviewedMeanings":0,
+             "points":[{"date":"2026-11-01","cumulativeWords":104},{"date":"2026-11-10","cumulativeWords":120},{"date":"2026-11-25","cumulativeWords":130}]}""",
+        )
+        val bars = JourneyBar.make(period, JourneyPeriod.MONTH, Locale.US)
+        assertEquals(listOf("2026-11-01", "2026-11-02", "2026-11-09", "2026-11-16", "2026-11-23", "2026-11-30"), bars.map { it.start.toString() })
+        assertEquals(listOf(4, 0, 16, 0, 10, null), bars.map { it.words })
+        assertEquals(4, bars.indexOfFirst { it.isCurrent })
+        assertEquals(period.newWords, bars.sumOf { it.words ?: 0 })
+    }
+
+    @Test
+    fun allLabelsOnlyEachYearsFirstBarWhenThereAreMany() {
+        val ends = mapOf(3 to 31, 6 to 30, 9 to 30, 12 to 31)
+        val points = (0 until 12).joinToString(",") { quarter ->
+            val year = 2024 + quarter / 4
+            val month = (quarter % 4) * 3 + 3
+            """{"date":"$year-${"%02d".format(month)}-${ends[month]}","cumulativeWords":${(quarter + 1) * 10}}"""
+        }
+        val period = ApiJson.decodeFromString(
+            LearningJourney.Period.serializer(),
+            """{"kind":"all","startDate":"2024-01-01","endDateExclusive":"2027-01-01","bucketGranularity":"quarter","wordsAtStart":0,"wordsAtEnd":120,"newWords":120,"points":[$points]}""",
+        )
+        val bars = JourneyBar.make(period, JourneyPeriod.ALL, Locale.US)
+        assertEquals(12, bars.size)
+        assertEquals(List(12) { 10 }, bars.map { it.words })
+        assertEquals(listOf("2024", "", "", "", "2025", "", "", "", "2026", "", "", ""), bars.map { it.label })
+        assertTrue(bars.last().isCurrent)
+    }
+
+    @Test
+    fun wordsGroupByWeekInAMonthAndByMonthInAll() {
+        fun word(id: String, day: String) = JourneyWord(id, id, emptyList(), day)
+        val words = listOf(word("a", "2026-11-26"), word("b", "2026-11-23"), word("c", "2026-11-22"), word("d", "2026-10-31"))
+        val month = JourneyWordGroup.make(words, JourneyPeriod.MONTH, Locale.US)
+        assertEquals(listOf("2026-11-23", "2026-11-16", "2026-10-26"), month.map { it.start.toString() })
+        assertEquals(listOf(listOf("a", "b"), listOf("c"), listOf("d")), month.map { group -> group.words.map { it.wordId } })
+        assertEquals(listOf("2026-11-01", "2026-10-01"), JourneyWordGroup.make(words, JourneyPeriod.ALL, Locale.US).map { it.start.toString() })
+        assertEquals(4, JourneyWordGroup.make(words, JourneyPeriod.WEEK, Locale.US).size)
     }
 
     @Test

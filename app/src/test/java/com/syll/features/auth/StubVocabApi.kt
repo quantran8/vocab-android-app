@@ -298,8 +298,8 @@ class StubVocabApi(var storedSession: Boolean = true) : VocabApi {
     val journeyWordPages = ArrayDeque<com.syll.domain.journey.JourneyWordsPage>()
     val journeyWordOffsets = mutableListOf<Int>()
     /** The `topicId` of every `learningJourneyWords` call, in order. */
-    val journeyWordTopics = mutableListOf<String>()
-    override suspend fun learningJourneyWords(period: com.syll.domain.journey.JourneyPeriod, topicId: String, limit: Int, offset: Int): com.syll.domain.journey.JourneyWordsPage {
+    val journeyWordTopics = mutableListOf<String?>()
+    override suspend fun learningJourneyWords(period: com.syll.domain.journey.JourneyPeriod, topicId: String?, limit: Int, offset: Int): com.syll.domain.journey.JourneyWordsPage {
         journeyWordOffsets += offset
         journeyWordTopics += topicId
         return journeyWordPages.removeFirstOrNull() ?: throw com.syll.network.ApiError.Transport

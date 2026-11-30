@@ -54,7 +54,6 @@
     <string name="at_least_one_letter">문자 1개 이상</string>
     <string name="at_least_one_number">숫자 1개 이상</string>
     <string name="at_most_72_characters">최대 72자</string>
-    <string name="at_start">시작</string>
     <string name="audio_didn_t_play">오디오가 재생되지 않았어요</string>
     <string name="audio_unavailable">오디오를 사용할 수 없어요</string>
     <string name="avatar">아바타</string>
@@ -182,7 +181,6 @@
     <string name="current_password">현재 비밀번호</string>
     <string name="current_tier">현재 티어</string>
     <string name="daily_lessons_and_reviews">매일 레슨과 복습</string>
-    <string name="days_learned">학습한 날</string>
     <string name="decrease_new_words_per_day">하루 새 단어 수 줄이기</string>
     <string name="decrease_new_words_per_session">세션당 새 단어 줄이기</string>
     <string name="decrease_reviews_per_session">세션당 복습 수 줄이기</string>
@@ -200,7 +198,6 @@
     <string name="dining_out">외식</string>
     <string name="done">완료</string>
     <string name="double_tap_to_wake_him_up">두 번 탭해서 깨우기</string>
-    <string name="each_finished_learning_or_review_part_counts_as">학습이나 복습을 하나 마칠 때마다 1회로 셉니다.</string>
     <string name="each_session">세션마다</string>
     <string name="each_session_adds_up_to_3_more_meanings_of_words">세션마다 잘 아는 단어의 다른 뜻을 최대 3개 더합니다.</string>
     <string name="each_session_reviews_x_words_so_some_words_will">세션마다 단어 %1$d개를 복습하기 때문에 일부 단어는 계획보다 늦게 다시 나와서 잊어버리기 쉬워요.</string>
@@ -402,7 +399,6 @@
     <string name="match_x_pairs_no_timer">%1$d쌍 맞추기. 타이머 없음.</string>
     <string name="matched">맞춤</string>
     <string name="meaning">뜻</string>
-    <string name="meaning_reviews">의미 복습 횟수</string>
     <string name="meaning_to_find">찾을 뜻</string>
     <string name="meaning_x">뜻: %1$s</string>
     <string name="meanings">뜻</string>
@@ -453,9 +449,7 @@
     <string name="nice_work_2">잘했어요.</string>
     <string name="nicely_done">훌륭해요!</string>
     <string name="no_ads">광고 없음</string>
-    <string name="no_learning_yet_in_this_period">이 기간에는 아직 학습 기록이 없어요.</string>
     <string name="no_longer_available">더 이상 사용할 수 없어요</string>
-    <string name="no_new_words_in_this_period">이 기간에는 새 단어가 없어요.</string>
     <string name="no_new_words_left_in_your_topics_x_words_you_add">선택한 주제에 남은 새 단어가 없어요. 직접 추가한 단어 %1$d개는 아직 학습할 수 있어요.</string>
     <string name="no_new_words_this_month_yet">이번 달에는 아직 새 단어가 없어요.</string>
     <string name="no_new_words_this_week_yet">이번 주에는 아직 새 단어가 없어요.</string>
@@ -503,7 +497,6 @@
     <string name="nothing_to_practise_right_now">지금은 연습할 것이 없어요</string>
     <string name="nothing_to_review">복습할 것이 없어요</string>
     <string name="noun">명사</string>
-    <string name="now">현재</string>
     <string name="now_fluent_x">이제 유창함 (%1$d)</string>
     <string name="now_for_new_words_from_x">이제 %1$s의 새 단어를 학습해요</string>
     <string name="off">끔</string>
@@ -694,7 +687,6 @@
     <string name="session_details">세션 상세</string>
     <string name="session_ended">세션이 종료됐어요</string>
     <string name="session_x">세션 %1$d</string>
-    <string name="sessions_completed">완료한 학습</string>
     <string name="set_new_password">새 비밀번호 설정</string>
     <string name="settings">설정</string>
     <string name="shopping">쇼핑</string>
@@ -706,9 +698,6 @@
     <string name="show_me_on_the_leaderboard">순위표에 나 표시하기</string>
     <string name="show_password">비밀번호 보기</string>
     <string name="show_word_now">단어 바로 보기</string>
-    <plurals name="show_x_more_topics">
-        <item quantity="other">주제 %1$d개 더 보기</item>
-    </plurals>
     <string name="shows_all_topics">모든 주제를 보여줘요</string>
     <string name="shows_every_meaning_of_the_word">단어의 모든 뜻을 보여줘요</string>
     <string name="shows_the_results_screen">결과 화면을 보여줘요.</string>
@@ -850,7 +839,6 @@
     <string name="used_a_hint">힌트 사용함</string>
     <string name="verb">동사</string>
     <string name="vietnamese_meaning_x">베트남어 뜻: %1$s</string>
-    <string name="vocabulary_grew_from_x_to_x_words">어휘가 %1$d개에서 %2$d개로 늘었어요</string>
     <string name="we_couldn_t_check_this_run">이번 도전을 확인하지 못했어요</string>
     <string name="we_couldn_t_confirm_this_purchase_please_try_aga">구매를 확인하지 못했어요. 다시 시도하세요.</string>
     <string name="we_couldn_t_hear_you_clearly">목소리가 잘 들리지 않았어요.</string>
