@@ -168,7 +168,7 @@ private fun ResultSwatchFill(level: Int, modifier: Modifier) {
 fun ResultTile.title(): String = stringResource(
     when (kind) {
         ResultTile.Kind.REVIEW -> R.string.review
-        ResultTile.Kind.NEW_WORDS -> R.string.new_words
+        ResultTile.Kind.NEW_WORDS -> R.string.new_learning
         ResultTile.Kind.PRACTICE -> R.string.practice
         ResultTile.Kind.WEAK_REMAINING -> R.string.still_to_practise
         ResultTile.Kind.SPEAKING -> R.string.speaking

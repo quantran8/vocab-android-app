@@ -75,9 +75,10 @@ import com.syll.features.plan.LearningDaysPicker
 import com.syll.features.plan.LevelList
 import com.syll.features.plan.PlacementTestCard
 import com.syll.features.plan.ReminderPicker
-import com.syll.features.plan.ReviewsPerSessionPicker
+import com.syll.features.plan.PlanCaption
+import com.syll.features.plan.SessionMinutesPicker
+import com.syll.features.plan.sessionSizeText
 import com.syll.features.plan.TopicPicker
-import com.syll.features.plan.WordsPerDayStepper
 import com.syll.features.plan.displayName
 import com.syll.features.plan.learningDaysSummary
 import com.syll.features.plan.reminderTimeText
@@ -360,11 +361,12 @@ private fun RoutineStep() {
     StepPage {
         OnboardingTitle(stringResource(R.string.your_routine))
         Column(Modifier.padding(top = Spacing.l + 4.dp), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
+            // Asks for time, never a word count: the server splits each session (backend auto mode).
             Column(verticalArrangement = Arrangement.spacedBy(Spacing.s - 2.dp)) {
-                PlanSectionTitle(stringResource(R.string.new_words_day))
-                WordsPerDayStepper(store.draft.wordsPerDay, onAdjust = store::adjustWordsPerDay)
+                PlanSectionTitle(stringResource(R.string.how_long_do_you_want_each_session_to_be))
+                SessionMinutesPicker(store.draft.sessionMinutes, onSelect = store::selectSessionMinutes)
+                PlanCaption(stringResource(R.string.syll_splits_the_time_between_reviews_and_new_wor))
             }
-            ReviewsPerSessionPicker(store.draft, onChange = { store.draft = it }, onSelectionChanged = store.haptics::selectionChanged)
             DailySpeakingToggle(store.draft, onChange = { store.draft = it }, onSelectionChanged = store.haptics::selectionChanged)
             LearningDaysPicker(store.draft.learningDays, onToggleDay = store::toggleDay, onToggleEveryDay = store::toggleEveryDay)
             ReminderPicker(store.draft, onChange = { store.draft = it })
@@ -395,7 +397,8 @@ private fun ReadyScreen() {
             SyllieView(SyllieMood.PROUD, Modifier.size(187.dp, 154.dp))
             ScreenTitle(stringResource(R.string.your_plan_is_ready), Modifier.padding(top = Spacing.l))
             Text(
-                stringResource(R.string.your_first_lesson_has_x_new_words, draft.wordsPerDay),
+                draft.sessionMinutes?.let { stringResource(R.string.your_first_lesson_takes_about_x_minutes, it) }
+                    ?: stringResource(R.string.your_first_lesson_has_x_new_words, draft.wordsPerDay),
                 style = Typography.secondary,
                 color = SyllColors.bodyInk,
                 textAlign = TextAlign.Center,
@@ -416,7 +419,7 @@ private fun ReadyScreen() {
                     }
                     CardDivider()
                 }
-                SummaryRow(stringResource(R.string.each_day)) { Text(stringResource(R.string.x_new_words, draft.wordsPerDay)) }
+                SummaryRow(stringResource(R.string.each_session)) { Text(sessionSizeText(draft)) }
                 CardDivider()
                 SummaryRow(stringResource(R.string.learning_days)) { Text(learningDaysSummary(draft.learningDays)) }
                 CardDivider()

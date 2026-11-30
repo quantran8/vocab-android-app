@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.syll.data.KeyValueStore
 import com.syll.domain.LearningPreferences
+import com.syll.network.UserSettings
 import kotlinx.serialization.json.Json
 
 /** iOS `PreferencesStoring`: where the plan lives on this device. */
@@ -79,19 +80,16 @@ class LearningPlanStore(private val storage: PreferencesStoring, private val rem
      * The account already has a plan (new device, or back after sign-out). The server owns the scope and daily goal;
      * learning days and reminders stay on this device.
      */
-    fun adopt(
-        collectionId: String,
-        topicIds: List<String>,
-        wordsPerDay: Int,
-        reviewsPerSession: Int?,
-        dailySpeaking: Boolean = false,
-    ) {
+    fun adopt(collectionId: String, topicIds: List<String>, settings: UserSettings) {
         val next = current.copy(
             collectionId = collectionId,
             topicIds = topicIds.toSet(),
-            wordsPerDay = minOf(wordsPerDay, LearningPreferences.WORDS_PER_DAY_RANGE.last),
-            reviewsPerSession = reviewsPerSession,
-            dailySpeaking = dailySpeaking,
+            sessionMinutes = settings.sessionMinutes,
+            // Auto mode has no goal on the server: keep this device's last fixed goal for switching back.
+            wordsPerDay = settings.dailyNewWordGoal?.let { minOf(it, LearningPreferences.WORDS_PER_DAY_RANGE.last) } ?: current.wordsPerDay,
+            expandKnownWords = settings.expandKnownWords ?: true,
+            reviewsPerSession = settings.reviewsPerSession,
+            dailySpeaking = settings.dailySpeaking ?: false,
         )
         storage.preferences = next
         preferences = next

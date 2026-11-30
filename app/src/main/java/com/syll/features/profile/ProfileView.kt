@@ -83,6 +83,7 @@ import com.syll.features.plan.SyllSwitch
 import com.syll.features.plan.displayName
 import com.syll.features.plan.learningDaysSummary
 import com.syll.features.plan.reminderTimeText
+import com.syll.features.plan.sessionSizeText
 import com.syll.network.NewWordOverride
 import com.syll.network.NewWordOverrideMode
 import com.syll.network.asApiError
@@ -175,6 +176,7 @@ fun ProfileView(onEditLevel: () -> Unit, onEditFocus: () -> Unit, onEditRoutine:
             autoBalance = learner.home?.reviewLoad?.autoBalance ?: learner.profile?.settings?.autoBalanceNewWords ?: false,
             override = learner.home?.reviewLoad?.override,
             onDailySpeaking = { save { learner.setDailySpeaking(it) } },
+            onExpandKnownWords = { save { learner.setExpandKnownWords(it) } },
             onAutoBalance = { save { learner.setAutoBalance(it) } },
             onCancelOverride = { save { learner.clearNewWordOverride() } },
             modifier = Modifier.padding(top = Spacing.xl),
@@ -303,6 +305,7 @@ private fun RoutineSection(
     autoBalance: Boolean,
     override: NewWordOverride?,
     onDailySpeaking: (Boolean) -> Unit,
+    onExpandKnownWords: (Boolean) -> Unit,
     onAutoBalance: (Boolean) -> Unit,
     onCancelOverride: () -> Unit,
     modifier: Modifier,
@@ -310,10 +313,13 @@ private fun RoutineSection(
     Column(modifier) {
         SectionTitle(stringResource(R.string.your_routine)) { EditLink(stringResource(R.string.edit_routine), onEdit) }
         Column(Modifier.fillMaxWidth().cardSurface()) {
-            DataRow(stringResource(R.string.new_words_day), stringResource(R.string.x_words, preferences.wordsPerDay))
+            DataRow(stringResource(R.string.each_session), sessionSizeText(preferences))
             CardDivider()
-            DataRow(stringResource(R.string.reviews_session), stringResource(R.string.x_words, preferences.effectiveReviewsPerSession))
-            CardDivider()
+            // Auto mode sizes reviews by time, so the number only applies to a fixed goal.
+            if (!preferences.isAutoSize) {
+                DataRow(stringResource(R.string.reviews_session), stringResource(R.string.x_words, preferences.effectiveReviewsPerSession))
+                CardDivider()
+            }
             DataRow(
                 stringResource(R.string.learning_days),
                 if (preferences.isEveryDay) stringResource(R.string.every_day) else learningDaysSummary(preferences.learningDays),
@@ -333,15 +339,26 @@ private fun RoutineSection(
             )
             CardDivider()
             ToggleRow(
-                stringResource(R.string.balance_reviews_and_new_words),
-                stringResource(R.string.fewer_new_words_while_many_words_wait_for_review),
-                stringResource(R.string.about_balancing_reviews_and_new_words),
-                autoBalance,
-                onAutoBalance,
+                stringResource(R.string.learn_more_meanings),
+                stringResource(R.string.each_session_adds_up_to_3_more_meanings_of_words),
+                stringResource(R.string.about_learning_more_meanings),
+                preferences.expandKnownWords,
+                onExpandKnownWords,
             )
-            override?.let {
+            // Balancing and a temporary lower goal are fixed-mode only: auto mode balances by time.
+            if (!preferences.isAutoSize) {
                 CardDivider()
-                OverrideRow(it, onCancelOverride)
+                ToggleRow(
+                    stringResource(R.string.balance_reviews_and_new_words),
+                    stringResource(R.string.fewer_new_words_while_many_words_wait_for_review),
+                    stringResource(R.string.about_balancing_reviews_and_new_words),
+                    autoBalance,
+                    onAutoBalance,
+                )
+                override?.let {
+                    CardDivider()
+                    OverrideRow(it, onCancelOverride)
+                }
             }
         }
     }

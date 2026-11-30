@@ -30,6 +30,8 @@ data class LearningJourney(
         val completed: Boolean? = null,
         val completedSessions: Int? = null,
         val newWords: Int? = null,
+        /** Meanings learned for the first time that day; null for days ahead or from an older backend. */
+        val newMeanings: Int? = null,
     ) {
         val isFuture: Boolean get() = completed == null
         val localDate: LocalDate? get() = runCatching { LocalDate.parse(date) }.getOrNull()
@@ -40,6 +42,8 @@ data class LearningJourney(
         val startDate: String,
         val endDateExclusive: String,
         val newWords: Int,
+        /** Meanings learned for the first time this week (≥ [newWords]); null from an older backend. */
+        val newMeanings: Int? = null,
         val completedSessions: Int,
         val activeDays: Int,
         /** Study days the learner aims for each week (the app sets it to the days they chose); null when unset. */
@@ -78,6 +82,8 @@ data class LearningJourney(
         val wordsAtStart: Int? = null,
         val wordsAtEnd: Int? = null,
         val newWords: Int? = null,
+        /** Meanings learned for the first time in the period; null from an older backend. */
+        val newMeanings: Int? = null,
         val activeDays: Int? = null,
         val completedSessions: Int? = null,
         val reviewedMeanings: Int? = null,

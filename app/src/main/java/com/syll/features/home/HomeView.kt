@@ -318,8 +318,9 @@ private fun DailyLessonCard(status: DailyLessonStatus, due: Int, actions: HomeAc
                     IconBadge(Icons.Outlined.WorkspacePremium, IconBadgeTone.PREMIUM)
                     Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                         Text(stringResource(R.string.you_ve_learned_your_x_free_words, freeMax), style = heroStyle, color = SyllColors.ink)
+                        // The free limit holds back new words only: reviews and new meanings of known words go on.
                         Text(
-                            stringResource(R.string.your_learned_words_will_still_be_reviewed_upgrad, "Premium"),
+                            stringResource(R.string.you_still_review_and_learn_new_meanings_of_words, "Premium"),
                             style = Typography.secondary,
                             color = SyllColors.bodyInk,
                         )
@@ -330,10 +331,30 @@ private fun DailyLessonCard(status: DailyLessonStatus, due: Int, actions: HomeAc
                 }
             }
 
+            val minutes = status.estimatedMinutes
+            if (status.scope != DailyLessonStatus.Scope.ExhaustedNoCustom && minutes != null) {
+                Text(
+                    stringResource(R.string.about_x_min, minutes),
+                    style = Typography.secondary.copy(fontFeatureSettings = "tnum"),
+                    color = SyllColors.mutedInk,
+                    modifier = Modifier.padding(top = Spacing.xxs),
+                )
+            }
+
             Column(Modifier.padding(top = Spacing.screenGutter), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                 when {
                     status.scope == DailyLessonStatus.Scope.ExhaustedNoCustom || freeMax != null -> {
-                        if (due > 0) {
+                        // Free words used up: Daily, not review-only, since it still brings new meanings of known words.
+                        if (freeMax != null && status.scope != DailyLessonStatus.Scope.ExhaustedNoCustom &&
+                            (due > 0 || status.estimatedMinutes != null)
+                        ) {
+                            PrimaryButton(
+                                stringResource(R.string.start),
+                                onClick = actions.onStartDaily,
+                                kind = ActionButtonKind.PRACTICE,
+                                shimmers = true,
+                            )
+                        } else if (due > 0) {
                             PrimaryButton(
                                 stringResource(R.string.review_x_words, status.sessionReviews),
                                 onClick = actions.onStartReviewOnly,

@@ -8,6 +8,15 @@ import com.syll.designsystem.motion.RollingNumber
 import android.app.TimePickerDialog
 import android.text.format.DateFormat
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import com.syll.designsystem.tokens.Borders
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -416,6 +425,139 @@ fun SyllSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit, contentDesc
         ),
         modifier = Modifier.semantics { this.contentDescription = contentDescription },
     )
+}
+
+/** iOS `SessionSizeText`: "About 10 min" in auto mode, "10 new words" in fixed mode. */
+@Composable
+fun sessionSizeText(preferences: LearningPreferences): String {
+    val minutes = preferences.sessionMinutes
+    return if (minutes != null) stringResource(R.string.about_x_min, minutes) else stringResource(R.string.x_new_words, preferences.wordsPerDay)
+}
+
+/**
+ * iOS `SessionMinutesPicker`: auto mode's three session lengths as big boxes, each with a feeling, so a newcomer can
+ * pick without knowing how many words suit them.
+ */
+@Composable
+fun SessionMinutesPicker(selected: Int?, onSelect: (Int) -> Unit) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.s - 2.dp)) {
+        LearningPreferences.SESSION_MINUTE_CHOICES.forEach { minutes ->
+            SessionMinutesOption(minutes, minutes == selected, Modifier.weight(1f)) { onSelect(minutes) }
+        }
+    }
+}
+
+@Composable
+private fun SessionMinutesOption(minutes: Int, isSelected: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(Radii.chip)
+    val feeling = stringResource(sessionFeeling(minutes))
+    val label = stringResource(R.string.about_x_minutes_x, minutes, feeling)
+    Column(
+        modifier
+            .background(if (isSelected) SyllColors.selectedSurface else SyllColors.surface, shape)
+            .border(Borders.card, if (isSelected) SyllColors.interactive else SyllColors.stroke, shape)
+            .pressScaleClickable(role = Role.RadioButton, onClick = onClick)
+            .padding(vertical = Spacing.s)
+            .clearAndSetSemantics {
+                contentDescription = label
+                selected = isSelected
+                role = Role.RadioButton
+            },
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        val ink = if (isSelected) SyllColors.selectedInk else SyllColors.ink
+        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(
+                "$minutes",
+                style = Typography.stat.copy(letterSpacing = Typography.tightTracking.sp, fontFeatureSettings = "tnum"),
+                color = ink,
+                modifier = Modifier.alignByBaseline(),
+            )
+            Text(
+                stringResource(R.string.min),
+                style = Typography.secondary.copy(fontWeight = FontWeight.Bold),
+                color = ink,
+                modifier = Modifier.alignByBaseline(),
+            )
+        }
+        Text(
+            feeling,
+            style = Typography.micro.copy(fontWeight = FontWeight.SemiBold),
+            color = if (isSelected) SyllColors.selectedInk else SyllColors.mutedInk,
+            maxLines = 1,
+        )
+    }
+}
+
+private fun sessionFeeling(minutes: Int): Int = when {
+    minutes <= 5 -> R.string.gentle
+    minutes <= 10 -> R.string.steady
+    else -> R.string.intensive
+}
+
+/**
+ * iOS `SessionSizeEditor`: the session size, by time (the server splits it) or by a fixed number of new words, kept
+ * exactly. Reviews per session belong to fixed mode only; in auto mode time decides.
+ */
+@Composable
+fun SessionSizeEditor(preferences: LearningPreferences, onChange: (LearningPreferences) -> Unit, onSelectionChanged: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.s - 2.dp)) {
+            PlanSectionTitle(stringResource(R.string.each_session))
+            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(bottom = Spacing.xxs)) {
+                val options = listOf(true to R.string.by_time, false to R.string.by_words)
+                options.forEachIndexed { index, (isTime, title) ->
+                    SegmentedButton(
+                        selected = preferences.isAutoSize == isTime,
+                        onClick = {
+                            if (preferences.isAutoSize == isTime) return@SegmentedButton
+                            val minutes = if (isTime) preferences.sessionMinutes ?: LearningPreferences.DEFAULT_SESSION_MINUTES else null
+                            onChange(preferences.copy(sessionMinutes = minutes))
+                            onSelectionChanged()
+                        },
+                        shape = SegmentedButtonDefaults.itemShape(index, options.size),
+                        colors = SegmentedButtonDefaults.colors(
+                            activeContainerColor = SyllColors.selectedSurface,
+                            activeContentColor = SyllColors.selectedInk,
+                            inactiveContainerColor = SyllColors.surface,
+                            inactiveContentColor = SyllColors.ink,
+                        ),
+                    ) { Text(stringResource(title), style = Typography.secondary.copy(fontWeight = FontWeight.SemiBold)) }
+                }
+            }
+            if (preferences.isAutoSize) {
+                SessionMinutesPicker(preferences.sessionMinutes) { minutes ->
+                    if (minutes != preferences.sessionMinutes) {
+                        onChange(preferences.copy(sessionMinutes = minutes))
+                        onSelectionChanged()
+                    }
+                }
+                PlanCaption(stringResource(R.string.syll_splits_the_time_between_reviews_and_new_wor))
+            } else {
+                WordsPerDayStepper(
+                    value = preferences.wordsPerDay,
+                    label = stringResource(R.string.new_words_per_session),
+                    decreaseLabel = stringResource(R.string.decrease_new_words_per_session),
+                    increaseLabel = stringResource(R.string.increase_new_words_per_session),
+                    onAdjust = { amount ->
+                        val next = preferences.adjustWordsPerDay(amount)
+                        if (next.wordsPerDay != preferences.wordsPerDay) onSelectionChanged()
+                        onChange(next)
+                    },
+                )
+                PlanCaption(stringResource(R.string.exactly_x_new_words_each_session, preferences.wordsPerDay))
+            }
+        }
+        if (!preferences.isAutoSize) {
+            ReviewsPerSessionPicker(preferences, onChange, onSelectionChanged)
+        }
+    }
+}
+
+@Composable
+fun PlanCaption(text: String) {
+    Text(text, style = Typography.micro, color = SyllColors.mutedInk)
 }
 
 /** iOS `DailySpeakingToggle`: "Speaking practice" with an ⓘ saying it never changes a word's progress. */

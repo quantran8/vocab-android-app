@@ -36,6 +36,7 @@ import com.syll.domain.practice.TaskPhase
 import com.syll.domain.practice.TaskPrompt
 import com.syll.domain.practice.TranscriptMatcher
 import com.syll.network.ApiError
+import com.syll.network.SpeechAllowance
 import com.syll.network.VocabApi
 import com.syll.network.asApiError
 import com.syll.platform.AudioClipPlaying
@@ -74,10 +75,10 @@ class PracticeSessionStore(
     private val scope: CoroutineScope,
     private val sounds: SoundEffectsPlaying = SilentSoundEffects,
     /**
-     * Backend (Azure) by default. `ON_DEVICE` falls back to the backend when a task has no reference text or
-     * recognition can't run. `ON_DEVICE_ONLY` is the free tier. Re-read from [scoringForSession] on every start.
+     * Backend (Azure) by default. `OnDevice` falls back to the backend when a task has no reference text or
+     * recognition can't run. `OnDeviceOnly` is the free tier, `QuotaUsedUp` Premium out of scoring minutes. Re-read from [scoringForSession] on every start.
      */
-    var recordingScoring: RecordingScoring = RecordingScoring.BACKEND,
+    var recordingScoring: RecordingScoring = RecordingScoring.Backend,
     private val transcriber: SpeechTranscribing = NoSpeechTranscriber,
     /** Monotonic milliseconds; events carry the time since their step appeared. */
     private val now: () -> Long = { System.nanoTime() / 1_000_000 },
@@ -185,6 +186,8 @@ class PracticeSessionStore(
         private set
     /** Set by the app: who scores recordings in the next session (the learner's plan can change between sessions). */
     var scoringForSession: (() -> RecordingScoring)? = null
+    /** The server ran out of this learner's scoring minutes; null when the body had no `details`. */
+    var onSpeechQuotaUsedUp: (SpeechAllowance?) -> Unit = {}
     /** A session was saved and its results are on screen (not the Lab). The ads count these. */
     var onSessionFinished: () -> Unit = {}
 
@@ -498,11 +501,15 @@ class PracticeSessionStore(
         }
     }
 
-    /** The free tier outside the Lab: a take is checked on the device or not at all. */
-    private val mustScoreOnDevice: Boolean get() = recordingScoring == RecordingScoring.ON_DEVICE_ONLY && !isSandbox
+    /** The free tier, or Premium out of scoring minutes, outside the Lab: a take is checked on the device or not at all. */
+    private val mustScoreOnDevice: Boolean get() = recordingScoring.neverUploads && !isSandbox
 
-    /** A free learner's take: checked on the device, with no pronunciation score. */
-    val isFreeSpeaking: Boolean get() = mustScoreOnDevice
+    /** A free learner's take: checked on the device, with no pronunciation score. Drives the Premium hint. */
+    val isFreeSpeaking: Boolean get() = recordingScoring == RecordingScoring.OnDeviceOnly && !isSandbox
+
+    /** Set while a Premium learner's scoring minutes are used up; its `resetsAt` is null when unknown. */
+    val speechQuota: RecordingScoring.QuotaUsedUp?
+        get() = if (isSandbox) null else recordingScoring as? RecordingScoring.QuotaUsedUp
 
     suspend fun retryUpload() = upload()
 
@@ -535,7 +542,7 @@ class PracticeSessionStore(
 
     private val transcriptTarget: String?
         get() {
-            if (recordingScoring == RecordingScoring.BACKEND) return null
+            if (recordingScoring == RecordingScoring.Backend) return null
             return (currentAttempt?.task?.body as? TaskBody.Recording)?.accepted?.firstOrNull()
         }
 
@@ -589,23 +596,30 @@ class PracticeSessionStore(
             val failure = e.asApiError
             when {
                 endsSession(failure) -> stage = Stage.Failed(Failure.SessionLost(sessionLostMessage))
-                failure.code == "PREMIUM_REQUIRED" -> {
-                    // Premium lapsed mid-session: score this and later takes on the device instead.
-                    recordingScoring = RecordingScoring.ON_DEVICE_ONLY
-                    // A task whose earlier take has a receipt keeps it: its events can't mix receipts and transcripts.
-                    val onDeviceTarget = transcriptTarget
-                    if (latestReceiptId == null && onDeviceTarget != null && transcriber.requestAccess() &&
-                        currentAttempt?.task?.id == taskId
-                    ) {
-                        canTranscribe = true
-                        assessOnDevice(onDeviceTarget)
-                    } else {
-                        recording = RecordingStage.Blocked(UnavailableReason.ON_DEVICE_UNAVAILABLE)
-                    }
+                // Premium lapsed mid-session: score this and later takes on the device instead.
+                failure.code == "PREMIUM_REQUIRED" -> fallBackToDevice(RecordingScoring.OnDeviceOnly, taskId)
+                failure.code == "SPEECH_QUOTA_EXCEEDED" -> {
+                    val allowance = SpeechAllowance.from(failure)
+                    onSpeechQuotaUsedUp(allowance)
+                    fallBackToDevice(RecordingScoring.QuotaUsedUp(allowance?.resetsAt), taskId)
                 }
                 failure.isRetryable || failure.code == "PAYLOAD_TOO_LARGE" -> recording = RecordingStage.UploadFailed
                 else -> recording = RecordingStage.Blocked(UnavailableReason.ASSESSMENT_FAILED)
             }
+        }
+    }
+
+    private suspend fun fallBackToDevice(scoring: RecordingScoring, taskId: String) {
+        recordingScoring = scoring
+        // A task whose earlier take has a receipt keeps it: its events can't mix receipts and transcripts.
+        val onDeviceTarget = transcriptTarget
+        if (latestReceiptId == null && onDeviceTarget != null && transcriber.requestAccess() &&
+            currentAttempt?.task?.id == taskId
+        ) {
+            canTranscribe = true
+            assessOnDevice(onDeviceTarget)
+        } else {
+            recording = RecordingStage.Blocked(UnavailableReason.ON_DEVICE_UNAVAILABLE)
         }
     }
 

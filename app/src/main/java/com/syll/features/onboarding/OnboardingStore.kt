@@ -129,7 +129,7 @@ class OnboardingStore(
         if (!draft.isComplete) return
         save {
             api.updateScope(LearningScope(draft.collectionId, draft.topicIds.toList()))
-            var settings = SettingsUpdate(dailyNewWordGoal = draft.wordsPerDay, weeklySessionGoal = draft.weeklySessionGoal)
+            var settings = SettingsUpdate.sessionSize(draft)
             // Left out while it follows the new-word goal, so a backend without the field never sees it.
             draft.reviewsPerSession?.let { settings = settings.copy(sendsReviewsPerSession = true, reviewsPerSession = it) }
             // Off is the backend's default, so it is only sent once the learner opts in.
@@ -194,6 +194,12 @@ class OnboardingStore(
 
     fun toggleEveryDay() {
         draft = draft.toggleEveryDay()
+        haptics.selectionChanged()
+    }
+
+    fun selectSessionMinutes(minutes: Int) {
+        if (draft.sessionMinutes == minutes) return
+        draft = draft.copy(sessionMinutes = minutes)
         haptics.selectionChanged()
     }
 

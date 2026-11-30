@@ -36,6 +36,8 @@ import com.syll.domain.ranking.LPBreakdown
 import com.syll.domain.ranking.TierKey
 import com.syll.domain.ranking.TierUp
 import com.syll.network.ApiError
+import com.syll.network.SpeechAllowance
+import java.time.Instant
 import com.syll.platform.NoOpFeedback
 import com.syll.platform.SilentAudioClips
 import com.syll.platform.SpeechTranscribing
@@ -87,7 +89,7 @@ class PracticeSessionStoreTest {
     private val learnAndChoice = listOf(PlanStep.Learn("l1", card), PlanStep.Practice(TaskPhase.NEW_PRACTICE, choice()))
     private val review = listOf(PlanStep.Practice(TaskPhase.DUE_REVIEW, choice()))
 
-    private fun CoroutineScope.makeStore(steps: List<PlanStep>, scoring: RecordingScoring = RecordingScoring.BACKEND): PracticeSessionStore {
+    private fun CoroutineScope.makeStore(steps: List<PlanStep>, scoring: RecordingScoring = RecordingScoring.Backend): PracticeSessionStore {
         api.plan = Result.success(SessionPlan("s1", SessionMode.DAILY, steps))
         return PracticeSessionStore(api, SilentAudioClips, recorder, NoOpFeedback, this, recordingScoring = scoring, transcriber = transcriber)
     }
@@ -426,7 +428,7 @@ class PracticeSessionStoreTest {
 
     @Test
     fun retryRecordingReturnsToTheMicOnlyWhileTriesRemain() = runBlocking {
-        val store = makeStore(listOf(PlanStep.Practice(TaskPhase.NEW_PRACTICE, recordingTask(maxRetries = 2))), RecordingScoring.ON_DEVICE)
+        val store = makeStore(listOf(PlanStep.Practice(TaskPhase.NEW_PRACTICE, recordingTask(maxRetries = 2))), RecordingScoring.OnDevice)
         transcriber.candidates = listOf("apricot")
         store.start(SessionMode.DAILY)
         var tries = 0
@@ -447,7 +449,7 @@ class PracticeSessionStoreTest {
 
     @Test
     fun onDeviceScoringCommitsTheTranscriptWithoutUploading() = runBlocking {
-        val store = makeStore(listOf(PlanStep.Practice(TaskPhase.NEW_PRACTICE, recordingTask())), RecordingScoring.ON_DEVICE)
+        val store = makeStore(listOf(PlanStep.Practice(TaskPhase.NEW_PRACTICE, recordingTask())), RecordingScoring.OnDevice)
         transcriber.candidates = listOf("Clarify.")
         store.start(SessionMode.DAILY)
         store.startRecording()
@@ -460,7 +462,7 @@ class PracticeSessionStoreTest {
 
     @Test
     fun onDeviceScoringFallsBackToTheBackendWithoutRecognition() = runBlocking {
-        val store = makeStore(listOf(PlanStep.Practice(TaskPhase.NEW_PRACTICE, recordingTask())), RecordingScoring.ON_DEVICE)
+        val store = makeStore(listOf(PlanStep.Practice(TaskPhase.NEW_PRACTICE, recordingTask())), RecordingScoring.OnDevice)
         transcriber.hasAccess = false
         api.assessResult = Result.success(RecordingAssessment("r1", "valid", passed = true, accuracyScore = 90.0))
         store.start(SessionMode.DAILY)
@@ -472,13 +474,51 @@ class PracticeSessionStoreTest {
 
     @Test
     fun freePlanWithoutRecognitionNeverUploads() = runBlocking {
-        val store = makeStore(listOf(PlanStep.Practice(TaskPhase.NEW_PRACTICE, recordingTask())), RecordingScoring.ON_DEVICE_ONLY)
+        val store = makeStore(listOf(PlanStep.Practice(TaskPhase.NEW_PRACTICE, recordingTask())), RecordingScoring.OnDeviceOnly)
         transcriber.hasAccess = false
         store.start(SessionMode.DAILY)
         store.startRecording()
         assertEquals(PracticeSessionStore.RecordingStage.Blocked("onDeviceRecognitionUnavailable"), store.recording)
         store.acceptRecording()
         assertEquals(listOf<TaskEvent.Action>(TaskEvent.Action.Unavailable("onDeviceRecognitionUnavailable")), actions(store))
+    }
+
+    @Test
+    fun usedUpSpeechQuotaFallsBackToTheDevice() = runBlocking {
+        val store = makeStore(listOf(PlanStep.Practice(TaskPhase.NEW_PRACTICE, recordingTask())))
+        var reported: SpeechAllowance? = null
+        store.onSpeechQuotaUsedUp = { reported = it }
+        transcriber.candidates = listOf("clarify")
+        api.assessResult = Result.failure(
+            ApiError.Server(
+                429, "SPEECH_QUOTA_EXCEEDED", "", retryable = false, requestId = null,
+                details = mapOf(
+                    "usedSeconds" to "3601", "limitSeconds" to "3600", "remainingSeconds" to "0",
+                    "resetsAt" to "2026-12-01T00:00:00.000Z",
+                ),
+            ),
+        )
+        store.start(SessionMode.DAILY)
+        store.startRecording()
+        store.stopRecording()
+        val resetsAt = Instant.parse("2026-12-01T00:00:00Z")
+        assertEquals(RecordingScoring.QuotaUsedUp(resetsAt), store.recordingScoring)
+        assertEquals(resetsAt, reported?.resetsAt)
+        assertEquals(resetsAt, store.speechQuota?.resetsAt)
+        assertFalse(store.isFreeSpeaking)
+        store.acceptRecording()
+        assertEquals(listOf<TaskEvent.Action>(TaskEvent.Action.Transcribed("clarify")), actions(store))
+    }
+
+    @Test
+    fun usedUpSpeechQuotaNeverUploads() = runBlocking {
+        val store = makeStore(listOf(PlanStep.Practice(TaskPhase.NEW_PRACTICE, recordingTask())), RecordingScoring.QuotaUsedUp(null))
+        transcriber.hasAccess = false
+        api.assessResult = Result.success(RecordingAssessment("r1", "valid", passed = true, accuracyScore = 90.0))
+        store.start(SessionMode.DAILY)
+        store.startRecording()
+        assertEquals(PracticeSessionStore.RecordingStage.Blocked("onDeviceRecognitionUnavailable"), store.recording)
+        assertEquals(RecordingScoring.QuotaUsedUp(null), store.speechQuota)
     }
 
     @Test

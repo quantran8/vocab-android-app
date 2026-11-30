@@ -21,7 +21,12 @@ data class UserSettings(
     val explanationLocale: String,
     val uiLocale: String,
     val timeZone: String,
-    val dailyNewWordGoal: Int,
+    /** New words per Daily in fixed mode; null in auto mode ([sessionMinutes] set): exactly one of the two is set. */
+    val dailyNewWordGoal: Int? = null,
+    /** Auto mode: the session length the server splits between reviews and new words. Null in fixed mode or from an older backend. */
+    val sessionMinutes: Int? = null,
+    /** Daily adds further meanings of well-known words. Null from an older backend (the server's default is on). */
+    val expandKnownWords: Boolean? = null,
     /** Sessions per checkpoint challenge (a Journey segment). Null from a backend that predates it. */
     val weeklySessionGoal: Int? = null,
     /** Opt-in: fewer new words while the review backlog is large. */
@@ -67,6 +72,41 @@ data class PremiumPlan(
     object SourceSerializer : LenientEnumSerializer<Source>("Source", Source.entries.toTypedArray(), { it.raw }, Source.UNKNOWN)
 }
 
+/**
+ * iOS `SpeechAllowance`, `GET /me` `speechAllowance` (FRONTEND_FLOW §16.2): seconds of server scoring left in the
+ * current window. Null for free learners and from an older backend. Only as fresh as the last `/me`.
+ */
+@Serializable
+data class SpeechAllowance(
+    val usedSeconds: Int,
+    val limitSeconds: Int,
+    val remainingSeconds: Int,
+    @Serializable(with = com.syll.domain.Iso8601InstantSerializer::class) val resetsAt: java.time.Instant,
+) {
+    fun isUsedUp(now: java.time.Instant): Boolean = remainingSeconds <= 0 && now.isBefore(resetsAt)
+
+    /** Rounded up, so a few seconds left never read as 0. */
+    val remainingMinutes: Int get() = (maxOf(remainingSeconds, 0) + 59) / 60
+    val limitMinutes: Int get() = limitSeconds / 60
+    val remainingFraction: Double
+        get() = if (limitSeconds > 0) (remainingSeconds.toDouble() / limitSeconds).coerceIn(0.0, 1.0) else 0.0
+
+    fun usedUp(): SpeechAllowance = copy(usedSeconds = maxOf(usedSeconds, limitSeconds), remainingSeconds = 0)
+
+    companion object {
+        /** Read from a `429 SPEECH_QUOTA_EXCEEDED` body, whose `details` has the same shape. */
+        fun from(error: ApiError): SpeechAllowance? {
+            val used = error.detail("usedSeconds")?.toIntOrNull() ?: return null
+            val limit = error.detail("limitSeconds")?.toIntOrNull() ?: return null
+            val remaining = error.detail("remainingSeconds")?.toIntOrNull() ?: return null
+            val resetsAt = error.detail("resetsAt")?.let {
+                runCatching { java.time.OffsetDateTime.parse(it).toInstant() }.getOrNull()
+            } ?: return null
+            return SpeechAllowance(used, limit, remaining, resetsAt)
+        }
+    }
+}
+
 /** Server-side switches the app follows. Null from an older backend: no freemium, no redeem. */
 @Serializable
 data class AppFeatures(
@@ -94,6 +134,7 @@ data class UserProfile(
     val rankingIntroSeen: Boolean? = null,
     val tierSummary: com.syll.domain.ranking.TierSummary? = null,
     val plan: PremiumPlan? = null,
+    val speechAllowance: SpeechAllowance? = null,
     val features: AppFeatures? = null,
 ) {
     val hasFinishedOnboarding: Boolean get() = proficiencyLevel != null && scope != null
@@ -108,24 +149,41 @@ data class SettingsUpdate(
     val explanationLocale: String? = null,
     val uiLocale: String? = null,
     val timeZone: String? = null,
+    /** Sending one of [dailyNewWordGoal] / [sessionMinutes] picks its mode; both in one request is a 400. */
     val dailyNewWordGoal: Int? = null,
+    val sessionMinutes: Int? = null,
     val weeklySessionGoal: Int? = null,
     val autoBalanceNewWords: Boolean? = null,
     val leaderboardVisible: Boolean? = null,
     val sendsReviewsPerSession: Boolean = false,
     val reviewsPerSession: Int? = null,
     val dailySpeaking: Boolean? = null,
+    val expandKnownWords: Boolean? = null,
 ) {
     fun toJson(): JsonObject = buildJsonObject {
         explanationLocale?.let { put("explanationLocale", it) }
         uiLocale?.let { put("uiLocale", it) }
         timeZone?.let { put("timeZone", it) }
         dailyNewWordGoal?.let { put("dailyNewWordGoal", it) }
+        sessionMinutes?.let { put("sessionMinutes", it) }
         weeklySessionGoal?.let { put("weeklySessionGoal", it) }
         autoBalanceNewWords?.let { put("autoBalanceNewWords", it) }
         leaderboardVisible?.let { put("leaderboardVisible", it) }
         if (sendsReviewsPerSession) put("reviewsPerSession", reviewsPerSession) // null → explicit null
         dailySpeaking?.let { put("dailySpeaking", it) }
+        expandKnownWords?.let { put("expandKnownWords", it) }
+    }
+
+    companion object {
+        /** The session size as the learner chose it: auto mode sends only the minutes, fixed mode only the goal. */
+        fun sessionSize(preferences: com.syll.domain.LearningPreferences): SettingsUpdate {
+            val minutes = preferences.sessionMinutes
+            return SettingsUpdate(
+                weeklySessionGoal = preferences.weeklySessionGoal,
+                sessionMinutes = minutes,
+                dailyNewWordGoal = if (minutes == null) preferences.wordsPerDay else null,
+            )
+        }
     }
 }
 

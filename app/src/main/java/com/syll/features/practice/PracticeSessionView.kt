@@ -406,26 +406,62 @@ private fun ReviewFinishedView(cards: List<LearnCard>) {
                         modifier = Modifier.fillMaxWidth().padding(top = Spacing.m + Spacing.xxs),
                     )
                 }
-                Text(
-                    pluralStringResource(R.plurals.next_x_new_words, cards.size, cards.size),
-                    style = Typography.wordClass.copy(fontWeight = FontWeight.Bold),
-                    color = SyllColors.ink,
-                    modifier = Modifier.padding(top = Spacing.l).semantics { heading() },
-                )
-                Column(Modifier.padding(top = Spacing.s).cardSurface()) {
-                    cards.forEachIndexed { index, card ->
-                        if (index > 0) CardDivider()
-                        CardRow(Modifier.semantics(mergeDescendants = true) {}) {
-                            Text(card.word, style = Typography.emphasis, color = SyllColors.ink, modifier = Modifier.weight(1f))
-                            Text(card.meaning, style = Typography.secondary, color = SyllColors.mutedInk, textAlign = TextAlign.End)
-                        }
-                    }
+                // New words, then further meanings of known words (plan order): one card each, its title carrying
+                // the count, so no row needs a label (ios_app docs/DESIGN_SYSTEM.md 6.1, 6.4).
+                val newWords = cards.filterNot { it.isExpansion }
+                val expansions = cards.filter { it.isExpansion }
+                if (newWords.isNotEmpty()) {
+                    LearnCardGroup(stringResource(R.string.x_new_words, newWords.size), newWords, Modifier.padding(top = Spacing.l))
+                }
+                if (expansions.isNotEmpty()) {
+                    LearnCardGroup(
+                        stringResource(R.string.x_new_meanings_of_words_you_know, expansions.size),
+                        expansions,
+                        Modifier.padding(top = if (newWords.isEmpty()) Spacing.l else Spacing.l - Spacing.xxs),
+                    )
                 }
             }
         }
         PinnedActionBar {
-            PrimaryButton(stringResource(R.string.learn_new_words), onClick = store::continueToPractice)
+            PrimaryButton(stringResource(R.string.keep_learning_2), onClick = store::continueToPractice)
         }
+    }
+}
+
+@Composable
+private fun LearnCardGroup(title: String, cards: List<LearnCard>, modifier: Modifier = Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        Text(
+            title,
+            style = Typography.wordClass.copy(fontWeight = FontWeight.Bold),
+            color = SyllColors.ink,
+            modifier = Modifier.semantics { heading() },
+        )
+        Column(Modifier.cardSurface()) {
+            cards.forEachIndexed { index, card ->
+                if (index > 0) CardDivider()
+                LearnCardRow(card)
+            }
+        }
+    }
+}
+
+/** A new word stresses the word; a new meaning stresses the meaning, since the word is already known. */
+@Composable
+private fun LearnCardRow(card: LearnCard) {
+    CardRow(Modifier.semantics(mergeDescendants = true) {}) {
+        Text(
+            card.word,
+            style = if (card.isExpansion) Typography.secondary.copy(fontWeight = FontWeight.SemiBold) else Typography.emphasis,
+            color = if (card.isExpansion) SyllColors.ink600 else SyllColors.ink,
+            modifier = Modifier.weight(1f),
+        )
+        Text(
+            card.meaning,
+            style = if (card.isExpansion) Typography.secondary.copy(fontWeight = FontWeight.Bold) else Typography.secondary,
+            color = if (card.isExpansion) SyllColors.ink else SyllColors.mutedInk,
+            textAlign = TextAlign.End,
+        )
     }
 }
 
@@ -601,7 +637,11 @@ private fun LearnCardStep(card: LearnCard, offersKnownCheck: Boolean = false) {
         PinnedActionBar {
             if (offersKnownCheck) {
                 PrimaryButton(stringResource(R.string.s_continue), onClick = store::declineKnownCheck)
-                SecondaryButton(stringResource(R.string.i_know_this_word), onClick = store::markKnown, kind = ActionButtonKind.PLAIN)
+                SecondaryButton(
+                    stringResource(if (card.isExpansion) R.string.i_know_this_meaning else R.string.i_know_this_word),
+                    onClick = store::markKnown,
+                    kind = ActionButtonKind.PLAIN,
+                )
             } else {
                 PrimaryButton(stringResource(R.string.s_continue), onClick = store::advance)
             }

@@ -206,6 +206,15 @@ data class ResultSheetBlock(
 
     data class SpokenTally(val passed: Int, val total: Int)
 
+    /** New words vs further meanings of known words in a learning block; null when there are no new meanings. */
+    val learnedSplit: Pair<Int, Int>?
+        get() {
+            if (title != Title.NEW_WORDS) return null
+            val items = groups.flatMap { it.items }
+            val meanings = items.count { it.isExpansion }
+            return if (meanings > 0) (items.size - meanings) to meanings else null
+        }
+
     /** Counts for the proportion bar (strong, mid, weak), from the groups that have a level; null when none does. */
     val bar: List<Int>?
         get() {
@@ -367,13 +376,24 @@ object ResultDateText {
 }
 
 /** iOS `CelebrationCounts`: the counts on the celebration and whether the session had no wrong answer. */
-data class CelebrationCounts(val newWords: Int, val reviewed: Int, val perfect: Boolean) {
+data class CelebrationCounts(
+    val newWords: Int,
+    val reviewed: Int,
+    val perfect: Boolean,
+    /** Further meanings of known words, counted apart from [newWords]. */
+    val newMeanings: Int = 0,
+) {
     companion object {
         fun of(summary: CommitSummary): CelebrationCounts {
             var reviewed = 0
             var newWords = 0
             summary.review?.let { r -> reviewed += ReviewGroup.entries.sumOf { r.groups.count(it) } }
-            summary.newWords?.let { n -> newWords += NewWordGroup.entries.sumOf { n.groups.count(it) } }
+            var newMeanings = 0
+            summary.newWords?.let { n ->
+                val items = NewWordGroup.entries.flatMap { n.groups[it] }
+                newMeanings = items.count { it.isExpansion }
+                newWords += items.size - newMeanings
+            }
             summary.practice?.let { p ->
                 reviewed += PracticeGroup.entries.flatMap { p.groups[it] }.map { it.meaningId }.toSet().size
             }
@@ -389,7 +409,7 @@ data class CelebrationCounts(val newWords: Int, val reviewed: Int, val perfect: 
             val weaker = (summary.review?.let { it.groups.count(ReviewGroup.SHAKY) + it.groups.count(ReviewGroup.RELEARN) } ?: 0) +
                 (summary.newWords?.let { it.groups.count(NewWordGroup.RETRIED) + it.groups.count(NewWordGroup.REVEALED) } ?: 0) +
                 (summary.practice?.let { it.groups.count(PracticeGroup.HELPED) + it.groups.count(PracticeGroup.MISSED) } ?: 0)
-            return CelebrationCounts(newWords, reviewed, perfect = weaker == 0 && newWords + reviewed > 0)
+            return CelebrationCounts(newWords, reviewed, perfect = weaker == 0 && newWords + newMeanings + reviewed > 0, newMeanings = newMeanings)
         }
     }
 }

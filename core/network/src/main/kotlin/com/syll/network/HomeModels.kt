@@ -23,6 +23,8 @@ data class LearnHome(
     val reviewLoad: ReviewLoad? = null,
     /** Null unless the free tier limits new words. */
     val freeAllowance: FreeAllowance? = null,
+    /** The next Daily's estimated length. Null from an older backend. */
+    val sessionSize: SessionSize? = null,
 ) {
     val checkpointProgress: Double
         get() = if (checkpointSessionsRequired <= 0) 0.0 else minOf(checkpointSessionsDone.toDouble() / checkpointSessionsRequired, 1.0)
@@ -75,6 +77,20 @@ data class ReviewLoad(
     companion object {
         /** Above this, Home shows the backlog line and offers an extra review session. */
         const val STATUS_THRESHOLD = 10
+    }
+}
+
+@Serializable
+data class SessionSize(
+    @Serializable(with = Mode.Serializer::class) val mode: Mode,
+    val sessionMinutes: Int? = null,
+    /** The next Daily's estimated length; 0 when there is nothing to learn. */
+    val estimatedMinutes: Int,
+) {
+    enum class Mode(val raw: String) {
+        AUTO("auto"), FIXED("fixed");
+
+        object Serializer : LenientEnumSerializer<Mode>("SessionSize.Mode", entries.toTypedArray(), { it.raw }, FIXED)
     }
 }
 

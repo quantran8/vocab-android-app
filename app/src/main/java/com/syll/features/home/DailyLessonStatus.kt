@@ -14,6 +14,11 @@ data class DailyLessonStatus(
     val sessionReviews: Int,
     val scope: Scope,
     val reason: Reason?,
+    /**
+     * The next Daily's estimated length (`sessionSize.estimatedMinutes`), in both modes: the chosen length can
+     * overstate a session that runs out of content. Null when 0 or from an older backend.
+     */
+    val estimatedMinutes: Int? = null,
 ) {
     sealed interface Scope {
         data object Ok : Scope
@@ -66,7 +71,8 @@ data class DailyLessonStatus(
                 )
                 else -> null
             }
-            return DailyLessonStatus(newWords, backlog, sessionReviews, scope, reason)
+            val minutes = home?.sessionSize?.estimatedMinutes ?: 0
+            return DailyLessonStatus(newWords, backlog, sessionReviews, scope, reason, minutes.takeIf { it > 0 })
         }
     }
 }

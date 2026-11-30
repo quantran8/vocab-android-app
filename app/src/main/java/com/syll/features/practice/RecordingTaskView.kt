@@ -3,6 +3,8 @@ package com.syll.features.practice
 import androidx.compose.runtime.mutableStateOf
 import com.syll.features.premium.PaywallReason
 import com.syll.features.premium.PaywallView
+import com.syll.features.premium.PremiumText
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
@@ -219,14 +221,29 @@ private fun RecordingStatus(stage: RecordingStage, showsPremium: Boolean, onPrem
         } else {
             StatusText(stringResource(R.string.scoring))
         }
-        // A free take is right or wrong only; Premium scores it.
-        is RecordingStage.Assessed -> if (showsPremium) {
-            TextLink(
-                stringResource(R.string.get_a_pronunciation_score_with_premium),
-                onClick = onPremium,
-                color = SyllColors.grape600,
-                icon = Icons.Outlined.WorkspacePremium,
-            )
+        // A free take is right or wrong only; Premium scores it until its scoring minutes run out.
+        is RecordingStage.Assessed -> {
+            val quota = store.speechQuota
+            if (showsPremium) {
+                TextLink(
+                    stringResource(R.string.get_a_pronunciation_score_with_premium),
+                    onClick = onPremium,
+                    color = SyllColors.grape600,
+                    icon = Icons.Outlined.WorkspacePremium,
+                )
+            } else if (quota != null) {
+                val resetsAt = quota.resetsAt
+                StatusText(
+                    if (resetsAt == null) {
+                        stringResource(R.string.pronunciation_scoring_is_used_up_for_now_this_ta)
+                    } else {
+                        stringResource(
+                            R.string.pronunciation_scoring_is_used_up_until_x_this_ta,
+                            PremiumText.date(resetsAt, LocalConfiguration.current.locales[0]),
+                        )
+                    },
+                )
+            }
         }
         RecordingStage.UploadFailed -> StatusText(stringResource(R.string.couldn_t_check_your_recording))
         is RecordingStage.Blocked -> StatusText(

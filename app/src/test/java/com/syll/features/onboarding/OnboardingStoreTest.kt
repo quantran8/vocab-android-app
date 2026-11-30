@@ -195,9 +195,10 @@ class OnboardingStoreTest {
         assertEquals(OnboardingStore.Step.READY, store.step)
         assertEquals(true, storage.preferences?.learningDays?.contains(1))
         assertFalse(plan.hasCompletedOnboarding)
-        // The goal and days went up; reviews and speaking were left out (defaults).
+        // The session length and days went up (auto mode: no word goal); reviews and speaking were left out (defaults).
         val settings = api.settingsUpdates.single()
-        assertEquals(5, settings.dailyNewWordGoal)
+        assertEquals(LearningPreferences.DEFAULT_SESSION_MINUTES, settings.sessionMinutes)
+        assertNull(settings.dailyNewWordGoal)
         assertEquals(6, settings.weeklySessionGoal)
         assertFalse(settings.sendsReviewsPerSession)
         assertNull(settings.dailySpeaking)

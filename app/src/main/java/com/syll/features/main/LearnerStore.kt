@@ -11,6 +11,7 @@ import com.syll.domain.AppLanguage
 import com.syll.domain.CefrLevel
 import com.syll.domain.LearningPreferences
 import com.syll.domain.TopicCatalog
+import com.syll.domain.customwords.CustomWordAddition
 import com.syll.domain.practice.RecordingScoring
 import com.syll.features.plan.LearningPlanStore
 import com.syll.network.LearnHome
@@ -18,6 +19,7 @@ import com.syll.network.LearningScope
 import com.syll.network.NewWordOverrideMode
 import com.syll.network.PremiumPlan
 import com.syll.network.SettingsUpdate
+import com.syll.network.SpeechAllowance
 import com.syll.network.UserProfile
 import com.syll.network.UserSettings
 import com.syll.network.VocabApi
@@ -90,13 +92,7 @@ class LearnerStore(
             val scope = profile.scope
             if (scope != null && profile.hasFinishedOnboarding) {
                 TopicCatalog.update(api.catalog().map { it.toEntry() })
-                plan.adopt(
-                    collectionId = scope.collectionId,
-                    topicIds = scope.topicIds,
-                    wordsPerDay = profile.settings.dailyNewWordGoal,
-                    reviewsPerSession = profile.settings.reviewsPerSession,
-                    dailySpeaking = profile.settings.dailySpeaking ?: false,
-                )
+                plan.adopt(scope.collectionId, scope.topicIds, profile.settings)
             } else {
                 plan.resetOnboarding()
             }
@@ -130,16 +126,16 @@ class LearnerStore(
     suspend fun savePlan(preferences: LearningPreferences) {
         api.updateScope(LearningScope(preferences.collectionId, preferences.topicIds.toList()))
         val current = profile?.settings
-        var update = SettingsUpdate(
-            dailyNewWordGoal = preferences.wordsPerDay,
-            weeklySessionGoal = preferences.weeklySessionGoal,
-        )
+        var update = SettingsUpdate.sessionSize(preferences)
         // Sent only when changed, so a backend without the field never sees it.
         if (preferences.reviewsPerSession != current?.reviewsPerSession) {
             update = update.copy(sendsReviewsPerSession = true, reviewsPerSession = preferences.reviewsPerSession)
         }
         if (preferences.dailySpeaking != (current?.dailySpeaking ?: false)) {
             update = update.copy(dailySpeaking = preferences.dailySpeaking)
+        }
+        if (preferences.expandKnownWords != (current?.expandKnownWords ?: true)) {
+            update = update.copy(expandKnownWords = preferences.expandKnownWords)
         }
         api.updateSettings(update)
         plan.save(preferences)
@@ -194,6 +190,24 @@ class LearnerStore(
         refreshHome()
     }
 
+    /**
+     * "Learn this meaning": the next Daily teaches it as a new meaning, first in line and free of the free-plan
+     * allowance. Safe to repeat (the server answers `added: false`).
+     */
+    suspend fun learnMeaning(meaningId: String) {
+        api.addCustomWord(CustomWordAddition.meaning(meaningId))
+        refreshHome()
+    }
+
+    suspend fun setExpandKnownWords(enabled: Boolean) {
+        api.updateSettings(SettingsUpdate(expandKnownWords = enabled))
+        plan.save(plan.current.copy(expandKnownWords = enabled))
+        coroutineScope {
+            launch { reloadProfile() }
+            launch { refreshHome() }
+        }
+    }
+
     suspend fun setAutoBalance(enabled: Boolean) {
         api.updateSettings(SettingsUpdate(autoBalanceNewWords = enabled))
         coroutineScope {
@@ -242,8 +256,19 @@ class LearnerStore(
     /** The most topics the learner may choose; null means no limit. */
     val maxTopics: Int? get() = freeLimits?.maxTopics
 
-    /** Free learners are scored on the device; Premium by the backend. */
-    val recordingScoring: RecordingScoring get() = if (freeLimits == null) RecordingScoring.BACKEND else RecordingScoring.ON_DEVICE_ONLY
+    /** Free learners are scored on the device; Premium by the backend until its scoring minutes run out. */
+    fun recordingScoring(now: java.time.Instant = java.time.Instant.now()): RecordingScoring {
+        if (freeLimits != null) return RecordingScoring.OnDeviceOnly
+        val allowance = profile?.speechAllowance
+        if (allowance == null || !allowance.isUsedUp(now)) return RecordingScoring.Backend
+        return RecordingScoring.QuotaUsedUp(allowance.resetsAt)
+    }
+
+    /** A `429 SPEECH_QUOTA_EXCEEDED` mid-session: the next session starts on the device without asking again. */
+    fun markSpeechQuotaUsedUp(allowance: SpeechAllowance?) {
+        val current = profile ?: return
+        profile = current.copy(speechAllowance = allowance ?: current.speechAllowance?.usedUp())
+    }
 
     /** The collection a limited learner is kept on: the backend answers `FREE_COLLECTION_LOCKED` to any other. */
     fun lockedCollectionId(saved: String): String? = if (freeLimits == null) null else saved

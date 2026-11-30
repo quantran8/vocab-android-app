@@ -1,6 +1,7 @@
 package com.syll.features.premium
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -61,6 +62,10 @@ import com.syll.domain.premium.PremiumOffer
 import com.syll.domain.premium.PremiumProduct
 import com.syll.network.PremiumPlan
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.coroutineScope
+import com.syll.network.SpeechAllowance
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.draw.clip
 
 /**
  * iOS `ProfileUpgradeCard` (Profile 6.6): the upgrade card under the account block while the learner isn't Premium.
@@ -148,7 +153,7 @@ private fun dateLine(plan: PremiumPlan?): String? {
 
 /**
  * iOS `PremiumPlanSheet` (6.6b "Your plan"): a short bottom sheet. An info card (plan, renewal or end date, Play
- * price), one line about cancelling, "Restore purchases" and "Redeem a code" (while the server allows it), and the
+ * price), the pronunciation scoring minutes left (when the server counts them), one line about cancelling, "Restore purchases" and "Redeem a code" (while the server allows it), and the
  * outline "Manage subscription" (Google Play's subscription centre). A redeemed plan shows "Expires" and has no price
  * and no manage button; one bought on an iPhone is managed in the App Store.
  */
@@ -167,7 +172,11 @@ fun PremiumPlanSheet(onDismiss: () -> Unit) {
 
     LaunchedEffect(Unit) {
         purchases.clearNotice()
-        purchases.loadOffers()
+        // `speechAllowance` is only as fresh as the last `/me`.
+        coroutineScope {
+            launch { learner.reloadProfile() }
+            purchases.loadOffers()
+        }
     }
 
     ModalBottomSheet(
@@ -199,6 +208,7 @@ fun PremiumPlanSheet(onDismiss: () -> Unit) {
                     }
                 }
             }
+            learner.profile?.speechAllowance?.let { SpeechAllowanceCard(it, Modifier.padding(top = Spacing.s)) }
             if (isPlay || isAppStore) {
                 Text(
                     stringResource(if (isPlay) R.string.your_plan_is_managed_in_google_play else R.string.your_plan_is_managed_in_the_app_store_cancel_at),
@@ -265,5 +275,47 @@ private fun price(plan: PremiumPlan?, offers: List<PremiumOffer>): String? {
         PremiumOffer.Period.YEAR -> stringResource(R.string.x_year, offer.displayPrice)
         PremiumOffer.Period.MONTH -> stringResource(R.string.x_month, offer.displayPrice)
         PremiumOffer.Period.OTHER -> offer.displayPrice
+    }
+}
+
+/** iOS `SpeechAllowanceCard`: server scoring minutes left in the current window (6.6b). Used up: takes are checked on the device. */
+@Composable
+fun SpeechAllowanceCard(allowance: SpeechAllowance, modifier: Modifier = Modifier, now: java.time.Instant = java.time.Instant.now()) {
+    val resetsAt = PremiumText.date(allowance.resetsAt, LocalConfiguration.current.locales[0])
+    Column(
+        modifier
+            .fillMaxWidth()
+            .cardSurface()
+            .semantics(mergeDescendants = true) {}
+            .padding(horizontal = Spacing.m, vertical = Spacing.s + 2.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.pronunciation_scoring), style = Typography.body, color = SyllColors.bodyInk, modifier = Modifier.weight(1f))
+            Text(
+                stringResource(R.string.x_of_x_min_left, allowance.remainingMinutes, allowance.limitMinutes),
+                style = Typography.body.copy(fontWeight = FontWeight.SemiBold),
+                color = SyllColors.ink,
+                textAlign = TextAlign.End,
+            )
+        }
+        Box(Modifier.fillMaxWidth().height(8.dp).clip(CircleShape).background(SyllColors.ink100)) {
+            Box(
+                Modifier
+                    .fillMaxWidth(allowance.remainingFraction.toFloat())
+                    .height(8.dp)
+                    .clip(CircleShape)
+                    .background(SyllColors.grape500),
+            )
+        }
+        Text(
+            if (allowance.isUsedUp(now)) {
+                stringResource(R.string.takes_are_checked_on_your_device_until_x, resetsAt)
+            } else {
+                stringResource(R.string.resets_x, resetsAt)
+            },
+            style = Typography.micro,
+            color = SyllColors.mutedInk,
+        )
     }
 }

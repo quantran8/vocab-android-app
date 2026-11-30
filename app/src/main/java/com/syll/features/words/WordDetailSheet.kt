@@ -58,6 +58,11 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
+import com.syll.app.UserMessage
+import com.syll.app.text
+import com.syll.network.asApiError
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Schedule
 import com.syll.designsystem.components.Eyebrow
 import com.syll.designsystem.components.SecondaryButton
 import com.syll.designsystem.components.SectionTitle
@@ -114,6 +119,12 @@ fun WordDetailSheet(
     val snackbar = remember { SnackbarHostState() }
     val snackbarScope = rememberCoroutineScope()
     val reportSent = stringResource(R.string.report_sent_thank_you)
+    // Meanings picked with "Learn this meaning" while the sheet is open. The word detail doesn't say which meanings
+    // are already queued, so this lasts only as long as the sheet.
+    val queuedIds = remember { mutableStateListOf<String>() }
+    var queueingId by remember { mutableStateOf<String?>(null) }
+    var queueError by remember { mutableStateOf<UserMessage?>(null) }
+    val queueScope = rememberCoroutineScope()
 
     LaunchedEffect(wordId, attempt) {
         failed = false
@@ -180,7 +191,10 @@ fun WordDetailSheet(
                     loaded == null -> Box(Modifier.fillMaxWidth().padding(vertical = Spacing.l), contentAlignment = Alignment.Center) {
                         CircularProgressIndicator(Modifier.size(24.dp), color = SyllColors.mutedInk, strokeWidth = 2.5.dp)
                     }
-                    else -> groupByPartOfSpeech(loaded.meanings) { it.meaning.partOfSpeech }.forEach { (partOfSpeech, items) ->
+                    else -> {
+                    // Only for a word the learner knows: an unknown word starts through "Add word" as a new word.
+                    val wordIsKnown = loaded.meanings.any { it.learnedAt != null }
+                    groupByPartOfSpeech(loaded.meanings) { it.meaning.partOfSpeech }.forEach { (partOfSpeech, items) ->
                         Column(Modifier.padding(top = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                             PartOfSpeechEyebrow(partOfSpeech)
                             items.forEachIndexed { index, item ->
@@ -191,6 +205,29 @@ fun WordDetailSheet(
                                     isPlaying = playingMeaningId == item.meaningId && practice.audio.isPlaying,
                                     onPlay = item.meaning.audio?.let { clip -> { playingMeaningId = item.meaningId; practice.playClip(clip) } },
                                     onReport = { reportTarget = meaningReportTarget(lemma, item) },
+                                    isQueued = item.meaningId in queuedIds,
+                                    onLearnMeaning = if (wordIsKnown) {
+                                        {
+                                            if (queueingId == null) {
+                                                queueingId = item.meaningId
+                                                queueError = null
+                                                queueScope.launch {
+                                                    try {
+                                                        learner.learnMeaning(item.meaningId)
+                                                        queuedIds.add(item.meaningId)
+                                                    } catch (e: CancellationException) {
+                                                        throw e
+                                                    } catch (e: Exception) {
+                                                        queueError = UserMessage.Api(e.asApiError)
+                                                    }
+                                                    queueingId = null
+                                                }
+                                            }
+                                        }
+                                    } else {
+                                        null
+                                    },
+                                    queueError = queueError,
                                     onToggle = {
                                         if (item.meaningId in expanded) {
                                             expanded.remove(item.meaningId)
@@ -202,6 +239,7 @@ fun WordDetailSheet(
                                 )
                             }
                         }
+                    }
                     }
                 }
             }
@@ -247,6 +285,10 @@ private fun MeaningCard(
     onPlay: (() -> Unit)?,
     onToggle: () -> Unit,
     onReport: () -> Unit,
+    isQueued: Boolean = false,
+    /** "Learn this meaning", offered on an unlearned meaning of a word the learner knows. */
+    onLearnMeaning: (() -> Unit)? = null,
+    queueError: UserMessage? = null,
 ) {
     val motion = LocalMotion.current
     val state = stringResource(if (isExpanded) R.string.expanded else R.string.collapsed)
@@ -270,6 +312,9 @@ private fun MeaningCard(
             Text(item.meaning.text, style = Typography.emphasis, color = SyllColors.ink, modifier = Modifier.weight(1f))
             if (item.learnedAt != null) {
                 StatusPill(stringResource(R.string.learned), StatusPillTone.SUCCESS, Icons.Filled.Check)
+            } else if (isQueued) {
+                // Picked with "Learn this meaning": taught in the next Daily.
+                StatusPill(stringResource(R.string.next_session), StatusPillTone.ACCENT, Icons.Outlined.Schedule)
             } else {
                 StatusPill(stringResource(R.string.not_learned))
             }
@@ -294,7 +339,7 @@ private fun MeaningCard(
             exit = shrinkVertically(motion.animation(MotionTokens.snap), shrinkTowards = Alignment.Top) + fadeOut(motion.animation(MotionTokens.snap)),
         ) {
             Column(Modifier.padding(start = Spacing.xl + Spacing.s, end = Spacing.m, bottom = Spacing.s)) {
-                ExpandedMeaning(lemma, item, Modifier)
+                ExpandedMeaning(lemma, item, Modifier, isQueued, onLearnMeaning, queueError)
                 // The learner's own edit can't be reported (backend docs/content-reports.md).
                 if (item.edited != true) ReportLink(onReport)
             }
@@ -323,7 +368,14 @@ private fun MeaningPronunciation(lemma: String, ipa: String?, onPlay: (() -> Uni
 }
 
 @Composable
-private fun ExpandedMeaning(lemma: String, item: WordDetail.Meaning, modifier: Modifier) {
+private fun ExpandedMeaning(
+    lemma: String,
+    item: WordDetail.Meaning,
+    modifier: Modifier,
+    isQueued: Boolean = false,
+    onLearnMeaning: (() -> Unit)? = null,
+    queueError: UserMessage? = null,
+) {
     val sense = item.meaning
     val locale = LocalConfiguration.current.locales[0]
     val dates = remember(locale) { DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale) }
@@ -352,8 +404,14 @@ private fun ExpandedMeaning(lemma: String, item: WordDetail.Meaning, modifier: M
             }
             item.speaking?.let { Field(stringResource(R.string.speaking)) { SpeakingCell(it) } }
             Text(stringResource(R.string.learned_x, date(learnedAt)), style = Typography.micro, color = SyllColors.mutedInk)
+        } else if (isQueued) {
+            Text(stringResource(R.string.you_ll_learn_this_meaning_in_your_next_session), style = Typography.secondary, color = SyllColors.mutedInk)
         } else {
             Text(stringResource(R.string.this_meaning_hasn_t_been_learned_yet_no_progress), style = Typography.secondary, color = SyllColors.mutedInk)
+            if (onLearnMeaning != null) {
+                SecondaryButton(stringResource(R.string.learn_this_meaning), onClick = onLearnMeaning, icon = Icons.Outlined.Add)
+                queueError?.let { Text(it.text(), style = Typography.micro, color = SyllColors.errorInk) }
+            }
         }
     }
 }
@@ -403,7 +461,8 @@ private fun SpeakingCell(speaking: MeaningSpeaking) {
             Text(
                 stringResource(
                     when (speaking.status) {
-                        SpeakingStatus.FLUENT -> R.string.fluent
+                        // "Said fluently", as on My Words: speaking only, never the word as a whole.
+                        SpeakingStatus.FLUENT -> R.string.said_fluently
                         SpeakingStatus.PRACTICING -> R.string.practicing
                         else -> R.string.not_tried_yet
                     },

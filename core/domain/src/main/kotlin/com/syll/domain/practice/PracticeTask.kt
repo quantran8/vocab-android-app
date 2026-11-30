@@ -80,7 +80,22 @@ data class PlanRequest(
 }
 
 /** Daily only: how many new words the plan gave and, when fewer than the goal, why. */
-data class NewWordsIssue(val requested: Int, val issued: Int, val withheldReason: NewWordReason?)
+data class NewWordsIssue(
+    val requested: Int,
+    val issued: Int,
+    val withheldReason: NewWordReason?,
+    /** Further meanings of known words, on top of [issued]; null from an older backend. */
+    val expansions: Int? = null,
+)
+
+/** A new item is either a word the learner doesn't know yet, or a further meaning of one they know. */
+@Serializable(with = NewItemKind.Serializer::class)
+enum class NewItemKind(val raw: String) {
+    NEW_WORD("new_word"), EXPANSION("expansion");
+
+    /** Plans and results from before expansions existed are new words. */
+    object Serializer : com.syll.domain.LenientEnumSerializer<NewItemKind>("NewItemKind", entries.toTypedArray(), { it.raw }, NEW_WORD)
+}
 
 @Serializable
 data class SourceTopic(val id: String, val name: String)
@@ -108,7 +123,11 @@ data class LearnCard(
     /** Open the word's other meanings; absent from plans made before the backend sent them. */
     val wordId: String? = null,
     val meaningId: String? = null,
+    /** Null from an older backend: a new word. */
+    val newItemKind: NewItemKind? = null,
 ) {
+    val isExpansion: Boolean get() = newItemKind == NewItemKind.EXPANSION
+
     @Serializable
     data class Example(val text: String, val translation: String? = null)
 }
@@ -289,6 +308,7 @@ internal object PlanDecoding {
                 withheldReason = issue.string("withheldReason")?.let { raw ->
                     NewWordReason.entries.firstOrNull { it.raw == raw } ?: NewWordReason.UNKNOWN
                 },
+                expansions = issue.int("expansions"),
             )
         }
         val reviewWords = root["reviewWords"].takeUnless { it == null || it is JsonNull }?.jsonArray

@@ -90,7 +90,11 @@ data class ResultItem(
     val status: SpeakingStatus? = null,
     val score: Double? = null,
     val band: PronunciationBand? = null,
-)
+    /** New-word items: a new word or a further meaning of a known one. Null from an older backend: a new word. */
+    val newItemKind: NewItemKind? = null,
+) {
+    val isExpansion: Boolean get() = newItemKind == NewItemKind.EXPANSION
+}
 
 enum class ReviewGroup(val raw: String) { SOLID("solid"), SHAKY("shaky"), RELEARN("relearn") }
 enum class NewWordGroup(val raw: String) { SMOOTH("smooth"), RETRIED("retried"), REVEALED("revealed"), KNOWN("known") }
@@ -132,7 +136,12 @@ data class ReviewSummary(
 data class NewWordSummary(
     val total: Int? = null,
     @Serializable(with = NewWordGroupsSerializer::class) val groups: ResultGroups<NewWordGroup> = ResultGroups(),
-)
+    /** Of [total], the further meanings of known words; null from an older backend (none). */
+    val expansions: Int? = null,
+) {
+    /** [total] counts both kinds; "words" in the app are always Words. */
+    val newWordCount: Int? get() = total?.let { maxOf(0, it - (expansions ?: 0)) }
+}
 
 @Serializable
 data class PracticeSummary(

@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -41,7 +42,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.syll.R
@@ -135,7 +140,17 @@ private fun BlockView(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs + 2.dp)) {
-            Eyebrow(block.title.text(), Modifier.semantics { heading() })
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Eyebrow(block.title.text(), Modifier.semantics { heading() })
+                block.learnedSplit?.let { (words, meanings) ->
+                    Spacer(Modifier.weight(1f).widthIn(min = Spacing.s))
+                    Text(
+                        stringResource(R.string.x_new_words_x_new_meanings, words, meanings),
+                        style = Typography.caption.copy(fontFeatureSettings = "tnum"),
+                        color = SyllColors.mutedInk,
+                    )
+                }
+            }
             // The block's proportions; each group header below carries its part's swatch, so the names are the key.
             block.bar?.let { SegmentedResultBar(it, revealed = true, modifier = Modifier.semantics(mergeDescendants = true) {}) }
         }
@@ -241,8 +256,17 @@ private fun ItemRow(item: ResultItem, zone: ZoneId, onOpen: (ResultItem) -> Unit
         verticalAlignment = Alignment.Top,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(item.lemma, style = Typography.body.copy(fontWeight = FontWeight.SemiBold), color = SyllColors.ink)
-            if (item.gloss.isNotEmpty()) Text(item.gloss, style = Typography.micro, color = SyllColors.mutedInk)
+            Text(
+                item.lemma,
+                style = Typography.body.copy(fontWeight = FontWeight.SemiBold),
+                color = if (item.isExpansion) SyllColors.bodyInk else SyllColors.ink,
+            )
+            if (item.isExpansion) {
+                // The word is already known, so the meaning carries the stress (ios_app docs/DESIGN_SYSTEM.md 6.4).
+                Text(newMeaningLine(item.gloss), style = Typography.micro, color = SyllColors.mutedInk)
+            } else if (item.gloss.isNotEmpty()) {
+                Text(item.gloss, style = Typography.micro, color = SyllColors.mutedInk)
+            }
         }
         Spacer(Modifier.width(Spacing.xs))
         Column(horizontalAlignment = Alignment.End) {
@@ -318,7 +342,7 @@ private fun reasonList(reasons: List<String>): String {
 fun ResultSheetBlock.Title.text(): String = stringResource(
     when (this) {
         ResultSheetBlock.Title.REVIEW -> R.string.review
-        ResultSheetBlock.Title.NEW_WORDS -> R.string.new_words
+        ResultSheetBlock.Title.NEW_WORDS -> R.string.new_learning
         ResultSheetBlock.Title.ANSWERS -> R.string.answers
         ResultSheetBlock.Title.SPEAKING -> R.string.speaking
     },
@@ -386,3 +410,15 @@ private fun ResultSheetGroup.Kind.header(count: Int): String = stringResource(
     },
     count,
 )
+
+/** "gloss · new meaning" with the gloss in semibold ink. */
+@Composable
+private fun newMeaningLine(gloss: String): AnnotatedString {
+    val marker = "\u0000"
+    val parts = stringResource(R.string.x_new_meaning, marker).split(marker)
+    return buildAnnotatedString {
+        append(parts.first())
+        withStyle(SpanStyle(fontWeight = FontWeight.SemiBold, color = SyllColors.ink)) { append(gloss) }
+        parts.drop(1).forEach { append(it) }
+    }
+}

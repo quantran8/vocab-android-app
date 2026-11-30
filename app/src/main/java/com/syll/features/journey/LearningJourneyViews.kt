@@ -476,6 +476,15 @@ private fun Growth(period: JourneyPeriod, data: LearningJourney.Period) {
     Column(Modifier.semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
         Text("+${formatNumber(end - start)}", style = Typography.screenTitle.copy(fontWeight = FontWeight.ExtraBold, fontFeatureSettings = "tnum"), color = SyllColors.ink)
         Text(stringResource(newWordsCaption(period)), style = Typography.secondary, color = SyllColors.mutedInk)
+        // Meanings learned in the period that weren't a word's first: exactly the new meanings of known words.
+        val extraMeanings = maxOf(0, (data.newMeanings ?: data.newWords ?: 0) - (data.newWords ?: 0))
+        if (extraMeanings > 0) {
+            Text(
+                stringResource(R.string.x_new_meanings, extraMeanings),
+                style = Typography.secondary.copy(fontFeatureSettings = "tnum"),
+                color = SyllColors.mutedInk,
+            )
+        }
     }
     val chartLabel = stringResource(R.string.vocabulary_grew_from_x_to_x_words, start, end)
     GrowthChart(data, Modifier.fillMaxWidth().height(180.dp).clearAndSetSemantics { contentDescription = chartLabel })

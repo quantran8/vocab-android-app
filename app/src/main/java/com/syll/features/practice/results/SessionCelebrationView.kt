@@ -92,19 +92,25 @@ data class SessionCelebration(
 private fun SessionCelebration.title(): String = when {
     finishedScopeName != null -> stringResource(R.string.you_ve_learned_every_word_in_x, finishedScopeName)
     counts.perfect -> stringResource(R.string.perfect_session)
-    counts.newWords == 0 && counts.reviewed > 0 -> stringResource(R.string.review_complete)
+    counts.newWords + counts.newMeanings == 0 && counts.reviewed > 0 -> stringResource(R.string.review_complete)
     else -> stringResource(R.string.nice_work)
 }
 
 /** Only counts, new and reviewed words alike: nothing about right or wrong. */
 @Composable
 private fun SessionCelebration.line(): String? {
-    val (new, reviewed) = counts.newWords to counts.reviewed
+    val new = counts.newWords
+    val meanings = counts.newMeanings
+    val reviewed = counts.reviewed
     return when {
-        new == 0 && reviewed == 0 -> null
-        new == 0 -> stringResource(R.string.you_reviewed_x_words, reviewed)
-        reviewed == 0 -> stringResource(R.string.you_learned_x_new_words, new)
-        else -> stringResource(R.string.you_learned_x_new_words_and_reviewed_x_words, new, reviewed)
+        new == 0 && meanings == 0 && reviewed == 0 -> null
+        new == 0 && meanings == 0 -> stringResource(R.string.you_reviewed_x_words, reviewed)
+        meanings == 0 && reviewed == 0 -> stringResource(R.string.you_learned_x_new_words, new)
+        meanings == 0 -> stringResource(R.string.you_learned_x_new_words_and_reviewed_x_words, new, reviewed)
+        new == 0 && reviewed == 0 -> stringResource(R.string.you_learned_x_new_meanings, meanings)
+        new == 0 -> stringResource(R.string.you_learned_x_new_meanings_and_reviewed_x_words, meanings, reviewed)
+        reviewed == 0 -> stringResource(R.string.you_learned_x_new_words_and_x_new_meanings, new, meanings)
+        else -> stringResource(R.string.you_learned_x_new_words_x_new_meanings_and_revie, new, meanings, reviewed)
     }
 }
 

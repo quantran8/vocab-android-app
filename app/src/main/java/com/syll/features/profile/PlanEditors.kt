@@ -57,9 +57,8 @@ import com.syll.features.plan.LearningDaysPicker
 import com.syll.features.plan.LevelList
 import com.syll.features.plan.PlacementTestCard
 import com.syll.features.plan.ReminderPicker
-import com.syll.features.plan.ReviewsPerSessionPicker
+import com.syll.features.plan.SessionSizeEditor
 import com.syll.features.plan.TopicPicker
-import com.syll.features.plan.WordsPerDayStepper
 import com.syll.features.plan.displayName
 
 /**
@@ -271,7 +270,10 @@ fun EditFocusSheet(initial: LearningPreferences, onSave: (LearningPreferences) -
     paywallReason?.let { PaywallView(it, onDismiss = { paywallReason = null }) }
 }
 
-/** iOS `EditRoutineView`: daily goal, reviews per session, learning days and reminder; topics are untouched. */
+/**
+ * iOS `EditRoutineView`: session size, learning days and reminder; topics are untouched. Speaking practice and
+ * "Learn more meanings" are switches on the Profile card instead.
+ */
 @Composable
 fun EditRoutineSheet(initial: LearningPreferences, onSave: (LearningPreferences) -> Unit, onDismiss: () -> Unit) {
     val settings = LocalAppSettingsStore.current
@@ -287,14 +289,7 @@ fun EditRoutineSheet(initial: LearningPreferences, onSave: (LearningPreferences)
         requirement = stringResource(R.string.choose_at_least_one_learning_day),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
-            Column(verticalArrangement = Arrangement.spacedBy(Spacing.s - 2.dp)) {
-                PlanSectionTitle(stringResource(R.string.new_words_day))
-                WordsPerDayStepper(draft.wordsPerDay, onAdjust = {
-                    draft = draft.adjustWordsPerDay(it)
-                    settings.feedback.selectionChanged()
-                })
-            }
-            ReviewsPerSessionPicker(draft, onChange = { draft = it }, onSelectionChanged = settings.feedback::selectionChanged)
+            SessionSizeEditor(draft, onChange = { draft = it }, onSelectionChanged = settings.feedback::selectionChanged)
             LearningDaysPicker(
                 draft.learningDays,
                 onToggleDay = {

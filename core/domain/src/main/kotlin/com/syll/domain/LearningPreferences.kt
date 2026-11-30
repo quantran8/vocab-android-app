@@ -11,7 +11,12 @@ data class LearningPreferences(
     /** One collection at a time; [topicIds] always belong to it. */
     val collectionId: String,
     val topicIds: Set<String>,
+    /** New words per session in fixed mode. Kept while in auto mode so switching back restores it. */
     val wordsPerDay: Int,
+    /** Auto mode's session length; null means fixed mode ([wordsPerDay] new words, kept exactly). A plan saved before auto mode existed was a fixed goal. */
+    val sessionMinutes: Int? = null,
+    /** Daily adds up to three further meanings of words the learner knows well (backend `expandKnownWords`). */
+    val expandKnownWords: Boolean = true,
     /** Null follows [wordsPerDay] (see [effectiveReviewsPerSession]). */
     val reviewsPerSession: Int? = null,
     /** Read-aloud tasks in Daily (backend `dailySpeaking`, off by default). Never moves progress. */
@@ -27,6 +32,7 @@ data class LearningPreferences(
         get() = collection != null && topicIds.isNotEmpty() && learningDays.isNotEmpty() && wordsPerDay in WORDS_PER_DAY_RANGE
 
     val isEveryDay: Boolean get() = learningDays == ALL_WEEKDAYS
+    val isAutoSize: Boolean get() = sessionMinutes != null
     /** Sessions per Journey segment: one per learning day. */
     val weeklySessionGoal: Int get() = learningDays.size
 
@@ -89,11 +95,16 @@ data class LearningPreferences(
         /** Floor for the unset value, which follows [wordsPerDay] (backend `followMin`). */
         const val REVIEWS_PER_SESSION_FOLLOW_MIN = 5
         val ALL_WEEKDAYS: Set<Int> = (1..7).toSet()
+        /** Auto mode's lengths (backend `sessionMinutes`). */
+        val SESSION_MINUTE_CHOICES = listOf(5, 10, 15)
+        const val DEFAULT_SESSION_MINUTES = 10
 
         val DEFAULT = LearningPreferences(
             collectionId = "everyday",
             topicIds = setOf("everyday-english", "travel"),
             wordsPerDay = 5,
+            sessionMinutes = DEFAULT_SESSION_MINUTES,
+            expandKnownWords = true,
             reviewsPerSession = null,
             dailySpeaking = false,
             learningDays = setOf(2, 3, 4, 5, 6),

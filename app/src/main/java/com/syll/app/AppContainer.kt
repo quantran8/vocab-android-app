@@ -115,7 +115,8 @@ class AppContainer(context: Context) {
         ranking.onProfileChanged = { learner.reloadProfile() }
         customWords.onRoadmapChanged = { learner.refresh() }
         // Free learners are scored on the device; read per session, since the plan can change in between.
-        practice.scoringForSession = { learner.recordingScoring }
+        practice.scoringForSession = { learner.recordingScoring() }
+        practice.onSpeechQuotaUsedUp = { learner.markSpeechQuotaUsedUp(it) }
         auth.onSignedOut = {
             journey.reset()
             contentReports.reset()
