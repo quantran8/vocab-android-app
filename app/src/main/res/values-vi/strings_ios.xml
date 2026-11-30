@@ -345,6 +345,7 @@
     <string name="learned_words_with_a_pronunciation_will_show_up">Những từ đã học có phát âm sẽ hiện ở đây.</string>
     <string name="learned_x">Đã học %1$s</string>
     <string name="learned_x_2">học %1$s</string>
+    <string name="learned_x_x">Đã học %1$d/%2$d</string>
     <string name="learner">Người học</string>
     <string name="learning">Đang học</string>
     <string name="learning_days">Ngày học</string>
@@ -511,6 +512,7 @@
     <string name="or">hoặc</string>
     <string name="or_choose_it_yourself">Hoặc tự chọn</string>
     <string name="other_meanings">Nghĩa khác</string>
+    <string name="other_meanings_learned_x_of_x">Nghĩa khác, đã học %1$d trên %2$d</string>
     <string name="other_meanings_of_x">Các nghĩa khác của “%1$s”</string>
     <string name="other_meanings_x">Nghĩa khác, %1$d</string>
     <string name="part_of_speech">Loại từ</string>

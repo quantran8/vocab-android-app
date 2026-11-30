@@ -611,7 +611,10 @@ private fun LearnCardStep(card: LearnCard, offersKnownCheck: Boolean = false) {
             enter = fadeIn(motion.animation(MotionTokens.transition)),
             exit = fadeOut(motion.animation(MotionTokens.transition)),
         ) {
-            OtherMeaningsLink(otherMeanings.size) { isShowingOtherMeanings = true }
+            OtherMeaningsLink(
+                count = otherMeanings.size,
+                learned = otherMeanings.count { it.learnedAt != null },
+            ) { isShowingOtherMeanings = true }
         }
     }
     // A failed load just leaves the link out.

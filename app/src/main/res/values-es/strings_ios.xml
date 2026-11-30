@@ -348,6 +348,7 @@
     <string name="learned_words_with_a_pronunciation_will_show_up">Las palabras aprendidas con pronunciación aparecerán aquí.</string>
     <string name="learned_x">Aprendida el %1$s</string>
     <string name="learned_x_2">aprendida el %1$s</string>
+    <string name="learned_x_x">Aprendidos %1$d/%2$d</string>
     <string name="learner">Estudiante</string>
     <string name="learning">Aprendiendo</string>
     <string name="learning_days">Días de estudio</string>
@@ -516,6 +517,7 @@
     <string name="or">o</string>
     <string name="or_choose_it_yourself">O elígelo tú mismo</string>
     <string name="other_meanings">Otros significados</string>
+    <string name="other_meanings_learned_x_of_x">Otros significados, aprendidos %1$d de %2$d</string>
     <string name="other_meanings_of_x">Otros significados de “%1$s”</string>
     <string name="other_meanings_x">Otros significados, %1$d</string>
     <string name="part_of_speech">Categoría gramatical</string>

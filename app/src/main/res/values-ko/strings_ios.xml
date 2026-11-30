@@ -344,6 +344,7 @@
     <string name="learned_words_with_a_pronunciation_will_show_up">발음이 있는 학습한 단어가 여기에 표시돼요.</string>
     <string name="learned_x">%1$s 학습함</string>
     <string name="learned_x_2">%1$s 학습함</string>
+    <string name="learned_x_x">학습함 %1$d/%2$d</string>
     <string name="learner">학습자</string>
     <string name="learning">학습 중</string>
     <string name="learning_days">학습 요일</string>
@@ -512,6 +513,7 @@
     <string name="or">또는</string>
     <string name="or_choose_it_yourself">또는 직접 선택하기</string>
     <string name="other_meanings">다른 뜻</string>
+    <string name="other_meanings_learned_x_of_x">다른 뜻, %2$d개 중 %1$d개 학습함</string>
     <string name="other_meanings_of_x">“%1$s”의 다른 뜻</string>
     <string name="other_meanings_x">다른 뜻, %1$d개</string>
     <string name="part_of_speech">품사</string>

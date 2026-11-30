@@ -347,6 +347,7 @@
     <string name="learned_words_with_a_pronunciation_will_show_up">Learned words with a pronunciation will show up here.</string>
     <string name="learned_x">Learned %1$s</string>
     <string name="learned_x_2">learned %1$s</string>
+    <string name="learned_x_x">Learned %1$d/%2$d</string>
     <string name="learner">Learner</string>
     <string name="learning">Learning</string>
     <string name="learning_days">Learning days</string>
@@ -515,6 +516,7 @@
     <string name="or">or</string>
     <string name="or_choose_it_yourself">Or choose it yourself</string>
     <string name="other_meanings">Other meanings</string>
+    <string name="other_meanings_learned_x_of_x">Other meanings, learned %1$d of %2$d</string>
     <string name="other_meanings_of_x">Other meanings of “%1$s”</string>
     <string name="other_meanings_x">Other meanings, %1$d</string>
     <string name="part_of_speech">Part of speech</string>

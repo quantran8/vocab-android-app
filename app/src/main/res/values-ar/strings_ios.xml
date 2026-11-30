@@ -344,6 +344,7 @@
     <string name="learned_words_with_a_pronunciation_will_show_up">ستظهر هنا الكلمات التي تعلّمتها ولها نطق.</string>
     <string name="learned_x">تم تعلّمها %1$s</string>
     <string name="learned_x_2">تم تعلّمها %1$s</string>
+    <string name="learned_x_x">تم تعلّم %1$d/%2$d</string>
     <string name="learner">متعلّم</string>
     <string name="learning">قيد التعلّم</string>
     <string name="learning_days">أيام التعلّم</string>
@@ -512,6 +513,7 @@
     <string name="or">أو</string>
     <string name="or_choose_it_yourself">أو اختره بنفسك</string>
     <string name="other_meanings">معانٍ أخرى</string>
+    <string name="other_meanings_learned_x_of_x">معانٍ أخرى، تم تعلّم %1$d من %2$d</string>
     <string name="other_meanings_of_x">معانٍ أخرى لـ “%1$s”</string>
     <string name="other_meanings_x">معانٍ أخرى، %1$d</string>
     <string name="part_of_speech">نوع الكلمة</string>

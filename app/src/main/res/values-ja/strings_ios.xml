@@ -344,6 +344,7 @@
     <string name="learned_words_with_a_pronunciation_will_show_up">発音がある学習済みの単語がここに表示されます。</string>
     <string name="learned_x">%1$sに学習</string>
     <string name="learned_x_2">%1$sに学習</string>
+    <string name="learned_x_x">学習済み %1$d/%2$d</string>
     <string name="learner">学習者</string>
     <string name="learning">学習中</string>
     <string name="learning_days">学習する日</string>
@@ -512,6 +513,7 @@
     <string name="or">または</string>
     <string name="or_choose_it_yourself">または自分で選ぶ</string>
     <string name="other_meanings">ほかの意味</string>
+    <string name="other_meanings_learned_x_of_x">ほかの意味、%2$d件中%1$d件学習済み</string>
     <string name="other_meanings_of_x">“%1$s” のほかの意味</string>
     <string name="other_meanings_x">ほかの意味、%1$d件</string>
     <string name="part_of_speech">品詞</string>

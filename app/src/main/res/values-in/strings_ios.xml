@@ -344,6 +344,7 @@
     <string name="learned_words_with_a_pronunciation_will_show_up">Kata yang sudah dipelajari dan punya pelafalan akan muncul di sini.</string>
     <string name="learned_x">Dipelajari %1$s</string>
     <string name="learned_x_2">dipelajari %1$s</string>
+    <string name="learned_x_x">Dipelajari %1$d/%2$d</string>
     <string name="learner">Pelajar</string>
     <string name="learning">Sedang dipelajari</string>
     <string name="learning_days">Hari belajar</string>
@@ -512,6 +513,7 @@
     <string name="or">atau</string>
     <string name="or_choose_it_yourself">Atau pilih sendiri</string>
     <string name="other_meanings">Arti lain</string>
+    <string name="other_meanings_learned_x_of_x">Arti lain, %1$d dari %2$d dipelajari</string>
     <string name="other_meanings_of_x">Arti lain dari “%1$s”</string>
     <string name="other_meanings_x">Arti lain, %1$d</string>
     <string name="part_of_speech">Jenis kata</string>

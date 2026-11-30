@@ -344,6 +344,7 @@
     <string name="learned_words_with_a_pronunciation_will_show_up">คำที่เรียนแล้วซึ่งมีการออกเสียงจะแสดงที่นี่</string>
     <string name="learned_x">เรียนเมื่อ %1$s</string>
     <string name="learned_x_2">เรียนเมื่อ %1$s</string>
+    <string name="learned_x_x">เรียนแล้ว %1$d/%2$d</string>
     <string name="learner">ผู้เรียน</string>
     <string name="learning">กำลังเรียน</string>
     <string name="learning_days">วันเรียน</string>
@@ -512,6 +513,7 @@
     <string name="or">หรือ</string>
     <string name="or_choose_it_yourself">หรือเลือกเอง</string>
     <string name="other_meanings">ความหมายอื่น</string>
+    <string name="other_meanings_learned_x_of_x">ความหมายอื่น, เรียนแล้ว %1$d จาก %2$d</string>
     <string name="other_meanings_of_x">ความหมายอื่นของ “%1$s”</string>
     <string name="other_meanings_x">ความหมายอื่น, %1$d</string>
     <string name="part_of_speech">ชนิดของคำ</string>

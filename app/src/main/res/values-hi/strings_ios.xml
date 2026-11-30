@@ -344,6 +344,7 @@
     <string name="learned_words_with_a_pronunciation_will_show_up">सीखे गए जिन शब्दों का उच्चारण है, वे यहाँ दिखेंगे।</string>
     <string name="learned_x">%1$s को सीखा</string>
     <string name="learned_x_2">%1$s को सीखा</string>
+    <string name="learned_x_x">सीखे %1$d/%2$d</string>
     <string name="learner">सीखने वाला</string>
     <string name="learning">सीख रहे हैं</string>
     <string name="learning_days">सीखने के दिन</string>
@@ -512,6 +513,7 @@
     <string name="or">या</string>
     <string name="or_choose_it_yourself">या खुद चुनें</string>
     <string name="other_meanings">दूसरे अर्थ</string>
+    <string name="other_meanings_learned_x_of_x">दूसरे अर्थ, %2$d में से %1$d सीखे</string>
     <string name="other_meanings_of_x">“%1$s” के दूसरे अर्थ</string>
     <string name="other_meanings_x">दूसरे अर्थ, %1$d</string>
     <string name="part_of_speech">शब्द-भेद</string>
