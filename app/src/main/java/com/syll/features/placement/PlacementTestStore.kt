@@ -18,7 +18,8 @@ import kotlinx.coroutines.launch
 
 /**
  * iOS `PlacementTestStore`: runs one placement test. Nothing is scored here and nothing is shown as right or
- * wrong: the answers go up together at the end, and the backend saves the level it works out.
+ * wrong: the answers go up together at the end and the backend works out the level. It saves that level,
+ * except in onboarding, which runs before the account exists (`savesLevel = false`).
  */
 class PlacementTestStore(
     private val api: VocabApi,
@@ -48,6 +49,7 @@ class PlacementTestStore(
         private set
     /** Runs once the backend has saved a level, so anything showing the level can catch up. */
     var onPlaced: suspend () -> Unit = {}
+    private var savesLevel = true
 
     private val answers = mutableListOf<PlacementAnswer>()
     /** Bumped by every start and cancel, so an answer for an abandoned test is ignored. */
@@ -57,7 +59,8 @@ class PlacementTestStore(
     val isOnLastQuestion: Boolean get() = index == questions.size - 1
 
     /** Clears the previous run before returning, so a screen opened right after never shows it. */
-    fun start(): Job {
+    fun start(savesLevel: Boolean = true): Job {
+        this.savesLevel = savesLevel
         generation += 1
         val generation = generation
         questions = emptyList()
@@ -67,7 +70,7 @@ class PlacementTestStore(
         stage = Stage.Loading
         return scope.launch {
             try {
-                val loaded = api.placementTest()
+                val loaded = if (savesLevel) api.placementTest() else api.publicPlacementTest()
                 if (generation != this@PlacementTestStore.generation) return@launch
                 questions = loaded
                 stage = if (loaded.isEmpty()) Stage.NoContent else Stage.Answering
@@ -120,11 +123,11 @@ class PlacementTestStore(
         val generation = generation
         stage = Stage.Submitting
         try {
-            val result = api.submitPlacementTest(answers.toList())
+            val result = if (savesLevel) api.submitPlacementTest(answers.toList()) else api.scorePlacementTest(answers.toList())
             if (generation != this.generation) return
             stage = Stage.Finished(result)
             haptics.success()
-            onPlaced()
+            if (savesLevel) onPlaced()
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {

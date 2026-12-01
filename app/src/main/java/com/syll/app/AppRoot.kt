@@ -81,6 +81,7 @@ fun AppRoot() {
     val settings = LocalAppSettingsStore.current
     val learner = LocalLearnerStore.current
     val plan = LocalLearningPlanStore.current
+    val onboarding = LocalOnboardingStore.current
     val practice = LocalPracticeSessionStore.current
     val challengeRun = LocalChallengeRunStore.current
     val lab = LocalTemplateSandboxStore.current
@@ -140,7 +141,8 @@ fun AppRoot() {
         showsOfflineOnboarding -> RouteID.OfflineOnboarding
         showsGallery -> RouteID.DesignGallery
         auth.phase == AuthStore.Phase.LAUNCHING -> RouteID.Loading
-        auth.phase == AuthStore.Phase.SIGNED_OUT -> RouteID.Auth
+        // Signed out, onboarding comes first; the log-in screen only from its Welcome.
+        auth.phase == AuthStore.Phase.SIGNED_OUT -> if (onboarding.isSigningIn) RouteID.Auth else RouteID.Onboarding
         learner.phase is LearnerStore.Phase.Failed -> RouteID.LoadFailed
         learner.phase == LearnerStore.Phase.Loading -> RouteID.Loading
         !plan.hasCompletedOnboarding -> RouteID.Onboarding
@@ -161,7 +163,13 @@ fun AppRoot() {
                 when (current) {
                     RouteID.Splash -> SplashView()
                     RouteID.Loading -> StatusScreen(title = stringResource(R.string.syll), isBusy = true, modifier = Modifier.safeDrawingPadding())
-                    RouteID.Auth -> AuthView(onOpenGallery = { showsGallery = true })
+                    RouteID.Auth -> AuthView(
+                        onBack = {
+                            auth.clearError()
+                            onboarding.closeSignIn()
+                        },
+                        onOpenGallery = { showsGallery = true },
+                    )
                     RouteID.LoadFailed -> LoadFailedScreen()
                     RouteID.Onboarding -> OnboardingView()
                     // Practice, Random practice and Focus are wired as they land (steps 4 and 7).

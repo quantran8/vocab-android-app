@@ -172,9 +172,11 @@
     <string name="couldn_t_load_your_journey">No se pudo cargar tu recorrido</string>
     <string name="couldn_t_reach_the_app_store_please_try_again">No se pudo conectar con el App Store. Inténtalo de nuevo.</string>
     <string name="couldn_t_record">no se pudo grabar</string>
+    <string name="couldn_t_save_your_plan">No se pudo guardar tu plan</string>
     <string name="couldn_t_sign_in_please_try_again">No se pudo iniciar sesión. Inténtalo de nuevo.</string>
     <string name="couldn_t_start_the_challenge">No se pudo iniciar el desafío</string>
     <string name="couldn_t_start_the_session">No se pudo iniciar la sesión</string>
+    <string name="create_a_free_account_to_keep_your_plan_and_prog">Crea una cuenta gratis para conservar tu plan y tu progreso en cualquier dispositivo.</string>
     <string name="create_a_password">Crea una contraseña</string>
     <string name="create_account">Crear cuenta</string>
     <string name="create_my_study_plan">Crear mi plan de estudio</string>
@@ -659,6 +661,8 @@
     <string name="save">Guardar</string>
     <string name="save_changes">Guardar cambios</string>
     <string name="save_x_x">Ahorra %1$d%%</string>
+    <string name="save_your_study_plan">Guarda tu plan de estudio</string>
+    <string name="saving_your_plan">Guardando tu plan</string>
     <string name="saving_your_progress">Guardando tu progreso</string>
     <string name="saving_your_result">Guardando tu resultado</string>
     <string name="saw_it_just_before">La viste justo antes</string>
@@ -714,6 +718,7 @@
     <string name="shows_the_words">Muestra las palabras.</string>
     <string name="shows_your_review_result">Muestra el resultado de tu repaso</string>
     <string name="sign_up">Registrarse</string>
+    <string name="sign_up_with_email">Registrarse con correo</string>
     <string name="signed_up_with_google_or_apple_log_out_and_use_f">¿Te registraste con Google o Apple? Cierra sesión y usa “¿Olvidaste tu contraseña?” para crear una contraseña.</string>
     <string name="skip">Omitir</string>
     <string name="skips_learning_this_meaning">Omite el aprendizaje de este significado</string>
@@ -815,6 +820,7 @@
     <string name="time_s_up">Se acabó el tiempo.</string>
     <string name="today_s_lesson">Lección de hoy</string>
     <string name="toeic">TOEIC</string>
+    <string name="too_many_tries_please_wait_a_minute_and_try_agai">Demasiados intentos. Espera un minuto y vuelve a intentarlo.</string>
     <string name="topics_x_x">Temas · %1$d/%2$d</string>
     <string name="total_attempts">Intentos totales</string>
     <string name="tracking_since_x">Registrado desde el %1$s</string>
@@ -933,6 +939,7 @@
     <string name="x_new">%1$d nuevas</string>
     <string name="x_new_meaning">%1$s · nuevo significado</string>
     <string name="x_new_meanings">+%1$d significados nuevos</string>
+    <string name="x_new_meanings_2">%1$d significados nuevos</string>
     <string name="x_new_meanings_of_words_you_know">%1$d nuevos significados de palabras que conoces</string>
     <string name="x_new_words">%1$d palabras nuevas</string>
     <string name="x_new_words_are_waiting">Te esperan %1$d palabras nuevas.</string>
@@ -983,7 +990,6 @@
     <string name="x_to_practise_again">%1$d por volver a practicar</string>
     <string name="x_to_relearn">%1$d por reaprender</string>
     <string name="x_to_review">%1$d por repasar</string>
-    <string name="x_to_review_x_new">%1$d por repasar · %2$d nuevas</string>
     <string name="x_topics">%1$d temas</string>
     <string name="x_topics_selected">%1$d temas seleccionados</string>
     <string name="x_words">%1$d palabras</string>

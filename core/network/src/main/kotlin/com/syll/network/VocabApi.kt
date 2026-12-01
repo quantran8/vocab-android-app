@@ -67,6 +67,11 @@ interface VocabApi {
     suspend fun updateScope(scope: LearningScope)
     suspend fun catalog(): List<CatalogCollection>
 
+    // Onboarding before sign-up (FRONTEND_FLOW §3.1): no token, nothing saved.
+    suspend fun publicPlacementTest(): List<PlacementQuestion>
+    suspend fun scorePlacementTest(answers: List<PlacementAnswer>): PlacementResult
+    suspend fun publicCatalog(locale: String): PublicCatalog
+
     suspend fun learnHome(): LearnHome
     /** Records that the review-load choice was shown, so other devices don't ask again. */
     suspend fun acknowledgeReviewLoad(backlog: Int)
@@ -234,6 +239,15 @@ class LiveVocabApi(private val client: ApiClient) : VocabApi {
 
     override suspend fun catalog(): List<CatalogCollection> =
         client.send(get("catalog/collections"), CatalogResponse.serializer()).collections
+
+    override suspend fun publicPlacementTest(): List<PlacementQuestion> =
+        client.send(get("public/placement-test", requiresAuth = false), PlacementTestResponse.serializer()).questions
+
+    override suspend fun scorePlacementTest(answers: List<PlacementAnswer>): PlacementResult =
+        client.send(postJson("public/placement-test/score", answers.submissionJson()).copy(requiresAuth = false), PlacementResult.serializer())
+
+    override suspend fun publicCatalog(locale: String): PublicCatalog =
+        client.send(get("public/catalog/collections", requiresAuth = false).copy(query = listOf("locale" to locale)), PublicCatalog.serializer())
 
     override suspend fun learnHome(): LearnHome = client.send(get("me/learn-home"), LearnHome.serializer())
 
@@ -405,7 +419,8 @@ class LiveVocabApi(private val client: ApiClient) : VocabApi {
         client.store(client.send(request, AuthSession.serializer()))
     }
 
-    private fun get(path: String) = ApiRequest(ApiRequest.Method.GET, path, retries = READ_RETRIES)
+    private fun get(path: String, requiresAuth: Boolean = true) =
+        ApiRequest(ApiRequest.Method.GET, path, requiresAuth = requiresAuth, retries = READ_RETRIES)
 
     private fun <T> post(path: String, body: T, serializer: KSerializer<T>, requiresAuth: Boolean = true) = ApiRequest(
         method = ApiRequest.Method.POST,

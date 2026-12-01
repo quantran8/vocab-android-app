@@ -11,6 +11,7 @@ import com.syll.domain.practice.ResultSkill
 import com.syll.domain.practice.ResultCause
 import com.syll.domain.practice.ResultItem
 import com.syll.network.ApiError
+import com.syll.network.PublicCatalog
 import com.syll.domain.practice.LearnCard
 import com.syll.domain.practice.SpeakingStatus
 import com.syll.network.MeaningSpeaking
@@ -110,6 +111,10 @@ class OfflineVocabApi : VocabApi {
         delay(1_200)
         return PlacementResult(CefrLevel.B1, correctCount = answers.count { it.optionId?.endsWith("-0") == true }, totalCount = answers.size)
     }
+
+    override suspend fun publicPlacementTest(): List<PlacementQuestion> = placementTest()
+    override suspend fun scorePlacementTest(answers: List<PlacementAnswer>): PlacementResult = submitPlacementTest(answers)
+    override suspend fun publicCatalog(locale: String): PublicCatalog = PublicCatalog(catalog())
 
     override suspend fun updateSettings(settings: SettingsUpdate) {}
     override suspend fun updateScope(scope: LearningScope) {}

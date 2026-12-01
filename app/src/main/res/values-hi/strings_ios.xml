@@ -170,9 +170,11 @@
     <string name="couldn_t_load_your_journey">आपकी यात्रा लोड नहीं हो सकी</string>
     <string name="couldn_t_reach_the_app_store_please_try_again">App Store से कनेक्ट नहीं हो सका। कृपया फिर से कोशिश करें।</string>
     <string name="couldn_t_record">रिकॉर्ड नहीं हो सका</string>
+    <string name="couldn_t_save_your_plan">आपकी योजना सहेजी नहीं जा सकी</string>
     <string name="couldn_t_sign_in_please_try_again">साइन इन नहीं हो सका। कृपया फिर कोशिश करें।</string>
     <string name="couldn_t_start_the_challenge">चुनौती शुरू नहीं हो सकी</string>
     <string name="couldn_t_start_the_session">सत्र शुरू नहीं हो सका</string>
+    <string name="create_a_free_account_to_keep_your_plan_and_prog">मुफ़्त खाता बनाएँ, ताकि आपकी योजना और प्रगति हर डिवाइस पर बनी रहे।</string>
     <string name="create_a_password">पासवर्ड बनाएँ</string>
     <string name="create_account">खाता बनाएँ</string>
     <string name="create_my_study_plan">मेरी पढ़ाई की योजना बनाएँ</string>
@@ -653,6 +655,8 @@
     <string name="save">सेव करें</string>
     <string name="save_changes">बदलाव सेव करें</string>
     <string name="save_x_x">%1$d%% बचाएँ</string>
+    <string name="save_your_study_plan">अपनी पढ़ाई की योजना सहेजें</string>
+    <string name="saving_your_plan">आपकी योजना सहेजी जा रही है</string>
     <string name="saving_your_progress">आपकी प्रगति सेव हो रही है</string>
     <string name="saving_your_result">आपका नतीजा सेव हो रहा है</string>
     <string name="saw_it_just_before">अभी-अभी देखा था</string>
@@ -706,6 +710,7 @@
     <string name="shows_the_words">शब्द दिखाता है।</string>
     <string name="shows_your_review_result">आपके दोहराव का नतीजा दिखाता है</string>
     <string name="sign_up">साइन अप करें</string>
+    <string name="sign_up_with_email">ईमेल से साइन अप करें</string>
     <string name="signed_up_with_google_or_apple_log_out_and_use_f">Google या Apple से साइन अप किया था? लॉग आउट करें और पासवर्ड सेट करने के लिए “पासवर्ड भूल गए?” चुनें।</string>
     <string name="skip">छोड़ें</string>
     <string name="skips_learning_this_meaning">यह अर्थ सीखना छोड़ देता है</string>
@@ -807,6 +812,7 @@
     <string name="time_s_up">समय खत्म।</string>
     <string name="today_s_lesson">आज का पाठ</string>
     <string name="toeic">TOEIC</string>
+    <string name="too_many_tries_please_wait_a_minute_and_try_agai">बहुत ज़्यादा कोशिशें हो गईं। एक मिनट रुककर फिर कोशिश करें।</string>
     <string name="topics_x_x">विषय · %1$d/%2$d</string>
     <string name="total_attempts">कुल कोशिशें</string>
     <string name="tracking_since_x">%1$s से ट्रैक किया जा रहा है</string>
@@ -920,6 +926,7 @@
     <string name="x_new">%1$d नए</string>
     <string name="x_new_meaning">%1$s · नया अर्थ</string>
     <string name="x_new_meanings">+%1$d नए अर्थ</string>
+    <string name="x_new_meanings_2">%1$d नए अर्थ</string>
     <string name="x_new_meanings_of_words_you_know">जाने-पहचाने शब्दों के %1$d नए अर्थ</string>
     <string name="x_new_words">%1$d नए शब्द</string>
     <string name="x_new_words_are_waiting">%1$d नए शब्द आपका इंतज़ार कर रहे हैं।</string>
@@ -967,7 +974,6 @@
     <string name="x_to_practise_again">%1$d को फिर से अभ्यास करना है</string>
     <string name="x_to_relearn">%1$d दोबारा सीखने हैं</string>
     <string name="x_to_review">%1$d दोहराने हैं</string>
-    <string name="x_to_review_x_new">%1$d दोहराने हैं · %2$d नए</string>
     <string name="x_topics">%1$d विषय</string>
     <string name="x_topics_selected">%1$d विषय चुने गए</string>
     <string name="x_words">%1$d शब्द</string>

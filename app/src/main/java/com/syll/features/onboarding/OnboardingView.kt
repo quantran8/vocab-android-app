@@ -42,6 +42,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.syll.R
 import com.syll.app.LocalAppScope
+import com.syll.app.LocalAuthStore
 import com.syll.app.LocalLearnerStore
 import com.syll.app.LocalPracticeSessionStore
 import com.syll.domain.practice.SessionMode
@@ -67,6 +68,8 @@ import com.syll.designsystem.motion.LocalMotion
 import com.syll.designsystem.tokens.Spacing
 import com.syll.designsystem.tokens.SyllColors
 import com.syll.designsystem.tokens.Typography
+import com.syll.features.auth.AuthFooterLink
+import com.syll.features.auth.AuthStore
 import com.syll.features.placement.PlacementTestView
 import com.syll.features.plan.CollectionList
 import com.syll.features.plan.CollectionMarkColor
@@ -87,16 +90,19 @@ import java.time.LocalTime
 
 /**
  * iOS `OnboardingView`: Welcome → Level (optionally through the placement test) → Collection → Topics → Routine →
- * Ready (docs/app-redesign-v1.html, flow 0b). Welcome, the test and Ready are whole screens; the four questions
- * share [SetupFlow]'s frame.
+ * Ready → Account (docs/app-redesign-v1.html, flow 0b). It runs before sign-up: nothing is saved until the account
+ * step. Welcome, the test, Ready and Account are whole screens; the four questions share [SetupFlow]'s frame.
  */
 @Composable
 fun OnboardingView() {
     val store = LocalOnboardingStore.current
+    val auth = LocalAuthStore.current
     val placement = LocalPlacementTestStore.current
     val motion = LocalMotion.current
+    // Signed in, the account step is sending the plan; there is nothing to go back to.
+    val isSavingPlan = store.step == OnboardingStore.Step.ACCOUNT && auth.phase == AuthStore.Phase.SIGNED_IN
 
-    BackHandler(enabled = store.step != OnboardingStore.Step.WELCOME && store.step != OnboardingStore.Step.READY) {
+    BackHandler(enabled = store.step != OnboardingStore.Step.WELCOME && store.step != OnboardingStore.Step.READY && !isSavingPlan) {
         if (store.step == OnboardingStore.Step.PLACEMENT) placement.cancel()
         store.back()
     }
@@ -112,16 +118,18 @@ fun OnboardingView() {
             Screen.SETUP -> SetupFlow()
             Screen.PLACEMENT -> PlacementScreen()
             Screen.READY -> ReadyScreen()
+            Screen.ACCOUNT -> OnboardingAccountScreen()
         }
     }
 }
 
-private enum class Screen { WELCOME, SETUP, PLACEMENT, READY }
+private enum class Screen { WELCOME, SETUP, PLACEMENT, READY, ACCOUNT }
 
 private fun screenOf(step: OnboardingStore.Step) = when (step) {
     OnboardingStore.Step.WELCOME -> Screen.WELCOME
     OnboardingStore.Step.PLACEMENT -> Screen.PLACEMENT
     OnboardingStore.Step.READY -> Screen.READY
+    OnboardingStore.Step.ACCOUNT -> Screen.ACCOUNT
     else -> Screen.SETUP
 }
 
@@ -130,6 +138,7 @@ private fun screenOf(step: OnboardingStore.Step) = when (step) {
 @Composable
 private fun WelcomeScreen() {
     val store = LocalOnboardingStore.current
+    val auth = LocalAuthStore.current
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         Column(
             Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Spacing.xl, vertical = Spacing.l),
@@ -147,10 +156,27 @@ private fun WelcomeScreen() {
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = Spacing.s),
             )
+            auth.accountDeletedNotice?.let {
+                Text(it.text(), style = Typography.secondary, color = SyllColors.ink, textAlign = TextAlign.Center, modifier = Modifier.padding(top = Spacing.l))
+            }
             Spacer(Modifier.weight(1f))
         }
         PinnedActionBar {
-            PrimaryButton(stringResource(R.string.get_started), onClick = store::begin)
+            PrimaryButton(stringResource(R.string.get_started), onClick = {
+                auth.clearError()
+                store.begin()
+            })
+        }
+        // Signed in already (an account that hasn't finished onboarding), there is nothing to log in to.
+        if (auth.phase == AuthStore.Phase.SIGNED_OUT) {
+            AuthFooterLink(
+                prompt = stringResource(R.string.already_have_an_account),
+                link = stringResource(R.string.log_in),
+                onClick = {
+                    auth.clearError()
+                    store.openSignIn()
+                },
+            )
         }
     }
 }
@@ -173,6 +199,7 @@ private const val SETUP_STEP_COUNT = 4
 @Composable
 private fun SetupFlow() {
     val store = LocalOnboardingStore.current
+    val auth = LocalAuthStore.current
     val motion = LocalMotion.current
     val scope = rememberCoroutineScope()
     val stepNumber = when (store.step) {
@@ -216,7 +243,7 @@ private fun SetupFlow() {
                         OnboardingStore.Step.LEVEL -> scope.launch { store.continueToCollection() }
                         OnboardingStore.Step.COLLECTION -> store.continueToTopics()
                         OnboardingStore.Step.TOPICS -> store.continueToRoutine()
-                        OnboardingStore.Step.ROUTINE -> scope.launch { store.createFlow() }
+                        OnboardingStore.Step.ROUTINE -> scope.launch { store.createFlow(isSignedIn = auth.phase == AuthStore.Phase.SIGNED_IN) }
                         else -> Unit
                     }
                 },
@@ -280,7 +307,7 @@ private fun LevelStep() {
         OnboardingTitle(stringResource(R.string.what_s_your_english_level))
         Box(Modifier.padding(top = Spacing.l)) {
             PlacementTestCard(onClick = {
-                placement.start()
+                placement.start(savesLevel = false)
                 store.openPlacementTest()
             })
         }
@@ -326,6 +353,8 @@ private fun CollectionStep() {
 private fun TopicsStep() {
     val store = LocalOnboardingStore.current
     val learner = LocalLearnerStore.current
+    // The account's own cap once there is one (a Premium learner has none), else the free plan's.
+    val maxTopics = if (learner.profile == null) store.freeMaxTopics else learner.maxTopics
     var paywallReason by remember { mutableStateOf<PaywallReason?>(null) }
     paywallReason?.let { PaywallView(it, onDismiss = { paywallReason = null }) }
     StepPage {
@@ -340,16 +369,16 @@ private fun TopicsStep() {
                     selectedIds = store.draft.topicIds,
                     // Past the free limit nothing is added; Premium is offered instead.
                     onToggleTopic = {
-                        val max = learner.maxTopics
-                        if (!store.toggleTopic(it, max) && max != null) paywallReason = PaywallReason.Topics(max)
+                        if (!store.toggleTopic(it, maxTopics) && maxTopics != null) paywallReason = PaywallReason.Topics(maxTopics)
                     },
-                    onToggleAll = { store.toggleAllTopics(learner.maxTopics) },
+                    onToggleAll = { store.toggleAllTopics(maxTopics) },
                     countsSelection = true,
                     showsProgress = false,
-                    maxTopics = learner.maxTopics,
+                    maxTopics = maxTopics,
                 )
             }
         }
+        SaveErrorText(store.errorMessage)
     }
 }
 
@@ -381,6 +410,7 @@ private fun RoutineStep() {
 @Composable
 private fun ReadyScreen() {
     val store = LocalOnboardingStore.current
+    val auth = LocalAuthStore.current
     val practice = LocalPracticeSessionStore.current
     val appScope = LocalAppScope.current
     val draft = store.draft
@@ -443,11 +473,16 @@ private fun ReadyScreen() {
         }
         PinnedActionBar {
             // Both in one turn: the route leaves onboarding straight for the session, never showing Home.
+            // Without an account the account step comes first, and starts the lesson once the plan is saved.
             PrimaryButton(
                 stringResource(R.string.start_my_first_lesson),
                 onClick = {
-                    store.finish()
-                    appScope.launch { practice.start(SessionMode.DAILY) }
+                    if (auth.phase != AuthStore.Phase.SIGNED_IN) {
+                        store.continueToAccount()
+                    } else {
+                        store.finish()
+                        appScope.launch { practice.start(SessionMode.DAILY) }
+                    }
                 },
                 kind = ActionButtonKind.PRACTICE,
             )

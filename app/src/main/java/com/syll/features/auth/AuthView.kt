@@ -45,20 +45,21 @@ import com.syll.domain.PasswordPolicy
 import kotlinx.coroutines.launch
 
 /** The log-in screen and the two pages it pushes (iOS `NavigationStack` destinations). */
-private enum class AuthPage { LOG_IN, SIGN_UP, RESET }
+internal enum class AuthPage { LOG_IN, SIGN_UP, RESET }
 
 /**
- * iOS `AuthView`: log in with email and password, Apple or Google (docs/app-redesign-v1.html, 0.1–0.2). Creating an
- * account ([SignUpView]) and resetting a password ([ResetPasswordView]) are pushed pages with a back arrow.
+ * iOS `AuthView`: log in with email and password, Apple or Google (docs/app-redesign-v1.html, 0.1–0.2), opened from
+ * onboarding's Welcome ("I already have an account"), which [onBack] returns to. Creating an account ([SignUpView])
+ * and resetting a password ([ResetPasswordView]) are pushed pages with a back arrow.
  * The email typed on one page carries over to the others, like the iOS `@Binding`.
  */
 @Composable
-fun AuthView(onOpenGallery: () -> Unit = {}) {
+fun AuthView(onBack: () -> Unit, onOpenGallery: () -> Unit = {}) {
     val motion = LocalMotion.current
     var page by rememberSaveable { mutableStateOf(AuthPage.LOG_IN) }
     var email by rememberSaveable { mutableStateOf("") }
 
-    BackHandler(enabled = page != AuthPage.LOG_IN) { page = AuthPage.LOG_IN }
+    BackHandler { if (page == AuthPage.LOG_IN) onBack() else page = AuthPage.LOG_IN }
 
     AnimatedContent(
         targetState = page,
@@ -71,6 +72,7 @@ fun AuthView(onOpenGallery: () -> Unit = {}) {
                 email = email,
                 onEmailChange = { email = it },
                 onOpen = { page = it },
+                onBack = onBack,
                 onOpenGallery = onOpenGallery,
             )
             AuthPage.SIGN_UP -> SignUpView(email, { email = it }, onBack = { page = AuthPage.LOG_IN })
@@ -79,12 +81,14 @@ fun AuthView(onOpenGallery: () -> Unit = {}) {
     }
 }
 
+/** The log-in form, also pushed from the onboarding account step. */
 @Composable
-private fun LogInPage(
+internal fun LogInPage(
     email: String,
     onEmailChange: (String) -> Unit,
     onOpen: (AuthPage) -> Unit,
-    onOpenGallery: () -> Unit,
+    onBack: () -> Unit,
+    onOpenGallery: () -> Unit = {},
 ) {
     val auth = LocalAuthStore.current
     val scope = rememberCoroutineScope()
@@ -114,6 +118,7 @@ private fun LogInPage(
     }
 
     AuthPageScaffold(
+        onBack = onBack,
         footer = {
             AuthFooterLink(
                 prompt = stringResource(R.string.new_here),
@@ -122,7 +127,7 @@ private fun LogInPage(
             )
         },
     ) {
-        AuthBrand(Modifier.padding(top = Spacing.l))
+        AuthBrand()
 
         Column(Modifier.padding(top = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             AuthEmailField(

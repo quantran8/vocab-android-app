@@ -12,6 +12,7 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -122,6 +123,22 @@ class PlacementTestStoreTest {
         store.onPlaced = { notified = true }
         answerAll(store)
         assertTrue(notified)
+    }
+
+    @Test
+    fun onboardingRunsOnThePublicRoutesAndSavesNothing() = runBlocking {
+        api.placementQuestions = Result.success(listOf(question("q1"), question("q2")))
+        api.placementResults += Result.success(result)
+        val store = makeStore()
+        var notified = false
+        store.onPlaced = { notified = true }
+        store.start(savesLevel = false).join()
+        answerAll(store)
+        assertEquals(PlacementTestStore.Stage.Finished(result), store.stage)
+        assertEquals(1, api.publicPlacementCalls)
+        assertEquals(1, api.scoredSubmissions.size)
+        assertTrue(api.placementSubmissions.isEmpty())
+        assertFalse("Nothing was saved, so nothing has to catch up", notified)
     }
 
     @Test

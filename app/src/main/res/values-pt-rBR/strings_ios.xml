@@ -172,9 +172,11 @@
     <string name="couldn_t_load_your_journey">Não foi possível carregar sua jornada</string>
     <string name="couldn_t_reach_the_app_store_please_try_again">Não foi possível acessar a App Store. Tente de novo.</string>
     <string name="couldn_t_record">não foi possível gravar</string>
+    <string name="couldn_t_save_your_plan">Não foi possível salvar seu plano</string>
     <string name="couldn_t_sign_in_please_try_again">Não foi possível entrar. Tente novamente.</string>
     <string name="couldn_t_start_the_challenge">Não foi possível iniciar o desafio</string>
     <string name="couldn_t_start_the_session">Não foi possível iniciar a sessão</string>
+    <string name="create_a_free_account_to_keep_your_plan_and_prog">Crie uma conta grátis para manter seu plano e seu progresso em qualquer dispositivo.</string>
     <string name="create_a_password">Crie uma senha</string>
     <string name="create_account">Criar conta</string>
     <string name="create_my_study_plan">Criar meu plano de estudos</string>
@@ -659,6 +661,8 @@
     <string name="save">Salvar</string>
     <string name="save_changes">Salvar alterações</string>
     <string name="save_x_x">Economize %1$d%%</string>
+    <string name="save_your_study_plan">Salve seu plano de estudos</string>
+    <string name="saving_your_plan">Salvando seu plano</string>
     <string name="saving_your_progress">Salvando seu progresso</string>
     <string name="saving_your_result">Salvando seu resultado</string>
     <string name="saw_it_just_before">Tinha visto logo antes</string>
@@ -714,6 +718,7 @@
     <string name="shows_the_words">Mostra as palavras.</string>
     <string name="shows_your_review_result">Mostra o resultado da sua revisão</string>
     <string name="sign_up">Cadastrar-se</string>
+    <string name="sign_up_with_email">Cadastrar-se com e-mail</string>
     <string name="signed_up_with_google_or_apple_log_out_and_use_f">Cadastrou-se com Google ou Apple? Saia da conta e use “Esqueceu a senha?” para definir uma senha.</string>
     <string name="skip">Pular</string>
     <string name="skips_learning_this_meaning">Pula o aprendizado deste significado</string>
@@ -815,6 +820,7 @@
     <string name="time_s_up">Tempo esgotado.</string>
     <string name="today_s_lesson">Lição de hoje</string>
     <string name="toeic">TOEIC</string>
+    <string name="too_many_tries_please_wait_a_minute_and_try_agai">Muitas tentativas. Aguarde um minuto e tente de novo.</string>
     <string name="topics_x_x">Temas · %1$d/%2$d</string>
     <string name="total_attempts">Total de tentativas</string>
     <string name="tracking_since_x">Registrado desde %1$s</string>
@@ -933,6 +939,7 @@
     <string name="x_new">%1$d novas</string>
     <string name="x_new_meaning">%1$s · novo significado</string>
     <string name="x_new_meanings">+%1$d significados novos</string>
+    <string name="x_new_meanings_2">%1$d significados novos</string>
     <string name="x_new_meanings_of_words_you_know">%1$d novos significados de palavras que você conhece</string>
     <string name="x_new_words">%1$d palavras novas</string>
     <string name="x_new_words_are_waiting">%1$d palavras novas esperam por você.</string>
@@ -983,7 +990,6 @@
     <string name="x_to_practise_again">%1$d para praticar de novo</string>
     <string name="x_to_relearn">%1$d para reaprender</string>
     <string name="x_to_review">%1$d para revisar</string>
-    <string name="x_to_review_x_new">%1$d para revisar · %2$d novas</string>
     <string name="x_topics">%1$d temas</string>
     <string name="x_topics_selected">%1$d temas selecionados</string>
     <string name="x_words">%1$d palavras</string>

@@ -10,4 +10,6 @@
     <string name="no_subscription_found_for_this_google_account">Không tìm thấy gói đăng ký nào cho tài khoản Google này.</string>
     <string name="couldn_t_reach_google_play_please_try_again">Không kết nối được Google Play. Vui lòng thử lại.</string>
     <!-- Learning journey: new words by topic (iOS adds these in parallel; drop them here once the converter brings them). -->
+    <!-- Dropped from the iOS catalog; Android Home still uses it. -->
+    <string name="x_to_review_x_new">%1$d từ ôn · %2$d từ mới</string>
 </resources>

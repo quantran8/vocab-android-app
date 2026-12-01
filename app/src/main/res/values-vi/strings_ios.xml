@@ -171,9 +171,11 @@
     <string name="couldn_t_load_your_journey">Không tải được hành trình</string>
     <string name="couldn_t_reach_the_app_store_please_try_again">Không kết nối được App Store. Vui lòng thử lại.</string>
     <string name="couldn_t_record">không ghi âm được</string>
+    <string name="couldn_t_save_your_plan">Chưa lưu được kế hoạch học</string>
     <string name="couldn_t_sign_in_please_try_again">Không đăng nhập được. Vui lòng thử lại.</string>
     <string name="couldn_t_start_the_challenge">Không thể bắt đầu thử thách</string>
     <string name="couldn_t_start_the_session">Không bắt đầu được buổi học</string>
+    <string name="create_a_free_account_to_keep_your_plan_and_prog">Tạo tài khoản miễn phí để giữ kế hoạch và tiến độ học trên mọi thiết bị.</string>
     <string name="create_a_password">Tạo mật khẩu</string>
     <string name="create_account">Tạo tài khoản</string>
     <string name="create_my_study_plan">Tạo kế hoạch học</string>
@@ -654,6 +656,8 @@
     <string name="save">Lưu</string>
     <string name="save_changes">Lưu thay đổi</string>
     <string name="save_x_x">Tiết kiệm %1$d%%</string>
+    <string name="save_your_study_plan">Lưu kế hoạch học của bạn</string>
+    <string name="saving_your_plan">Đang lưu kế hoạch học</string>
     <string name="saving_your_progress">Đang lưu tiến độ</string>
     <string name="saving_your_result">Đang lưu kết quả</string>
     <string name="saw_it_just_before">Vừa thấy từ ngay trước đó</string>
@@ -707,6 +711,7 @@
     <string name="shows_the_words">Xem các từ.</string>
     <string name="shows_your_review_result">Xem kết quả Tổng ôn</string>
     <string name="sign_up">Đăng ký</string>
+    <string name="sign_up_with_email">Đăng ký bằng email</string>
     <string name="signed_up_with_google_or_apple_log_out_and_use_f">Đăng ký bằng Google hoặc Apple? Hãy đăng xuất rồi chọn “Quên mật khẩu?” để tạo mật khẩu.</string>
     <string name="skip">Bỏ qua</string>
     <string name="skips_learning_this_meaning">Bỏ qua phần học nghĩa này</string>
@@ -809,6 +814,7 @@
     <string name="time_s_up">Hết giờ.</string>
     <string name="today_s_lesson">Bài học hôm nay</string>
     <string name="toeic">TOEIC</string>
+    <string name="too_many_tries_please_wait_a_minute_and_try_agai">Bạn đã thử quá nhiều lần. Vui lòng đợi một phút rồi thử lại.</string>
     <string name="topics_x_x">Chủ đề · %1$d/%2$d</string>
     <string name="total_attempts">Tổng số lần thử</string>
     <string name="tracking_since_x">Theo dõi từ %1$s</string>
@@ -921,6 +927,7 @@
     <string name="x_new">%1$d từ mới</string>
     <string name="x_new_meaning">%1$s · nghĩa mới</string>
     <string name="x_new_meanings">+%1$d nghĩa mới</string>
+    <string name="x_new_meanings_2">%1$d nghĩa mới</string>
     <string name="x_new_meanings_of_words_you_know">%1$d nghĩa mới của từ đã biết</string>
     <string name="x_new_words">%1$d từ mới</string>
     <string name="x_new_words_are_waiting">%1$d từ mới đang chờ bạn.</string>
@@ -965,7 +972,6 @@
     <string name="x_to_practise_again">%1$d cần luyện lại</string>
     <string name="x_to_relearn">%1$d học lại</string>
     <string name="x_to_review">%1$d từ ôn</string>
-    <string name="x_to_review_x_new">%1$d từ ôn · %2$d từ mới</string>
     <string name="x_topics">%1$d chủ đề</string>
     <string name="x_topics_selected">Đã chọn %1$d chủ đề</string>
     <string name="x_words">%1$d từ</string>

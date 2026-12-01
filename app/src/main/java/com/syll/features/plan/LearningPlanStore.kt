@@ -4,15 +4,22 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.syll.data.KeyValueStore
+import com.syll.domain.CefrLevel
 import com.syll.domain.LearningPreferences
 import com.syll.network.UserSettings
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 /** iOS `PreferencesStoring`: where the plan lives on this device. */
 interface PreferencesStoring {
     var preferences: LearningPreferences?
     var hasCompletedOnboarding: Boolean
+    var pendingOnboarding: PendingOnboarding?
 }
+
+/** iOS `PendingOnboarding`: choices made before the account existed, sent once it does (FRONTEND_FLOW §3.1). */
+@Serializable
+data class PendingOnboarding(val level: CefrLevel, val preferences: LearningPreferences)
 
 /** iOS `UserDefaultsPreferencesStore`, on [KeyValueStore]. */
 class KeyValuePreferencesStore(private val storage: KeyValueStore) : PreferencesStoring {
@@ -28,9 +35,16 @@ class KeyValuePreferencesStore(private val storage: KeyValueStore) : Preferences
         get() = storage.getBoolean(COMPLETED_KEY)
         set(value) = storage.putBoolean(COMPLETED_KEY, value)
 
+    override var pendingOnboarding: PendingOnboarding?
+        get() = storage.getString(PENDING_KEY)?.let {
+            runCatching { json.decodeFromString(PendingOnboarding.serializer(), it) }.getOrNull()
+        }
+        set(value) = storage.putString(PENDING_KEY, value?.let { json.encodeToString(PendingOnboarding.serializer(), it) })
+
     private companion object {
         const val PREFERENCES_KEY = "learningPreferences"
         const val COMPLETED_KEY = "hasCompletedOnboarding"
+        const val PENDING_KEY = "pendingOnboarding"
     }
 }
 
@@ -38,6 +52,7 @@ class KeyValuePreferencesStore(private val storage: KeyValueStore) : Preferences
 class InMemoryPreferencesStore(
     override var preferences: LearningPreferences? = null,
     override var hasCompletedOnboarding: Boolean = false,
+    override var pendingOnboarding: PendingOnboarding? = null,
 ) : PreferencesStoring
 
 /** iOS `ReminderScheduling`: one repeating reminder per learning day. */
@@ -56,6 +71,8 @@ class LearningPlanStore(private val storage: PreferencesStoring, private val rem
         private set
     var hasCompletedOnboarding by mutableStateOf(storage.hasCompletedOnboarding)
         private set
+    var pendingOnboarding by mutableStateOf(storage.pendingOnboarding)
+        private set
 
     val current: LearningPreferences get() = preferences ?: LearningPreferences.DEFAULT
 
@@ -68,6 +85,12 @@ class LearningPlanStore(private val storage: PreferencesStoring, private val rem
 
     fun rescheduleReminders() {
         reminders.apply(current)
+    }
+
+    /** Kept apart from [preferences]: saving those schedules reminders, which waits for the account. */
+    fun savePending(pending: PendingOnboarding?) {
+        storage.pendingOnboarding = pending
+        pendingOnboarding = pending
     }
 
     fun completeOnboarding() {
@@ -95,6 +118,8 @@ class LearningPlanStore(private val storage: PreferencesStoring, private val rem
         preferences = next
         storage.hasCompletedOnboarding = true
         hasCompletedOnboarding = true
+        // Signing in to an account that has a plan keeps that plan, not the one chosen before signing in.
+        savePending(null)
     }
 
     /** The signed-in account hasn't finished onboarding, whatever this device remembers. */
@@ -108,6 +133,7 @@ class LearningPlanStore(private val storage: PreferencesStoring, private val rem
         reminders.apply(current.copy(reminderEnabled = false))
         storage.preferences = null
         preferences = null
+        savePending(null)
         resetOnboarding()
     }
 }

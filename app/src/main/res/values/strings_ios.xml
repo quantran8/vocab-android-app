@@ -172,9 +172,11 @@
     <string name="couldn_t_load_your_journey">Couldn’t load your journey</string>
     <string name="couldn_t_reach_the_app_store_please_try_again">Couldn’t reach the App Store. Please try again.</string>
     <string name="couldn_t_record">couldn’t record</string>
+    <string name="couldn_t_save_your_plan">Couldn’t save your plan</string>
     <string name="couldn_t_sign_in_please_try_again">Couldn’t sign in. Please try again.</string>
     <string name="couldn_t_start_the_challenge">Couldn’t start the challenge</string>
     <string name="couldn_t_start_the_session">Couldn’t start the session</string>
+    <string name="create_a_free_account_to_keep_your_plan_and_prog">Create a free account to keep your plan and progress on any device.</string>
     <string name="create_a_password">Create a password</string>
     <string name="create_account">Create account</string>
     <string name="create_my_study_plan">Create my study plan</string>
@@ -659,6 +661,8 @@
     <string name="save">Save</string>
     <string name="save_changes">Save changes</string>
     <string name="save_x_x">Save %1$d%%</string>
+    <string name="save_your_study_plan">Save your study plan</string>
+    <string name="saving_your_plan">Saving your plan</string>
     <string name="saving_your_progress">Saving your progress</string>
     <string name="saving_your_result">Saving your result</string>
     <string name="saw_it_just_before">Saw it just before</string>
@@ -713,6 +717,7 @@
     <string name="shows_the_words">Shows the words.</string>
     <string name="shows_your_review_result">Shows your review result</string>
     <string name="sign_up">Sign up</string>
+    <string name="sign_up_with_email">Sign up with email</string>
     <string name="signed_up_with_google_or_apple_log_out_and_use_f">Signed up with Google or Apple? Log out and use “Forgot password?” to set a password.</string>
     <string name="skip">Skip</string>
     <string name="skips_learning_this_meaning">Skips learning this meaning</string>
@@ -816,6 +821,7 @@
     <string name="time_s_up">Time’s up.</string>
     <string name="today_s_lesson">Today’s lesson</string>
     <string name="toeic">TOEIC</string>
+    <string name="too_many_tries_please_wait_a_minute_and_try_agai">Too many tries. Please wait a minute and try again.</string>
     <string name="topics_x_x">Topics · %1$d/%2$d</string>
     <string name="total_attempts">Total attempts</string>
     <string name="tracking_since_x">Tracking since %1$s</string>
@@ -931,6 +937,7 @@
     <string name="x_new">%1$d new</string>
     <string name="x_new_meaning">%1$s · new meaning</string>
     <string name="x_new_meanings">+%1$d new meanings</string>
+    <string name="x_new_meanings_2">%1$d new meanings</string>
     <string name="x_new_meanings_of_words_you_know">%1$d new meanings of words you know</string>
     <string name="x_new_words">%1$d new words</string>
     <string name="x_new_words_are_waiting">%1$d new words are waiting.</string>
@@ -978,7 +985,6 @@
     <string name="x_to_practise_again">%1$d to practise again</string>
     <string name="x_to_relearn">%1$d to relearn</string>
     <string name="x_to_review">%1$d to review</string>
-    <string name="x_to_review_x_new">%1$d to review · %2$d new</string>
     <string name="x_topics">%1$d topics</string>
     <string name="x_topics_selected">%1$d topics selected</string>
     <string name="x_words">%1$d words</string>
