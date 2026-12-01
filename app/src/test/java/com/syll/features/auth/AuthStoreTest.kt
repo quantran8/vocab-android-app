@@ -2,12 +2,14 @@ package com.syll.features.auth
 
 import com.syll.R
 import com.syll.app.UserMessage
+import com.syll.data.InMemoryKeyValueStore
 import com.syll.network.ApiError
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Port of iOS `AccountDeletionTests` (store part) plus the log-in error mapping. */
@@ -138,5 +140,35 @@ class AuthStoreTest {
 
         assertNull(store.passwordResetEmail)
         assertEquals(AuthStore.Phase.SIGNED_IN, store.phase)
+    }
+
+    @Test
+    fun aNewDeviceHasNotSignedInAndSigningInIsRemembered() = runBlocking {
+        val storage = InMemoryKeyValueStore()
+        val store = AuthStore(StubVocabApi(), storage)
+        assertFalse(store.hasSignedInBefore)
+        store.logIn("a@example.com", "password1")
+        assertTrue(store.hasSignedInBefore)
+        store.signOut()
+        assertTrue("Signed out, the device still opens on log-in", AuthStore(StubVocabApi(), storage).hasSignedInBefore)
+    }
+
+    @Test
+    fun deletingTheAccountMakesTheDeviceNewAgain() = runBlocking {
+        val storage = InMemoryKeyValueStore()
+        val store = AuthStore(StubVocabApi(), storage).also { it.restore() }
+        assertTrue(store.hasSignedInBefore)
+        store.deleteAccount()
+        assertFalse(store.hasSignedInBefore)
+        assertFalse(AuthStore(StubVocabApi(), storage).hasSignedInBefore)
+    }
+
+    @Test
+    fun anUnconfirmedDeletionStillOpensOnLogIn() = runBlocking {
+        val api = StubVocabApi().apply { deleteAccountError = unauthorized }
+        val store = AuthStore(api, InMemoryKeyValueStore()).also { it.restore() }
+        store.deleteAccount()
+        assertEquals(AuthStore.Phase.SIGNED_OUT, store.phase)
+        assertTrue(store.hasSignedInBefore)
     }
 }

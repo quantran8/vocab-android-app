@@ -141,8 +141,9 @@ fun AppRoot() {
         showsOfflineOnboarding -> RouteID.OfflineOnboarding
         showsGallery -> RouteID.DesignGallery
         auth.phase == AuthStore.Phase.LAUNCHING -> RouteID.Loading
-        // Signed out, onboarding comes first; the log-in screen only from its Welcome.
-        auth.phase == AuthStore.Phase.SIGNED_OUT -> if (onboarding.isSigningIn) RouteID.Auth else RouteID.Onboarding
+        // Signed out, a new device gets onboarding (log-in only from its Welcome); a device that had an account gets log-in.
+        auth.phase == AuthStore.Phase.SIGNED_OUT ->
+            if (auth.hasSignedInBefore || onboarding.isSigningIn) RouteID.Auth else RouteID.Onboarding
         learner.phase is LearnerStore.Phase.Failed -> RouteID.LoadFailed
         learner.phase == LearnerStore.Phase.Loading -> RouteID.Loading
         !plan.hasCompletedOnboarding -> RouteID.Onboarding
@@ -163,10 +164,15 @@ fun AppRoot() {
                 when (current) {
                     RouteID.Splash -> SplashView()
                     RouteID.Loading -> StatusScreen(title = stringResource(R.string.syll), isBusy = true, modifier = Modifier.safeDrawingPadding())
+                    // Opened from Welcome it goes back there; a returning learner has nowhere to go back to.
                     RouteID.Auth -> AuthView(
-                        onBack = {
-                            auth.clearError()
-                            onboarding.closeSignIn()
+                        onBack = if (auth.hasSignedInBefore) {
+                            null
+                        } else {
+                            {
+                                auth.clearError()
+                                onboarding.closeSignIn()
+                            }
                         },
                         onOpenGallery = { showsGallery = true },
                     )

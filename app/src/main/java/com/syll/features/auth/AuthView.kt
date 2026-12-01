@@ -54,12 +54,14 @@ internal enum class AuthPage { LOG_IN, SIGN_UP, RESET }
  * The email typed on one page carries over to the others, like the iOS `@Binding`.
  */
 @Composable
-fun AuthView(onBack: () -> Unit, onOpenGallery: () -> Unit = {}) {
+fun AuthView(onBack: (() -> Unit)?, onOpenGallery: () -> Unit = {}) {
     val motion = LocalMotion.current
     var page by rememberSaveable { mutableStateOf(AuthPage.LOG_IN) }
     var email by rememberSaveable { mutableStateOf("") }
 
-    BackHandler { if (page == AuthPage.LOG_IN) onBack() else page = AuthPage.LOG_IN }
+    BackHandler(enabled = page != AuthPage.LOG_IN || onBack != null) {
+        if (page == AuthPage.LOG_IN) onBack?.invoke() else page = AuthPage.LOG_IN
+    }
 
     AnimatedContent(
         targetState = page,
@@ -87,7 +89,7 @@ internal fun LogInPage(
     email: String,
     onEmailChange: (String) -> Unit,
     onOpen: (AuthPage) -> Unit,
-    onBack: () -> Unit,
+    onBack: (() -> Unit)?,
     onOpenGallery: () -> Unit = {},
 ) {
     val auth = LocalAuthStore.current
@@ -127,7 +129,7 @@ internal fun LogInPage(
             )
         },
     ) {
-        AuthBrand()
+        AuthBrand(if (onBack == null) Modifier.padding(top = Spacing.l) else Modifier)
 
         Column(Modifier.padding(top = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             AuthEmailField(

@@ -64,7 +64,7 @@ class AppContainer(context: Context) {
     /** The app's own scope for work that outlives a screen (iOS unstructured `Task`s). Main thread. */
     val appScope = MainScope()
     val api: VocabApi = LiveVocabApi(apiClient)
-    val auth = AuthStore(api)
+    val auth = AuthStore(api, storage)
     /** Attached by `MainActivity`, which hosts the system permission dialogs. */
     val notifications = NotificationPermission(context, storage)
     val plan = LearningPlanStore(KeyValuePreferencesStore(storage), AlarmReminderScheduler(context, notifications, appScope))

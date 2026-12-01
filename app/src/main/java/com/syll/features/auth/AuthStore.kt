@@ -5,17 +5,41 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.syll.R
 import com.syll.app.UserMessage
+import com.syll.data.InMemoryKeyValueStore
+import com.syll.data.KeyValueStore
 import com.syll.network.ApiError
 import com.syll.network.VocabApi
 import com.syll.network.asApiError
 import kotlinx.coroutines.CancellationException
 
 /** iOS `AuthStore`. Main thread only, like the iOS `@MainActor` store. */
-class AuthStore(private val api: VocabApi) {
+class AuthStore(
+    private val api: VocabApi,
+    /** Where [hasSignedInBefore] lives; in memory for tests and previews. */
+    private val storage: KeyValueStore = InMemoryKeyValueStore(),
+) {
     enum class Phase { LAUNCHING, SIGNED_OUT, SIGNED_IN }
 
-    var phase by mutableStateOf(Phase.LAUNCHING)
-        private set
+    private var phaseState by mutableStateOf(Phase.LAUNCHING)
+    var phase: Phase
+        get() = phaseState
+        private set(value) {
+            phaseState = value
+            if (value == Phase.SIGNED_IN) hasSignedInBefore = true
+        }
+
+    private var signedInBeforeState by mutableStateOf(storage.getBoolean(SIGNED_IN_BEFORE_KEY))
+    /**
+     * This device has had an account: signed out, it opens on log-in instead of onboarding. Kept in app storage,
+     * so a reinstall starts with onboarding again.
+     */
+    var hasSignedInBefore: Boolean
+        get() = signedInBeforeState
+        private set(value) {
+            if (value == signedInBeforeState) return
+            signedInBeforeState = value
+            storage.putBoolean(SIGNED_IN_BEFORE_KEY, value)
+        }
     var isSubmitting by mutableStateOf(false)
         private set
     var errorMessage by mutableStateOf<UserMessage?>(null)
@@ -140,6 +164,8 @@ class AuthStore(private val api: VocabApi) {
         try {
             api.deleteAccount()
             accountDeletedNotice = UserMessage.Resource(R.string.your_account_has_been_deleted)
+            // The account is gone, so this device starts over like a new one. After a 401 it may not be: log in again.
+            hasSignedInBefore = false
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -190,5 +216,6 @@ class AuthStore(private val api: VocabApi) {
 
     private companion object {
         val providerRejected = UserMessage.Resource(R.string.couldn_t_sign_in_please_try_again)
+        const val SIGNED_IN_BEFORE_KEY = "hasSignedInBefore"
     }
 }
