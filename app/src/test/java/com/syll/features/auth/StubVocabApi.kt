@@ -41,6 +41,7 @@ import com.syll.network.NewWordOverrideMode
 import com.syll.network.PlacementAnswer
 import com.syll.network.PlacementQuestion
 import com.syll.network.PlacementResult
+import com.syll.network.PublicCatalog
 import com.syll.network.SettingsUpdate
 import com.syll.network.SignupResult
 import com.syll.network.UserProfile
@@ -118,9 +119,30 @@ class StubVocabApi(var storedSession: Boolean = true) : VocabApi {
         settingsUpdates += settings
     }
     override suspend fun updateScope(scope: LearningScope) {
+        scopeError?.let { throw it }
         scopeUpdates += scope
     }
     override suspend fun catalog() = catalogCollections
+
+    var scopeError: Exception? = null
+    var freeLimits: PublicCatalog.FreeLimits? = null
+    val publicCatalogLocales = mutableListOf<String>()
+    var publicPlacementCalls = 0
+        private set
+    val scoredSubmissions = mutableListOf<List<PlacementAnswer>>()
+    override suspend fun publicPlacementTest(): List<PlacementQuestion> {
+        publicPlacementCalls += 1
+        onPlacementTest()
+        return placementQuestions.getOrThrow()
+    }
+    override suspend fun scorePlacementTest(answers: List<PlacementAnswer>): PlacementResult {
+        scoredSubmissions += answers
+        return placementResults.removeFirst().getOrThrow()
+    }
+    override suspend fun publicCatalog(locale: String): PublicCatalog {
+        publicCatalogLocales += locale
+        return PublicCatalog(catalogCollections, freeLimits)
+    }
 
     override suspend fun learnHome(): LearnHome = learnHomeResult.getOrThrow()
     override suspend fun acknowledgeReviewLoad(backlog: Int) {

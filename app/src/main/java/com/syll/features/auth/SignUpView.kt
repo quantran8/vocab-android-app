@@ -59,7 +59,13 @@ import kotlinx.coroutines.launch
  * log-in screen. Once sent, the page turns into "Check your email" (0.4).
  */
 @Composable
-fun SignUpView(email: String, onEmailChange: (String) -> Unit, onBack: () -> Unit) {
+fun SignUpView(
+    email: String,
+    onEmailChange: (String) -> Unit,
+    onBack: () -> Unit,
+    /** Where "Log in" leads; by default back to the log-in page this was pushed from. */
+    onLogIn: () -> Unit = onBack,
+) {
     val auth = LocalAuthStore.current
 
     DisposableEffect(Unit) {
@@ -72,14 +78,14 @@ fun SignUpView(email: String, onEmailChange: (String) -> Unit, onBack: () -> Uni
 
     val confirmation = auth.pendingConfirmationEmail
     if (confirmation != null) {
-        CheckEmail(confirmation, onBack)
+        CheckEmail(confirmation, onLogIn)
     } else {
-        SignUpForm(email, onEmailChange, onBack)
+        SignUpForm(email, onEmailChange, onBack, onLogIn)
     }
 }
 
 @Composable
-private fun SignUpForm(email: String, onEmailChange: (String) -> Unit, onBack: () -> Unit) {
+private fun SignUpForm(email: String, onEmailChange: (String) -> Unit, onBack: () -> Unit, onLogIn: () -> Unit) {
     val auth = LocalAuthStore.current
     val scope = rememberCoroutineScope()
     val focusManager = LocalFocusManager.current
@@ -105,7 +111,7 @@ private fun SignUpForm(email: String, onEmailChange: (String) -> Unit, onBack: (
             AuthFooterLink(
                 prompt = stringResource(R.string.already_have_an_account),
                 link = stringResource(R.string.log_in),
-                onClick = onBack,
+                onClick = onLogIn,
             )
         },
     ) {

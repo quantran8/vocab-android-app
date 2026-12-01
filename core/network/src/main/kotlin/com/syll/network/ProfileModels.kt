@@ -226,7 +226,7 @@ internal fun List<PlacementAnswer>.submissionJson(): JsonObject = buildJsonObjec
     )
 }
 
-/** The backend has already saved this level by the time it answers. */
+/** From `me/placement-test` the backend has already saved this level; from the public scoring route it hasn't. */
 @Serializable
 data class PlacementResult(val proficiencyLevel: CefrLevel, val correctCount: Int, val totalCount: Int)
 
@@ -269,6 +269,17 @@ data class CatalogCollection(
 
 @Serializable
 internal data class CatalogResponse(val collections: List<CatalogCollection>)
+
+/** The catalog served before sign-up (FRONTEND_FLOW §3.1): no progress counts. */
+@Serializable
+data class PublicCatalog(
+    val collections: List<CatalogCollection>,
+    /** Null when the free plan caps nothing. */
+    val freeLimits: FreeLimits? = null,
+) {
+    @Serializable
+    data class FreeLimits(val maxTopics: Int)
+}
 
 @Serializable
 internal data class PlacementTestResponse(val questions: List<PlacementQuestion>)

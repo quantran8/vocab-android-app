@@ -170,9 +170,11 @@
     <string name="couldn_t_load_your_journey">無法載入你的旅程</string>
     <string name="couldn_t_reach_the_app_store_please_try_again">無法連線到 App Store。請再試一次。</string>
     <string name="couldn_t_record">無法錄音</string>
+    <string name="couldn_t_save_your_plan">無法儲存你的計畫</string>
     <string name="couldn_t_sign_in_please_try_again">無法登入，請再試一次。</string>
     <string name="couldn_t_start_the_challenge">無法開始挑戰</string>
     <string name="couldn_t_start_the_session">無法開始練習</string>
+    <string name="create_a_free_account_to_keep_your_plan_and_prog">建立免費帳號，就能在任何裝置上保留你的計畫與進度。</string>
     <string name="create_a_password">建立密碼</string>
     <string name="create_account">建立帳號</string>
     <string name="create_my_study_plan">建立我的學習計畫</string>
@@ -344,6 +346,7 @@
     <string name="learned_words_with_a_pronunciation_will_show_up">已學過且有發音的單字會顯示在這裡。</string>
     <string name="learned_x">%1$s 學會</string>
     <string name="learned_x_2">於 %1$s 學會</string>
+    <string name="learned_x_x">已學會 %1$d/%2$d</string>
     <string name="learner">學習者</string>
     <string name="learning">學習中</string>
     <string name="learning_days">學習日</string>
@@ -512,6 +515,7 @@
     <string name="or">或</string>
     <string name="or_choose_it_yourself">或自己選擇</string>
     <string name="other_meanings">其他詞義</string>
+    <string name="other_meanings_learned_x_of_x">其他詞義，已學會 %1$d 個，共 %2$d 個</string>
     <string name="other_meanings_of_x">“%1$s”的其他詞義</string>
     <string name="other_meanings_x">其他詞義，%1$d 個</string>
     <string name="part_of_speech">詞性</string>
@@ -651,6 +655,8 @@
     <string name="save">儲存</string>
     <string name="save_changes">儲存變更</string>
     <string name="save_x_x">省 %1$d%%</string>
+    <string name="save_your_study_plan">儲存你的學習計畫</string>
+    <string name="saving_your_plan">正在儲存你的計畫</string>
     <string name="saving_your_progress">正在儲存你的進度</string>
     <string name="saving_your_result">正在儲存你的結果</string>
     <string name="saw_it_just_before">剛剛才看過</string>
@@ -704,6 +710,7 @@
     <string name="shows_the_words">顯示單字。</string>
     <string name="shows_your_review_result">顯示你的複習結果</string>
     <string name="sign_up">註冊</string>
+    <string name="sign_up_with_email">使用電子郵件註冊</string>
     <string name="signed_up_with_google_or_apple_log_out_and_use_f">用 Google 或 Apple 帳號註冊的嗎？請先登出，再使用「忘記密碼？」來設定密碼。</string>
     <string name="skip">略過</string>
     <string name="skips_learning_this_meaning">略過學習這個詞義</string>
@@ -805,6 +812,7 @@
     <string name="time_s_up">時間到。</string>
     <string name="today_s_lesson">今日課程</string>
     <string name="toeic">TOEIC</string>
+    <string name="too_many_tries_please_wait_a_minute_and_try_agai">嘗試次數過多，請稍候一分鐘再試。</string>
     <string name="topics_x_x">主題 · %1$d/%2$d</string>
     <string name="total_attempts">總嘗試次數</string>
     <string name="tracking_since_x">自 %1$s 起記錄</string>
@@ -917,6 +925,7 @@
     <string name="x_new">%1$d 個新單字</string>
     <string name="x_new_meaning">%1$s · 新詞義</string>
     <string name="x_new_meanings">+%1$d 個新詞義</string>
+    <string name="x_new_meanings_2">%1$d 個新詞義</string>
     <string name="x_new_meanings_of_words_you_know">已知單字的 %1$d 個新詞義</string>
     <string name="x_new_words">%1$d 個新單字</string>
     <string name="x_new_words_are_waiting">有 %1$d 個新單字等你學。</string>
@@ -961,7 +970,6 @@
     <string name="x_to_practise_again">%1$d 個需要再練習</string>
     <string name="x_to_relearn">%1$d 個需要重學</string>
     <string name="x_to_review">%1$d 個複習</string>
-    <string name="x_to_review_x_new">%1$d 個複習 · %2$d 個新單字</string>
     <string name="x_topics">%1$d 個主題</string>
     <string name="x_topics_selected">已選 %1$d 個主題</string>
     <string name="x_words">%1$d 個單字</string>

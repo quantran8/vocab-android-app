@@ -170,9 +170,11 @@
     <string name="couldn_t_load_your_journey">โหลดเส้นทางของคุณไม่ได้</string>
     <string name="couldn_t_reach_the_app_store_please_try_again">เชื่อมต่อ App Store ไม่ได้ โปรดลองอีกครั้ง</string>
     <string name="couldn_t_record">บันทึกเสียงไม่ได้</string>
+    <string name="couldn_t_save_your_plan">บันทึกแผนของคุณไม่สำเร็จ</string>
     <string name="couldn_t_sign_in_please_try_again">เข้าสู่ระบบไม่ได้ โปรดลองอีกครั้ง</string>
     <string name="couldn_t_start_the_challenge">เริ่มชาเลนจ์ไม่ได้</string>
     <string name="couldn_t_start_the_session">เริ่มเซสชันไม่ได้</string>
+    <string name="create_a_free_account_to_keep_your_plan_and_prog">สร้างบัญชีฟรีเพื่อเก็บแผนและความคืบหน้าของคุณไว้ในทุกอุปกรณ์</string>
     <string name="create_a_password">สร้างรหัสผ่าน</string>
     <string name="create_account">สร้างบัญชี</string>
     <string name="create_my_study_plan">สร้างแผนการเรียนของฉัน</string>
@@ -344,6 +346,7 @@
     <string name="learned_words_with_a_pronunciation_will_show_up">คำที่เรียนแล้วซึ่งมีการออกเสียงจะแสดงที่นี่</string>
     <string name="learned_x">เรียนเมื่อ %1$s</string>
     <string name="learned_x_2">เรียนเมื่อ %1$s</string>
+    <string name="learned_x_x">เรียนแล้ว %1$d/%2$d</string>
     <string name="learner">ผู้เรียน</string>
     <string name="learning">กำลังเรียน</string>
     <string name="learning_days">วันเรียน</string>
@@ -512,6 +515,7 @@
     <string name="or">หรือ</string>
     <string name="or_choose_it_yourself">หรือเลือกเอง</string>
     <string name="other_meanings">ความหมายอื่น</string>
+    <string name="other_meanings_learned_x_of_x">ความหมายอื่น, เรียนแล้ว %1$d จาก %2$d</string>
     <string name="other_meanings_of_x">ความหมายอื่นของ “%1$s”</string>
     <string name="other_meanings_x">ความหมายอื่น, %1$d</string>
     <string name="part_of_speech">ชนิดของคำ</string>
@@ -651,6 +655,8 @@
     <string name="save">บันทึก</string>
     <string name="save_changes">บันทึกการเปลี่ยนแปลง</string>
     <string name="save_x_x">ประหยัด %1$d%%</string>
+    <string name="save_your_study_plan">บันทึกแผนการเรียนของคุณ</string>
+    <string name="saving_your_plan">กำลังบันทึกแผนของคุณ</string>
     <string name="saving_your_progress">กำลังบันทึกความคืบหน้าของคุณ</string>
     <string name="saving_your_result">กำลังบันทึกผลลัพธ์ของคุณ</string>
     <string name="saw_it_just_before">เพิ่งเห็นคำนี้ก่อนหน้า</string>
@@ -704,6 +710,7 @@
     <string name="shows_the_words">แสดงคำศัพท์</string>
     <string name="shows_your_review_result">แสดงผลการทบทวนของคุณ</string>
     <string name="sign_up">สมัครสมาชิก</string>
+    <string name="sign_up_with_email">สมัครสมาชิกด้วยอีเมล</string>
     <string name="signed_up_with_google_or_apple_log_out_and_use_f">สมัครด้วย Google หรือ Apple? ออกจากระบบ แล้วใช้ “ลืมรหัสผ่าน” เพื่อตั้งรหัสผ่าน</string>
     <string name="skip">ข้าม</string>
     <string name="skips_learning_this_meaning">ข้ามการเรียนความหมายนี้</string>
@@ -805,6 +812,7 @@
     <string name="time_s_up">หมดเวลา</string>
     <string name="today_s_lesson">บทเรียนวันนี้</string>
     <string name="toeic">TOEIC</string>
+    <string name="too_many_tries_please_wait_a_minute_and_try_agai">ลองหลายครั้งเกินไป โปรดรอหนึ่งนาทีแล้วลองอีกครั้ง</string>
     <string name="topics_x_x">หัวข้อ · %1$d/%2$d</string>
     <string name="total_attempts">จำนวนครั้งที่ลองทั้งหมด</string>
     <string name="tracking_since_x">บันทึกตั้งแต่ %1$s</string>
@@ -917,6 +925,7 @@
     <string name="x_new">ใหม่ %1$d</string>
     <string name="x_new_meaning">%1$s · ความหมายใหม่</string>
     <string name="x_new_meanings">ความหมายใหม่ +%1$d</string>
+    <string name="x_new_meanings_2">ความหมายใหม่ %1$d</string>
     <string name="x_new_meanings_of_words_you_know">ความหมายใหม่ของคำที่รู้แล้ว %1$d ความหมาย</string>
     <string name="x_new_words">%1$d คำใหม่</string>
     <string name="x_new_words_are_waiting">%1$d คำใหม่กำลังรอคุณอยู่</string>
@@ -961,7 +970,6 @@
     <string name="x_to_practise_again">%1$d ต้องฝึกอีกครั้ง</string>
     <string name="x_to_relearn">%1$d ต้องเรียนซ้ำ</string>
     <string name="x_to_review">ทบทวน %1$d</string>
-    <string name="x_to_review_x_new">ทบทวน %1$d · ใหม่ %2$d</string>
     <string name="x_topics">%1$d หัวข้อ</string>
     <string name="x_topics_selected">เลือกแล้ว %1$d หัวข้อ</string>
     <string name="x_words">%1$d คำ</string>

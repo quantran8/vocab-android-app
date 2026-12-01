@@ -170,9 +170,11 @@
     <string name="couldn_t_load_your_journey">ジャーニーを読み込めませんでした</string>
     <string name="couldn_t_reach_the_app_store_please_try_again">App Store に接続できませんでした。もう一度お試しください。</string>
     <string name="couldn_t_record">録音できませんでした</string>
+    <string name="couldn_t_save_your_plan">プランを保存できませんでした</string>
     <string name="couldn_t_sign_in_please_try_again">サインインできませんでした。もう一度お試しください。</string>
     <string name="couldn_t_start_the_challenge">チャレンジを開始できませんでした</string>
     <string name="couldn_t_start_the_session">セッションを開始できませんでした</string>
+    <string name="create_a_free_account_to_keep_your_plan_and_prog">無料アカウントを作成すると、プランと進み具合をどの端末でも引き継げます。</string>
     <string name="create_a_password">パスワードを作成</string>
     <string name="create_account">アカウントを作成</string>
     <string name="create_my_study_plan">学習プランを作成</string>
@@ -344,6 +346,7 @@
     <string name="learned_words_with_a_pronunciation_will_show_up">発音がある学習済みの単語がここに表示されます。</string>
     <string name="learned_x">%1$sに学習</string>
     <string name="learned_x_2">%1$sに学習</string>
+    <string name="learned_x_x">学習済み %1$d/%2$d</string>
     <string name="learner">学習者</string>
     <string name="learning">学習中</string>
     <string name="learning_days">学習する日</string>
@@ -512,6 +515,7 @@
     <string name="or">または</string>
     <string name="or_choose_it_yourself">または自分で選ぶ</string>
     <string name="other_meanings">ほかの意味</string>
+    <string name="other_meanings_learned_x_of_x">ほかの意味、%2$d件中%1$d件学習済み</string>
     <string name="other_meanings_of_x">“%1$s” のほかの意味</string>
     <string name="other_meanings_x">ほかの意味、%1$d件</string>
     <string name="part_of_speech">品詞</string>
@@ -651,6 +655,8 @@
     <string name="save">保存</string>
     <string name="save_changes">変更を保存</string>
     <string name="save_x_x">%1$d%%お得</string>
+    <string name="save_your_study_plan">学習プランを保存しよう</string>
+    <string name="saving_your_plan">プランを保存しています</string>
     <string name="saving_your_progress">進捗を保存しています</string>
     <string name="saving_your_result">結果を保存しています</string>
     <string name="saw_it_just_before">直前に見た単語</string>
@@ -704,6 +710,7 @@
     <string name="shows_the_words">単語を表示します。</string>
     <string name="shows_your_review_result">復習の結果を表示します</string>
     <string name="sign_up">新規登録</string>
+    <string name="sign_up_with_email">メールアドレスで新規登録</string>
     <string name="signed_up_with_google_or_apple_log_out_and_use_f">GoogleまたはAppleで登録しましたか？ ログアウトして、“パスワードをお忘れですか？” からパスワードを設定してください。</string>
     <string name="skip">スキップ</string>
     <string name="skips_learning_this_meaning">この意味の学習をスキップします</string>
@@ -805,6 +812,7 @@
     <string name="time_s_up">時間切れです。</string>
     <string name="today_s_lesson">今日のレッスン</string>
     <string name="toeic">TOEIC</string>
+    <string name="too_many_tries_please_wait_a_minute_and_try_agai">試行回数が多すぎます。1分ほど待ってからもう一度お試しください。</string>
     <string name="topics_x_x">トピック · %1$d/%2$d</string>
     <string name="total_attempts">挑戦回数の合計</string>
     <string name="tracking_since_x">%1$sから記録</string>
@@ -917,6 +925,7 @@
     <string name="x_new">新規 %1$d語</string>
     <string name="x_new_meaning">%1$s · 新しい意味</string>
     <string name="x_new_meanings">新しい意味 +%1$d</string>
+    <string name="x_new_meanings_2">新しい意味 %1$d件</string>
     <string name="x_new_meanings_of_words_you_know">知っている単語の新しい意味 %1$d個</string>
     <string name="x_new_words">新しい単語 %1$d語</string>
     <string name="x_new_words_are_waiting">新しい単語が%1$d語待っています。</string>
@@ -961,7 +970,6 @@
     <string name="x_to_practise_again">もう一度練習: %1$d件</string>
     <string name="x_to_relearn">学び直し: %1$d件</string>
     <string name="x_to_review">復習 %1$d語</string>
-    <string name="x_to_review_x_new">復習 %1$d語 · 新規 %2$d語</string>
     <string name="x_topics">%1$d件のトピック</string>
     <string name="x_topics_selected">%1$d件のトピックを選択中</string>
     <string name="x_words">%1$d語</string>

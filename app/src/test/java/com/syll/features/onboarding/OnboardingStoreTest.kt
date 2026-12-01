@@ -1,5 +1,6 @@
 package com.syll.features.onboarding
 
+import com.syll.domain.AppLanguage
 import com.syll.domain.CefrLevel
 import com.syll.domain.LearningPreferences
 import com.syll.domain.TopicCatalog
@@ -7,8 +8,12 @@ import com.syll.features.auth.StubVocabApi
 import com.syll.features.plan.InMemoryPreferencesStore
 import com.syll.features.plan.LearningPlanStore
 import com.syll.features.plan.NoReminders
+import com.syll.features.plan.PendingOnboarding
+import com.syll.network.ApiError
 import com.syll.network.CatalogCollection
 import com.syll.network.PlacementResult
+import com.syll.network.PublicCatalog
+import com.syll.network.UserSettings
 import com.syll.platform.NoOpFeedback
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -66,7 +71,7 @@ class OnboardingStoreTest {
     }
 
     @Test
-    fun acceptingAPlacementDoesNotSaveTheLevelAgain() = runBlocking {
+    fun nothingIsSavedBeforeTheAccountStep() = runBlocking {
         val api = StubVocabApi()
         val store = storeWithSmallCatalog(api)
         store.begin()
@@ -76,6 +81,17 @@ class OnboardingStoreTest {
         assertEquals(OnboardingStore.Step.COLLECTION, store.step)
         assertEquals(CefrLevel.B1, store.level)
         assertEquals(emptyList<CefrLevel>(), api.levelUpdates)
+        assertEquals(listOf(AppLanguage.ENGLISH.uiLocale), api.publicCatalogLocales)
+    }
+
+    @Test
+    fun theFreeTopicCapComesFromThePublicCatalog() = runBlocking {
+        val api = StubVocabApi().apply { freeLimits = PublicCatalog.FreeLimits(maxTopics = 3) }
+        val store = storeWithSmallCatalog(api)
+        store.begin()
+        store.selectLevel(CefrLevel.A2)
+        store.continueToCollection()
+        assertEquals(3, store.freeMaxTopics)
     }
 
     @Test
@@ -111,41 +127,15 @@ class OnboardingStoreTest {
     }
 
     @Test
-    fun disagreeingWithAPlacementSavesOnlyTheNewLevel() = runBlocking {
-        val api = StubVocabApi()
-        val store = storeWithSmallCatalog(api)
+    fun disagreeingWithAPlacementKeepsTheNewLevel() {
+        val store = storeWithSmallCatalog(StubVocabApi())
         store.begin()
         store.openPlacementTest()
         store.chooseLevelByHand(after = placed)
         assertEquals(OnboardingStore.Step.LEVEL, store.step)
         assertEquals(CefrLevel.B1, store.level)
         store.selectLevel(CefrLevel.C1)
-        store.continueToCollection()
-        assertEquals(listOf(CefrLevel.C1), api.levelUpdates)
-    }
-
-    @Test
-    fun returningToThePlacedLevelSavesItAgain() = runBlocking {
-        val api = StubVocabApi()
-        val store = storeWithSmallCatalog(api)
-        store.begin()
-        store.chooseLevelByHand(after = placed)
-        store.selectLevel(CefrLevel.C1)
-        store.continueToCollection()
-        store.back()
-        store.selectLevel(CefrLevel.B1)
-        store.continueToCollection()
-        assertEquals("The server holds C1 by now", listOf(CefrLevel.C1, CefrLevel.B1), api.levelUpdates)
-    }
-
-    @Test
-    fun choosingALevelWithoutATestStillSavesIt() = runBlocking {
-        val api = StubVocabApi()
-        val store = storeWithSmallCatalog(api)
-        store.begin()
-        store.selectLevel(CefrLevel.A2)
-        store.continueToCollection()
-        assertEquals(listOf(CefrLevel.A2), api.levelUpdates)
+        assertEquals(CefrLevel.C1, store.level)
     }
 
     @Test
@@ -180,21 +170,36 @@ class OnboardingStoreTest {
         assertEquals(OnboardingStore.Step.TOPICS, store.step)
     }
 
-    @Test
-    fun createFlowSavesThenFinishCompletes() = runBlocking {
-        val storage = InMemoryPreferencesStore()
-        val api = StubVocabApi()
-        val (store, plan) = makeStore(storage, api)
+    /** Level, catalog, topics and routine on the bundled catalog. */
+    private suspend fun walkToRoutine(store: OnboardingStore) {
         store.begin()
         store.selectLevel(CefrLevel.B2)
         store.continueToCollection()
         store.continueToTopics()
         store.continueToRoutine()
         store.toggleDay(1)
-        store.createFlow()
+    }
+
+    private fun pendingStore(
+        api: StubVocabApi,
+        storage: InMemoryPreferencesStore = InMemoryPreferencesStore(),
+    ): Pair<OnboardingStore, LearningPlanStore> {
+        storage.pendingOnboarding = PendingOnboarding(CefrLevel.B2, LearningPreferences.DEFAULT)
+        return makeStore(storage, api)
+    }
+
+    @Test
+    fun createFlowSignedInSavesThenFinishCompletes() = runBlocking {
+        val storage = InMemoryPreferencesStore()
+        val api = StubVocabApi()
+        val (store, plan) = makeStore(storage, api)
+        walkToRoutine(store)
+        store.createFlow(isSignedIn = true)
         assertEquals(OnboardingStore.Step.READY, store.step)
         assertEquals(true, storage.preferences?.learningDays?.contains(1))
+        assertNull(storage.pendingOnboarding)
         assertFalse(plan.hasCompletedOnboarding)
+        assertEquals(listOf(CefrLevel.B2), api.levelUpdates)
         // The session length and days went up (auto mode: no word goal); reviews and speaking were left out (defaults).
         val settings = api.settingsUpdates.single()
         assertEquals(LearningPreferences.DEFAULT_SESSION_MINUTES, settings.sessionMinutes)
@@ -209,12 +214,85 @@ class OnboardingStoreTest {
     }
 
     @Test
+    fun signedOutTheRoutineShowsReadyThenTheAccountStepAndKeepsTheChoices() = runBlocking {
+        val storage = InMemoryPreferencesStore()
+        val api = StubVocabApi()
+        val (store, plan) = makeStore(storage, api)
+        walkToRoutine(store)
+        store.createFlow(isSignedIn = false)
+        assertEquals(OnboardingStore.Step.READY, store.step)
+        store.continueToAccount()
+        assertEquals(OnboardingStore.Step.ACCOUNT, store.step)
+        store.back()
+        assertEquals(OnboardingStore.Step.READY, store.step)
+        assertEquals(CefrLevel.B2, plan.pendingOnboarding?.level)
+        assertEquals(true, storage.pendingOnboarding?.preferences?.learningDays?.contains(1))
+        assertNull("Saving the plan schedules reminders, which waits for the account", storage.preferences)
+        assertEquals(emptyList<CefrLevel>(), api.levelUpdates)
+    }
+
+    @Test
+    fun submittingSendsLevelScopeAndSettingsThenClearsThePendingPlan() = runBlocking {
+        val api = StubVocabApi()
+        val storage = InMemoryPreferencesStore()
+        val (store, plan) = pendingStore(api, storage)
+        assertTrue(store.submitPlan())
+        assertEquals(listOf(CefrLevel.B2), api.levelUpdates)
+        assertEquals(listOf(LearningPreferences.DEFAULT.collectionId), api.scopeUpdates.map { it.collectionId })
+        assertEquals(1, api.settingsUpdates.size)
+        assertEquals("The account step starts the first lesson itself", OnboardingStore.Step.ACCOUNT, store.step)
+        assertNull(plan.pendingOnboarding)
+        assertNull(storage.pendingOnboarding)
+        assertEquals(LearningPreferences.DEFAULT, storage.preferences)
+    }
+
+    @Test
+    fun aFreeTopicLimitReturnsToTopicsAndKeepsThePendingPlan() = runBlocking {
+        val api = StubVocabApi().apply {
+            scopeError = ApiError.Server(status = 403, code = "FREE_TOPIC_LIMIT", message = "", retryable = false, requestId = null)
+        }
+        val (store, plan) = pendingStore(api)
+        assertFalse(store.submitPlan())
+        assertEquals(OnboardingStore.Step.TOPICS, store.step)
+        assertTrue(store.errorMessage != null)
+        assertTrue(plan.pendingOnboarding != null)
+        assertTrue(api.settingsUpdates.isEmpty())
+    }
+
+    @Test
+    fun aPendingPlanResumesAtTheAccountStep() {
+        val (store, _) = pendingStore(StubVocabApi())
+        assertEquals(OnboardingStore.Step.ACCOUNT, store.step)
+        assertEquals(CefrLevel.B2, store.level)
+        assertEquals(LearningPreferences.DEFAULT, store.draft)
+    }
+
+    @Test
+    fun resetForgetsThePendingPlan() {
+        val (store, plan) = pendingStore(StubVocabApi())
+        store.openSignIn()
+        store.reset()
+        assertEquals(OnboardingStore.Step.WELCOME, store.step)
+        assertFalse(store.isSigningIn)
+        assertNull(plan.pendingOnboarding)
+    }
+
+    @Test
+    fun anAccountWithAPlanReplacesThePendingOne() {
+        val (_, plan) = pendingStore(StubVocabApi())
+        plan.adopt("ielts", listOf("ielts-science"), UserSettings("vi", "en-US", "UTC", dailyNewWordGoal = 5))
+        assertNull(plan.pendingOnboarding)
+        assertTrue(plan.hasCompletedOnboarding)
+    }
+
+    @Test
     fun createFlowRequiresALearningDay() = runBlocking {
         val storage = InMemoryPreferencesStore()
         val (store, plan) = makeStore(storage)
         store.draft = store.draft.copy(learningDays = emptySet())
-        store.createFlow()
+        store.createFlow(isSignedIn = true)
         assertNull(storage.preferences)
+        assertNull(storage.pendingOnboarding)
         assertNotEquals(OnboardingStore.Step.READY, store.step)
         store.finish()
         assertFalse("Finishing without a saved plan is ignored", plan.hasCompletedOnboarding)

@@ -170,9 +170,11 @@
     <string name="couldn_t_load_your_journey">Tidak dapat memuat perjalananmu</string>
     <string name="couldn_t_reach_the_app_store_please_try_again">Tidak bisa terhubung ke App Store. Coba lagi.</string>
     <string name="couldn_t_record">tidak dapat merekam</string>
+    <string name="couldn_t_save_your_plan">Gagal menyimpan rencanamu</string>
     <string name="couldn_t_sign_in_please_try_again">Tidak dapat masuk. Silakan coba lagi.</string>
     <string name="couldn_t_start_the_challenge">Tidak dapat memulai tantangan</string>
     <string name="couldn_t_start_the_session">Tidak dapat memulai sesi</string>
+    <string name="create_a_free_account_to_keep_your_plan_and_prog">Buat akun gratis agar rencana dan progresmu tersimpan di perangkat mana pun.</string>
     <string name="create_a_password">Buat kata sandi</string>
     <string name="create_account">Buat akun</string>
     <string name="create_my_study_plan">Buat rencana belajarku</string>
@@ -344,6 +346,7 @@
     <string name="learned_words_with_a_pronunciation_will_show_up">Kata yang sudah dipelajari dan punya pelafalan akan muncul di sini.</string>
     <string name="learned_x">Dipelajari %1$s</string>
     <string name="learned_x_2">dipelajari %1$s</string>
+    <string name="learned_x_x">Dipelajari %1$d/%2$d</string>
     <string name="learner">Pelajar</string>
     <string name="learning">Sedang dipelajari</string>
     <string name="learning_days">Hari belajar</string>
@@ -512,6 +515,7 @@
     <string name="or">atau</string>
     <string name="or_choose_it_yourself">Atau pilih sendiri</string>
     <string name="other_meanings">Arti lain</string>
+    <string name="other_meanings_learned_x_of_x">Arti lain, %1$d dari %2$d dipelajari</string>
     <string name="other_meanings_of_x">Arti lain dari “%1$s”</string>
     <string name="other_meanings_x">Arti lain, %1$d</string>
     <string name="part_of_speech">Jenis kata</string>
@@ -651,6 +655,8 @@
     <string name="save">Simpan</string>
     <string name="save_changes">Simpan perubahan</string>
     <string name="save_x_x">Hemat %1$d%%</string>
+    <string name="save_your_study_plan">Simpan rencana belajarmu</string>
+    <string name="saving_your_plan">Menyimpan rencanamu</string>
     <string name="saving_your_progress">Menyimpan kemajuanmu</string>
     <string name="saving_your_result">Menyimpan hasilmu</string>
     <string name="saw_it_just_before">Baru saja melihatnya</string>
@@ -704,6 +710,7 @@
     <string name="shows_the_words">Menampilkan kata-kata.</string>
     <string name="shows_your_review_result">Menampilkan hasil ulasanmu</string>
     <string name="sign_up">Daftar</string>
+    <string name="sign_up_with_email">Daftar dengan email</string>
     <string name="signed_up_with_google_or_apple_log_out_and_use_f">Mendaftar dengan Google atau Apple? Keluar, lalu gunakan “Lupa kata sandi?” untuk membuat kata sandi.</string>
     <string name="skip">Lewati</string>
     <string name="skips_learning_this_meaning">Melewati belajar arti ini</string>
@@ -805,6 +812,7 @@
     <string name="time_s_up">Waktu habis.</string>
     <string name="today_s_lesson">Pelajaran hari ini</string>
     <string name="toeic">TOEIC</string>
+    <string name="too_many_tries_please_wait_a_minute_and_try_agai">Terlalu banyak percobaan. Tunggu satu menit lalu coba lagi.</string>
     <string name="topics_x_x">Topik · %1$d/%2$d</string>
     <string name="total_attempts">Total percobaan</string>
     <string name="tracking_since_x">Dicatat sejak %1$s</string>
@@ -917,6 +925,7 @@
     <string name="x_new">%1$d baru</string>
     <string name="x_new_meaning">%1$s · arti baru</string>
     <string name="x_new_meanings">+%1$d arti baru</string>
+    <string name="x_new_meanings_2">%1$d arti baru</string>
     <string name="x_new_meanings_of_words_you_know">%1$d arti baru dari kata yang kamu tahu</string>
     <string name="x_new_words">%1$d kata baru</string>
     <string name="x_new_words_are_waiting">%1$d kata baru menunggumu.</string>
@@ -961,7 +970,6 @@
     <string name="x_to_practise_again">%1$d perlu dilatih lagi</string>
     <string name="x_to_relearn">%1$d perlu dipelajari lagi</string>
     <string name="x_to_review">%1$d untuk diulas</string>
-    <string name="x_to_review_x_new">%1$d untuk diulas · %2$d baru</string>
     <string name="x_topics">%1$d topik</string>
     <string name="x_topics_selected">%1$d topik dipilih</string>
     <string name="x_words">%1$d kata</string>

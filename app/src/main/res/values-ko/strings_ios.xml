@@ -170,9 +170,11 @@
     <string name="couldn_t_load_your_journey">학습 여정을 불러오지 못했어요</string>
     <string name="couldn_t_reach_the_app_store_please_try_again">App Store에 연결하지 못했어요. 다시 시도하세요.</string>
     <string name="couldn_t_record">녹음하지 못했어요</string>
+    <string name="couldn_t_save_your_plan">학습 계획을 저장하지 못했어요</string>
     <string name="couldn_t_sign_in_please_try_again">로그인하지 못했어요. 다시 시도해 주세요.</string>
     <string name="couldn_t_start_the_challenge">챌린지를 시작하지 못했어요</string>
     <string name="couldn_t_start_the_session">세션을 시작하지 못했어요</string>
+    <string name="create_a_free_account_to_keep_your_plan_and_prog">무료 계정을 만들면 어떤 기기에서도 계획과 진도를 이어갈 수 있어요.</string>
     <string name="create_a_password">비밀번호 만들기</string>
     <string name="create_account">계정 만들기</string>
     <string name="create_my_study_plan">내 학습 계획 만들기</string>
@@ -344,6 +346,7 @@
     <string name="learned_words_with_a_pronunciation_will_show_up">발음이 있는 학습한 단어가 여기에 표시돼요.</string>
     <string name="learned_x">%1$s 학습함</string>
     <string name="learned_x_2">%1$s 학습함</string>
+    <string name="learned_x_x">학습함 %1$d/%2$d</string>
     <string name="learner">학습자</string>
     <string name="learning">학습 중</string>
     <string name="learning_days">학습 요일</string>
@@ -512,6 +515,7 @@
     <string name="or">또는</string>
     <string name="or_choose_it_yourself">또는 직접 선택하기</string>
     <string name="other_meanings">다른 뜻</string>
+    <string name="other_meanings_learned_x_of_x">다른 뜻, %2$d개 중 %1$d개 학습함</string>
     <string name="other_meanings_of_x">“%1$s”의 다른 뜻</string>
     <string name="other_meanings_x">다른 뜻, %1$d개</string>
     <string name="part_of_speech">품사</string>
@@ -651,6 +655,8 @@
     <string name="save">저장</string>
     <string name="save_changes">변경 사항 저장</string>
     <string name="save_x_x">%1$d%% 절약</string>
+    <string name="save_your_study_plan">학습 계획을 저장하세요</string>
+    <string name="saving_your_plan">학습 계획을 저장하는 중</string>
     <string name="saving_your_progress">진행 상황을 저장하고 있어요</string>
     <string name="saving_your_result">결과를 저장하고 있어요</string>
     <string name="saw_it_just_before">방금 전에 봤어요</string>
@@ -704,6 +710,7 @@
     <string name="shows_the_words">단어를 보여줘요.</string>
     <string name="shows_your_review_result">복습 결과를 보여줘요</string>
     <string name="sign_up">회원가입</string>
+    <string name="sign_up_with_email">이메일로 회원가입</string>
     <string name="signed_up_with_google_or_apple_log_out_and_use_f">Google이나 Apple로 가입했나요? 로그아웃한 뒤 “비밀번호를 잊으셨나요?”로 비밀번호를 설정하세요.</string>
     <string name="skip">건너뛰기</string>
     <string name="skips_learning_this_meaning">이 뜻 학습을 건너뜁니다</string>
@@ -805,6 +812,7 @@
     <string name="time_s_up">시간이 끝났어요.</string>
     <string name="today_s_lesson">오늘의 학습</string>
     <string name="toeic">TOEIC</string>
+    <string name="too_many_tries_please_wait_a_minute_and_try_agai">시도 횟수가 너무 많아요. 1분 후에 다시 시도해 주세요.</string>
     <string name="topics_x_x">주제 · %1$d/%2$d</string>
     <string name="total_attempts">총 시도 횟수</string>
     <string name="tracking_since_x">%1$s부터 기록</string>
@@ -917,6 +925,7 @@
     <string name="x_new">새 단어 %1$d개</string>
     <string name="x_new_meaning">%1$s · 새 뜻</string>
     <string name="x_new_meanings">새 뜻 +%1$d</string>
+    <string name="x_new_meanings_2">새 뜻 %1$d개</string>
     <string name="x_new_meanings_of_words_you_know">아는 단어의 새 뜻 %1$d개</string>
     <string name="x_new_words">새 단어 %1$d개</string>
     <string name="x_new_words_are_waiting">새 단어 %1$d개가 기다리고 있어요.</string>
@@ -961,7 +970,6 @@
     <string name="x_to_practise_again">다시 연습할 것 %1$d개</string>
     <string name="x_to_relearn">다시 학습할 것 %1$d개</string>
     <string name="x_to_review">복습 %1$d개</string>
-    <string name="x_to_review_x_new">복습 %1$d개 · 새 단어 %2$d개</string>
     <string name="x_topics">주제 %1$d개</string>
     <string name="x_topics_selected">주제 %1$d개 선택됨</string>
     <string name="x_words">단어 %1$d개</string>

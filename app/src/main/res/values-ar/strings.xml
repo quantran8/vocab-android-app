@@ -10,4 +10,6 @@
     <string name="no_subscription_found_for_this_google_account">لم يُعثر على اشتراك لحساب Google هذا.</string>
     <string name="couldn_t_reach_google_play_please_try_again">تعذّر الوصول إلى Google Play. حاول مرة أخرى.</string>
     <!-- Learning journey: new words by topic (iOS adds these in parallel; drop them here once the converter brings them). -->
+    <!-- Dropped from the iOS catalog; Android Home still uses it. -->
+    <string name="x_to_review_x_new">للمراجعة: %1$d · جديدة: %2$d</string>
 </resources>
