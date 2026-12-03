@@ -55,7 +55,7 @@ import com.syll.domain.PasswordPolicy
 import kotlinx.coroutines.launch
 
 /**
- * iOS `SignUpView`: creating an account with email and password (docs/app-redesign-v1.html, 0.3), pushed from the
+ * iOS `SignUpView`: creating an account with email and password (docs/ui-mockup.html, 0.3), pushed from the
  * log-in screen. Once sent, the page turns into "Check your email" (0.4).
  */
 @Composable
@@ -152,7 +152,7 @@ private fun SignUpForm(email: String, onEmailChange: (String) -> Unit, onBack: (
             title = stringResource(R.string.sign_up),
             onClick = ::submit,
             enabled = canSubmit,
-            modifier = Modifier.padding(top = Spacing.l + Spacing.xxs),
+            modifier = Modifier.padding(top = Spacing.l),
         )
 
         if (auth.isSubmitting) BusyIndicator()
@@ -186,7 +186,7 @@ private fun CheckEmail(address: String, onBack: () -> Unit) {
                 style = Typography.sheetTitle,
                 color = SyllColors.ink,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = Spacing.l + Spacing.xxs).semantics { heading() },
+                modifier = Modifier.padding(top = Spacing.l).semantics { heading() },
             )
             AuthMessage(
                 text = stringResource(R.string.we_sent_a_confirmation_link_to_x_open_it_then_lo, address),
@@ -199,7 +199,7 @@ private fun CheckEmail(address: String, onBack: () -> Unit) {
         PrimaryButton(
             title = stringResource(R.string.back_to_log_in),
             onClick = onBack,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.practiceGutter).padding(bottom = Spacing.s),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.screenGutter).padding(bottom = Spacing.s),
         )
     }
 }

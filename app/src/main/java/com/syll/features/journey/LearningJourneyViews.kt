@@ -132,7 +132,7 @@ import com.syll.designsystem.tokens.Borders
 // iOS `LearningJourneyCard` / `LearningJourneyView` (backend FRONTEND_FLOW §17). History only: these start nothing.
 
 /**
- * iOS `LearningJourneyCard`: Home's journey block, after "Learning" (docs/app-redesign-v1.html, 1.1). This week's new
+ * iOS `LearningJourneyCard`: Home's journey block, after "Learning" (docs/ui-mockup.html, 1.1). This week's new
  * words and study days, the days drawn as a stamp card. "See details" (and the whole card) opens the journey page. A
  * failed load shows a retry line and never zeros.
  */
@@ -182,7 +182,7 @@ fun LearningJourneyCard(onOpen: () -> Unit, modifier: Modifier = Modifier) {
 /** The count and caption shared by both blocks, so they read as peers. */
 @Composable
 private fun JourneyFigure(value: String, caption: String) {
-    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs - 2.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
         Text(value, style = Typography.screenTitle.copy(fontWeight = FontWeight.ExtraBold, fontFeatureSettings = "tnum"), color = SyllColors.ink)
         Text(caption, style = Typography.micro.copy(fontWeight = FontWeight.SemiBold), color = SyllColors.mutedInk)
     }

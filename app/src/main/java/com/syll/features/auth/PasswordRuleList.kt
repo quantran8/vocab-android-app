@@ -40,7 +40,7 @@ private val PasswordPolicy.Rule.title: Int
  */
 @Composable
 fun PasswordRuleList(password: String, modifier: Modifier = Modifier) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.xs - 2.dp)) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
         PasswordPolicy.Rule.entries.forEach { rule ->
             RuleRow(stringResource(rule.title), rule.isMetBy(password))
         }

@@ -48,7 +48,7 @@ import kotlinx.coroutines.launch
 internal enum class AuthPage { LOG_IN, SIGN_UP, RESET }
 
 /**
- * iOS `AuthView`: log in with email and password, Apple or Google (docs/app-redesign-v1.html, 0.1–0.2), opened from
+ * iOS `AuthView`: log in with email and password, Apple or Google (docs/ui-mockup.html, 0.1–0.2), opened from
  * onboarding's Welcome ("I already have an account"), which [onBack] returns to. Creating an account ([SignUpView])
  * and resetting a password ([ResetPasswordView]) are pushed pages with a back arrow.
  * The email typed on one page carries over to the others, like the iOS `@Binding`.
@@ -209,7 +209,7 @@ internal fun AuthPageScaffold(
                 .weight(1f)
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = Spacing.practiceGutter)
+                .padding(horizontal = Spacing.screenGutter)
                 .padding(bottom = Spacing.l),
             content = content,
         )

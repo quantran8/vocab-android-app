@@ -229,7 +229,7 @@ fun LabTaskView(sandbox: TemplateSandboxStore) {
                 totalSteps = session.steps.size,
                 closeLabel = stringResource(R.string.back_to_lab),
                 onClose = sandbox::closeTemplate,
-                modifier = Modifier.padding(horizontal = Spacing.screenGutter).padding(top = Spacing.xxs, bottom = Spacing.s),
+                modifier = Modifier.padding(horizontal = Spacing.practiceGutter).padding(top = Spacing.xxs, bottom = Spacing.s),
             )
             CompositionLocalProvider(LocalStepActionBarHost provides host) {
                 AnimatedContent(

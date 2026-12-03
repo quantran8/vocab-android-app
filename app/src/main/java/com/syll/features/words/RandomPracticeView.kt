@@ -227,7 +227,7 @@ private fun SourceRow(entry: SourceEntry, isSelected: Boolean, onClick: () -> Un
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.width(Spacing.screenGutter), contentAlignment = Alignment.Center) {
+        Box(Modifier.width(Spacing.l), contentAlignment = Alignment.Center) {
             when (entry) {
                 SourceEntry.All -> Icon(Icons.Outlined.Layers, null, tint = SyllColors.ink700, modifier = Modifier.size(20.dp))
                 SourceEntry.Custom -> CollectionMarkDot(CollectionMarkColor.custom)

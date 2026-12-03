@@ -174,7 +174,7 @@ fun SessionCelebrationView(celebration: SessionCelebration, onContinue: () -> Un
             Column(
                 Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = Spacing.practiceGutter)
+                    .padding(horizontal = Spacing.screenGutter)
                     .padding(top = (COPY_TOP * scale).dp)
                     .semantics(mergeDescendants = true) {},
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -195,7 +195,7 @@ fun SessionCelebrationView(celebration: SessionCelebration, onContinue: () -> Un
                         modifier = Modifier.padding(top = Spacing.xs).popIn(showsCopy, STAGGER),
                     )
                 }
-                celebration.earnedLP?.let { LPPill(it, Modifier.padding(top = Spacing.l + Spacing.xxs).popIn(showsCopy, STAGGER * 2)) }
+                celebration.earnedLP?.let { LPPill(it, Modifier.padding(top = Spacing.l).popIn(showsCopy, STAGGER * 2)) }
             }
         }
         PinnedActionBar(Modifier.graphicsLayer { alpha = if (showsCopy) 1f else 0f }) {

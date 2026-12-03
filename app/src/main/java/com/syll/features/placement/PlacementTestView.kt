@@ -178,10 +178,10 @@ private fun PlacementResultScreen(result: PlacementResult, actions: @Composable 
                 style = Typography.secondary.copy(fontWeight = FontWeight.Bold),
                 color = SyllColors.ink700,
                 modifier = Modifier
-                    .padding(top = Spacing.m + 4.dp)
+                    .padding(top = Spacing.l)
                     .background(SyllColors.neutralSurface, CircleShape)
                     .defaultMinSize(minHeight = 32.dp)
-                    .padding(horizontal = Spacing.s + 2.dp, vertical = 6.dp),
+                    .padding(horizontal = Spacing.m, vertical = Spacing.xxs),
             )
         }
         Spacer(Modifier.weight(1f))
@@ -213,7 +213,7 @@ private fun PlacementQuestionScreen(question: PlacementQuestion, scope: Coroutin
             totalSteps = store.questions.size,
             closeLabel = stringResource(R.string.leave_the_test),
             onClose = { isConfirmingLeave = true },
-            modifier = Modifier.padding(horizontal = Spacing.screenGutter, vertical = Spacing.xs),
+            modifier = Modifier.padding(horizontal = Spacing.practiceGutter, vertical = Spacing.xs),
         )
 
         AnimatedContent(
@@ -226,7 +226,7 @@ private fun PlacementQuestionScreen(question: PlacementQuestion, scope: Coroutin
                 Modifier
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = Spacing.screenGutter)
+                    .padding(horizontal = Spacing.practiceGutter)
                     .padding(top = Spacing.m, bottom = Spacing.l),
                 verticalArrangement = Arrangement.spacedBy(Spacing.l),
             ) {
@@ -257,7 +257,7 @@ private fun PlacementQuestionScreen(question: PlacementQuestion, scope: Coroutin
             }
         }
 
-        PinnedActionBar {
+        PinnedActionBar(gutter = Spacing.practiceGutter) {
             Text(
                 stringResource(R.string.not_sure_tap_skip_a_guess_can_place_you_too_high),
                 style = Typography.micro,
@@ -265,15 +265,14 @@ private fun PlacementQuestionScreen(question: PlacementQuestion, scope: Coroutin
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                // A third of the row: Next is the action this screen wants.
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.gridGutter)) {
                 SecondaryButton(stringResource(R.string.skip), onClick = ::skip, kind = ActionButtonKind.OUTLINE, modifier = Modifier.weight(1f))
                 PrimaryButton(
                     title = stringResource(if (store.isOnLastQuestion) R.string.see_my_level else R.string.next),
                     onClick = { scope.launch { store.confirmAnswer() } },
                     enabled = store.selectedOptionId != null,
                     kind = ActionButtonKind.PRACTICE,
-                    modifier = Modifier.weight(2f),
+                    modifier = Modifier.weight(1f),
                 )
             }
         }

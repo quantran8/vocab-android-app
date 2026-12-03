@@ -401,7 +401,7 @@ private fun ChallengeLevelNode(
 
     Column(
         modifier
-            .padding(top = if (isCurrent) Spacing.xl + Spacing.s else 0.dp)
+            .padding(top = if (isCurrent) Spacing.xl else 0.dp)
             .graphicsLayer { scaleX = unlockScale.value; scaleY = unlockScale.value }
             .clickable(interaction, indication = null, enabled = onClick != null) { onClick?.invoke() }
             .clearAndSetSemantics {

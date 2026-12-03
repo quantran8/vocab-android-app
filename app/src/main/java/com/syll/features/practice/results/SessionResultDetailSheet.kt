@@ -105,7 +105,7 @@ fun SessionResultDetailSheet(result: PracticeResult, focus: ResultSection, onDis
             Modifier.fillMaxWidth().padding(padding).navigationBarsPadding(),
             state = listState,
             contentPadding = PaddingValues(start = Spacing.screenGutter, end = Spacing.screenGutter, top = Spacing.s, bottom = Spacing.l),
-            verticalArrangement = Arrangement.spacedBy(Spacing.l + Spacing.xxs),
+            verticalArrangement = Arrangement.spacedBy(Spacing.l),
         ) {
             itemsIndexed(blocks, key = { _, block -> "${block.section}-${block.title}" }) { _, block ->
                 BlockView(block, zone, onOpenWord = { selectedWord = it }, isExpanded = { group ->
@@ -139,7 +139,7 @@ private fun BlockView(
     onToggle: (ResultSheetGroup) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs + 2.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Eyebrow(block.title.text(), Modifier.semantics { heading() })
                 block.learnedSplit?.let { (words, meanings) ->
@@ -198,7 +198,7 @@ private fun BlockView(
 /** The 14 × 10 group swatch and the gap after it (gap-2.5). */
 private val SWATCH_WIDTH = 14.dp
 private val SWATCH_HEIGHT = 10.dp
-private val SWATCH_GAP = Spacing.xs + 2.dp
+private val SWATCH_GAP = Spacing.xs
 
 @Composable
 private fun GroupView(group: ResultSheetGroup, hasBar: Boolean, open: Boolean, zone: ZoneId, onToggle: () -> Unit, onOpenWord: (ResultItem) -> Unit) {

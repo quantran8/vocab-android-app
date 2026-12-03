@@ -207,7 +207,7 @@ fun ChallengeChip(text: String, fill: androidx.compose.ui.graphics.Color = SyllC
         text.uppercase(),
         style = Typography.eyebrow.copy(letterSpacing = 0.4.sp),
         color = SyllColors.ink,
-        modifier = modifier.background(fill, CircleShape).padding(horizontal = Spacing.s - 2.dp, vertical = Spacing.xxs + 1.dp),
+        modifier = modifier.background(fill, CircleShape).padding(horizontal = Spacing.xs, vertical = Spacing.xxs),
     )
 }
 
@@ -426,7 +426,7 @@ private fun MatchMadnessBoardView(modifier: Modifier) {
 
     BackHandler { confirmsExit = true }
 
-    Column(modifier.fillMaxSize().padding(horizontal = Spacing.screenGutter).padding(bottom = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+    Column(modifier.fillMaxSize().padding(horizontal = Spacing.practiceGutter).padding(bottom = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         // ✕ at the top right; the timer takes the other side.
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically) {
             Timer()
@@ -451,7 +451,7 @@ private fun MatchMadnessBoardView(modifier: Modifier) {
         }
 
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical = Spacing.xs)) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.gridGutter)) {
                 BoardColumn(
                     slots = wordSlots.ifEmpty { game?.wordOrder.orEmpty() },
                     isWord = true,
@@ -511,7 +511,7 @@ private fun Timer() {
                 color = if (urgent) SyllColors.errorInk else SyllColors.ink,
                 modifier = Modifier
                     .background(if (urgent) SyllColors.errorSurface else SyllColors.neutralSurface, CircleShape)
-                    .padding(horizontal = Spacing.s, vertical = Spacing.xxs + 2.dp),
+                    .padding(horizontal = Spacing.s, vertical = Spacing.xxs),
             )
         }
     } else {
@@ -521,7 +521,7 @@ private fun Timer() {
             color = SyllColors.mutedInk,
             modifier = Modifier
                 .background(SyllColors.neutralSurface, CircleShape)
-                .padding(horizontal = Spacing.s, vertical = Spacing.xxs + 2.dp),
+                .padding(horizontal = Spacing.s, vertical = Spacing.xxs),
         )
     }
 }
@@ -561,7 +561,7 @@ private fun BoardColumn(
     // A taller or shorter meaning resizes its slot smoothly instead of snapping.
     Column(
         modifier.animateContentSize(motion.animation(MotionTokens.matchFadeOut)),
-        verticalArrangement = Arrangement.spacedBy(Spacing.s),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
         slots.forEachIndexed { index, tileId ->
             Box(Modifier.fillMaxWidth().defaultMinSize(minHeight = tileHeight + Spacing.tileDepth)) {

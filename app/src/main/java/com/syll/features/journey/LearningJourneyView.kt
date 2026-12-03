@@ -89,7 +89,7 @@ import com.syll.features.words.WordDetailSheet
 import kotlinx.coroutines.launch
 
 /**
- * iOS `LearningJourneyView`: pushed from Home's journey card (docs/app-redesign-v1.html, 7.1). The period control under
+ * iOS `LearningJourneyView`: pushed from Home's journey card (docs/ui-mockup.html, 7.1). The period control under
  * the title scopes the whole page: the vocabulary (total + one bar of new words per bucket), the period's newest words
  * as tiles (the whole list opens in [JourneyWordsSheet], 7.3), and three activity highlights. Every block keeps its
  * shape in Week, Month and All; nothing is drawn once per day or per topic (DESIGN_SYSTEM 3.11). History only.
@@ -280,7 +280,7 @@ private fun JourneyBars(bars: List<JourneyBar>) {
         verticalAlignment = Alignment.Bottom,
     ) {
         bars.forEachIndexed { index, bar ->
-            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.xxs + 2.dp)) {
+            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
                 if (index == topIndex && bar.words != null) {
                     Text(
                         numbers.format(bar.words),
@@ -459,12 +459,12 @@ private fun JourneyActivityCard(period: JourneyPeriod, data: LearningJourney) {
                 Modifier
                     .fillMaxWidth()
                     .semantics(mergeDescendants = true) {}
-                    .padding(horizontal = Spacing.m, vertical = Spacing.s + 2.dp),
-                horizontalArrangement = Arrangement.spacedBy(Spacing.s + 2.dp),
+                    .padding(horizontal = Spacing.m, vertical = Spacing.m),
+                horizontalArrangement = Arrangement.spacedBy(Spacing.s),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(Modifier.size(48.dp, 44.dp).clearAndSetSemantics {}, contentAlignment = Alignment.Center) { row.art() }
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
                     Text(row.title, style = Typography.wordClass.copy(fontFeatureSettings = "tnum"), color = SyllColors.ink)
                     row.detail?.let { Text(it, style = Typography.secondary.copy(fontFeatureSettings = "tnum"), color = SyllColors.mutedInk) }
                 }

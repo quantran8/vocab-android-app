@@ -91,7 +91,7 @@ fun TextLink(
                 role = Role.Button,
                 onClick = onClick,
             ),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.xs - 2.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.xxs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(18.dp))

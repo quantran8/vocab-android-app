@@ -253,7 +253,7 @@ fun PronunciationDetail(syllables: List<PronunciationSyllable>, passed: Boolean)
                 color = ink,
                 modifier = Modifier.weight(1f),
             )
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
                 Text(stringResource(R.string.details), style = Typography.actionSmall, color = ink)
                 Icon(
                     Icons.Filled.KeyboardArrowDown,

@@ -322,7 +322,6 @@
     <string name="keep_it_under_x_characters">اجعله أقل من %1$d حرفًا.</string>
     <string name="keep_it_under_x_characters_2">الحد الأقصى للأحرف: %1$d</string>
     <string name="keep_learning">واصل التعلّم</string>
-    <string name="keep_learning_2">تابع التعلّم</string>
     <string name="keep_learning_as_usual">واصل التعلّم كالمعتاد</string>
     <string name="keep_playing">واصل اللعب</string>
     <string name="keep_practicing">واصل التدريب</string>
@@ -337,6 +336,8 @@
     <string name="learn_a_few_more_words_first">تعلّم بضع كلمات أخرى أولًا</string>
     <string name="learn_more_meanings">تعلّم المزيد من المعاني</string>
     <string name="learn_more_words_to_keep_playing">تعلّم المزيد من الكلمات لتواصل اللعب</string>
+    <string name="learn_new_meanings">تعلّم معانٍ جديدة</string>
+    <string name="learn_new_words">تعلّم كلمات جديدة</string>
     <string name="learn_new_words_in_your_daily_lesson_to_unlock_t">تعلّم كلمات جديدة في درسك اليومي لفتح هذا الفصل. لا يمكن استخدام بعض الكلمات في التحدي، لذا قد يختلف هذا العدد عن كلماتي.</string>
     <string name="learn_this_meaning">تعلّم هذا المعنى</string>
     <string name="learn_without_limits_cancel_anytime">تعلّم بلا حدود. ألغِ في أي وقت.</string>
@@ -346,7 +347,6 @@
     <string name="learned_words_with_a_pronunciation_will_show_up">ستظهر هنا الكلمات التي تعلّمتها ولها نطق.</string>
     <string name="learned_x">تم تعلّمها %1$s</string>
     <string name="learned_x_2">تم تعلّمها %1$s</string>
-    <string name="learned_x_x">تم تعلّم %1$d/%2$d</string>
     <string name="learner">متعلّم</string>
     <string name="learning">قيد التعلّم</string>
     <string name="learning_days">أيام التعلّم</string>
@@ -362,7 +362,6 @@
     <string name="leave_the_test_2">هل تريد مغادرة الاختبار؟</string>
     <string name="leave_this_flow">هل تريد مغادرة هذه الجلسة؟</string>
     <string name="leave_without_saving">مغادرة دون حفظ</string>
-    <string name="let_s_review_these_words_you_already_learned_bef">لنراجع هذه الكلمات التي تعلّمتها قبل أن نستكشف كلمات جديدة.</string>
     <string name="letter_cascade">تتابع الحروف</string>
     <string name="letter_wave">موجة الحروف</string>
     <string name="letter_x_of_x_x">الحرف %1$d من %2$d، %3$s</string>
@@ -429,11 +428,17 @@
     <string name="new_best_2">رقم قياسي جديد.</string>
     <string name="new_here">هل أنت جديد هنا؟</string>
     <string name="new_learning">تعلّم جديد</string>
+    <string name="new_meaning_of_a_word_you_know">معنى جديد لكلمة تعرفها</string>
+    <string name="new_meanings">معانٍ جديدة</string>
+    <string name="new_meanings_2">معانٍ جديدة</string>
     <string name="new_milestone">إنجاز جديد</string>
     <string name="new_password">كلمة المرور الجديدة</string>
+    <string name="new_word">كلمة جديدة</string>
     <string name="new_words">كلمات جديدة</string>
+    <string name="new_words_2">كلمات جديدة</string>
     <string name="new_words_can_take_up_to_a_minute">قد تستغرق الكلمات الجديدة حتى دقيقة.</string>
     <string name="new_words_come_from_the_topics_you_choose">تأتي الكلمات الجديدة من المواضيع التي تختارها.</string>
+    <string name="new_words_complete">اكتملت الكلمات الجديدة</string>
     <string name="new_words_per_day">الكلمات الجديدة يوميًا</string>
     <string name="new_words_per_period">الكلمات الجديدة لكل فترة</string>
     <string name="new_words_per_session">الكلمات الجديدة في كل جلسة</string>
@@ -445,7 +450,6 @@
     <string name="next_level">المستوى التالي</string>
     <string name="next_review_x">المراجعة التالية %1$s</string>
     <string name="next_session">الجلسة القادمة</string>
-    <string name="next_up_some_new_words_to_learn">التالي: بعض الكلمات الجديدة لتتعلّمها.</string>
     <string name="next_word">الكلمة التالية</string>
     <string name="nice_run">جولة رائعة.</string>
     <string name="nice_work">عمل جيد</string>
@@ -501,7 +505,6 @@
     <string name="nothing_to_review">لا شيء للمراجعة</string>
     <string name="noun">اسم</string>
     <string name="now_fluent_x">أصبحت بطلاقة (%1$d)</string>
-    <string name="now_for_new_words_from_x">والآن كلمات جديدة من %1$s</string>
     <string name="off">متوقف</string>
     <string name="offensive_name">اسم مسيء</string>
     <string name="office">المكتب</string>
@@ -515,7 +518,6 @@
     <string name="or">أو</string>
     <string name="or_choose_it_yourself">أو اختره بنفسك</string>
     <string name="other_meanings">معانٍ أخرى</string>
-    <string name="other_meanings_learned_x_of_x">معانٍ أخرى، تم تعلّم %1$d من %2$d</string>
     <string name="other_meanings_of_x">معانٍ أخرى لـ “%1$s”</string>
     <string name="other_meanings_x">معانٍ أخرى، %1$d</string>
     <string name="part_of_speech">نوع الكلمة</string>
@@ -621,7 +623,7 @@
     <string name="review_completed">اكتملت المراجعة</string>
     <string name="review_one_more_session">مراجعة جلسة إضافية</string>
     <string name="review_this_collection_s_words">مراجعة كلمات هذه المجموعة</string>
-    <string name="review_words_you_ve_learned">راجع الكلمات التي تعلّمتها</string>
+    <string name="review_words">مراجعة الكلمات</string>
     <string name="review_x_words">مراجعة الكلمات: %1$d</string>
     <string name="review_x_words_separately_without_new_words">مراجعة %1$d كلمة منفصلة بدون كلمات جديدة</string>
     <plurals name="reviewed_x_words">
@@ -643,6 +645,7 @@
     <string name="routine_updated">تم تحديث الروتين</string>
     <string name="runs_close_after_a_while_start_a_new_one_from_th">تُغلق الجولات بعد فترة. ابدأ جولة جديدة من الخريطة.</string>
     <string name="s_12_months_x">12 شهرًا · %1$s</string>
+    <string name="s_1_new_meaning">+1 معنى جديد</string>
     <string name="s_1_of_1_meaning_learned">تم تعلّم معنى واحد من أصل معنى واحد</string>
     <string name="s_3_20_letters_numbers_or_starting_with_a_letter">من 3 إلى 20 حرفًا أو رقمًا أو “_” أو “.”، وتبدأ بحرف.</string>
     <string name="s_6_digit_code">رمز من 6 أرقام</string>
@@ -810,6 +813,7 @@
     <string name="time_left">الوقت المتبقي</string>
     <string name="time_s">الوقت (ث)</string>
     <string name="time_s_up">انتهى الوقت.</string>
+    <string name="to_review">للمراجعة</string>
     <string name="today_s_lesson">درس اليوم</string>
     <string name="toeic">TOEIC</string>
     <string name="too_many_tries_please_wait_a_minute_and_try_agai">محاولات كثيرة جدًا. انتظر دقيقة ثم حاول مرة أخرى.</string>
@@ -871,7 +875,6 @@
     <string name="with_hints">مع تلميحات</string>
     <string name="within_x_seconds_and_at_most_x_mistakes">خلال %1$d ثانية وبحد أقصى %2$d أخطاء</string>
     <string name="without_hints">بدون تلميحات</string>
-    <string name="without_limits">غير محدود</string>
     <string name="word_added">تمت إضافة الكلمة</string>
     <string name="word_assemble">تجميع الكلمة</string>
     <string name="word_source">مصدر الكلمة</string>
@@ -998,6 +1001,22 @@
     </plurals>
     <string name="x_words_learned">الكلمات المتعلَّمة: %1$d</string>
     <string name="x_words_waiting_for_review">كلمات بانتظار المراجعة: %1$d</string>
+    <plurals name="x_words_you_haven_t_learned_yet">
+        <item quantity="zero">لا كلمات جديدة.</item>
+        <item quantity="one">كلمة واحدة لم تتعلّمها بعد.</item>
+        <item quantity="two">كلمتان لم تتعلّمهما بعد.</item>
+        <item quantity="few">%1$d كلمات لم تتعلّمها بعد.</item>
+        <item quantity="many">%1$d كلمة لم تتعلّمها بعد.</item>
+        <item quantity="other">%1$d كلمة لم تتعلّمها بعد.</item>
+    </plurals>
+    <plurals name="x_words_you_ve_learned_review_them_to_remember_t">
+        <item quantity="zero">لا كلمات للمراجعة.</item>
+        <item quantity="one">كلمة واحدة تعلّمتها. راجعها لتتذكّرها مدة أطول.</item>
+        <item quantity="two">كلمتان تعلّمتهما. راجعهما لتتذكّرهما مدة أطول.</item>
+        <item quantity="few">%1$d كلمات تعلّمتها. راجعها لتتذكّرها مدة أطول.</item>
+        <item quantity="many">%1$d كلمة تعلّمتها. راجعها لتتذكّرها مدة أطول.</item>
+        <item quantity="other">%1$d كلمة تعلّمتها. راجعها لتتذكّرها مدة أطول.</item>
+    </plurals>
     <string name="x_words_your_current_collection_is_always_review">الكلمات: %1$d · تتم دائمًا مراجعة مجموعتك الحالية</string>
     <string name="x_x_correct">الصحيح: %1$d/%2$d</string>
     <string name="x_x_eligible_words">الكلمات المؤهلة: %1$d / %2$d</string>
@@ -1017,6 +1036,15 @@
     <string name="yearly">سنوي</string>
     <string name="you">أنت</string>
     <string name="you_already_knew_these">كنت تعرف هذه الكلمات مسبقًا</string>
+    <plurals name="you_already_know_these_x_words_now_learn_one_mor">
+        <item quantity="zero">تعلّم معنى آخر لكل كلمة.</item>
+        <item quantity="one">أنت تعرف هذه الكلمة. تعلّم الآن معنى آخر لها.</item>
+        <item quantity="two">أنت تعرف هاتين الكلمتين. تعلّم الآن معنى آخر لكل منهما.</item>
+        <item quantity="few">أنت تعرف هذه الكلمات الـ%1$d. تعلّم الآن معنى آخر لكل منها.</item>
+        <item quantity="many">أنت تعرف هذه الكلمات الـ%1$d. تعلّم الآن معنى آخر لكل منها.</item>
+        <item quantity="other">أنت تعرف هذه الكلمات الـ%1$d. تعلّم الآن معنى آخر لكل منها.</item>
+    </plurals>
+    <string name="you_already_know_this_word_now_learn_one_more_me">أنت تعرف هذه الكلمة. تعلّم الآن معنى آخر لها.</string>
     <string name="you_can_change_this_in_profile">يمكنك تغيير هذا من الملف الشخصي.</string>
     <string name="you_can_change_your_name_again_on_x">يمكنك تغيير اسمك مرة أخرى في %1$s</string>
     <string name="you_can_still_review_and_practise_the_words_you">لا يزال بإمكانك مراجعة الكلمات التي تعلّمتها والتدرّب عليها. اختر مجموعة أخرى لتعلّم كلمات جديدة.</string>

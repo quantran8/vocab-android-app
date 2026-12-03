@@ -37,12 +37,6 @@ enum class SyllieMood(val timeline: String, val loops: Boolean, val reactionDura
     WAKE_UP("wake_up", false, 1_000),
     /** A stronger breathing loop than `IDLE`, for where Syllie is shown small. */
     BREATH("breath", true, null),
-    /** One-shot "I'm ready" nod, from `REVIEW_WATCH`'s loop-boundary pose. */
-    REVIEW_READY("review_ready", false, 1_050),
-    /** Loop while a word list is arriving: scans it left to right. */
-    REVIEW_WATCH("review_watch", true, null),
-    /** One-shot for "review done, new words next". */
-    REVIEW_TO_LEARN("review_to_learn", false, 1_350),
     /** One-shot into "hmm, let me think"; it ends on the pose `DEEP_THOUGHT_HOLD` loops on. */
     DEEP_THOUGHT("deep_thought_in", false, 2_200),
     DEEP_THOUGHT_HOLD("deep_thought_hold", true, null),
@@ -57,8 +51,6 @@ enum class SyllieMood(val timeline: String, val loops: Boolean, val reactionDura
         val oopsReactions = listOf(OOPS, OOPS_SQUISH, OOPS_WOBBLE, OOPS_FREEZE, OOPS_SLIP)
         /** The loops shown while a practice question is unanswered, picked at random per question. */
         val thinkingMoods = listOf(THINKING, DEEP_THOUGHT)
-        /** Length of one `REVIEW_WATCH` loop; switch to `REVIEW_READY` on a multiple of it. */
-        const val REVIEW_WATCH_LOOP_MILLIS = 1_600L
 
         fun nextThinking() = thinkingMoods.random()
         fun nextHappyReaction() = happyReactions.random()

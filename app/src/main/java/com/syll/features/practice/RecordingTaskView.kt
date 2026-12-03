@@ -146,7 +146,7 @@ fun RecordingTaskView(attempt: TaskAttempt) {
             }
         },
         action = {
-            Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                 RecordingActions(attempt, stage)
             }
         },

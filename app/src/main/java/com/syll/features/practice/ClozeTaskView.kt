@@ -109,7 +109,7 @@ fun ClozeTaskView(attempt: TaskAttempt) {
         attempt,
         content = {
             Box(Modifier.fillMaxWidth().onGloballyPositioned { frames.container = it }) {
-                Column(verticalArrangement = Arrangement.spacedBy(Spacing.xl + Spacing.xs)) {
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.xl)) {
                     ClozeSentence(sentence.let(ClozeLine::of), sentence.before, sentence.after, filled, frames)
                     FlowRow(
                         Modifier.fillMaxWidth(),
@@ -166,7 +166,7 @@ fun ClozeTaskView(attempt: TaskAttempt) {
     )
 }
 
-private val CLOZE_GAP = Spacing.xs + 2.dp
+private val CLOZE_GAP = Spacing.xs
 
 /** The frames a word can sit in. */
 private sealed interface ClozeTarget {
@@ -198,7 +198,7 @@ private fun ClozeSentence(
     }
     FlowRow(
         Modifier.fillMaxWidth().padding(vertical = Spacing.m).semantics(mergeDescendants = true) { contentDescription = label },
-        horizontalArrangement = Arrangement.spacedBy(Spacing.xxs + 2.dp, Alignment.CenterHorizontally),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.xxs, Alignment.CenterHorizontally),
     ) {
         line.wordsBefore.forEach { word(it) }
         Row(verticalAlignment = Alignment.Bottom) {

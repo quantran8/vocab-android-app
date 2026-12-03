@@ -112,7 +112,7 @@ fun ContentReportSheet(target: ContentReportTarget, onDismiss: () -> Unit, onSen
                 .verticalScroll(rememberScrollState())
                 .navigationBarsPadding()
                 .imePadding()
-                .padding(horizontal = Spacing.practiceGutter)
+                .padding(horizontal = Spacing.screenGutter)
                 .padding(bottom = Spacing.m),
         ) {
             Text(

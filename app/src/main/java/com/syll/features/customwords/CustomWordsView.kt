@@ -207,7 +207,7 @@ private fun GroupRow(group: CustomWordGroup, onOpen: () -> Unit, onMore: () -> U
                 val y = size.height - Borders.hairline.toPx() / 2
                 drawLine(SyllColors.divider, Offset(0f, y), Offset(size.width, y), Borders.hairline.toPx())
             }
-            .padding(vertical = Spacing.s + 2.dp),
+            .padding(vertical = Spacing.m),
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -216,7 +216,7 @@ private fun GroupRow(group: CustomWordGroup, onOpen: () -> Unit, onMore: () -> U
                 .weight(1f)
                 .pressScaleClickable(enabled = !isBusy, onClick = onOpen)
                 .semantics(mergeDescendants = true) { if (hint.isNotEmpty()) contentDescription = "${group.lemma}, $hint" },
-            verticalArrangement = Arrangement.spacedBy(Spacing.xxs / 2),
+            verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
         ) {
             Text(
                 group.lemma,
@@ -251,7 +251,7 @@ private fun WordStatus(meaningText: String?, pending: Boolean, recalled: Boolean
         StatusPill(
             stringResource(R.string.translating),
             StatusPillTone.REWARD,
-            modifier = Modifier.padding(top = Spacing.xxs / 2).semantics { contentDescription = hint },
+            modifier = Modifier.padding(top = Spacing.xxs).semantics { contentDescription = hint },
         )
     }
 }

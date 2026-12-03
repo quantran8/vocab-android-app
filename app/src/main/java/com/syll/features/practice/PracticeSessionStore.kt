@@ -19,6 +19,7 @@ import com.syll.domain.report.ContentReportTarget
 import com.syll.domain.report.canAppealAnswer
 import com.syll.domain.report.reportExcerpt
 import com.syll.domain.practice.NewWordsIssue
+import com.syll.domain.practice.PartOpening
 import com.syll.domain.practice.PlanRequest
 import com.syll.domain.practice.PlanStep
 import com.syll.domain.practice.PracticeTask
@@ -27,8 +28,10 @@ import com.syll.domain.practice.RecordedAudio
 import com.syll.domain.practice.RecordingAssessment
 import com.syll.domain.practice.RecordingScoring
 import com.syll.domain.practice.ReviewSummary
+import com.syll.domain.practice.ReviewWord
 import com.syll.domain.practice.ScopeEvents
 import com.syll.domain.practice.SessionMode
+import com.syll.domain.practice.SessionPart
 import com.syll.domain.practice.SessionPlan
 import com.syll.domain.practice.TaskAttempt
 import com.syll.domain.practice.TaskBody
@@ -54,13 +57,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import java.util.UUID
 
-/** iOS `SessionPartProgress`: one part of a session, with its own progress. */
-data class SessionPartProgress(val part: Part, val current: Int, val total: Int) {
-    enum class Part { REVIEW, NEW_WORDS, PRACTICE }
-}
-
-/** iOS `ReviewWord`: one word of the review preview. */
-data class ReviewWord(val id: String, val lemma: String, val topic: String? = null)
+/** iOS `SessionPartProgress`: where the learner is in one part of a session. */
+data class SessionPartProgress(val part: SessionPart.Kind, val current: Int, val total: Int)
 
 /**
  * iOS `PracticeSessionStore`: runs one planned session: renders steps in order, scores instantly with each task's
@@ -88,10 +86,8 @@ class PracticeSessionStore(
         data object Planning : Stage
         /** Nothing to learn or review right now. */
         data object Empty : Stage
-        /** The words this session reviews, shown until the learner continues. */
-        data class ReviewPreview(val words: List<ReviewWord>) : Stage
-        /** Between a daily session's review and its new words. */
-        data object ReviewFinished : Stage
+        /** Before the first step of each daily part, shown until the learner starts it. */
+        data class Opening(val opening: PartOpening) : Stage
         data object Running : Stage
         data object Committing : Stage
         data class Finished(val summary: CommitSummary) : Stage
@@ -139,13 +135,21 @@ class PracticeSessionStore(
     var stage: Stage
         get() = stageState
         private set(value) {
-            // An interstitial (review preview, review finished) is not time spent on the task.
+            // A part's opening screen is not time spent on the task.
             if (value == Stage.Running && stageState != Stage.Running) stepShownAt = now()
             stageState = value
         }
 
-    var steps by mutableStateOf<List<PlanStep>>(emptyList())
+    private var stepsState by mutableStateOf<List<PlanStep>>(emptyList())
+    var steps: List<PlanStep>
+        get() = stepsState
+        private set(value) {
+            stepsState = value
+            parts = SessionPart.split(value)
+        }
+    var parts by mutableStateOf<List<SessionPart>>(emptyList())
         private set
+    private var reviewWords = emptyList<ReviewWord>()
     private var stepIndexState by mutableIntStateOf(0)
     var stepIndex: Int
         get() = stepIndexState
@@ -238,25 +242,18 @@ class PracticeSessionStore(
     /** Words passed with "I know this" so far in this session. */
     val knownWordCount: Int get() = knownLearnIds.size
 
-    /**
-     * Where the learner is in the current part. Review always comes before new words in a plan, and new words start
-     * counting from the beginning rather than continuing review's count.
-     */
+    private val currentPart: SessionPart? get() = parts.firstOrNull { stepIndex in it.range }
+
+    /** Each part counts from its own beginning. */
     val partProgress: SessionPartProgress
         get() {
-            val reviewCount = steps.takeWhile { it.isDueReview }.size
-            if (stepIndex < reviewCount) return SessionPartProgress(SessionPartProgress.Part.REVIEW, stepIndex + 1, reviewCount)
-            val hasNewWords = reviewCount > 0 || steps.any { it is PlanStep.Learn }
-            return SessionPartProgress(
-                if (hasNewWords) SessionPartProgress.Part.NEW_WORDS else SessionPartProgress.Part.PRACTICE,
-                stepIndex - reviewCount + 1,
-                steps.size - reviewCount,
-            )
+            val part = currentPart ?: return SessionPartProgress(SessionPart.Kind.PRACTICE, 1, 1)
+            return SessionPartProgress(part.kind, stepIndex - part.range.first + 1, part.range.count())
         }
 
-    /** The words the rest of the session introduces, in plan order. */
-    val upcomingCards: List<LearnCard>
-        get() = steps.drop(stepIndex).mapNotNull { (it as? PlanStep.Learn)?.card }
+    /** Whether leaving now loses something: answers or cards that haven't been saved. */
+    val hasUnsavedProgress: Boolean
+        get() = completedLearnIds.isNotEmpty() || knownLearnIds.isNotEmpty() || attempts.values.any { it.events.isNotEmpty() }
 
     val firstTryCount: Int get() = attempts.values.count { it.isRightFirstTime }
 
@@ -323,9 +320,12 @@ class PracticeSessionStore(
         }
     }
 
-    fun continueToPractice() {
-        if (stage is Stage.ReviewPreview || stage == Stage.ReviewFinished) stage = Stage.Running
+    fun startPart() {
+        if (stage is Stage.Opening) stage = Stage.Running
     }
+
+    private fun opening(after: SessionPart.Kind?): Stage =
+        currentPart?.let { PartOpening.of(it, after, steps, reviewWords) }?.let(Stage::Opening) ?: Stage.Running
 
     /**
      * Practice Lab (iOS `startSandbox`): plays bundled tasks with the same views and rules as a session. Nothing is
@@ -346,6 +346,7 @@ class PracticeSessionStore(
         audio.stop()
         recorder.cancel()
         steps = emptyList()
+        reviewWords = emptyList()
         attempts = emptyMap()
         stepIndex = 0
         completedLearnIds = emptySet()
@@ -370,7 +371,7 @@ class PracticeSessionStore(
             is PlanStep.Learn -> completedLearnIds = completedLearnIds + step.id
             is PlanStep.Practice -> if (attempts[step.task.id]?.isFinished != true) return
         }
-        moveForward(step)
+        moveForward()
     }
 
     /** "Continue" on the offered card: the word is learned from it, and the check is never answered. */
@@ -380,7 +381,7 @@ class PracticeSessionStore(
         val learnId = knownChecks[step.task.id]?.learnStepId ?: return
         skippedTaskIds = skippedTaskIds + step.task.id
         completedLearnIds = completedLearnIds + learnId
-        moveForward(step)
+        moveForward()
     }
 
     /** "I know this word": no recall; the word goes out in `knownLearnSteps`, its card and own tasks are skipped. */
@@ -390,7 +391,7 @@ class PracticeSessionStore(
         val check = knownChecks[step.task.id] ?: return
         knownLearnIds = knownLearnIds + check.learnStepId
         skippedTaskIds = skippedTaskIds + step.task.id + check.skippableTaskIds
-        moveForward(step)
+        moveForward()
     }
 
     private fun isSkipped(step: PlanStep): Boolean = when (step) {
@@ -398,16 +399,17 @@ class PracticeSessionStore(
         is PlanStep.Practice -> step.task.id in skippedTaskIds
     }
 
-    private fun moveForward(step: PlanStep) {
+    private fun moveForward() {
         audio.stop()
         resetStepState()
         val next = steps.indices.firstOrNull { it > stepIndex && !isSkipped(steps[it]) }
         when {
             next != null -> {
+                val finished = currentPart
                 stepIndex = next
-                if (step.isDueReview && currentStep?.isDueReview == false) {
-                    stage = Stage.ReviewFinished
-                    haptics.success()
+                if (currentPart != finished) {
+                    stage = opening(after = finished?.kind)
+                    if (stage is Stage.Opening) haptics.success()
                 }
             }
             isSandbox -> onSandboxEnd()
@@ -659,8 +661,8 @@ class PracticeSessionStore(
                 words
             }
             if (stage != Stage.Planning) return
-            load(plan, id)
-            stage = if (reviewWords.isEmpty()) Stage.Running else Stage.ReviewPreview(reviewWords)
+            load(plan, id, reviewWords)
+            stage = opening(after = null)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -686,8 +688,9 @@ class PracticeSessionStore(
         )
     }
 
-    private fun load(plan: SessionPlan, id: String) {
+    private fun load(plan: SessionPlan, id: String, reviewWords: List<ReviewWord> = emptyList()) {
         sessionId = id
+        this.reviewWords = reviewWords
         steps = plan.steps
         stepIndex = 0
         completedLearnIds = emptySet()
@@ -700,8 +703,9 @@ class PracticeSessionStore(
     }
 
     /**
-     * The preview is only informational. A current backend names the reviewed words with their topic; the library
-     * guess iOS keeps for an older backend arrives with the words endpoint (step 7).
+     * The opening screen is only informational, so without the words the review starts straight away. A current backend
+     * names the reviewed words with their topic; the library guess iOS keeps for an older backend arrives with the words
+     * endpoint (step 7).
      */
     private fun loadReviewWords(plan: SessionPlan): List<ReviewWord> {
         if (plan.steps.none { it.isDueReview }) return emptyList()
@@ -806,7 +810,7 @@ class PracticeSessionStore(
         if (stage != Stage.Committing) return false
         newWords = plan.newWords
         load(plan, id)
-        stage = Stage.ReviewFinished
+        stage = opening(after = SessionPart.Kind.REVIEW)
         haptics.success()
         return true
     }

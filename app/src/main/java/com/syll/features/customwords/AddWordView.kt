@@ -103,7 +103,7 @@ import kotlinx.coroutines.launch
 /**
  * iOS `AddWordView`: adding any word to the learning path. The whole flow stays in one full-screen dialog: type the
  * word, the lookup, what the backend found, editing it or looking for another meaning, and the confirmation are steps
- * inside it, with the back arrow and ✕ in the app bar (docs/app-redesign-v1.html, frames 3.1–3.7).
+ * inside it, with the back arrow and ✕ in the app bar (docs/ui-mockup.html, frames 3.1–3.7).
  */
 @Composable
 fun AddWordView(onDismiss: () -> Unit) {
@@ -262,7 +262,7 @@ private fun CenteredStage(bar: (@Composable ColumnScope.() -> Unit)? = null, con
             content = content,
         )
         // Sits a little above the middle, as in the design.
-        Spacer(Modifier.height(Spacing.xl + Spacing.xs))
+        Spacer(Modifier.height(Spacing.xl))
         if (bar != null) PinnedActionBar(content = bar)
     }
 }
@@ -343,7 +343,7 @@ private fun LookupProgress() {
             style = Typography.tileLarge.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = Typography.tightTracking.sp),
             color = SyllColors.ink,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = Spacing.screenGutter),
+            modifier = Modifier.padding(top = Spacing.m),
         )
         Text(
             stringResource(R.string.new_words_can_take_up_to_a_minute),
@@ -382,7 +382,7 @@ private fun InvalidStage(text: String) {
                 color = SyllColors.bodyInk,
                 maxLines = 1,
                 modifier = Modifier
-                    .padding(top = Spacing.screenGutter)
+                    .padding(top = Spacing.m)
                     .background(SyllColors.neutralSurface, CircleShape)
                     .padding(horizontal = Spacing.m, vertical = Spacing.xs),
             )

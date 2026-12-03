@@ -6,7 +6,7 @@ import androidx.compose.ui.unit.sp
 
 /**
  * iOS `Typography.swift`: the system font (Roboto here, SF on iOS); identity comes from weight. Sizes follow
- * docs/app-redesign-v1.html at iOS's default Dynamic Type size, in sp, so they scale with the system font size.
+ * docs/ui-mockup.html at iOS's default Dynamic Type size, in sp, so they scale with the system font size.
  * Heavy = 800 (iOS `.heavy`), black = 900.
  */
 object Typography {

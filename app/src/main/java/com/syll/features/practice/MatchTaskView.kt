@@ -84,7 +84,7 @@ fun MatchTaskView(attempt: TaskAttempt) {
 
     @Composable
     fun column(items: List<TaskOption>, isLeft: Boolean, modifier: Modifier) {
-        Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             items.forEach { item ->
                 ChoiceTileButton(
                     text = item.text,
@@ -105,7 +105,7 @@ fun MatchTaskView(attempt: TaskAttempt) {
     TaskScaffold(
         attempt,
         content = {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.gridGutter)) {
                 column(body.left, isLeft = true, Modifier.weight(1f))
                 column(body.right, isLeft = false, Modifier.weight(1f))
             }

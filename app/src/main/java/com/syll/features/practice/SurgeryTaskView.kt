@@ -78,7 +78,7 @@ import com.syll.domain.practice.TaskBody
 private val LETTER_TEXT = TextStyle(fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 22.sp)
 private val LETTER_WIDTH = 38.dp
 private val LETTER_HEIGHT = 50.dp
-private val LETTER_GAP = Spacing.xxs + 2.dp
+private val LETTER_GAP = Spacing.xxs
 
 /**
  * iOS `SurgeryTaskView`: select a slot, then tap its replacement on the letter keyboard; Remove deletes the
@@ -241,7 +241,7 @@ fun SurgeryTaskView(attempt: TaskAttempt) {
                 ) {
                     Column(
                         Modifier.cardSurface().padding(horizontal = Spacing.xs, vertical = Spacing.s),
-                        verticalArrangement = Arrangement.spacedBy(Spacing.xs + 2.dp),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
                     ) {
                         Eyebrow(stringResource(R.string.replace_with), Modifier.padding(horizontal = Spacing.xxs))
                         LetterKeyboard(
@@ -348,7 +348,7 @@ private fun LetterKeyboard(
     BoxWithConstraints(Modifier.fillMaxWidth().alpha(if (enabled) 1f else 0.6f)) {
         val gap = Spacing.xxs
         val keyWidth = (maxWidth - gap * 9) / 10
-        Column(verticalArrangement = Arrangement.spacedBy(Spacing.xxs + 2.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
             KEYBOARD_ROWS.forEachIndexed { rowIndex, row ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap, Alignment.CenterHorizontally)) {
                     row.forEach { letter ->

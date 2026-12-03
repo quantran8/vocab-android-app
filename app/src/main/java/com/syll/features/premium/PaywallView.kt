@@ -297,11 +297,11 @@ private fun WordCard() {
                 .width(176.dp)
                 .background(SyllColors.surface, shape)
                 .border(Borders.card, SyllColors.stroke, shape)
-                .padding(horizontal = Spacing.m, vertical = Spacing.s + 2.dp),
+                .padding(horizontal = Spacing.m, vertical = Spacing.m),
         ) {
             Text("unlimited", style = Typography.body.copy(fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.6).sp), color = SyllColors.ink)
             Text("/ʌnˈlɪmɪtɪd/", style = Typography.secondary.copy(fontSize = 13.sp), color = SyllColors.mutedInk, modifier = Modifier.padding(top = Spacing.xxs))
-            CardDivider(Modifier.padding(top = Spacing.s - 2.dp))
+            CardDivider(Modifier.padding(top = Spacing.xs))
             Text(
                 stringResource(R.string.without_limits),
                 style = Typography.secondary.copy(fontSize = 14.sp, fontWeight = FontWeight.SemiBold),
@@ -358,7 +358,7 @@ private fun CompareStep(reason: PaywallReason) {
         )
         val headline = stringResource(R.string.learn_without_limits_with)
         Column(
-            Modifier.padding(top = Spacing.xs - 2.dp).semantics(mergeDescendants = true) { heading() },
+            Modifier.padding(top = Spacing.xs).semantics(mergeDescendants = true) { heading() },
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             val style = Typography.display.copy(letterSpacing = Typography.displayTracking.sp, textAlign = TextAlign.Center)
@@ -477,7 +477,7 @@ private fun BenefitTable(rows: List<BenefitRow>, modifier: Modifier = Modifier) 
                 .background(SyllColors.grape500, RoundedCornerShape(Radii.card)),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Box(Modifier.fillMaxWidth().defaultMinSize(minHeight = 54.dp).padding(bottom = Spacing.s - 2.dp), contentAlignment = Alignment.BottomCenter) {
+            Box(Modifier.fillMaxWidth().defaultMinSize(minHeight = 54.dp).padding(bottom = Spacing.xs), contentAlignment = Alignment.BottomCenter) {
                 Text("Premium", style = Typography.body.copy(fontWeight = FontWeight.ExtraBold), color = Color.White, maxLines = 1)
             }
             Column(
@@ -538,7 +538,7 @@ private fun PlansStep(selectedId: String?, onSelect: (String) -> Unit, onRedeem:
             }
         } else {
             val selected = offers.firstOrNull { it.id == selectedId } ?: offers.first()
-            Column(Modifier.padding(top = Spacing.l - 4.dp), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            Column(Modifier.padding(top = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 offers.paywallOrder().forEach { offer ->
                     PlanCard(offer, offers, isOn = offer.id == selected.id, onClick = { onSelect(offer.id) })
                 }
@@ -547,7 +547,7 @@ private fun PlansStep(selectedId: String?, onSelect: (String) -> Unit, onRedeem:
 
         purchases.notice?.let { FieldErrorText(it.text(), Modifier.padding(top = Spacing.s)) }
 
-        Column(Modifier.padding(top = Spacing.l - 4.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        Column(Modifier.padding(top = Spacing.l), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
             Text(
                 stringResource(R.string.subscriptions_renew_automatically_google_play),
                 style = Typography.caption,
@@ -616,7 +616,7 @@ private fun PlanCard(offer: PremiumOffer, offers: List<PremiumOffer>, isOn: Bool
                 .background(fill, shape)
                 .border(Borders.card, if (isOn) SyllColors.grape500 else SyllColors.stroke, shape)
                 .selectable(selected = isOn, onClick = onClick)
-                .padding(horizontal = Spacing.m, vertical = Spacing.s + 2.dp),
+                .padding(horizontal = Spacing.m, vertical = Spacing.m),
             verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -639,7 +639,7 @@ private fun PlanCard(offer: PremiumOffer, offers: List<PremiumOffer>, isOn: Bool
             when (offer.period) {
                 PremiumOffer.Period.YEAR -> {
                     PriceLine(PremiumText.monthlyPrice(offer, locale))
-                    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs - 2.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
                         Text(stringResource(R.string.s_12_months_x, offer.displayPrice), style = Typography.secondary, color = SyllColors.ink)
                         if (saving != null && monthly != null) {
                             Text(
@@ -662,9 +662,9 @@ private fun PlanCard(offer: PremiumOffer, offers: List<PremiumOffer>, isOn: Bool
                     style = Typography.micro.copy(fontWeight = FontWeight.Bold),
                     color = SyllColors.grape800,
                     modifier = Modifier
-                        .padding(top = Spacing.xs - 2.dp)
+                        .padding(top = Spacing.xs)
                         .background(SyllColors.grape100, CircleShape)
-                        .padding(horizontal = Spacing.s - 2.dp, vertical = Spacing.xxs),
+                        .padding(horizontal = Spacing.xs, vertical = Spacing.xxs),
                 )
             }
         }

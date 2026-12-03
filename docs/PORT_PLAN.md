@@ -6,7 +6,7 @@ VocabFlow is a SwiftUI iOS app (~31k lines Swift, ~5.8k lines tests, 1,088 local
 - **Plain Android** (Kotlin + Compose), no KMP. Domain lives in a pure-Kotlin module (no Android imports) so KMP stays possible later.
 - **Phased release**: core learning loop first; Challenge/Ranking/Custom words/Lab next; Premium (Play Billing) + Ads last because the backend has no Google Play endpoint yet.
 
-The iOS app is the spec. It is a port, not a redesign: same screens, rules, copy and wire format. The iOS app and `docs/DESIGN_SYSTEM.md` / `docs/app-redesign-v1.html` decide when something is unclear.
+The iOS app is the spec. It is a port, not a redesign: same screens, rules, copy and wire format. The iOS app and `docs/DESIGN_SYSTEM.md` / `docs/ui-mockup.html` decide when something is unclear.
 
 ## Status
 

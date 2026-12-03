@@ -164,10 +164,10 @@ fun HomeView(actions: HomeActions, modifier: Modifier = Modifier) {
             Header()
             DailyLessonCard(status, due, actions, Modifier.padding(top = LessonMascot.BOTTOM_MARGIN))
             CatalogState.collection(plan.current.collectionId)?.let { collection ->
-                LearningSection(collection, actions.onChooseTopics, Modifier.padding(top = Spacing.xl + Spacing.xs))
+                LearningSection(collection, actions.onChooseTopics, Modifier.padding(top = Spacing.xl))
             }
             // History comes after what to learn today; a failure here never blocks the lesson above.
-            com.syll.features.journey.LearningJourneyCard(actions.onOpenJourney, Modifier.padding(top = Spacing.xl + Spacing.xs))
+            com.syll.features.journey.LearningJourneyCard(actions.onOpenJourney, Modifier.padding(top = Spacing.xl))
         }
     }
 
@@ -187,7 +187,7 @@ fun HomeView(actions: HomeActions, modifier: Modifier = Modifier) {
 }
 
 /**
- * One row, no wordmark and no greeting (docs/app-redesign-v1.html, 1.1): Syllie on the left, the learner's lifetime LP
+ * One row, no wordmark and no greeting (docs/ui-mockup.html, 1.1): Syllie on the left, the learner's lifetime LP
  * on the right, centred on his body. LP is the only number at the top.
  */
 @Composable
@@ -282,7 +282,7 @@ private fun DailyLessonCard(status: DailyLessonStatus, due: Int, actions: HomeAc
     val plan = LocalLearningPlanStore.current
     val heroStyle = Typography.screenTitle.copy(fontWeight = FontWeight.ExtraBold)
     Column(modifier.cardSurface()) {
-        Column(Modifier.fillMaxWidth().padding(Spacing.screenGutter)) {
+        Column(Modifier.fillMaxWidth().padding(Spacing.m)) {
             Row(Modifier.defaultMinSize(minHeight = Spacing.l), verticalAlignment = Alignment.CenterVertically) {
                 Eyebrow(stringResource(R.string.today_s_lesson), Modifier.semantics { heading() })
                 if (status.scope != DailyLessonStatus.Scope.ExhaustedNoCustom && status.freeWordsUsedUp == null) {
@@ -341,7 +341,7 @@ private fun DailyLessonCard(status: DailyLessonStatus, due: Int, actions: HomeAc
                 )
             }
 
-            Column(Modifier.padding(top = Spacing.screenGutter), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            Column(Modifier.padding(top = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                 when {
                     status.scope == DailyLessonStatus.Scope.ExhaustedNoCustom || freeMax != null -> {
                         // Free words used up: Daily, not review-only, since it still brings new meanings of known words.
@@ -642,7 +642,7 @@ private fun CompletePill() {
         Modifier
             .background(SyllColors.green50, CircleShape)
             .height(24.dp)
-            .padding(horizontal = Spacing.s - 2.dp),
+            .padding(horizontal = Spacing.xs),
         horizontalArrangement = Arrangement.spacedBy(Spacing.xxs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -659,13 +659,13 @@ private fun TopicRow(topic: Topic, collection: VocabCollection, mark: Color) {
     Row(
         Modifier
             .fillMaxWidth()
-            .padding(horizontal = Spacing.m, vertical = Spacing.s + 2.dp)
+            .padding(horizontal = Spacing.m, vertical = Spacing.m)
             .semantics(mergeDescendants = true) {},
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconBadge(SymbolIcons.icon(topic.icon), IconBadgeTone.NEUTRAL, size = Spacing.iconButton)
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs - 2.dp)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
             Text(
                 topic.displayName(collection),
                 style = Typography.secondary.copy(fontWeight = FontWeight.SemiBold),

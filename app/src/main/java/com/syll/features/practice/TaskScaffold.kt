@@ -6,14 +6,10 @@ import com.syll.designsystem.motion.symbolBounceOnce
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -67,7 +63,9 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -79,7 +77,7 @@ import com.syll.designsystem.components.AudioPlayButton
 import com.syll.designsystem.components.PrimaryButton
 import com.syll.designsystem.components.SyllieMood
 import com.syll.designsystem.components.SyllieView
-import com.syll.designsystem.components.pressScaleClickable
+import com.syll.designsystem.components.pinnedBarBottom
 import com.syll.designsystem.motion.LocalMotion
 import com.syll.designsystem.motion.MotionTokens
 import com.syll.designsystem.tokens.Radii
@@ -378,7 +376,7 @@ fun FeedbackActionPanel(
             .background(surface, RoundedCornerShape(topStart = Radii.hero, topEnd = Radii.hero))
             .navigationBarsPadding()
             .padding(horizontal = Spacing.practiceGutter)
-            .padding(top = if (feedback == null || (!showsHeading && detail == null)) Spacing.s else Spacing.l - 4.dp, bottom = Spacing.m),
+            .padding(top = Spacing.m, bottom = pinnedBarBottom()),
         verticalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         AnimatedVisibility(
@@ -405,9 +403,9 @@ fun FeedbackActionPanel(
             }
             Column(
                 Modifier.fillMaxWidth().semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
-                verticalArrangement = Arrangement.spacedBy(Spacing.xs - 2.dp),
+                verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
             ) {
-                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s - 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
                     Box(
                         Modifier
                             .size(28.dp)
@@ -440,13 +438,39 @@ fun FeedbackActionPanel(
             }
         }
         if (mascot != null) {
-            Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                // The artboard leaves room around his body; overlap it into the gutter and the button.
-                SyllieReactionView(mascot, Modifier.size(100.dp, 83.dp).offset(x = (-7).dp))
-                Column(Modifier.weight(1f).offset(x = (-12).dp), content = action)
-            }
+            MascotActionRow(
+                // The artboard leaves room around his body: centred in a column, it overhangs into the margin and gutter.
+                mascot = { SyllieReactionView(mascot, Modifier.size(100.dp, 83.dp)) },
+                action = { Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.xs), content = action) },
+            )
         } else {
-            Column(content = action)
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs), content = action)
+        }
+    }
+}
+
+/**
+ * iOS `MascotActionRow`: Syllie in the grid's first column, the action in the other three, both on the bottom edge
+ * (ios_app docs/DESIGN_SYSTEM.md 4.3).
+ */
+@Composable
+private fun MascotActionRow(mascot: @Composable () -> Unit, action: @Composable () -> Unit) {
+    Layout(
+        content = {
+            Box { mascot() }
+            Box { action() }
+        },
+        modifier = Modifier.fillMaxWidth(),
+    ) { measurables, constraints ->
+        val gutter = Spacing.gridGutter.roundToPx()
+        val width = constraints.maxWidth
+        val column = ((width - gutter * 3) / 4).coerceAtLeast(0)
+        val mascotPlaceable = measurables[0].measure(Constraints())
+        val actionPlaceable = measurables[1].measure(Constraints.fixedWidth((width - column - gutter).coerceAtLeast(0)))
+        val height = maxOf(mascotPlaceable.height, actionPlaceable.height)
+        layout(width, height) {
+            mascotPlaceable.placeRelative((column - mascotPlaceable.width) / 2, height - mascotPlaceable.height)
+            actionPlaceable.placeRelative(column + gutter, height - actionPlaceable.height)
         }
     }
 }
@@ -482,7 +506,7 @@ fun TaskActionBar(
     showsReveal: Boolean = true,
 ) {
     val store = LocalPracticeSessionStore.current
-    Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         when {
             attempt.isFinished -> PrimaryButton(
                 stringResource(R.string.s_continue),
@@ -527,42 +551,12 @@ private fun RevealButton(attempt: TaskAttempt) {
     }
 }
 
-/** iOS `HintControl`: "Reveal hint n/2", "Show answer", and the hints given so far. */
+/** iOS `HintControl`: the hints given so far, above "Reveal hint n/2" and "Show answer". */
 @Composable
 fun HintControl(attempt: TaskAttempt, onReveal: () -> Unit = {}) {
     val store = LocalPracticeSessionStore.current
     val canHint = attempt.hintsUsed < TaskAttempt.MAX_HINTS
-    // Keeps the hint row clear of the Check button below.
-    val bottomGap by animateDpAsState(
-        if (attempt.hints.isEmpty()) 0.dp else Spacing.m,
-        LocalMotion.current.animation(MotionTokens.feedback),
-        label = "hintGap",
-    )
-    Column(Modifier.padding(bottom = bottomGap), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                stringResource(R.string.reveal_hint_x_x, attempt.hintsUsed, TaskAttempt.MAX_HINTS),
-                style = Typography.secondary.copy(fontWeight = FontWeight.ExtraBold),
-                color = SyllColors.blue700.copy(alpha = if (canHint) 1f else 0.4f),
-                modifier = Modifier
-                    .defaultMinSize(minHeight = Spacing.minTouchTarget)
-                    .clickable(remember { MutableInteractionSource() }, indication = null, enabled = canHint, role = Role.Button, onClick = store::useHint)
-                    .padding(vertical = Spacing.s),
-            )
-            Spacer(Modifier.weight(1f))
-            Text(
-                stringResource(R.string.show_answer),
-                style = Typography.secondary.copy(fontWeight = FontWeight.Bold),
-                color = SyllColors.mutedInk.copy(alpha = if (attempt.canReveal) 1f else 0.4f),
-                modifier = Modifier
-                    .defaultMinSize(minHeight = Spacing.minTouchTarget)
-                    .clickable(remember { MutableInteractionSource() }, indication = null, enabled = attempt.canReveal, role = Role.Button) {
-                        store.reveal()
-                        onReveal()
-                    }
-                    .padding(vertical = Spacing.s),
-            )
-        }
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         // One row that fills in: each hint opens the next letter of the same row.
         val hint = attempt.hints.lastOrNull()
         val motion = LocalMotion.current
@@ -592,6 +586,30 @@ fun HintControl(attempt: TaskAttempt, onReveal: () -> Unit = {}) {
                         .semantics { contentDescription = label },
                 )
             }
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                stringResource(R.string.reveal_hint_x_x, attempt.hintsUsed, TaskAttempt.MAX_HINTS),
+                style = Typography.secondary.copy(fontWeight = FontWeight.ExtraBold),
+                color = SyllColors.blue700.copy(alpha = if (canHint) 1f else 0.4f),
+                modifier = Modifier
+                    .defaultMinSize(minHeight = Spacing.minTouchTarget)
+                    .clickable(remember { MutableInteractionSource() }, indication = null, enabled = canHint, role = Role.Button, onClick = store::useHint)
+                    .padding(vertical = Spacing.s),
+            )
+            Spacer(Modifier.weight(1f))
+            Text(
+                stringResource(R.string.show_answer),
+                style = Typography.secondary.copy(fontWeight = FontWeight.Bold),
+                color = SyllColors.mutedInk.copy(alpha = if (attempt.canReveal) 1f else 0.4f),
+                modifier = Modifier
+                    .defaultMinSize(minHeight = Spacing.minTouchTarget)
+                    .clickable(remember { MutableInteractionSource() }, indication = null, enabled = attempt.canReveal, role = Role.Button) {
+                        store.reveal()
+                        onReveal()
+                    }
+                    .padding(vertical = Spacing.s),
+            )
         }
     }
 }

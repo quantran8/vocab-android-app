@@ -3,7 +3,7 @@ package com.syll.designsystem.tokens
 import androidx.compose.ui.graphics.Color
 
 /**
- * iOS `Colors.swift` (docs/app-redesign-v1.html): 60 white · 30 Ink · 10 accent.
+ * iOS `Colors.swift` (docs/ui-mockup.html): 60 white · 30 Ink · 10 accent.
  * The ramps are the source of truth; the semantic names below map onto them. Keep both apps in sync.
  */
 object SyllColors {

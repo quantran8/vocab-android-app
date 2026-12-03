@@ -109,7 +109,7 @@ fun EditWordTitle(lemma: String) {
 /** iOS `CustomWordEditFields`: the editable text of a word: meaning, definition and each example. */
 @Composable
 fun CustomWordEditFields(draft: CustomWordEditDraft, onChange: (CustomWordEditDraft) -> Unit, modifier: Modifier = Modifier) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.screenGutter)) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
         EditorField(stringResource(R.string.meaning), draft.meaningText, { onChange(draft.withMeaning(it)) }, maxLength = CustomWordInput.MAX_FIELD_LENGTH)
         EditorField(
             stringResource(R.string.definition), draft.definitionText, { onChange(draft.withDefinition(it)) },

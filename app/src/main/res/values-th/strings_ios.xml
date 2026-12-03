@@ -322,7 +322,6 @@
     <string name="keep_it_under_x_characters">ใช้ไม่เกิน %1$d ตัวอักษร</string>
     <string name="keep_it_under_x_characters_2">ไม่เกิน %1$d ตัวอักษร</string>
     <string name="keep_learning">เรียนต่อ</string>
-    <string name="keep_learning_2">เรียนต่อ</string>
     <string name="keep_learning_as_usual">เรียนต่อตามปกติ</string>
     <string name="keep_playing">เล่นต่อ</string>
     <string name="keep_practicing">ฝึกต่อไปนะ</string>
@@ -337,6 +336,8 @@
     <string name="learn_a_few_more_words_first">เรียนคำศัพท์เพิ่มอีกสักหน่อยก่อน</string>
     <string name="learn_more_meanings">เรียนความหมายเพิ่ม</string>
     <string name="learn_more_words_to_keep_playing">เรียนคำศัพท์เพิ่มเพื่อเล่นต่อ</string>
+    <string name="learn_new_meanings">เรียนความหมายใหม่</string>
+    <string name="learn_new_words">เรียนคำใหม่</string>
     <string name="learn_new_words_in_your_daily_lesson_to_unlock_t">เรียนคำใหม่ในบทเรียนประจำวันเพื่อปลดล็อกบทนี้ บางคำใช้ในชาเลนจ์ไม่ได้ จำนวนนี้จึงอาจต่างจากหน้าคำศัพท์ของฉัน</string>
     <string name="learn_this_meaning">เรียนความหมายนี้</string>
     <string name="learn_without_limits_cancel_anytime">เรียนได้ไม่จำกัด ยกเลิกได้ทุกเมื่อ</string>
@@ -346,7 +347,6 @@
     <string name="learned_words_with_a_pronunciation_will_show_up">คำที่เรียนแล้วซึ่งมีการออกเสียงจะแสดงที่นี่</string>
     <string name="learned_x">เรียนเมื่อ %1$s</string>
     <string name="learned_x_2">เรียนเมื่อ %1$s</string>
-    <string name="learned_x_x">เรียนแล้ว %1$d/%2$d</string>
     <string name="learner">ผู้เรียน</string>
     <string name="learning">กำลังเรียน</string>
     <string name="learning_days">วันเรียน</string>
@@ -362,7 +362,6 @@
     <string name="leave_the_test_2">ออกจากแบบทดสอบไหม</string>
     <string name="leave_this_flow">ออกจาก flow นี้ไหม</string>
     <string name="leave_without_saving">ออกโดยไม่บันทึก</string>
-    <string name="let_s_review_these_words_you_already_learned_bef">มาทบทวนคำศัพท์ที่คุณเคยเรียนแล้วก่อนไปสำรวจคำใหม่กันเถอะ</string>
     <string name="letter_cascade">ตัวอักษรร่วงหล่น</string>
     <string name="letter_wave">คลื่นตัวอักษร</string>
     <string name="letter_x_of_x_x">ตัวอักษรที่ %1$d จาก %2$d, %3$s</string>
@@ -429,11 +428,17 @@
     <string name="new_best_2">สถิติใหม่</string>
     <string name="new_here">เพิ่งมาใหม่ใช่ไหม</string>
     <string name="new_learning">เรียนใหม่</string>
+    <string name="new_meaning_of_a_word_you_know">ความหมายใหม่ของคำที่รู้แล้ว</string>
+    <string name="new_meanings">ความหมายใหม่</string>
+    <string name="new_meanings_2">ความหมายใหม่</string>
     <string name="new_milestone">หมุดหมายใหม่</string>
     <string name="new_password">รหัสผ่านใหม่</string>
+    <string name="new_word">คำใหม่</string>
     <string name="new_words">คำใหม่</string>
+    <string name="new_words_2">คำใหม่</string>
     <string name="new_words_can_take_up_to_a_minute">คำใหม่อาจใช้เวลาเตรียมนานถึงหนึ่งนาที</string>
     <string name="new_words_come_from_the_topics_you_choose">คำใหม่มาจากหัวข้อที่คุณเลือก</string>
+    <string name="new_words_complete">เรียนคำใหม่เสร็จแล้ว</string>
     <string name="new_words_per_day">จำนวนคำใหม่ต่อวัน</string>
     <string name="new_words_per_period">คำใหม่ในแต่ละช่วง</string>
     <string name="new_words_per_session">จำนวนคำใหม่ต่อเซสชัน</string>
@@ -445,7 +450,6 @@
     <string name="next_level">ระดับถัดไป</string>
     <string name="next_review_x">ทบทวนครั้งต่อไป %1$s</string>
     <string name="next_session">รอบถัดไป</string>
-    <string name="next_up_some_new_words_to_learn">ถัดไป: คำใหม่ให้เรียนรู้</string>
     <string name="next_word">คำถัดไป</string>
     <string name="nice_run">เล่นได้ดี</string>
     <string name="nice_work">ทำได้ดีมาก</string>
@@ -501,7 +505,6 @@
     <string name="nothing_to_review">ไม่มีอะไรให้ทบทวน</string>
     <string name="noun">คำนาม</string>
     <string name="now_fluent_x">พูดคล่องแล้ว (%1$d)</string>
-    <string name="now_for_new_words_from_x">ต่อไปเป็นคำใหม่จาก %1$s</string>
     <string name="off">ปิด</string>
     <string name="offensive_name">ชื่อที่ไม่เหมาะสม</string>
     <string name="office">ออฟฟิศ</string>
@@ -515,7 +518,6 @@
     <string name="or">หรือ</string>
     <string name="or_choose_it_yourself">หรือเลือกเอง</string>
     <string name="other_meanings">ความหมายอื่น</string>
-    <string name="other_meanings_learned_x_of_x">ความหมายอื่น, เรียนแล้ว %1$d จาก %2$d</string>
     <string name="other_meanings_of_x">ความหมายอื่นของ “%1$s”</string>
     <string name="other_meanings_x">ความหมายอื่น, %1$d</string>
     <string name="part_of_speech">ชนิดของคำ</string>
@@ -621,7 +623,7 @@
     <string name="review_completed">ทบทวนเสร็จแล้ว</string>
     <string name="review_one_more_session">ทบทวนอีกหนึ่งเซสชัน</string>
     <string name="review_this_collection_s_words">ทบทวนคำศัพท์ในคอลเลกชันนี้</string>
-    <string name="review_words_you_ve_learned">ทบทวนคำศัพท์ที่คุณเรียนแล้ว</string>
+    <string name="review_words">ทบทวนคำศัพท์</string>
     <string name="review_x_words">ทบทวน %1$d คำ</string>
     <string name="review_x_words_separately_without_new_words">ทบทวน %1$d คำแยกต่างหาก โดยไม่มีคำใหม่</string>
     <plurals name="reviewed_x_words">
@@ -643,6 +645,7 @@
     <string name="routine_updated">อัปเดตตารางเรียนแล้ว</string>
     <string name="runs_close_after_a_while_start_a_new_one_from_th">รอบเล่นจะปิดเองหลังผ่านไปสักพัก เริ่มรอบใหม่ได้จากแผนที่</string>
     <string name="s_12_months_x">12 เดือน · %1$s</string>
+    <string name="s_1_new_meaning">+1 ความหมายใหม่</string>
     <string name="s_1_of_1_meaning_learned">เรียนแล้ว 1 จาก 1 ความหมาย</string>
     <string name="s_3_20_letters_numbers_or_starting_with_a_letter">3–20 ตัวอักษร ตัวเลข “_” หรือ “.” และขึ้นต้นด้วยตัวอักษร</string>
     <string name="s_6_digit_code">รหัส 6 หลัก</string>
@@ -810,6 +813,7 @@
     <string name="time_left">เวลาที่เหลือ</string>
     <string name="time_s">เวลา (วินาที)</string>
     <string name="time_s_up">หมดเวลา</string>
+    <string name="to_review">ทบทวน</string>
     <string name="today_s_lesson">บทเรียนวันนี้</string>
     <string name="toeic">TOEIC</string>
     <string name="too_many_tries_please_wait_a_minute_and_try_agai">ลองหลายครั้งเกินไป โปรดรอหนึ่งนาทีแล้วลองอีกครั้ง</string>
@@ -871,7 +875,6 @@
     <string name="with_hints">ใช้คำใบ้</string>
     <string name="within_x_seconds_and_at_most_x_mistakes">ภายใน %1$d วินาทีและผิดไม่เกิน %2$d ครั้ง</string>
     <string name="without_hints">ไม่ใช้คำใบ้</string>
-    <string name="without_limits">ไม่จำกัด</string>
     <string name="word_added">เพิ่มคำแล้ว</string>
     <string name="word_assemble">ประกอบคำ</string>
     <string name="word_source">แหล่งคำศัพท์</string>
@@ -978,6 +981,12 @@
     </plurals>
     <string name="x_words_learned">เรียนแล้ว %1$d คำ</string>
     <string name="x_words_waiting_for_review">%1$d คำรอทบทวน</string>
+    <plurals name="x_words_you_haven_t_learned_yet">
+        <item quantity="other">คำที่คุณยังไม่ได้เรียน %1$d คำ</item>
+    </plurals>
+    <plurals name="x_words_you_ve_learned_review_them_to_remember_t">
+        <item quantity="other">คำที่คุณเรียนแล้ว %1$d คำ มาทบทวนเพื่อให้จำได้นานขึ้น</item>
+    </plurals>
     <string name="x_words_your_current_collection_is_always_review">%1$d คำ · คอลเลกชันที่คุณกำลังเรียนจะได้ทบทวนเสมอ</string>
     <string name="x_x_correct">ถูก %1$d/%2$d ข้อ</string>
     <string name="x_x_eligible_words">%1$d / %2$d คำที่เข้าเกณฑ์</string>
@@ -997,6 +1006,10 @@
     <string name="yearly">รายปี</string>
     <string name="you">คุณ</string>
     <string name="you_already_knew_these">คุณรู้คำเหล่านี้อยู่แล้ว</string>
+    <plurals name="you_already_know_these_x_words_now_learn_one_mor">
+        <item quantity="other">คุณรู้จัก %1$d คำนี้แล้ว มาเรียนเพิ่มอีกคำละหนึ่งความหมายกัน</item>
+    </plurals>
+    <string name="you_already_know_this_word_now_learn_one_more_me">คุณรู้จักคำนี้แล้ว มาเรียนเพิ่มอีกหนึ่งความหมายกัน</string>
     <string name="you_can_change_this_in_profile">เปลี่ยนได้ในโปรไฟล์</string>
     <string name="you_can_change_your_name_again_on_x">คุณจะเปลี่ยนชื่อได้อีกครั้งในวันที่ %1$s</string>
     <string name="you_can_still_review_and_practise_the_words_you">คุณยังทบทวนและฝึกคำที่เรียนแล้วได้ เลือกคอลเลกชันอื่นเพื่อเรียนคำใหม่</string>

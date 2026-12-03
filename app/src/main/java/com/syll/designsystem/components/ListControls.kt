@@ -48,7 +48,7 @@ import com.syll.designsystem.tokens.Typography
 /** iOS `SectionTitle`: a 19 sp section heading with an optional trailing control (an "Edit" link, a count). */
 @Composable
 fun SectionTitle(text: String, modifier: Modifier = Modifier, trailing: @Composable RowScope.() -> Unit = {}) {
-    Row(modifier.fillMaxWidth().padding(bottom = Spacing.s), verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier.fillMaxWidth().padding(bottom = Spacing.m), verticalAlignment = Alignment.CenterVertically) {
         Text(
             text,
             style = Typography.sectionTitle.copy(letterSpacing = (Typography.tightTracking / 2).sp),
@@ -77,7 +77,7 @@ fun StatusPill(text: String, tone: StatusPillTone = StatusPillTone.NEUTRAL, icon
         modifier
             .defaultMinSize(minHeight = 24.dp)
             .background(tone.background, CircleShape)
-            .padding(horizontal = Spacing.s - 2.dp),
+            .padding(horizontal = Spacing.xs),
         horizontalArrangement = Arrangement.spacedBy(Spacing.xxs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -94,7 +94,7 @@ fun SearchField(placeholder: String, text: String, onTextChange: (String) -> Uni
     val clearLabel = stringResource(R.string.clear_search)
     Row(
         modifier.fillMaxWidth().fieldSurface(isFocused),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.s - 2.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(Icons.Outlined.Search, contentDescription = null, tint = SyllColors.ink400, modifier = Modifier.size(20.dp))

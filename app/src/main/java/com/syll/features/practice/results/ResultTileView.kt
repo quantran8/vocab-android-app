@@ -130,7 +130,7 @@ fun SegmentedResultBar(segments: List<Int>, revealed: Boolean, modifier: Modifie
                     scaleX = grow.value
                     transformOrigin = TransformOrigin(0f, 0.5f)
                 },
-            horizontalArrangement = Arrangement.spacedBy(2.dp),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.xxs),
         ) {
             parts.forEach { (level, count) ->
                 ResultSwatchFill(level, Modifier.width((width - gaps.dp) * count / total).fillMaxHeight())

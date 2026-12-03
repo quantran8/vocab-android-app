@@ -73,7 +73,7 @@ import com.syll.features.words.WordDetailSheet
 import kotlinx.coroutines.launch
 
 /**
- * iOS `JourneyWordsSheet`: every new word of the period (docs/app-redesign-v1.html, 7.3–7.5), opened from the journey's
+ * iOS `JourneyWordsSheet`: every new word of the period (docs/ui-mockup.html, 7.3–7.5), opened from the journey's
  * word card. Filter chips scroll sideways ("All N", then the period's topics, most words first; the topic's icon in its
  * colour is the only colour on a chip). The glossary is grouped by time (Week → day, Month → week, All → month): each
  * group a card under its own pinned label, open by default; a tap on the label folds or unfolds that group, never
@@ -217,7 +217,7 @@ private fun FilterChip(title: String, count: Int, isSelected: Boolean, onClick: 
             .chipSurface(isSelected)
             .pressScaleClickable(role = Role.Button, onClick = onClick)
             .semantics(mergeDescendants = true) { selected = isSelected },
-        horizontalArrangement = Arrangement.spacedBy(Spacing.xs - 2.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.xxs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         icon?.invoke()

@@ -2,18 +2,22 @@ package com.syll.designsystem.tokens
 
 import androidx.compose.ui.unit.dp
 
-/** iOS `Spacing.swift`. iOS points map 1:1 to dp. */
+/** iOS `Spacing.swift`, iOS points map 1:1 to dp. The grid and the scale: ios_app docs/DESIGN_SYSTEM.md 4.3. */
 object Spacing {
     val xxs = 4.dp
     val xs = 8.dp
+    /** Inside a component only. */
     val s = 12.dp
     val m = 16.dp
     val l = 24.dp
     val xl = 32.dp
 
-    val screenGutter = 20.dp
-    /** Practice screens use a wider gutter (px-6). */
-    val practiceGutter = 24.dp
+    /** Left and right margin of every screen and sheet, except the ones using [practiceGutter]. */
+    val screenGutter = 24.dp
+    /** Margin of screens under a practice progress header (and their bottom bar). */
+    val practiceGutter = 16.dp
+    /** Between the grid's columns: button pairs, two-column cards. */
+    val gridGutter = 16.dp
     val minTouchTarget = 44.dp
     /** Every button face (50 pt); small buttons are [buttonSmallHeight]. */
     val buttonHeight = 50.dp

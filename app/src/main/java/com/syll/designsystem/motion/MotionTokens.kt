@@ -99,19 +99,6 @@ object MotionTokens {
     const val introChunkStagger = 0.22
     const val introChunkHold = 0.45
 
-    // Review list before a session (visual only — never a navigation gate)
-    val reviewTileLanding = iosSpring(0.55, 0.74)
-    /** Fade-in of a scattered tile, run alongside (not as part of) its landing spring. */
-    val reviewTileFade = iosEaseOut(0.16)
-    const val reviewTileStagger = 0.11
-    val reviewTrainLanding = iosSpring(0.42, 0.9)
-    const val reviewTrainStagger = 0.2
-    /** Time for one word to visibly come to rest after its own landing starts. */
-    const val reviewTileSettle = 0.6
-    const val reviewTrainSettle = 0.45
-    val reviewWigglePause = 1.1..2.4
-    const val streamCharacter = 0.022
-
     // Scored read-aloud (visual only)
     const val scoreRingFillDuration = 0.9
     /** The score ring filling and its number counting up. */

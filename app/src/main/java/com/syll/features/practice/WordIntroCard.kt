@@ -5,8 +5,6 @@ import com.syll.features.report.LocalContentReportAction
 import androidx.compose.foundation.layout.offset
 import com.syll.domain.practice.IntroductionPresentation
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
@@ -23,13 +21,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.KeyboardArrowUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -37,8 +33,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -47,37 +41,30 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.syll.R
 import com.syll.designsystem.components.SpeakerWaveIcon
 import com.syll.designsystem.components.CardDivider
-import com.syll.designsystem.components.SpeakerWaveIcon
 import com.syll.designsystem.components.Eyebrow
-import com.syll.designsystem.components.SpeakerWaveIcon
 import com.syll.designsystem.components.cardSurface
-import com.syll.designsystem.components.SpeakerWaveIcon
 import com.syll.designsystem.components.pressScaleClickable
-import com.syll.designsystem.motion.LocalMotion
 import com.syll.designsystem.tokens.Spacing
 import com.syll.designsystem.tokens.SyllColors
 import com.syll.designsystem.tokens.Typography
 import com.syll.domain.practice.LearnCard
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
 /**
  * iOS `WordIntroContent` (`.card` style): the word hero with its part of speech, IPA and audio, then one card holding
- * the meaning and the example; the English definition opens in place behind "See details".
+ * the meaning (labelled new word or new meaning) and the example; the English definition opens in place behind "See details".
  */
 @Composable
 fun WordIntroCard(card: LearnCard, playAudio: (() -> Unit)?, isPlayingAudio: Boolean = false) {
     var showsDetails by rememberSaveable(card.word) { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth()) {
         Column(
-            Modifier.fillMaxWidth().padding(bottom = Spacing.l + Spacing.xxs),
+            Modifier.fillMaxWidth().padding(bottom = Spacing.l),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(Spacing.s),
         ) {
@@ -104,14 +91,20 @@ fun WordIntroCard(card: LearnCard, playAudio: (() -> Unit)?, isPlayingAudio: Boo
             }
         }
 
-        Column(Modifier.cardSurface().padding(horizontal = Spacing.m + Spacing.xxs, vertical = Spacing.xxs)) {
+        Column(Modifier.cardSurface().padding(horizontal = Spacing.m, vertical = Spacing.xxs)) {
             val meaningLabel = stringResource(R.string.vietnamese_meaning_x, card.meaning)
-            Text(
-                card.meaning,
-                style = Typography.wordMeaning.copy(letterSpacing = Typography.tightTracking.sp),
-                color = SyllColors.ink,
-                modifier = Modifier.fillMaxWidth().padding(vertical = Spacing.m).semantics { contentDescription = meaningLabel },
-            )
+            Column(Modifier.fillMaxWidth().padding(vertical = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                Eyebrow(
+                    stringResource(if (card.isExpansion) R.string.new_meaning_of_a_word_you_know else R.string.new_word),
+                    color = SyllColors.selectedInk,
+                )
+                Text(
+                    card.meaning,
+                    style = Typography.wordMeaning.copy(letterSpacing = Typography.tightTracking.sp),
+                    color = SyllColors.ink,
+                    modifier = Modifier.semantics { contentDescription = meaningLabel },
+                )
+            }
             card.examples?.firstOrNull()?.takeIf { it.text.isNotEmpty() }?.let { example ->
                 CardDivider()
                 Column(Modifier.fillMaxWidth().padding(vertical = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
@@ -126,7 +119,7 @@ fun WordIntroCard(card: LearnCard, playAudio: (() -> Unit)?, isPlayingAudio: Boo
                 AnimatedVisibility(showsDetails, enter = fadeIn(), exit = fadeOut()) {
                     Column {
                         CardDivider()
-                        Column(Modifier.fillMaxWidth().padding(vertical = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.xs - 2.dp)) {
+                        Column(Modifier.fillMaxWidth().padding(vertical = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
                             Eyebrow(stringResource(R.string.definition))
                             Text(definition, style = Typography.body, color = SyllColors.ink700)
                         }

@@ -92,7 +92,7 @@ fun ResetPasswordView(email: String, onEmailChange: (String) -> Unit, onBack: ()
                 stringResource(R.string.enter_the_email_you_signed_up_with_we_ll_send_yo),
                 Modifier.padding(top = Spacing.s),
             )
-            Column(Modifier.padding(top = Spacing.l + Spacing.xxs)) {
+            Column(Modifier.padding(top = Spacing.l)) {
                 AuthEmailField(
                     email = email,
                     onEmailChange = onEmailChange,
@@ -110,7 +110,7 @@ fun ResetPasswordView(email: String, onEmailChange: (String) -> Unit, onBack: ()
                 address = sentTo,
                 modifier = Modifier.padding(top = Spacing.s),
             )
-            Column(Modifier.padding(top = Spacing.l + Spacing.xxs), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            Column(Modifier.padding(top = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 Column(horizontalAlignment = Alignment.End) {
                     LabeledField(stringResource(R.string.code), isFocused = focused == "code") {
                         FieldInput(
@@ -152,7 +152,7 @@ fun ResetPasswordView(email: String, onEmailChange: (String) -> Unit, onBack: ()
             title = stringResource(if (sentTo == null) R.string.send_code else R.string.set_new_password),
             onClick = ::submit,
             enabled = canSubmit,
-            modifier = Modifier.fillMaxWidth().padding(top = Spacing.l + Spacing.xxs),
+            modifier = Modifier.fillMaxWidth().padding(top = Spacing.l),
         )
 
         if (auth.isSubmitting) BusyIndicator()

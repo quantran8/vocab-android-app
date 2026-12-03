@@ -12,4 +12,5 @@
     <!-- Learning journey: new words by topic (iOS adds these in parallel; drop them here once the converter brings them). -->
     <!-- Dropped from the iOS catalog; Android Home still uses it. -->
     <string name="x_to_review_x_new">복습 %1$d개 · 새 단어 %2$d개</string>
+    <string name="without_limits">무제한의</string>
 </resources>

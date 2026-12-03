@@ -151,7 +151,8 @@ fun ActionButton(
             .then(if (shimmers && enabled && !motion.reduceMotion) Modifier.shimmerSweep() else Modifier)
             .then(if (kind.hasBorder && enabled) Modifier.border(Borders.card, SyllColors.stroke, CircleShape) else Modifier)
             .clickable(interactionSource = interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
-            .defaultMinSize(minHeight = size.height),
+            // `PLAIN` has no face to size: a row of text as tall as a touch target.
+            .defaultMinSize(minHeight = if (kind == ActionButtonKind.PLAIN) Spacing.minTouchTarget else size.height),
         contentAlignment = Alignment.Center,
     ) {
         CompositionLocalProvider(
@@ -159,7 +160,7 @@ fun ActionButton(
             LocalTextStyle provides if (size == ActionButtonSize.SMALL) Typography.actionSmall else Typography.action,
         ) {
             Row(
-                Modifier.padding(horizontal = if (size == ActionButtonSize.SMALL) Spacing.m else Spacing.screenGutter),
+                Modifier.padding(horizontal = Spacing.m),
                 horizontalArrangement = Arrangement.spacedBy(Spacing.xs, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically,
                 content = content,

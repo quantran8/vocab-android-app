@@ -325,7 +325,6 @@
     <string name="keep_it_under_x_characters">Keep it under %1$d characters.</string>
     <string name="keep_it_under_x_characters_2">Keep it under %1$d characters</string>
     <string name="keep_learning">Keep Learning</string>
-    <string name="keep_learning_2">Keep learning</string>
     <string name="keep_learning_as_usual">Keep learning as usual</string>
     <string name="keep_playing">Keep playing</string>
     <string name="keep_practicing">Keep practicing</string>
@@ -340,6 +339,8 @@
     <string name="learn_a_few_more_words_first">Learn a few more words first</string>
     <string name="learn_more_meanings">Learn more meanings</string>
     <string name="learn_more_words_to_keep_playing">Learn more words to keep playing</string>
+    <string name="learn_new_meanings">Learn new meanings</string>
+    <string name="learn_new_words">Learn new words</string>
     <string name="learn_new_words_in_your_daily_lesson_to_unlock_t">Learn new words in your Daily Lesson to unlock this chapter. Some words can’t be used in a challenge, so this count can differ from My Words.</string>
     <string name="learn_this_meaning">Learn this meaning</string>
     <string name="learn_without_limits_cancel_anytime">Learn without limits. Cancel anytime.</string>
@@ -349,7 +350,6 @@
     <string name="learned_words_with_a_pronunciation_will_show_up">Learned words with a pronunciation will show up here.</string>
     <string name="learned_x">Learned %1$s</string>
     <string name="learned_x_2">learned %1$s</string>
-    <string name="learned_x_x">Learned %1$d/%2$d</string>
     <string name="learner">Learner</string>
     <string name="learning">Learning</string>
     <string name="learning_days">Learning days</string>
@@ -365,7 +365,6 @@
     <string name="leave_the_test_2">Leave the test?</string>
     <string name="leave_this_flow">Leave this flow?</string>
     <string name="leave_without_saving">Leave without saving</string>
-    <string name="let_s_review_these_words_you_already_learned_bef">Let’s review these words you already learned before exploring new words.</string>
     <string name="letter_cascade">Letter Cascade</string>
     <string name="letter_wave">Letter Wave</string>
     <string name="letter_x_of_x_x">Letter %1$d of %2$d, %3$s</string>
@@ -432,11 +431,17 @@
     <string name="new_best_2">New best.</string>
     <string name="new_here">New here?</string>
     <string name="new_learning">New learning</string>
+    <string name="new_meaning_of_a_word_you_know">New meaning of a word you know</string>
+    <string name="new_meanings">New meanings</string>
+    <string name="new_meanings_2">new meanings</string>
     <string name="new_milestone">New milestone</string>
     <string name="new_password">New password</string>
+    <string name="new_word">New word</string>
     <string name="new_words">New words</string>
+    <string name="new_words_2">new words</string>
     <string name="new_words_can_take_up_to_a_minute">New words can take up to a minute.</string>
     <string name="new_words_come_from_the_topics_you_choose">New words come from the topics you choose.</string>
+    <string name="new_words_complete">New words complete</string>
     <string name="new_words_per_day">New words per day</string>
     <string name="new_words_per_period">New words per period</string>
     <string name="new_words_per_session">New words per session</string>
@@ -448,7 +453,6 @@
     <string name="next_level">Next Level</string>
     <string name="next_review_x">Next review %1$s</string>
     <string name="next_session">Next session</string>
-    <string name="next_up_some_new_words_to_learn">Next up: some new words to learn.</string>
     <string name="next_word">Next word</string>
     <string name="nice_run">Nice run.</string>
     <string name="nice_work">Nice work</string>
@@ -504,7 +508,6 @@
     <string name="nothing_to_review">Nothing to review</string>
     <string name="noun">noun</string>
     <string name="now_fluent_x">Now fluent (%1$d)</string>
-    <string name="now_for_new_words_from_x">Now for new words from %1$s</string>
     <string name="off">Off</string>
     <string name="offensive_name">Offensive name</string>
     <string name="office">Office</string>
@@ -518,7 +521,6 @@
     <string name="or">or</string>
     <string name="or_choose_it_yourself">Or choose it yourself</string>
     <string name="other_meanings">Other meanings</string>
-    <string name="other_meanings_learned_x_of_x">Other meanings, learned %1$d of %2$d</string>
     <string name="other_meanings_of_x">Other meanings of “%1$s”</string>
     <string name="other_meanings_x">Other meanings, %1$d</string>
     <string name="part_of_speech">Part of speech</string>
@@ -626,7 +628,7 @@
     <string name="review_completed">Review completed</string>
     <string name="review_one_more_session">Review one more session</string>
     <string name="review_this_collection_s_words">Review this collection’s words</string>
-    <string name="review_words_you_ve_learned">Review words you’ve learned</string>
+    <string name="review_words">Review words</string>
     <string name="review_x_words">Review %1$d words</string>
     <string name="review_x_words_separately_without_new_words">Review %1$d words separately, without new words</string>
     <plurals name="reviewed_x_words">
@@ -649,6 +651,7 @@
     <string name="routine_updated">Routine updated</string>
     <string name="runs_close_after_a_while_start_a_new_one_from_th">Runs close after a while. Start a new one from the map.</string>
     <string name="s_12_months_x">12 months · %1$s</string>
+    <string name="s_1_new_meaning">+1 new meaning</string>
     <string name="s_1_of_1_meaning_learned">1 of 1 meaning learned</string>
     <string name="s_3_20_letters_numbers_or_starting_with_a_letter">3–20 letters, numbers, “_” or “.”, starting with a letter.</string>
     <string name="s_6_digit_code">6-digit code</string>
@@ -819,6 +822,7 @@
     <string name="time_left">Time left</string>
     <string name="time_s">Time (s)</string>
     <string name="time_s_up">Time’s up.</string>
+    <string name="to_review">to review</string>
     <string name="today_s_lesson">Today’s lesson</string>
     <string name="toeic">TOEIC</string>
     <string name="too_many_tries_please_wait_a_minute_and_try_agai">Too many tries. Please wait a minute and try again.</string>
@@ -880,7 +884,6 @@
     <string name="with_hints">with hints</string>
     <string name="within_x_seconds_and_at_most_x_mistakes">Within %1$d seconds and at most %2$d mistakes</string>
     <string name="without_hints">without hints</string>
-    <string name="without_limits">without limits</string>
     <string name="word_added">Word added</string>
     <string name="word_assemble">Word Assemble</string>
     <string name="word_source">Word source</string>
@@ -994,6 +997,14 @@
     </plurals>
     <string name="x_words_learned">%1$d words learned</string>
     <string name="x_words_waiting_for_review">%1$d words waiting for review</string>
+    <plurals name="x_words_you_haven_t_learned_yet">
+        <item quantity="one">%1$d word you haven’t learned yet.</item>
+        <item quantity="other">%1$d words you haven’t learned yet.</item>
+    </plurals>
+    <plurals name="x_words_you_ve_learned_review_them_to_remember_t">
+        <item quantity="one">%1$d word you’ve learned. Review it to remember it longer.</item>
+        <item quantity="other">%1$d words you’ve learned. Review them to remember them longer.</item>
+    </plurals>
     <string name="x_words_your_current_collection_is_always_review">%1$d words · Your current collection is always reviewed</string>
     <string name="x_x_correct">%1$d/%2$d correct</string>
     <string name="x_x_eligible_words">%1$d / %2$d eligible words</string>
@@ -1013,6 +1024,10 @@
     <string name="yearly">Yearly</string>
     <string name="you">You</string>
     <string name="you_already_knew_these">You already knew these</string>
+    <plurals name="you_already_know_these_x_words_now_learn_one_mor">
+        <item quantity="other">You already know these %1$d words. Now learn one more meaning for each.</item>
+    </plurals>
+    <string name="you_already_know_this_word_now_learn_one_more_me">You already know this word. Now learn one more meaning.</string>
     <string name="you_can_change_this_in_profile">You can change this in Profile.</string>
     <string name="you_can_change_your_name_again_on_x">You can change your name again on %1$s</string>
     <string name="you_can_still_review_and_practise_the_words_you">You can still review and practise the words you learned. Choose another collection to learn new words.</string>

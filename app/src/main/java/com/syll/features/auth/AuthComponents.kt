@@ -60,7 +60,7 @@ import com.syll.designsystem.tokens.Typography
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
-// Pieces shared by the log-in, sign-up and reset screens (docs/app-redesign-v1.html, flow 0).
+// Pieces shared by the log-in, sign-up and reset screens (docs/ui-mockup.html, flow 0).
 
 /** iOS `AuthBrand`: Syllie over the "Syll" wordmark, opening the log-in screen. */
 @Composable
@@ -96,7 +96,7 @@ fun AuthFooterLink(prompt: String, link: String, onClick: () -> Unit, modifier: 
             .background(SyllColors.canvas)
             .clickable(remember { MutableInteractionSource() }, indication = null, role = Role.Button, onClick = onClick)
             .defaultMinSize(minHeight = Spacing.minTouchTarget)
-            .padding(horizontal = Spacing.practiceGutter, vertical = Spacing.s)
+            .padding(horizontal = Spacing.screenGutter, vertical = Spacing.s)
             .padding(bottom = Spacing.xs),
     )
 }

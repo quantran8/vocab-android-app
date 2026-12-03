@@ -40,7 +40,7 @@ import com.syll.features.auth.SocialSignInButtons
 import kotlinx.coroutines.launch
 
 /**
- * iOS `OnboardingAccountScreen`: the account step after Ready (docs/app-redesign-v1.html, 0b.8). The plan is shown,
+ * iOS `OnboardingAccountScreen`: the account step after Ready (docs/ui-mockup.html, 0b.8). The plan is shown,
  * an account keeps it. Once signed in (here, after confirming an email, or on a relaunch) the plan is sent and the
  * first lesson starts.
  */

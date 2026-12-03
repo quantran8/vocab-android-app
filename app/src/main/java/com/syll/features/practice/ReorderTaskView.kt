@@ -71,7 +71,7 @@ import com.syll.domain.practice.TaskOption
 
 private val TILE_WIDTH_MAX = 54.dp
 private val TILE_HEIGHT = 54.dp
-private val TILE_SPACING = Spacing.xxs + 2.dp
+private val TILE_SPACING = Spacing.xxs
 /** Keeps a tile's depth clear of the ruled line it sits above. */
 private val RULED_LINE_GAP = Spacing.xxs
 private val RULED_ROW_HEIGHT = TILE_HEIGHT + Spacing.tileDepth + Spacing.xs + RULED_LINE_GAP

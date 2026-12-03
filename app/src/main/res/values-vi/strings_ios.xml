@@ -323,7 +323,6 @@
     <string name="keep_it_under_x_characters">Hãy giữ dưới %1$d ký tự.</string>
     <string name="keep_it_under_x_characters_2">Tối đa %1$d ký tự</string>
     <string name="keep_learning">Tiếp tục học</string>
-    <string name="keep_learning_2">Học tiếp</string>
     <string name="keep_learning_as_usual">Học như bình thường</string>
     <string name="keep_playing">Chơi tiếp</string>
     <string name="keep_practicing">Luyện thêm nhé</string>
@@ -338,6 +337,8 @@
     <string name="learn_a_few_more_words_first">Hãy học thêm vài từ trước nhé</string>
     <string name="learn_more_meanings">Học thêm nghĩa mới</string>
     <string name="learn_more_words_to_keep_playing">Học thêm từ để chơi tiếp</string>
+    <string name="learn_new_meanings">Học nghĩa mới</string>
+    <string name="learn_new_words">Học từ mới</string>
     <string name="learn_new_words_in_your_daily_lesson_to_unlock_t">Học từ mới trong Bài học hằng ngày để mở khoá chương này. Một số từ không dùng được trong thử thách, nên con số này có thể khác với Từ của tôi.</string>
     <string name="learn_this_meaning">Học nghĩa này</string>
     <string name="learn_without_limits_cancel_anytime">Học không giới hạn. Hủy bất cứ lúc nào.</string>
@@ -347,7 +348,6 @@
     <string name="learned_words_with_a_pronunciation_will_show_up">Những từ đã học có phát âm sẽ hiện ở đây.</string>
     <string name="learned_x">Đã học %1$s</string>
     <string name="learned_x_2">học %1$s</string>
-    <string name="learned_x_x">Đã học %1$d/%2$d</string>
     <string name="learner">Người học</string>
     <string name="learning">Đang học</string>
     <string name="learning_days">Ngày học</string>
@@ -363,7 +363,6 @@
     <string name="leave_the_test_2">Rời bài test?</string>
     <string name="leave_this_flow">Rời khỏi flow này?</string>
     <string name="leave_without_saving">Rời đi không lưu</string>
-    <string name="let_s_review_these_words_you_already_learned_bef">Cùng ôn lại những từ bạn đã học trước khi khám phá từ mới nhé.</string>
     <string name="letter_cascade">Chữ đổ dồn</string>
     <string name="letter_wave">Sóng chữ</string>
     <string name="letter_x_of_x_x">Chữ cái %1$d/%2$d, %3$s</string>
@@ -429,11 +428,17 @@
     <string name="new_best_2">Kỷ lục mới.</string>
     <string name="new_here">Mới dùng lần đầu?</string>
     <string name="new_learning">Học mới</string>
+    <string name="new_meaning_of_a_word_you_know">Nghĩa mới của từ đã biết</string>
+    <string name="new_meanings">Nghĩa mới</string>
+    <string name="new_meanings_2">nghĩa mới</string>
     <string name="new_milestone">Dấu mốc mới</string>
     <string name="new_password">Mật khẩu mới</string>
+    <string name="new_word">Từ mới</string>
     <string name="new_words">Từ mới</string>
+    <string name="new_words_2">từ mới</string>
     <string name="new_words_can_take_up_to_a_minute">Từ mới có thể mất đến một phút để chuẩn bị.</string>
     <string name="new_words_come_from_the_topics_you_choose">Từ mới lấy từ các chủ đề bạn chọn.</string>
+    <string name="new_words_complete">Đã xong từ mới</string>
     <string name="new_words_per_day">Số từ mới mỗi ngày</string>
     <string name="new_words_per_period">Từ mới theo từng khoảng</string>
     <string name="new_words_per_session">Số từ mới mỗi buổi</string>
@@ -444,7 +449,6 @@
     <string name="next">Tiếp</string>
     <string name="next_level">Cấp tiếp theo</string>
     <string name="next_session">Buổi tới</string>
-    <string name="next_up_some_new_words_to_learn">Tiếp theo: vài từ mới để học.</string>
     <string name="next_word">Từ tiếp theo</string>
     <string name="nice_run">Chơi hay lắm.</string>
     <string name="nice_work">Làm tốt lắm</string>
@@ -500,7 +504,6 @@
     <string name="nothing_to_review">Không có gì cần ôn</string>
     <string name="noun">danh từ</string>
     <string name="now_fluent_x">Đã nói thành thạo (%1$d)</string>
-    <string name="now_for_new_words_from_x">Giờ đến từ mới của %1$s</string>
     <string name="off">Tắt</string>
     <string name="offensive_name">Tên phản cảm</string>
     <string name="office">Văn phòng</string>
@@ -514,7 +517,6 @@
     <string name="or">hoặc</string>
     <string name="or_choose_it_yourself">Hoặc tự chọn</string>
     <string name="other_meanings">Nghĩa khác</string>
-    <string name="other_meanings_learned_x_of_x">Nghĩa khác, đã học %1$d trên %2$d</string>
     <string name="other_meanings_of_x">Các nghĩa khác của “%1$s”</string>
     <string name="other_meanings_x">Nghĩa khác, %1$d</string>
     <string name="part_of_speech">Loại từ</string>
@@ -622,7 +624,7 @@
     <string name="review_completed">Đã hoàn thành Tổng ôn</string>
     <string name="review_one_more_session">Ôn thêm một buổi</string>
     <string name="review_this_collection_s_words">Ôn từ của Collection này</string>
-    <string name="review_words_you_ve_learned">Ôn từ bạn đã học</string>
+    <string name="review_words">Ôn từ đã học</string>
     <string name="review_x_words">Ôn %1$d từ</string>
     <string name="review_x_words_separately_without_new_words">Ôn riêng %1$d từ, không có từ mới</string>
     <plurals name="reviewed_x_words">
@@ -644,6 +646,7 @@
     <string name="routine_updated">Đã cập nhật lịch học</string>
     <string name="runs_close_after_a_while_start_a_new_one_from_th">Lượt chơi sẽ tự đóng sau một thời gian. Hãy bắt đầu lượt mới từ bản đồ.</string>
     <string name="s_12_months_x">12 tháng · %1$s</string>
+    <string name="s_1_new_meaning">+1 nghĩa mới</string>
     <string name="s_1_of_1_meaning_learned">Đã học 1 / 1 nghĩa</string>
     <string name="s_3_20_letters_numbers_or_starting_with_a_letter">3–20 ký tự gồm chữ, số, “_” hoặc “.”, bắt đầu bằng chữ cái.</string>
     <string name="s_6_digit_code">Mã 6 chữ số</string>
@@ -812,6 +815,7 @@
     <string name="time_left">Thời gian còn lại</string>
     <string name="time_s">Thời gian (giây)</string>
     <string name="time_s_up">Hết giờ.</string>
+    <string name="to_review">từ ôn</string>
     <string name="today_s_lesson">Bài học hôm nay</string>
     <string name="toeic">TOEIC</string>
     <string name="too_many_tries_please_wait_a_minute_and_try_agai">Bạn đã thử quá nhiều lần. Vui lòng đợi một phút rồi thử lại.</string>
@@ -873,7 +877,6 @@
     <string name="with_hints">có gợi ý</string>
     <string name="within_x_seconds_and_at_most_x_mistakes">Trong %1$d giây và sai tối đa %2$d lần</string>
     <string name="without_hints">không cần gợi ý</string>
-    <string name="without_limits">không giới hạn</string>
     <string name="word_added">Đã thêm từ</string>
     <string name="word_assemble">Lắp ghép từ</string>
     <string name="word_source">Nguồn từ</string>
@@ -980,6 +983,12 @@
     </plurals>
     <string name="x_words_learned">Đã học %1$d từ</string>
     <string name="x_words_waiting_for_review">%1$d từ chờ ôn</string>
+    <plurals name="x_words_you_haven_t_learned_yet">
+        <item quantity="other">%1$d từ bạn chưa học.</item>
+    </plurals>
+    <plurals name="x_words_you_ve_learned_review_them_to_remember_t">
+        <item quantity="other">%1$d từ bạn đã học, giờ ôn lại để nhớ lâu hơn.</item>
+    </plurals>
     <string name="x_words_your_current_collection_is_always_review">%1$d từ · Bộ bạn đang học luôn được ôn</string>
     <string name="x_x_correct">Đúng %1$d/%2$d câu</string>
     <string name="x_x_eligible_words">%1$d / %2$d từ đủ điều kiện</string>
@@ -998,6 +1007,10 @@
     <string name="yearly">Hằng năm</string>
     <string name="you">Bạn</string>
     <string name="you_already_knew_these">Bạn đã biết các từ này từ trước</string>
+    <plurals name="you_already_know_these_x_words_now_learn_one_mor">
+        <item quantity="other">Bạn đã biết %1$d từ này. Giờ học thêm cho mỗi từ một nghĩa nữa.</item>
+    </plurals>
+    <string name="you_already_know_this_word_now_learn_one_more_me">Bạn đã biết từ này. Giờ học thêm một nghĩa nữa.</string>
     <string name="you_can_change_this_in_profile">Đổi lại được trong Hồ sơ.</string>
     <string name="you_can_change_your_name_again_on_x">Bạn có thể đổi tên lại vào %1$s</string>
     <string name="you_can_still_review_and_practise_the_words_you">Bạn vẫn ôn và luyện được từ đã học. Chọn Collection khác để học từ mới.</string>

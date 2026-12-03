@@ -182,7 +182,7 @@ fun ProfileTierCard(summary: TierSummary, next: NextTier?, modifier: Modifier = 
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically) {
             IconBadge(key?.icon ?: Icons.Outlined.EmojiEvents, if (key == null) IconBadgeTone.NEUTRAL else IconBadgeTone.REWARD)
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
                 Text(stringResource(key?.nameRes ?: R.string.no_tier_yet), style = Typography.emphasis, color = SyllColors.ink)
                 Text(
                     if (next != null) stringResource(R.string.progress_to_x, stringResource((next.key ?: TierKey.UNKNOWN).nameRes)) else stringResource(R.string.current_tier),
@@ -274,7 +274,7 @@ fun ResultEffortCard(effort: SessionEffort, modifier: Modifier = Modifier) {
 @Composable
 private fun SourceChip(text: String) {
     Box(
-        Modifier.defaultMinSize(minHeight = 24.dp).background(SyllColors.neutralSurface, CircleShape).padding(horizontal = Spacing.s - 2.dp),
+        Modifier.defaultMinSize(minHeight = 24.dp).background(SyllColors.neutralSurface, CircleShape).padding(horizontal = Spacing.xs),
         contentAlignment = Alignment.Center,
     ) {
         Text(text, style = Typography.caption.copy(fontWeight = FontWeight.Bold), color = SyllColors.ink700, maxLines = 1, overflow = TextOverflow.Ellipsis)

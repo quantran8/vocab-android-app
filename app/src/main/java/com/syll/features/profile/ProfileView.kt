@@ -159,16 +159,16 @@ fun ProfileView(onEditLevel: () -> Unit, onEditFocus: () -> Unit, onEditRoutine:
         // Right under the account block (6.6 / 6.6a): Premium learners get their plan's status card, everyone else
         // the upgrade card while the server sells Premium. Premium isn't in Settings.
         if (learner.isPremium) {
-            ProfilePremiumCard(learner.profile?.plan, onClick = { isShowingPlan = true }, Modifier.padding(top = Spacing.screenGutter))
+            ProfilePremiumCard(learner.profile?.plan, onClick = { isShowingPlan = true }, Modifier.padding(top = Spacing.m))
         } else if (learner.offersPremium) {
-            ProfileUpgradeCard(learner.freeLimits, onUpgrade = { paywallReason = PaywallReason.General }, Modifier.padding(top = Spacing.screenGutter))
+            ProfileUpgradeCard(learner.freeLimits, onUpgrade = { paywallReason = PaywallReason.General }, Modifier.padding(top = Spacing.m))
         }
 
         tierCard(profileSummary, ranking.tier)?.let { (summary, next) ->
-            ProfileTierCard(summary, next, Modifier.padding(top = Spacing.screenGutter))
+            ProfileTierCard(summary, next, Modifier.padding(top = Spacing.m))
         }
 
-        LevelSection(learner.profile?.proficiencyLevel?.name, onEditLevel, Modifier.padding(top = Spacing.xl + Spacing.xxs))
+        LevelSection(learner.profile?.proficiencyLevel?.name, onEditLevel, Modifier.padding(top = Spacing.xl))
         FocusSection(preferences, onEditFocus, Modifier.padding(top = Spacing.xl))
         RoutineSection(
             preferences,
@@ -268,7 +268,7 @@ private fun FocusSection(preferences: LearningPreferences, onEdit: () -> Unit, m
             topics.take(VISIBLE_TOPIC_LIMIT).forEach { topic ->
                 Row(
                     Modifier.chipSurface(isSelected = false),
-                    horizontalArrangement = Arrangement.spacedBy(Spacing.xs - 2.dp),
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.xxs),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     SymbolIcons.icon(topic.icon)?.let { Icon(it, null, tint = SyllColors.ink, modifier = Modifier.size(14.dp)) }
@@ -287,7 +287,7 @@ private fun FocusSection(preferences: LearningPreferences, onEdit: () -> Unit, m
                         .defaultMinSize(minHeight = Spacing.buttonSmallHeight)
                         .pressScaleClickable(onClick = onEdit)
                         .background(SyllColors.neutralSurface, CircleShape)
-                        .padding(horizontal = Spacing.s + 2.dp)
+                        .padding(horizontal = Spacing.m)
                         .semantics { contentDescription = hint },
                     contentAlignment = Alignment.Center,
                 ) {
@@ -395,7 +395,7 @@ private fun OverrideRow(override: NewWordOverride, onCancel: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
             Text(stringResource(R.string.lowered_to_x_new_words, override.value), style = Typography.body, color = SyllColors.ink)
             Text(untilText, style = Typography.micro, color = SyllColors.mutedInk)
         }
@@ -433,7 +433,7 @@ private fun ReviewSection(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         CollectionMarkDot(CollectionMarkColor.color(collection), size = Spacing.s - 2.dp)
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
                             Text(collection.displayName(), style = Typography.body.copy(fontWeight = FontWeight.SemiBold), color = SyllColors.ink)
                             Text(
                                 if (isActive) {

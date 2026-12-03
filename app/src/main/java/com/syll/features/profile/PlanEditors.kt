@@ -123,7 +123,7 @@ fun EditLevelSheet(initial: CefrLevel?, onSave: (CefrLevel) -> Unit, onPlaced: (
             placement.start()
             isTakingTest = true
         })
-        Eyebrow(stringResource(R.string.or_choose_it_yourself), Modifier.padding(top = Spacing.l, bottom = Spacing.s - 2.dp))
+        Eyebrow(stringResource(R.string.or_choose_it_yourself), Modifier.padding(top = Spacing.l, bottom = Spacing.xs))
         LevelList(draft) { level ->
             if (level != draft) {
                 draft = level

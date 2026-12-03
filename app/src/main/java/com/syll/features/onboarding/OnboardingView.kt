@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -90,7 +89,7 @@ import java.time.LocalTime
 
 /**
  * iOS `OnboardingView`: Welcome → Level (optionally through the placement test) → Collection → Topics → Routine →
- * Ready → Account (docs/app-redesign-v1.html, flow 0b). It runs before sign-up: nothing is saved until the account
+ * Ready → Account (docs/ui-mockup.html, flow 0b). It runs before sign-up: nothing is saved until the account
  * step. Welcome, the test, Ready and Account are whole screens; the four questions share [SetupFlow]'s frame.
  */
 @Composable
@@ -257,21 +256,23 @@ private fun SetupFlow() {
 private fun SetupHeader(step: Int, onBack: () -> Unit) {
     val label = stringResource(R.string.step_x_of_x, step, SETUP_STEP_COUNT)
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = Spacing.screenGutter - (Spacing.minTouchTarget - Spacing.iconButton) / 2).padding(top = Spacing.xs),
+        Modifier
+            .fillMaxWidth()
+            // The back button's circle starts on the margin; its touch target overhangs.
+            .padding(start = Spacing.screenGutter - (Spacing.minTouchTarget - Spacing.iconButton) / 2, end = Spacing.screenGutter)
+            .padding(top = Spacing.xs),
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         BackButton(onBack)
         Row(
             Modifier.weight(1f).semantics(mergeDescendants = true) { contentDescription = label },
-            horizontalArrangement = Arrangement.spacedBy(Spacing.xs - 2.dp),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.xxs),
         ) {
             repeat(SETUP_STEP_COUNT) { index ->
                 ProgressTrack(if (index < step) 1f else 0f, Modifier.weight(1f), height = 6.dp)
             }
         }
-        // Balances the back button so the bar stays centred.
-        Spacer(Modifier.width(Spacing.minTouchTarget).height(1.dp))
     }
 }
 
@@ -311,7 +312,7 @@ private fun LevelStep() {
                 store.openPlacementTest()
             })
         }
-        Eyebrow(stringResource(R.string.or_choose_it_yourself), Modifier.padding(top = Spacing.l, bottom = Spacing.s - 2.dp))
+        Eyebrow(stringResource(R.string.or_choose_it_yourself), Modifier.padding(top = Spacing.l, bottom = Spacing.xs))
         LevelList(store.level, onSelect = store::selectLevel)
         SaveErrorText(store.errorMessage)
     }
@@ -389,9 +390,9 @@ private fun RoutineStep() {
     val store = LocalOnboardingStore.current
     StepPage {
         OnboardingTitle(stringResource(R.string.your_routine))
-        Column(Modifier.padding(top = Spacing.l + 4.dp), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
+        Column(Modifier.padding(top = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
             // Asks for time, never a word count: the server splits each session (backend auto mode).
-            Column(verticalArrangement = Arrangement.spacedBy(Spacing.s - 2.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                 PlanSectionTitle(stringResource(R.string.how_long_do_you_want_each_session_to_be))
                 SessionMinutesPicker(store.draft.sessionMinutes, onSelect = store::selectSessionMinutes)
                 PlanCaption(stringResource(R.string.syll_splits_the_time_between_reviews_and_new_wor))
@@ -421,7 +422,7 @@ private fun ReadyScreen() {
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = Spacing.screenGutter)
-                .padding(top = Spacing.xl + Spacing.xs, bottom = Spacing.l),
+                .padding(top = Spacing.xl, bottom = Spacing.l),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             SyllieView(SyllieMood.PROUD, Modifier.size(187.dp, 154.dp))

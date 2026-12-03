@@ -155,11 +155,11 @@ fun MyWordsView(onOpenRandomPractice: () -> Unit) {
             }
             stats?.let { item { LibraryStats(it.learnedWords, needPractice, it.fluentWords, Modifier.padding(top = Spacing.l)) } }
             item {
-                SectionTitle(stringResource(R.string.practice), Modifier.padding(top = Spacing.xl + Spacing.xxs))
+                SectionTitle(stringResource(R.string.practice), Modifier.padding(top = Spacing.xl))
                 PracticeSection(needPractice, onWeak = { start(SessionMode.WEAK_WORDS_PRACTICE) }, onSpeaking = { start(SessionMode.SPEAKING_PRACTICE) }, onRandom = onOpenRandomPractice)
             }
             item {
-                SectionTitle(stringResource(R.string.all_words), Modifier.padding(top = Spacing.xl + Spacing.xxs)) {
+                SectionTitle(stringResource(R.string.all_words), Modifier.padding(top = Spacing.xl)) {
                     TextLink(stringResource(R.string.manage_added), onClick = { customWordSheet = CustomWordSheet.LIST })
                 }
                 SearchField(stringResource(R.string.search_your_words), query, { query = it })
@@ -174,7 +174,7 @@ fun MyWordsView(onOpenRandomPractice: () -> Unit) {
                             stringResource(R.string.no_words_match_x, learner.wordsQuery),
                             style = Typography.secondary,
                             color = SyllColors.mutedInk,
-                            modifier = Modifier.padding(vertical = Spacing.l - 2.dp),
+                            modifier = Modifier.padding(vertical = Spacing.l),
                         )
                     }
                 }
@@ -265,8 +265,8 @@ private fun Caption(text: String) {
 /** Weak Words and Speaking start at once (Weak Words only with words to practise); Random needs one more step (›). */
 @Composable
 private fun PracticeSection(needPractice: Int, onWeak: () -> Unit, onSpeaking: () -> Unit, onRandom: () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.gridGutter)) {
             PracticeTile(
                 Icons.Filled.GpsFixed, IconBadgeTone.ERROR, stringResource(R.string.weak_words),
                 stringResource(if (needPractice > 0) R.string.words_you_keep_missing else R.string.no_words_need_practice),
@@ -329,7 +329,7 @@ private fun WordRow(word: WordProgress, modifier: Modifier, onClick: () -> Unit)
     val hint = stringResource(R.string.shows_every_meaning_of_the_word)
     Column(modifier.pressScaleClickable(onClick = onClick).semantics(mergeDescendants = true) { contentDescription = "${word.lemma}. $hint" }) {
         Row(Modifier.fillMaxWidth().padding(vertical = Spacing.s), horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xxs / 2)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
                 Text(word.lemma, style = Typography.wordClass.copy(fontWeight = FontWeight.Bold), color = SyllColors.ink)
                 word.ipa?.let { Text(it, style = Typography.secondary, color = SyllColors.mutedInk) }
             }

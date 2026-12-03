@@ -23,7 +23,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material.icons.outlined.KeyboardArrowUp
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.Book
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -159,18 +158,12 @@ fun WordHeroHeader(
 }
 
 /**
- * iOS `OtherMeaningsLink`: under a Learn card, opens the word's other meanings for reference. When some of them are
- * learned (always so on an expansion card), the count pill becomes "✓ Learned 1/4", the sheet's Learned pill: it says
- * the word is already known, so this meaning is the new one, even when no "Review finished" screen came before
- * (ios_app docs/app-redesign-v1.html, 1.10b).
+ * iOS `OtherMeaningsLink`: under a Learn card, opens the word's other meanings. Reference only, so its count never tells
+ * the learner what is known or new.
  */
 @Composable
-fun OtherMeaningsLink(count: Int, learned: Int, onClick: () -> Unit) {
-    val label = if (learned > 0) {
-        stringResource(R.string.other_meanings_learned_x_of_x, learned, count)
-    } else {
-        stringResource(R.string.other_meanings_x, count)
-    }
+fun OtherMeaningsLink(count: Int, onClick: () -> Unit) {
+    val label = stringResource(R.string.other_meanings_x, count)
     val hint = stringResource(R.string.for_reference_only_not_part_of_this_lesson_2)
     Row(
         Modifier
@@ -185,11 +178,7 @@ fun OtherMeaningsLink(count: Int, learned: Int, onClick: () -> Unit) {
         val style = Typography.secondary.copy(fontWeight = FontWeight.SemiBold)
         Icon(Icons.Outlined.Book, null, tint = SyllColors.link, modifier = Modifier.size(18.dp))
         Text(stringResource(R.string.other_meanings), style = style, color = SyllColors.link)
-        if (learned > 0) {
-            StatusPill(stringResource(R.string.learned_x_x, learned, count), StatusPillTone.SUCCESS, Icons.Filled.Check)
-        } else {
-            StatusPill("$count", StatusPillTone.ACCENT)
-        }
+        StatusPill("$count", StatusPillTone.ACCENT)
         Spacer(Modifier.weight(1f))
         Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null, tint = SyllColors.link, modifier = Modifier.size(18.dp))
     }

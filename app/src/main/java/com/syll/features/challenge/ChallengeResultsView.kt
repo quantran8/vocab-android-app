@@ -144,7 +144,7 @@ fun ChallengeResultsView(outcome: ChallengeRunOutcome) {
                 Modifier
                     .weight(1f)
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = Spacing.screenGutter + 4.dp)
+                    .padding(horizontal = Spacing.screenGutter)
                     .padding(top = Spacing.s, bottom = Spacing.l),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
@@ -184,9 +184,9 @@ fun ChallengeResultsView(outcome: ChallengeRunOutcome) {
                 if (note != null) {
                     Text(note, style = Typography.secondary, color = SyllColors.mutedInk, textAlign = TextAlign.Center, modifier = Modifier.padding(top = Spacing.m))
                 }
-                Column(Modifier.padding(top = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                Column(Modifier.padding(top = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                     stats.chunked(2).forEachIndexed { row, pair ->
-                        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.gridGutter)) {
                             pair.forEachIndexed { column, (label, value) ->
                                 StatTile(
                                     label = stringResource(label),
@@ -210,14 +210,14 @@ fun ChallengeResultsView(outcome: ChallengeRunOutcome) {
                     }
                     next != null -> {
                         PrimaryButton(stringResource(R.string.next_level), onClick = { play(next) }, shimmers = true)
-                        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.gridGutter)) {
                             SecondaryButton(stringResource(R.string.replay_level), onClick = { play(outcome.node) }, modifier = Modifier.weight(1f))
                             SecondaryButton(stringResource(R.string.map), onClick = ::backToMap, modifier = Modifier.weight(1f))
                         }
                     }
                     wordsNeeded != null -> {
                         PrimaryButton(stringResource(R.string.continue_daily), onClick = ::continueDaily)
-                        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.gridGutter)) {
                             SecondaryButton(stringResource(R.string.replay_level), onClick = { play(outcome.node) }, modifier = Modifier.weight(1f))
                             SecondaryButton(stringResource(R.string.map), onClick = ::backToMap, modifier = Modifier.weight(1f))
                         }

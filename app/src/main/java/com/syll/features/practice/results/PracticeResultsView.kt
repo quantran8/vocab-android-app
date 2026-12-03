@@ -97,7 +97,7 @@ fun PracticeResultsView(
             Modifier
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = Spacing.practiceGutter)
+                .padding(horizontal = Spacing.screenGutter)
                 .padding(top = Spacing.l, bottom = Spacing.l),
         ) {
             Text(
@@ -108,7 +108,7 @@ fun PracticeResultsView(
             )
             if (tiles != null) {
                 if (tiles.isNotEmpty()) {
-                    TileRow(tiles, hasAppeared, Modifier.padding(top = Spacing.l + Spacing.xxs)) { sheetSection = it }
+                    TileRow(tiles, hasAppeared, Modifier.padding(top = Spacing.l)) { sheetSection = it }
                     // The one way in to the sheet shown as a link; it opens at the top (the first tile's block).
                     Row(
                         Modifier
@@ -125,7 +125,7 @@ fun PracticeResultsView(
                     }
                 }
             } else {
-                LegacyResultGrid(result.summary, firstTryCount, hasAppeared, Modifier.padding(top = Spacing.l + Spacing.xxs))
+                LegacyResultGrid(result.summary, firstTryCount, hasAppeared, Modifier.padding(top = Spacing.l))
             }
             effort?.let { ResultEffortCard(it, Modifier.padding(top = Spacing.s).entrance(hasAppeared, MotionTokens.celebrationStatsDelay)) }
             if (hasCompletion) ScopeCompletionCard(Modifier.padding(top = Spacing.s))
@@ -149,7 +149,7 @@ fun PracticeResultsView(
 /** Tiles of equal height and width; a part with nothing to report has no tile. Each rises in, staggered. */
 @Composable
 private fun TileRow(tiles: List<ResultTile>, hasAppeared: Boolean, modifier: Modifier, onTap: (ResultSection) -> Unit) {
-    Row(modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+    Row(modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         tiles.forEachIndexed { index, tile ->
             ResultTileView(
                 tile,

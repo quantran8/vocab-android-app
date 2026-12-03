@@ -82,7 +82,7 @@ fun ProfileUpgradeCard(limits: PremiumPlan.Limits?, onUpgrade: () -> Unit, modif
             .border(Borders.card, SyllColors.grape200, shape)
             .padding(Spacing.m),
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s - 2.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
             PremiumBadge(size = 34.dp)
             Text(
                 stringResource(R.string.upgrade_to_premium),
@@ -95,7 +95,7 @@ fun ProfileUpgradeCard(limits: PremiumPlan.Limits?, onUpgrade: () -> Unit, modif
             stringResource(R.string.unlimited_new_words_every_topic_a_score_for_ever),
             style = Typography.secondary,
             color = SyllColors.ink700,
-            modifier = Modifier.padding(top = Spacing.xs - 2.dp),
+            modifier = Modifier.padding(top = Spacing.xs),
         )
         if (limits != null) {
             Text(
@@ -105,7 +105,7 @@ fun ProfileUpgradeCard(limits: PremiumPlan.Limits?, onUpgrade: () -> Unit, modif
                 modifier = Modifier.padding(top = Spacing.s),
             )
             val fraction = if (limits.maxNewWords > 0) (limits.newWordsUsed.toFloat() / limits.maxNewWords).coerceIn(0f, 1f) else 0f
-            ProgressTrack(fraction, Modifier.padding(top = Spacing.xs - 2.dp), color = SyllColors.grape500)
+            ProgressTrack(fraction, Modifier.padding(top = Spacing.xs), color = SyllColors.grape500)
         }
         PrimaryButton(
             stringResource(R.string.upgrade_to_premium),
@@ -130,12 +130,12 @@ fun ProfilePremiumCard(plan: PremiumPlan?, onClick: () -> Unit, modifier: Modifi
             .pressScaleClickable(onClick = onClick)
             .background(SyllColors.grape50, shape)
             .border(Borders.card, SyllColors.grape200, shape)
-            .padding(horizontal = Spacing.m, vertical = Spacing.s + 2.dp),
+            .padding(horizontal = Spacing.m, vertical = Spacing.m),
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         PremiumBadge()
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xxs / 2)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
             Text("Premium", style = Typography.wordClass.copy(fontWeight = FontWeight.ExtraBold), color = SyllColors.ink)
             dateLine(plan)?.let { Text(it, style = Typography.micro, color = SyllColors.mutedInk) }
         }
@@ -192,7 +192,7 @@ fun PremiumPlanSheet(onDismiss: () -> Unit) {
                 color = SyllColors.ink,
                 modifier = Modifier.semantics { heading() },
             )
-            Column(Modifier.padding(top = Spacing.l - 4.dp).cardSurface()) {
+            Column(Modifier.padding(top = Spacing.l).cardSurface()) {
                 InfoRow(stringResource(R.string.plan), planName(plan))
                 plan?.premiumUntil?.let { until ->
                     CardDivider()
@@ -287,7 +287,7 @@ fun SpeechAllowanceCard(allowance: SpeechAllowance, modifier: Modifier = Modifie
             .fillMaxWidth()
             .cardSurface()
             .semantics(mergeDescendants = true) {}
-            .padding(horizontal = Spacing.m, vertical = Spacing.s + 2.dp),
+            .padding(horizontal = Spacing.m, vertical = Spacing.m),
         verticalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically) {

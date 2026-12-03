@@ -12,4 +12,5 @@
     <!-- Learning journey: new words by topic (iOS adds these in parallel; drop them here once the converter brings them). -->
     <!-- Dropped from the iOS catalog; Android Home still uses it. -->
     <string name="x_to_review_x_new">%1$d para revisar · %2$d novas</string>
+    <string name="without_limits">ilimitado</string>
 </resources>

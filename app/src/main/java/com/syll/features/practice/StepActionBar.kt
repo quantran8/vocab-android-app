@@ -31,7 +31,7 @@ class StepActionBarHost {
 
 val LocalStepActionBarHost = compositionLocalOf<StepActionBarHost?> { null }
 
-/** The index of the step being drawn, set by the hosting flow. */
+/** Where the screen being drawn comes in the flow (a later one wins the bar), set by the hosting flow. */
 val LocalStepIndex = compositionLocalOf { 0 }
 
 /** Pins [content] as the step's bottom bar. Without a hosting flow it is drawn in place. */

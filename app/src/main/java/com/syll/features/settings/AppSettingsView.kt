@@ -152,7 +152,7 @@ fun AppSettingsView(onBack: () -> Unit) {
                     stringResource(R.string.your_name_avatar_tier_and_lp_this_week_become_pu),
                     style = Typography.micro,
                     color = SyllColors.mutedInk,
-                    modifier = Modifier.padding(start = Spacing.m + Spacing.screenGutter + Spacing.xxs + Spacing.s, end = Spacing.m, bottom = Spacing.s),
+                    modifier = Modifier.padding(start = Spacing.m + Spacing.l + Spacing.s, end = Spacing.m, bottom = Spacing.s),
                 )
             }
             leaderboardError?.let {
@@ -185,7 +185,7 @@ fun AppSettingsView(onBack: () -> Unit) {
         Column(
             Modifier.fillMaxWidth().padding(top = Spacing.xl),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(Spacing.screenGutter),
+            verticalArrangement = Arrangement.spacedBy(Spacing.m),
         ) {
             SecondaryButton(stringResource(R.string.log_out), onClick = { appScope.launch { auth.signOut() } })
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
@@ -246,7 +246,7 @@ fun AppSettingsView(onBack: () -> Unit) {
 /** An eyebrow header above one card of rows. */
 @Composable
 private fun Group(title: String, content: @Composable ColumnScope.() -> Unit) {
-    Column(Modifier.padding(top = Spacing.l + Spacing.xxs), verticalArrangement = Arrangement.spacedBy(Spacing.s - 2.dp)) {
+    Column(Modifier.padding(top = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
         Eyebrow(title, Modifier.semantics { heading() })
         Column(Modifier.fillMaxWidth().cardSurface(), content = content)
     }
@@ -262,7 +262,7 @@ private fun SettingRow(icon: ImageVector, title: String, modifier: Modifier = Mo
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(icon, null, tint = SyllColors.ink700, modifier = Modifier.width(Spacing.screenGutter + Spacing.xxs).size(20.dp))
+        Icon(icon, null, tint = SyllColors.ink700, modifier = Modifier.width(Spacing.l).size(20.dp))
         Text(title, style = Typography.body.copy(fontWeight = FontWeight.SemiBold), color = SyllColors.ink, modifier = Modifier.weight(1f))
         trailing()
     }
@@ -276,7 +276,7 @@ private fun ToggleRow(icon: ImageVector, title: String, isOn: Boolean, onChange:
 /** A value (optional) and a chevron, trailing a row that opens something. */
 @Composable
 private fun Chevron(value: String?) {
-    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs - 2.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xxs), verticalAlignment = Alignment.CenterVertically) {
         value?.let { Text(it, style = Typography.secondary, color = SyllColors.mutedInk) }
         Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null, tint = SyllColors.ink400, modifier = Modifier.size(18.dp))
     }

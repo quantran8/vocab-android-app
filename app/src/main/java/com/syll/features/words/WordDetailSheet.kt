@@ -379,7 +379,7 @@ private fun ExpandedMeaning(
         }
         sense.examples?.firstOrNull()?.let { example ->
             Field(stringResource(R.string.example)) {
-                Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs - 2.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
                     Text(highlighted(example.text, lemma), style = Typography.secondary, color = SyllColors.ink)
                     example.translation?.takeIf { it.isNotEmpty() }?.let { ExampleTranslation(it) }
                 }
@@ -411,7 +411,7 @@ private fun ExpandedMeaning(
 
 @Composable
 private fun Field(title: String, content: @Composable () -> Unit) {
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.xs - 2.dp)) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
         Eyebrow(title, Modifier.semantics { heading() })
         content()
     }

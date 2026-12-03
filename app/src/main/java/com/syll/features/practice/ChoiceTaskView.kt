@@ -45,7 +45,7 @@ fun ChoiceTaskView(attempt: TaskAttempt) {
     TaskScaffold(
         attempt,
         content = {
-            Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                 body.options.forEach { option ->
                     ChoiceTileButton(
                         text = option.text,

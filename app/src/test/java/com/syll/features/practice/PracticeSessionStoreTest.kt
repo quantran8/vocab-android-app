@@ -6,6 +6,7 @@ import com.syll.domain.practice.CommitStatus
 import com.syll.domain.practice.CommitSummary
 import com.syll.domain.practice.KnownCheck
 import com.syll.domain.practice.LearnCard
+import com.syll.domain.practice.NewItemKind
 import com.syll.domain.practice.NewWordGroup
 import com.syll.domain.practice.NewWordSummary
 import com.syll.domain.practice.NewWordsIssue
@@ -22,6 +23,7 @@ import com.syll.domain.practice.ResultItem
 import com.syll.domain.practice.ReviewGroup
 import com.syll.domain.practice.ReviewSummary
 import com.syll.domain.practice.SessionMode
+import com.syll.domain.practice.SessionPart
 import com.syll.domain.practice.SessionPlan
 import com.syll.domain.practice.TaskBody
 import com.syll.domain.practice.TaskEvent
@@ -107,6 +109,7 @@ class PracticeSessionStoreTest {
 
     private suspend fun runToCommit(store: PracticeSessionStore) {
         store.start(SessionMode.DAILY)
+        store.startPart()
         store.advance()
         store.submitOption(3)
         store.advance()
@@ -135,13 +138,15 @@ class PracticeSessionStoreTest {
             ),
         )
         store.start(SessionMode.DAILY)
-        val preview = store.stage as PracticeSessionStore.Stage.ReviewPreview
-        assertEquals("A word with two due meanings appears once", listOf("clarify"), preview.words.map { it.lemma })
+        assertOpening(store, listOf(SessionPart.Kind.REVIEW), after = null)
+        val opening = (store.stage as PracticeSessionStore.Stage.Opening).opening
+        assertEquals("A word with two due meanings appears once", listOf("clarify"), opening.groups[0].words.map { it.text })
+        assertFalse(store.hasUnsavedProgress)
 
         store.submitOption(3)
         assertEquals(0, store.currentAttempt?.submitCount)
 
-        store.continueToPractice()
+        store.startPart()
         assertEquals(PracticeSessionStore.Stage.Running, store.stage)
     }
 
@@ -157,17 +162,17 @@ class PracticeSessionStoreTest {
             ),
         )
         store.start(SessionMode.DAILY)
-        assertEquals(SessionPartProgress(SessionPartProgress.Part.REVIEW, 1, 2), store.partProgress)
+        assertEquals(SessionPartProgress(SessionPart.Kind.REVIEW, 1, 2), store.partProgress)
         store.submitOption(3)
         store.advance()
-        assertEquals(SessionPartProgress(SessionPartProgress.Part.REVIEW, 2, 2), store.partProgress)
+        assertEquals(SessionPartProgress(SessionPart.Kind.REVIEW, 2, 2), store.partProgress)
         store.submitOption(3)
         store.advance()
-        assertEquals(PracticeSessionStore.Stage.ReviewFinished, store.stage)
-        store.continueToPractice()
-        assertEquals(SessionPartProgress(SessionPartProgress.Part.NEW_WORDS, 1, 3), store.partProgress)
+        assertOpening(store, listOf(SessionPart.Kind.NEW_WORDS), after = SessionPart.Kind.REVIEW)
+        store.startPart()
+        assertEquals(SessionPartProgress(SessionPart.Kind.NEW_WORDS, 1, 3), store.partProgress)
         store.advance()
-        assertEquals(SessionPartProgress(SessionPartProgress.Part.NEW_WORDS, 2, 3), store.partProgress)
+        assertEquals(SessionPartProgress(SessionPart.Kind.NEW_WORDS, 2, 3), store.partProgress)
     }
 
     @Test
@@ -176,14 +181,83 @@ class PracticeSessionStoreTest {
             listOf(PlanStep.Practice(TaskPhase.RANDOM_PRACTICE, choice("p1")), PlanStep.Practice(TaskPhase.RANDOM_PRACTICE, choice("p2"))),
         )
         store.start(SessionMode.DAILY)
-        assertEquals(SessionPartProgress(SessionPartProgress.Part.PRACTICE, 1, 2), store.partProgress)
+        assertEquals(SessionPartProgress(SessionPart.Kind.PRACTICE, 1, 2), store.partProgress)
     }
 
     @Test
-    fun noReviewListWithoutReviewTasks() = runBlocking {
-        val store = makeStore(learnAndChoice)
+    fun reviewWithoutItsWordsGoesStraightToPractice() = runBlocking {
+        val store = makeStore(review)
         store.start(SessionMode.DAILY)
         assertEquals(PracticeSessionStore.Stage.Running, store.stage)
+    }
+
+    @Test
+    fun sessionWithoutReviewOpensWithItsNewWords() = runBlocking {
+        val store = makeStore(learnAndChoice)
+        store.start(SessionMode.DAILY)
+        assertOpening(store, listOf(SessionPart.Kind.NEW_WORDS), after = null)
+        store.startPart()
+        assertEquals(PracticeSessionStore.Stage.Running, store.stage)
+        assertEquals(0, store.stepIndex)
+    }
+
+    private val meaningCard = LearnCard("get", "trở nên", newItemKind = NewItemKind.EXPANSION)
+    private val meaningAndChoice = listOf(
+        PlanStep.Practice(TaskPhase.KNOWN_CHECK, typing("m-check")),
+        PlanStep.Learn("m1", meaningCard),
+        PlanStep.Practice(TaskPhase.NEW_PRACTICE, choice("m-choice")),
+    )
+
+    @Test
+    fun newMeaningsGetTheirOwnPartAfterTheNewWords() = runBlocking {
+        val store = makeStore(learnAndChoice + meaningAndChoice)
+        store.start(SessionMode.DAILY)
+        store.startPart()
+        store.advance()
+        store.submitOption(3)
+        store.advance()
+        assertOpening(store, listOf(SessionPart.Kind.NEW_MEANINGS), after = SessionPart.Kind.NEW_WORDS)
+        assertTrue(store.hasUnsavedProgress)
+        store.startPart()
+        assertEquals(SessionPartProgress(SessionPart.Kind.NEW_MEANINGS, 1, 3), store.partProgress)
+    }
+
+    @Test
+    fun knowingEveryNewWordStillOpensTheNewMeanings() = runBlocking {
+        val store = makeStore(emptyList())
+        api.plan = Result.success(
+            SessionPlan(
+                "s1", SessionMode.DAILY,
+                listOf(PlanStep.Practice(TaskPhase.KNOWN_CHECK, typing("check"))) + learnAndChoice + meaningAndChoice,
+                knownChecks = mapOf("check" to KnownCheck("l1", setOf("t-choice"))),
+            ),
+        )
+        store.start(SessionMode.DAILY)
+        store.startPart()
+        store.markKnown()
+        assertOpening(store, listOf(SessionPart.Kind.NEW_MEANINGS), after = SessionPart.Kind.NEW_WORDS)
+    }
+
+    /** An older backend puts the last new word and the meanings in one batch; a screen inside it would cut it in two. */
+    @Test
+    fun mixedBatchIsOnePartListingBothKinds() = runBlocking {
+        val store = makeStore(
+            listOf(
+                PlanStep.Learn("l1", card),
+                PlanStep.Practice(TaskPhase.KNOWN_CHECK, typing("check")),
+                PlanStep.Learn("m1", meaningCard),
+                PlanStep.Practice(TaskPhase.NEW_PRACTICE, choice()),
+            ),
+        )
+        store.start(SessionMode.DAILY)
+        assertOpening(store, listOf(SessionPart.Kind.NEW_WORDS, SessionPart.Kind.NEW_MEANINGS), after = null)
+        assertEquals(listOf(SessionPart.Kind.NEW_WORDS), store.parts.map { it.kind })
+    }
+
+    private fun assertOpening(store: PracticeSessionStore, kinds: List<SessionPart.Kind>, after: SessionPart.Kind?) {
+        val opening = (store.stage as PracticeSessionStore.Stage.Opening).opening
+        assertEquals(kinds, opening.groups.map { it.kind })
+        assertEquals(after, opening.finished)
     }
 
     @Test
@@ -192,9 +266,8 @@ class PracticeSessionStoreTest {
         store.start(SessionMode.DAILY)
         store.submitOption(3)
         store.advance()
-        assertEquals(PracticeSessionStore.Stage.ReviewFinished, store.stage)
-        assertEquals(listOf(card), store.upcomingCards)
-        store.continueToPractice()
+        assertOpening(store, listOf(SessionPart.Kind.NEW_WORDS), after = SessionPart.Kind.REVIEW)
+        store.startPart()
         assertEquals(PracticeSessionStore.Stage.Running, store.stage)
         assertEquals(1, store.stepIndex)
     }
@@ -219,9 +292,9 @@ class PracticeSessionStoreTest {
         api.plan = Result.success(SessionPlan("s2", SessionMode.DAILY, learnAndChoice))
         store.advance()
         settled(store)
-        assertEquals(PracticeSessionStore.Stage.ReviewFinished, store.stage)
+        assertOpening(store, listOf(SessionPart.Kind.NEW_WORDS), after = SessionPart.Kind.REVIEW)
         assertEquals(1, api.commitBodies.size)
-        store.continueToPractice()
+        store.startPart()
         assertEquals(PracticeSessionStore.Stage.Running, store.stage)
         assertEquals(learnAndChoice[0], store.currentStep)
     }
@@ -258,7 +331,7 @@ class PracticeSessionStoreTest {
         store.startReviewOnly()
         assertEquals(true, api.planRequests.last().reviewOnly)
         assertNull(api.planRequests.last().knownCheck)
-        store.continueToPractice()
+        store.startPart()
         store.submitOption(3)
         store.advance()
         settled(store)
@@ -299,7 +372,7 @@ class PracticeSessionStoreTest {
     fun cannotAdvancePastAnUnfinishedTask() = runBlocking {
         val store = makeStore(review)
         store.start(SessionMode.DAILY)
-        store.continueToPractice()
+        store.startPart()
         store.advance()
         assertEquals(0, store.stepIndex)
         assertEquals(PracticeSessionStore.Stage.Running, store.stage)
@@ -375,6 +448,7 @@ class PracticeSessionStoreTest {
         api.plan = Result.success(knownCheckPlan)
         api.commitResults += Result.success(committed)
         store.start(SessionMode.DAILY)
+        store.startPart()
         store.markKnown()
         assertEquals(1, store.knownWordCount)
         assertEquals("t-match", (store.currentStep as PlanStep.Practice).task.id)
@@ -394,6 +468,7 @@ class PracticeSessionStoreTest {
         api.plan = Result.success(knownCheckPlan)
         api.commitResults += Result.success(committed)
         store.start(SessionMode.DAILY)
+        store.startPart()
         store.declineKnownCheck()
         assertEquals("The card was already shown with the offer", "n1", (store.currentStep as PlanStep.Practice).task.id)
         store.submitOption(3)
@@ -597,6 +672,7 @@ class PracticeSessionStoreTest {
         api.plan = Result.success(SessionPlan("s1", SessionMode.DAILY, learnAndChoice))
         val store = PracticeSessionStore(api, SilentAudioClips, recorder, NoOpFeedback, this, now = { clock })
         store.start(SessionMode.DAILY)
+        store.startPart()
         clock += 500
         store.advance()
         clock += 1_200
@@ -619,10 +695,10 @@ class PracticeSessionStoreTest {
         api.plan = Result.success(SessionPlan("s2", SessionMode.DAILY, learnAndChoice))
         store.advance()
         settled(store)
-        assertEquals(PracticeSessionStore.Stage.ReviewFinished, store.stage)
+        assertOpening(store, listOf(SessionPart.Kind.NEW_WORDS), after = SessionPart.Kind.REVIEW)
         assertEquals(reviewed, store.pendingReviewSummary)
 
-        store.continueToPractice()
+        store.startPart()
         store.advance()
         store.submitOption(3)
         store.advance()
@@ -657,8 +733,8 @@ class PracticeSessionStoreTest {
         api.plan = Result.success(SessionPlan("s2", SessionMode.DAILY, learnAndChoice))
         store.advance()
         settled(store)
-        assertEquals(PracticeSessionStore.Stage.ReviewFinished, store.stage)
-        store.continueToPractice()
+        assertOpening(store, listOf(SessionPart.Kind.NEW_WORDS), after = SessionPart.Kind.REVIEW)
+        store.startPart()
         store.advance()
         store.submitOption(3)
         store.advance()
@@ -686,6 +762,7 @@ class PracticeSessionStoreTest {
         val next = CommitSummary(review = ReviewSummary(), newWords = learned)
         api.commitResults += Result.success(CommitResponse("s2", next))
         store.start(SessionMode.DAILY)
+        store.startPart()
         store.advance()
         store.submitOption(3)
         store.advance()

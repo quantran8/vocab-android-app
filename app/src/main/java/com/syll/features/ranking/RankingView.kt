@@ -168,7 +168,7 @@ fun RankingView() {
             ScreenTitle(stringResource(R.string.weekly_ranking))
             val mine = ranking.mine
             if (mine != null) {
-                Text(weekSubtitle(mine), style = Typography.secondary, color = SyllColors.mutedInk, modifier = Modifier.padding(top = Spacing.xs - 2.dp))
+                Text(weekSubtitle(mine), style = Typography.secondary, color = SyllColors.mutedInk, modifier = Modifier.padding(top = Spacing.xs))
                 StatsCard(mine, Modifier.padding(top = Spacing.l))
             } else if (ranking.isLoading) {
                 Box(Modifier.fillMaxWidth().padding(top = Spacing.l), contentAlignment = Alignment.Center) {
@@ -236,7 +236,7 @@ private fun StatsCard(mine: MyRanking, modifier: Modifier) {
     Row(modifier.fillMaxWidth().height(IntrinsicSize.Min).cardSurface()) {
         Column(
             Modifier.weight(1f).padding(Spacing.m).semantics(mergeDescendants = true) {},
-            verticalArrangement = Arrangement.spacedBy(2.dp),
+            verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
         ) {
             PositionValue(mine)
             Text(
@@ -246,8 +246,8 @@ private fun StatsCard(mine: MyRanking, modifier: Modifier) {
             )
         }
         Box(Modifier.width(Borders.hairline).fillMaxHeight().background(SyllColors.divider))
-        Column(Modifier.weight(1f).padding(Spacing.m), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs - 2.dp), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f).padding(Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xxs), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.Bolt, null, tint = SyllColors.reward, modifier = Modifier.size(26.dp))
                 Text(
                     NumberFormat.getIntegerInstance(locale).format(mine.weeklyLP),
@@ -445,7 +445,7 @@ fun ReportPlayerSheet(username: String, reasons: List<ReportReason>, onReport: (
         shape = RoundedCornerShape(topStart = Radii.sheet, topEnd = Radii.sheet),
         containerColor = SyllColors.canvas,
     ) {
-        Column(Modifier.padding(horizontal = Spacing.practiceGutter).padding(top = Spacing.s, bottom = Spacing.m)) {
+        Column(Modifier.padding(horizontal = Spacing.screenGutter).padding(top = Spacing.s, bottom = Spacing.m)) {
             Box(Modifier.size(Spacing.fieldHeight).background(SyllColors.coral50, CircleShape), contentAlignment = Alignment.Center) {
                 Icon(Icons.Outlined.Flag, null, tint = SyllColors.coral600)
             }

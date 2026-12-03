@@ -15,32 +15,15 @@ import com.syll.features.practice.results.SessionCelebrationView
 import com.syll.features.practice.results.SessionCelebration
 import com.syll.features.practice.results.PracticeResultsView
 import com.syll.domain.practice.CommitSummary
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.keyframes
-import androidx.compose.animation.core.Animatable
-import androidx.compose.ui.composed
-import kotlin.random.Random
-import androidx.compose.runtime.mutableStateMapOf
 import com.syll.designsystem.motion.MotionTokens
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.togetherWith
-import android.icu.text.ListFormatter
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.snap
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -49,41 +32,25 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.core.os.ConfigurationCompat
 import com.syll.R
 import com.syll.app.LocalLearningPlanStore
 import com.syll.app.LocalPracticeSessionStore
 import com.syll.app.text
 import com.syll.designsystem.components.ActionButtonKind
-import com.syll.designsystem.components.CardDivider
-import com.syll.designsystem.components.CardRow
 import com.syll.designsystem.components.ConfirmSheet
 import com.syll.designsystem.components.ConfirmSheetStyle
 import com.syll.designsystem.components.FlowHeader
@@ -91,21 +58,16 @@ import com.syll.designsystem.components.PinnedActionBar
 import com.syll.designsystem.components.PrimaryButton
 import com.syll.designsystem.components.SecondaryButton
 import com.syll.designsystem.components.StatusScreen
-import com.syll.designsystem.components.SyllieMood
-import com.syll.designsystem.components.SyllieView
-import com.syll.designsystem.components.cardSurface
 import com.syll.designsystem.motion.LocalMotion
-import com.syll.designsystem.tokens.Borders
-import com.syll.designsystem.tokens.Radii
 import com.syll.designsystem.tokens.Spacing
 import com.syll.designsystem.tokens.SyllColors
-import com.syll.designsystem.tokens.Typography
 import com.syll.domain.NewWordReason
 import com.syll.domain.practice.LearnCard
+import com.syll.domain.practice.PartOpening
 import com.syll.domain.practice.PlanStep
+import com.syll.domain.practice.SessionPart
 import com.syll.domain.practice.TaskPhase
 import com.syll.domain.practice.TaskTemplate
-import com.syll.features.plan.CatalogState
 import com.syll.features.plan.displayName
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -113,7 +75,6 @@ import com.syll.domain.report.ContentReportTarget
 import com.syll.features.report.ContentReportAction
 import com.syll.features.report.LocalContentReportAction
 import com.syll.features.report.ContentReportSheet
-import java.util.Locale
 
 /** iOS `PracticeSessionView`: everything between tapping a practice button and returning to the tab it was started from. */
 @Composable
@@ -128,7 +89,8 @@ fun PracticeSessionView() {
         store.stage,
         Modifier.fillMaxSize().background(SyllColors.canvas),
         transitionSpec = { fadeIn(motion.animation(MotionTokens.transition)) togetherWith fadeOut(motion.animation(MotionTokens.transition)) },
-        contentKey = { it::class },
+        // A part's opening screen and its steps share one flow, so the header stays put between them.
+        contentKey = { if (it is PracticeSessionStore.Stage.Opening) PracticeSessionStore.Stage.Running::class else it::class },
         label = "sessionStage",
     ) { stage ->
     Box(Modifier.fillMaxSize().background(SyllColors.canvas)) {
@@ -141,9 +103,9 @@ fun PracticeSessionView() {
                 stringResource(R.string.saving_your_progress), Modifier.safeDrawingPadding(), isBusy = true, showsFlyingSyllie = true,
             )
             PracticeSessionStore.Stage.Empty -> EmptyScreen()
-            is PracticeSessionStore.Stage.ReviewPreview -> ReviewPreviewView(stage.words)
-            PracticeSessionStore.Stage.ReviewFinished -> ReviewFinishedView(store.upcomingCards)
-            PracticeSessionStore.Stage.Running -> PracticeFlowView()
+            // One call site, so the flow keeps its state from an opening to its steps.
+            is PracticeSessionStore.Stage.Opening, PracticeSessionStore.Stage.Running ->
+                PracticeFlowView((stage as? PracticeSessionStore.Stage.Opening)?.opening)
             is PracticeSessionStore.Stage.Finished -> SessionFinishView(stage.summary)
             is PracticeSessionStore.Stage.Failed -> when (val failure = stage.failure) {
                 is PracticeSessionStore.Failure.Planning -> StatusScreen(
@@ -167,8 +129,9 @@ fun PracticeSessionView() {
     }
     }
 
-    // Back leaves through the same confirmation as ✕ while running; elsewhere it closes.
-    BackHandler(enabled = store.stage != PracticeSessionStore.Stage.Running && store.stage != PracticeSessionStore.Stage.Committing) {
+    // In the flow Back does what ✕ does; elsewhere it closes.
+    val isInFlow = store.stage is PracticeSessionStore.Stage.Opening || store.stage == PracticeSessionStore.Stage.Running
+    BackHandler(enabled = !isInFlow && store.stage != PracticeSessionStore.Stage.Committing) {
         store.close()
     }
 }
@@ -233,274 +196,60 @@ private fun emptyMessage(): String {
     )
 }
 
-// Review preview
-
-/**
- * iOS `ReviewPreviewView`: lists the session's review words before its first step. The intro streams in, then the
- * words arrive one after another while Syllie scans them, and he nods once they've landed. Presentation only.
- */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun ReviewPreviewView(words: List<ReviewWord>) {
-    val store = LocalPracticeSessionStore.current
-    val motion = LocalMotion.current
-    val intro = stringResource(R.string.let_s_review_these_words_you_already_learned_bef)
-    var revealed by remember { mutableStateOf(if (motion.reduceMotion) intro.length else 0) }
-    var hasLanded by remember { mutableStateOf(false) }
-    var reaction by remember { mutableStateOf(SyllieMood.IDLE) }
-    val entrance = remember { ReviewEntrance.entries.random() }
-    val trainOrigin = remember { TRAIN_ORIGINS.random() }
-    val timing = remember(entrance, words.size) { entranceTiming(entrance, words.size) }
-    /** Bumped per word to replay its wiggle. */
-    val wiggles = remember { mutableStateMapOf<String, Int>() }
-
-    LaunchedEffect(Unit) {
-        while (revealed < intro.length) {
-            revealed += 1
-            delay(STREAM_CHARACTER_MILLIS)
-        }
-        hasLanded = true
-    }
-    // Syllie scans the list from the moment the words start flying in and nods the moment the last one lands.
-    LaunchedEffect(hasLanded) {
-        if (!hasLanded) return@LaunchedEffect
-        if (!motion.reduceMotion) {
-            reaction = SyllieMood.REVIEW_WATCH
-            delay((timing.total * 1000).toLong())
-        }
-        reaction = SyllieMood.REVIEW_READY
-    }
-    // After the entrance, a random word stirs every so often until the screen goes away.
-    LaunchedEffect(hasLanded) {
-        if (!hasLanded || motion.reduceMotion) return@LaunchedEffect
-        delay((timing.total * 1000).toLong())
-        while (true) {
-            words.randomOrNull()?.let { wiggles[it.id] = (wiggles[it.id] ?: 0) + 1 }
-            val pause = MotionTokens.reviewWigglePause
-            delay((Random.nextDouble(pause.start, pause.endInclusive) * 1000).toLong())
-        }
-    }
-
-    Column(Modifier.fillMaxSize().statusBarsPadding()) {
-        Column(
-            Modifier
-                .weight(1f)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = Spacing.practiceGutter)
-                .padding(top = Spacing.l, bottom = Spacing.l),
-        ) {
-            Text(
-                stringResource(R.string.review_words_you_ve_learned),
-                style = Typography.sheetTitle,
-                color = SyllColors.ink,
-                modifier = Modifier.semantics { heading() },
-            )
-            // Reveals character by character; the hidden rest keeps its space, so lines never reflow.
-            Text(
-                androidx.compose.ui.text.buildAnnotatedString {
-                    append(intro.take(revealed))
-                    pushStyle(androidx.compose.ui.text.SpanStyle(color = androidx.compose.ui.graphics.Color.Transparent))
-                    append(intro.drop(revealed))
-                    pop()
-                },
-                style = Typography.body,
-                color = SyllColors.bodyInk,
-                modifier = Modifier.padding(top = Spacing.xs).semantics { contentDescription = intro },
-            )
-            Box(Modifier.fillMaxWidth().padding(top = Spacing.l), contentAlignment = Alignment.Center) {
-                SyllieReactionView(reaction, Modifier.size(150.dp, 118.dp))
-            }
-            FlowRow(
-                Modifier.fillMaxWidth().padding(top = Spacing.l),
-                horizontalArrangement = Arrangement.spacedBy(Spacing.xs + 2.dp, Alignment.CenterHorizontally),
-                verticalArrangement = Arrangement.spacedBy(Spacing.xs + 2.dp),
-            ) {
-                words.forEachIndexed { index, word ->
-                    key(word.id) {
-                        ReviewTile(
-                            word,
-                            Modifier
-                                .reviewEntrance(entrance, index, timing.lead + index * timing.stagger, hasLanded, trainOrigin)
-                                .tileWiggle(wiggles[word.id] ?: 0),
-                        )
-                    }
-                }
-            }
-        }
-        PinnedActionBar {
-            PrimaryButton(stringResource(R.string.s_continue), onClick = store::continueToPractice)
-            SecondaryButton(stringResource(R.string.close), onClick = { store.close() })
-        }
-    }
-}
-
-private val STREAM_CHARACTER_MILLIS = (MotionTokens.streamCharacter * 1000).toLong()
-
-/** The word, with the topic it belongs to under it: old topics stay in review after the focus changes. */
-@Composable
-private fun ReviewTile(word: ReviewWord, modifier: Modifier = Modifier) {
-    val shape = RoundedCornerShape(Radii.tile)
-    Column(
-        modifier
-            .padding(bottom = Spacing.tileDepth)
-            .background(SyllColors.surface, shape)
-            .border(Borders.card, SyllColors.stroke, shape)
-            .defaultMinSize(minHeight = 54.dp)
-            .padding(horizontal = Spacing.s + 2.dp, vertical = Spacing.xs),
-        verticalArrangement = Arrangement.Center,
-    ) {
-        Text(word.lemma, style = Typography.wordClass.copy(fontWeight = FontWeight.Bold), color = SyllColors.ink)
-        word.topic?.let { Text(it, style = Typography.tab, color = SyllColors.mutedInk) }
-    }
-}
-
-// Review finished
-
-/** iOS `ReviewFinishedView`: between review and new words, lists the words coming up with their meanings. */
-@Composable
-private fun ReviewFinishedView(cards: List<LearnCard>) {
-    val store = LocalPracticeSessionStore.current
-    val plan = LocalLearningPlanStore.current
-    val motion = LocalMotion.current
-    val locale = ConfigurationCompat.getLocales(LocalConfiguration.current)[0] ?: Locale.getDefault()
-    // Named only when there are one or two: a long Focus would print every topic.
-    val focusNames = CatalogState.collections
-        .flatMap { collection -> collection.topics.filter { it.id in plan.current.topicIds }.map { collection to it } }
-        .map { (collection, topic) -> topic.displayName(collection) }
-        .takeIf { it.size <= 2 }
-        ?.let { ListFormatter.getInstance(locale).format(it) }
-        .orEmpty()
-
-    Column(Modifier.fillMaxSize().statusBarsPadding()) {
-        Column(
-            Modifier
-                .weight(1f)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = Spacing.practiceGutter)
-                .padding(top = Spacing.xl, bottom = Spacing.l),
-        ) {
-            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                Text(
-                    stringResource(R.string.review_complete),
-                    style = Typography.stat.copy(letterSpacing = Typography.displayTracking.sp),
-                    color = SyllColors.ink,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.semantics { heading() },
-                )
-                SyllieReactionView(if (motion.reduceMotion) SyllieMood.IDLE else SyllieMood.REVIEW_TO_LEARN, Modifier.size(150.dp, 118.dp))
-            }
-            if (cards.isEmpty()) {
-                Text(
-                    stringResource(R.string.next_up_some_new_words_to_learn),
-                    style = Typography.secondary,
-                    color = SyllColors.mutedInk,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth().padding(top = Spacing.l),
-                )
-            } else {
-                if (focusNames.isNotEmpty()) {
-                    Text(
-                        stringResource(R.string.now_for_new_words_from_x, focusNames),
-                        style = Typography.secondary,
-                        color = SyllColors.mutedInk,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth().padding(top = Spacing.m + Spacing.xxs),
-                    )
-                }
-                // New words, then further meanings of known words (plan order): one card each, its title carrying
-                // the count, so no row needs a label (ios_app docs/DESIGN_SYSTEM.md 6.1, 6.4).
-                val newWords = cards.filterNot { it.isExpansion }
-                val expansions = cards.filter { it.isExpansion }
-                if (newWords.isNotEmpty()) {
-                    LearnCardGroup(stringResource(R.string.x_new_words, newWords.size), newWords, Modifier.padding(top = Spacing.l))
-                }
-                if (expansions.isNotEmpty()) {
-                    LearnCardGroup(
-                        stringResource(R.string.x_new_meanings_of_words_you_know, expansions.size),
-                        expansions,
-                        Modifier.padding(top = if (newWords.isEmpty()) Spacing.l else Spacing.l - Spacing.xxs),
-                    )
-                }
-            }
-        }
-        PinnedActionBar {
-            PrimaryButton(stringResource(R.string.keep_learning_2), onClick = store::continueToPractice)
-        }
-    }
-}
-
-@Composable
-private fun LearnCardGroup(title: String, cards: List<LearnCard>, modifier: Modifier = Modifier) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        Text(
-            title,
-            style = Typography.wordClass.copy(fontWeight = FontWeight.Bold),
-            color = SyllColors.ink,
-            modifier = Modifier.semantics { heading() },
-        )
-        Column(Modifier.cardSurface()) {
-            cards.forEachIndexed { index, card ->
-                if (index > 0) CardDivider()
-                LearnCardRow(card)
-            }
-        }
-    }
-}
-
-/** A new word stresses the word; a new meaning stresses the meaning, since the word is already known. */
-@Composable
-private fun LearnCardRow(card: LearnCard) {
-    CardRow(Modifier.semantics(mergeDescendants = true) {}) {
-        Text(
-            card.word,
-            style = if (card.isExpansion) Typography.secondary.copy(fontWeight = FontWeight.SemiBold) else Typography.emphasis,
-            color = if (card.isExpansion) SyllColors.ink600 else SyllColors.ink,
-            modifier = Modifier.weight(1f),
-        )
-        Text(
-            card.meaning,
-            style = if (card.isExpansion) Typography.secondary.copy(fontWeight = FontWeight.Bold) else Typography.secondary,
-            color = if (card.isExpansion) SyllColors.ink else SyllColors.mutedInk,
-            textAlign = TextAlign.End,
-        )
-    }
-}
-
 // Flow
 
-/** iOS `PracticeFlowView`: one persistent header for every step; only the step below it transitions. */
+/** What the flow shows under its header: a part's opening screen, or the step at [index]. */
+private data class FlowPage(val index: Int, val opening: PartOpening?) {
+    /** An opening comes right before the step it opens. */
+    val order: Int get() = index * 2 + if (opening == null) 1 else 0
+}
+
+/**
+ * iOS `PracticeFlowView`: one persistent header for every part's opening screen and every step; only what is below it
+ * transitions.
+ */
 @Composable
-private fun PracticeFlowView() {
+private fun PracticeFlowView(opening: PartOpening?) {
     val store = LocalPracticeSessionStore.current
     val motion = LocalMotion.current
     var isConfirmingExit by remember { mutableStateOf(false) }
     var reportTarget by remember { mutableStateOf<ContentReportTarget?>(null) }
-    val host = remember(store.sessionToken) { StepActionBarHost() }
+    // Step numbers start over with the second plan of a daily chain.
+    val host = remember(store.sessionToken, store.steps) { StepActionBarHost() }
     val progress = store.partProgress
     // iOS confirms a sent report with a toast; Android's is a snackbar.
     val snackbar = remember { SnackbarHostState() }
     val snackbarScope = rememberCoroutineScope()
     val reportSent = stringResource(R.string.report_sent_thank_you)
 
-    BackHandler { isConfirmingExit = true }
+    val leave: () -> Unit = {
+        if (opening != null && !store.hasUnsavedProgress) {
+            store.close()
+        } else {
+            isConfirmingExit = true
+        }
+    }
+
+    BackHandler(onBack = leave)
 
     Box(Modifier.fillMaxSize()) {
     Column(Modifier.fillMaxSize().statusBarsPadding().imePadding()) {
         FlowHeader(
             stage = stringResource(
                 when (progress.part) {
-                    SessionPartProgress.Part.REVIEW -> R.string.review
-                    SessionPartProgress.Part.NEW_WORDS -> R.string.new_words
-                    SessionPartProgress.Part.PRACTICE -> R.string.practice
+                    SessionPart.Kind.REVIEW -> R.string.review
+                    SessionPart.Kind.NEW_WORDS -> R.string.new_words
+                    SessionPart.Kind.NEW_MEANINGS -> R.string.new_meanings
+                    SessionPart.Kind.PRACTICE -> R.string.practice
                 },
             ),
             stageCurrent = progress.current,
             stageTotal = progress.total,
-            step = progress.current,
+            step = if (opening != null) 0 else progress.current,
             totalSteps = progress.total,
             closeLabel = stringResource(R.string.exit_flow),
-            onClose = { isConfirmingExit = true },
-            modifier = Modifier.padding(horizontal = Spacing.screenGutter).padding(top = Spacing.xxs, bottom = Spacing.s),
+            onClose = leave,
+            modifier = Modifier.padding(horizontal = Spacing.practiceGutter).padding(top = Spacing.xxs, bottom = Spacing.s),
         )
         // The step's report flag (beside the question, or in a Learn card's details row); it captures what's on screen
         // when tapped. Null where reporting is off (the Lab, the checkpoint challenge).
@@ -511,14 +260,19 @@ private fun PracticeFlowView() {
         }
         CompositionLocalProvider(LocalStepActionBarHost provides host) {
             AnimatedContent(
-                targetState = store.stepIndex,
+                targetState = FlowPage(store.stepIndex, opening),
                 // No SizeTransform: the pinned bar changes height on step change, and an animated size would shift the step.
                 transitionSpec = { motion.stepTransition(isMovingBack = false) using null },
+                contentKey = { it.order },
                 label = "practiceStep",
                 modifier = Modifier.weight(1f).fillMaxWidth(),
-            ) { index ->
-                CompositionLocalProvider(LocalStepIndex provides index, LocalContentReportAction provides reportAction) {
-                    store.steps.getOrNull(index)?.let { StepView(it) }
+            ) { page ->
+                CompositionLocalProvider(LocalStepIndex provides page.order, LocalContentReportAction provides reportAction) {
+                    if (page.opening != null) {
+                        PartOpeningView(page.opening, onStart = store::startPart)
+                    } else {
+                        store.steps.getOrNull(page.index)?.let { StepView(it) }
+                    }
                 }
             }
         }
@@ -601,7 +355,7 @@ private fun LearnCardStep(card: LearnCard, offersKnownCheck: Boolean = false) {
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = Spacing.practiceGutter)
-            .padding(top = Spacing.m + Spacing.xxs, bottom = Spacing.l),
+            .padding(top = Spacing.m, bottom = Spacing.l),
     ) {
         WordIntroCard(card, playAudio = card.audio?.let { clip -> { store.playClip(clip) } }, isPlayingAudio = store.audio.isPlaying)
         // Reference only: the word's other meanings, outside the lesson. Fades in once loaded.
@@ -611,10 +365,7 @@ private fun LearnCardStep(card: LearnCard, offersKnownCheck: Boolean = false) {
             enter = fadeIn(motion.animation(MotionTokens.transition)),
             exit = fadeOut(motion.animation(MotionTokens.transition)),
         ) {
-            OtherMeaningsLink(
-                count = otherMeanings.size,
-                learned = otherMeanings.count { it.learnedAt != null },
-            ) { isShowingOtherMeanings = true }
+            OtherMeaningsLink(otherMeanings.size) { isShowingOtherMeanings = true }
         }
     }
     // A failed load just leaves the link out.
@@ -639,7 +390,7 @@ private fun LearnCardStep(card: LearnCard, offersKnownCheck: Boolean = false) {
         if (store.stage == PracticeSessionStore.Stage.Running) store.playClip(clip)
     }
     StepActionBar {
-        PinnedActionBar {
+        PinnedActionBar(endsWithText = offersKnownCheck, gutter = Spacing.practiceGutter) {
             if (offersKnownCheck) {
                 PrimaryButton(stringResource(R.string.s_continue), onClick = store::declineKnownCheck)
                 SecondaryButton(
@@ -651,118 +402,6 @@ private fun LearnCardStep(card: LearnCard, offersKnownCheck: Boolean = false) {
                 PrimaryButton(stringResource(R.string.s_continue), onClick = store::advance)
             }
         }
-    }
-}
-
-private enum class ReviewEntrance { SCATTERED, WORD_TRAIN }
-
-/** Top, right, bottom and left (dp), each past that screen edge on any phone. */
-private val TRAIN_ORIGINS = listOf(0f to -1000f, 460f to 0f, 0f to 1000f, -460f to 0f)
-
-/** Where scattered tiles start (dp), cycled so neighbours arrive from different sides. */
-private val FLY_IN_ORIGINS = listOf(
-    -420f to -120f, 420f to -260f, -260f to 520f, 360f to 420f, 40f to -560f, -440f to 260f,
-)
-
-private data class EntranceTiming(val lead: Double, val stagger: Double, val total: Double)
-
-/**
- * iOS `entranceTiming`: when each word starts flying in, after `lead`, one every `stagger`. Picked so the last word
- * comes to rest (its delay + its own landing) after a whole number of `REVIEW_WATCH` loops, at least one, so
- * Syllie's nod starts on a loop boundary. The stagger stretches or shrinks a little from its token to get there.
- */
-private fun entranceTiming(entrance: ReviewEntrance, count: Int): EntranceTiming {
-    val (base, settle) = when (entrance) {
-        ReviewEntrance.SCATTERED -> MotionTokens.reviewTileStagger to MotionTokens.reviewTileSettle
-        ReviewEntrance.WORD_TRAIN -> MotionTokens.reviewTrainStagger to MotionTokens.reviewTrainSettle
-    }
-    val loop = SyllieMood.REVIEW_WATCH_LOOP_MILLIS / 1000.0
-    val gaps = maxOf(count - 1, 0).toDouble()
-    var loops = maxOf(1.0, Math.rint((gaps * base + settle) / loop))
-    while (true) {
-        val total = loops * loop
-        val stagger = if (gaps > 0) ((total - settle) / gaps).coerceIn(base * 0.6, base * 2) else base
-        val lead = total - settle - gaps * stagger
-        if (lead >= 0) return EntranceTiming(lead, stagger, total)
-        loops += 1
-    }
-}
-
-/**
- * iOS `ReviewPreviewView.tile`: scattered tiles fly in tilted from around the screen with a quick separate fade (so
- * a tile is solid for most of its way in); a word train has every tile follow the one before from one side.
- * Reduced motion: the tiles only fade in.
- */
-private fun Modifier.reviewEntrance(
-    entrance: ReviewEntrance,
-    index: Int,
-    delaySeconds: Double,
-    hasLanded: Boolean,
-    trainOrigin: Pair<Float, Float>,
-): Modifier = composed {
-    val motion = LocalMotion.current
-    val flight = remember { Animatable(0f) }
-    val fade = remember { Animatable(0f) }
-    LaunchedEffect(hasLanded) {
-        if (!hasLanded) return@LaunchedEffect
-        if (motion.reduceMotion) {
-            flight.snapTo(1f)
-            fade.animateTo(1f, MotionTokens.reducedCrossfade.spec())
-            return@LaunchedEffect
-        }
-        delay((delaySeconds * 1000).toLong())
-        when (entrance) {
-            ReviewEntrance.SCATTERED -> {
-                launch { fade.animateTo(1f, MotionTokens.reviewTileFade.spec()) }
-                flight.animateTo(1f, MotionTokens.reviewTileLanding.spec())
-            }
-            ReviewEntrance.WORD_TRAIN -> {
-                // The train's opacity rides the same spring as its travel.
-                launch { fade.animateTo(1f, MotionTokens.reviewTrainLanding.spec()) }
-                flight.animateTo(1f, MotionTokens.reviewTrainLanding.spec())
-            }
-        }
-    }
-    val origin = when {
-        motion.reduceMotion -> 0f to 0f
-        entrance == ReviewEntrance.SCATTERED -> FLY_IN_ORIGINS[index % FLY_IN_ORIGINS.size]
-        else -> trainOrigin
-    }
-    val tilt = if (entrance == ReviewEntrance.SCATTERED && !motion.reduceMotion) (if (index % 2 == 0) -12f else 12f) else 0f
-    graphicsLayer {
-        val away = 1f - flight.value
-        translationX = origin.first.dp.toPx() * away
-        translationY = origin.second.dp.toPx() * away
-        rotationZ = tilt * away
-        alpha = fade.value.coerceIn(0f, 1f)
-    }
-}
-
-/** iOS `TileWiggle`: one quick shake with a small hop, replayed whenever [trigger] changes. */
-private fun Modifier.tileWiggle(trigger: Int): Modifier = composed {
-    val angle = remember { Animatable(0f) }
-    val lift = remember { Animatable(0f) }
-    LaunchedEffect(trigger) {
-        if (trigger == 0) return@LaunchedEffect
-        launch {
-            angle.animateTo(0f, keyframes {
-                durationMillis = 500
-                -6f at 90 using FastOutSlowInEasing
-                5f at 200 using FastOutSlowInEasing
-                -4f at 300 using FastOutSlowInEasing
-                2f at 390 using FastOutSlowInEasing
-                0f at 500 using FastOutSlowInEasing
-            })
-        }
-        lift.animateTo(0f, keyframes {
-            durationMillis = 340
-            -5f at 140 using FastOutSlowInEasing
-            0f at 340 using FastOutSlowInEasing
-        })
-    }
-    graphicsLayer {
-        rotationZ = angle.value
-        translationY = lift.value.dp.toPx()
     }
 }
 

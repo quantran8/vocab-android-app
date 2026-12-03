@@ -131,13 +131,13 @@ fun LevelList(selected: CefrLevel?, onSelect: (CefrLevel) -> Unit) {
                     color = if (isSelected) androidx.compose.ui.graphics.Color.White else SyllColors.ink700,
                 )
             }
-            Column(Modifier.weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(Modifier.weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
                 Text(
                     stringResource(level.title),
                     style = Typography.secondary.copy(fontWeight = FontWeight.Bold),
                     color = if (isSelected) SyllColors.selectedInk else SyllColors.ink,
                 )
-                Text(stringResource(level.example), style = Typography.micro, color = SyllColors.mutedInk, maxLines = 1)
+                Text(stringResource(level.example), style = Typography.micro, color = SyllColors.mutedInk)
             }
         }
     }
@@ -150,7 +150,7 @@ fun CollectionList(selectedId: String, onSelect: (String) -> Unit) {
         val isSelected = collection.id == selectedId
         ChoiceRow(isSelected, onClick = { onSelect(collection.id) }, alignTop = true) {
             Box(Modifier.padding(top = 6.dp)) { CollectionMarkDot(CollectionMarkColor.color(collection)) }
-            Column(Modifier.weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(Modifier.weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
                 Text(collection.displayName(), style = Typography.emphasis, color = if (isSelected) SyllColors.selectedInk else SyllColors.ink)
                 val summary = collection.displaySummary()
                 if (summary.isNotEmpty()) Text(summary, style = Typography.micro, color = SyllColors.mutedInk)
@@ -178,7 +178,7 @@ fun PlacementTestCard(onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconBadge(Icons.Outlined.Checklist, IconBadgeTone.ACCENT)
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
             Text(stringResource(R.string.not_sure_take_the_test), style = Typography.emphasis, color = SyllColors.ink)
             Text(stringResource(R.string.syll_scores_it_and_picks_your_level), style = Typography.micro, color = SyllColors.mutedInk)
         }
@@ -271,7 +271,7 @@ fun WordsPerDayStepper(
                         delta != 0
                     }
                 },
-            horizontalArrangement = Arrangement.spacedBy(Spacing.xs - 2.dp, Alignment.CenterHorizontally),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.xxs, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.Bottom,
         ) {
             RollingNumber(value, Typography.stat.copy(letterSpacing = Typography.tightTracking.sp), SyllColors.ink)
@@ -349,12 +349,12 @@ fun learningDaysSummary(days: Set<Int>): String {
 @Composable
 fun LearningDaysPicker(selected: Set<Int>, onToggleDay: (Int) -> Unit, onToggleEveryDay: () -> Unit) {
     val isEveryDay = selected == LearningPreferences.ALL_WEEKDAYS
-    Column(verticalArrangement = Arrangement.spacedBy(Spacing.s - 2.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             PlanSectionTitle(stringResource(R.string.learning_days), Modifier.weight(1f))
             TextLink(stringResource(if (isEveryDay) R.string.clear_all else R.string.every_day), onClick = onToggleEveryDay)
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs - 2.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
             rememberWeekdays().forEach { day ->
                 DayToggle(day.short, day.full, day.id in selected, onClick = { onToggleDay(day.id) }, modifier = Modifier.weight(1f))
             }
@@ -374,7 +374,7 @@ fun LearningDaysPicker(selected: Set<Int>, onToggleDay: (Int) -> Unit, onToggleE
 /** iOS `ReviewsPerSessionPicker`: follows the new-word goal until the learner sets a number. */
 @Composable
 fun ReviewsPerSessionPicker(preferences: LearningPreferences, onChange: (LearningPreferences) -> Unit, onSelectionChanged: () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(Spacing.s - 2.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             PlanSectionTitle(stringResource(R.string.reviews_session), Modifier.weight(1f))
             if (preferences.reviewsPerSession != null) {
@@ -440,7 +440,7 @@ fun sessionSizeText(preferences: LearningPreferences): String {
  */
 @Composable
 fun SessionMinutesPicker(selected: Int?, onSelect: (Int) -> Unit) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.s - 2.dp)) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         LearningPreferences.SESSION_MINUTE_CHOICES.forEach { minutes ->
             SessionMinutesOption(minutes, minutes == selected, Modifier.weight(1f)) { onSelect(minutes) }
         }
@@ -464,10 +464,10 @@ private fun SessionMinutesOption(minutes: Int, isSelected: Boolean, modifier: Mo
                 role = Role.RadioButton
             },
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(2.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
     ) {
         val ink = if (isSelected) SyllColors.selectedInk else SyllColors.ink
-        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
             Text(
                 "$minutes",
                 style = Typography.stat.copy(letterSpacing = Typography.tightTracking.sp, fontFeatureSettings = "tnum"),
@@ -503,7 +503,7 @@ private fun sessionFeeling(minutes: Int): Int = when {
 @Composable
 fun SessionSizeEditor(preferences: LearningPreferences, onChange: (LearningPreferences) -> Unit, onSelectionChanged: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
-        Column(verticalArrangement = Arrangement.spacedBy(Spacing.s - 2.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             PlanSectionTitle(stringResource(R.string.each_session))
             SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(bottom = Spacing.xxs)) {
                 val options = listOf(true to R.string.by_time, false to R.string.by_words)
@@ -630,7 +630,7 @@ fun ReminderPicker(preferences: LearningPreferences, onChange: (LearningPreferen
                 color = SyllColors.ink,
                 modifier = Modifier
                     .background(SyllColors.neutralSurface, RoundedCornerShape(Radii.badge))
-                    .padding(horizontal = Spacing.s, vertical = Spacing.xs - 2.dp),
+                    .padding(horizontal = Spacing.s, vertical = Spacing.xxs),
             )
         }
     }

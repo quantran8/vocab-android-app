@@ -23,10 +23,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
@@ -157,20 +160,33 @@ fun CardRow(modifier: Modifier = Modifier, content: @Composable RowScope.() -> U
     )
 }
 
-/** iOS `PinnedActionBar`: the screen's main action, pinned above the navigation bar on the canvas. */
+/**
+ * iOS `PinnedActionBar`: the screen's main action, pinned above the navigation bar on the canvas. [endsWithText]: the
+ * last action is text, whose touch target already leaves room under the words.
+ */
 @Composable
-fun PinnedActionBar(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+fun PinnedActionBar(
+    modifier: Modifier = Modifier,
+    endsWithText: Boolean = false,
+    gutter: Dp = Spacing.screenGutter,
+    content: @Composable ColumnScope.() -> Unit,
+) {
     Column(
         modifier
             .fillMaxWidth()
             .background(SyllColors.canvas)
             .navigationBarsPadding()
-            .padding(horizontal = Spacing.screenGutter)
-            .padding(top = Spacing.s, bottom = Spacing.m),
-        verticalArrangement = Arrangement.spacedBy(Spacing.s),
+            .padding(horizontal = gutter)
+            .padding(top = Spacing.m, bottom = if (endsWithText) 0.dp else pinnedBarBottom()),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
         content = content,
     )
 }
+
+/** iOS `PinnedBarInset`: space under a pinned bar, on top of the navigation bar's own inset when there is one. */
+@Composable
+fun pinnedBarBottom(): Dp =
+    if (WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() > 0.dp) Spacing.xs else Spacing.m
 
 /** iOS `ChoiceCard`: rows in one card with a divider between them, for single-choice lists. */
 @Composable
@@ -230,7 +246,7 @@ fun Modifier.chipSurface(isSelected: Boolean, selectedFill: Color = SyllColors.s
     defaultMinSize(minHeight = Spacing.buttonSmallHeight)
         .background(fill, CircleShape)
         .border(width, stroke, CircleShape)
-        .padding(horizontal = Spacing.s + 2.dp)
+        .padding(horizontal = Spacing.m)
 }
 
 /** iOS `TopicChip`: pill toggle with a leading icon; selection is colour and border, never a checkmark. */
@@ -260,7 +276,7 @@ fun TopicChip(
     ) {
         Row(
             Modifier.alpha(lockAlpha).chipSurface(isSelected, selectedFill),
-            horizontalArrangement = Arrangement.spacedBy(Spacing.xs - 2.dp),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.xxs),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             when {
@@ -361,7 +377,7 @@ fun InfoPopoverButton(text: String, accessibilityLabel: String) {
 }
 
 /**
- * iOS `FlowHeader` (continuous style): a bare ✕ and a progress bar centred between equal side slots.
+ * iOS `FlowHeader` (continuous style): a progress bar from the margin to a bare ✕ at the top right.
  */
 @Composable
 fun FlowHeader(
@@ -375,9 +391,7 @@ fun FlowHeader(
     modifier: Modifier = Modifier,
 ) {
     val value = stringResource(R.string.question_x_of_x, stageCurrent, stageTotal)
-    // ✕ always sits at the top right; an equal empty slot on the left keeps the progress bar centred.
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.m), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.width(SIDE_SLOT).height(Spacing.minTouchTarget))
         ProgressTrack(
             fraction = if (totalSteps > 0) step.toFloat() / totalSteps else 0f,
             height = 10.dp,
