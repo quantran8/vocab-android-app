@@ -53,6 +53,9 @@ class LearnerStore(
         private set
     var home by mutableStateOf<LearnHome?>(null)
         private set
+    private var homeLoadFailed by mutableStateOf(false)
+    /** The first answer is still on its way. False once it failed, so a lesson can start without the figures. */
+    val isLoadingHome: Boolean get() = home == null && !homeLoadFailed
     /** The review-load choice shows at most once per launch, whatever the server says. */
     var hasShownReviewChoice by mutableStateOf(false)
 
@@ -115,7 +118,8 @@ class LearnerStore(
         val catalog = async { runCatchingApi { api.catalog() } }
         val stats = async { runCatchingApi { api.wordStats() } }
         val library = async { loadWords(wordsQuery) }
-        home.await()?.let { this@LearnerStore.home = it }
+        val loadedHome = home.await()
+        if (loadedHome != null) this@LearnerStore.home = loadedHome else homeLoadFailed = true
         stats.await()?.let { wordStats = it }
         library.await()
         catalog.await()?.let { list -> TopicCatalog.update(list.map { it.toEntry() }) }
@@ -341,6 +345,7 @@ class LearnerStore(
         phase = Phase.Loading
         profile = null
         home = null
+        homeLoadFailed = false
         hasShownReviewChoice = false
         wordsGeneration += 1
         words = emptyList()

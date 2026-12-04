@@ -36,6 +36,12 @@ class SessionSizeAndSpeechTest {
         assertEquals(false, settings.expandKnownWords)
         val size = ApiJson.decodeFromString(SessionSize.serializer(), """{"mode":"later","estimatedMinutes":7}""")
         assertEquals(SessionSize.Mode.FIXED, size.mode)
+        assertEquals("an older backend sends no content", null, size.content)
+        val withContent = ApiJson.decodeFromString(
+            SessionSize.serializer(),
+            """{"mode":"fixed","sessionMinutes":null,"estimatedMinutes":4,"content":{"reviews":0,"newWords":2,"expansions":2}}""",
+        )
+        assertEquals(SessionContent(reviews = 0, newWords = 2, expansions = 2), withContent.content)
         assertEquals(7, size.estimatedMinutes)
     }
 

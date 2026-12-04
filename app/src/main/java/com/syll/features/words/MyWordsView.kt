@@ -27,7 +27,6 @@ import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.material.icons.outlined.Book
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -68,6 +67,7 @@ import com.syll.designsystem.components.SecondaryButton
 import com.syll.designsystem.components.SectionTitle
 import com.syll.designsystem.components.SmallButton
 import com.syll.designsystem.components.TextLink
+import com.syll.designsystem.components.WordRowsSkeleton
 import com.syll.features.customwords.AddWordView
 import com.syll.features.customwords.CustomWordsView
 import com.syll.designsystem.components.cardSurface
@@ -168,7 +168,7 @@ fun MyWordsView(onOpenRandomPractice: () -> Unit) {
                 item {
                     val error = learner.wordsError
                     when {
-                        learner.isSearchingWords -> LoadingRow()
+                        learner.isSearchingWords -> WordRowsSkeleton(count = 6, modifier = Modifier.padding(top = Spacing.xs))
                         error != null -> RetryRow(error.text()) { appScope.launch { learner.loadWords(trimmed) } }
                         learner.wordsQuery.isNotEmpty() -> Text(
                             stringResource(R.string.no_words_match_x, learner.wordsQuery),
@@ -186,7 +186,7 @@ fun MyWordsView(onOpenRandomPractice: () -> Unit) {
                 item {
                     val error = learner.wordsError
                     when {
-                        learner.isLoadingMoreWords -> LoadingRow()
+                        learner.isLoadingMoreWords -> WordRowsSkeleton(count = 2)
                         error != null -> RetryRow(error.text()) {
                             appScope.launch { if (learner.hasMoreWords) learner.loadMoreWords() else learner.loadWords(trimmed) }
                         }
@@ -214,13 +214,6 @@ fun MyWordsView(onOpenRandomPractice: () -> Unit) {
 
 /** iOS `CustomWordSheet`: the two Custom words dialogs My Words opens. */
 private enum class CustomWordSheet { ADD, LIST }
-
-@Composable
-private fun LoadingRow() {
-    Box(Modifier.fillMaxWidth().padding(vertical = Spacing.m), contentAlignment = Alignment.Center) {
-        CircularProgressIndicator(Modifier.size(24.dp), color = SyllColors.mutedInk, strokeWidth = 2.5.dp)
-    }
-}
 
 @Composable
 private fun RetryRow(message: String, onRetry: () -> Unit) {
@@ -262,7 +255,7 @@ private fun Caption(text: String) {
     Text(text, style = Typography.micro.copy(fontWeight = FontWeight.SemiBold), color = SyllColors.mutedInk)
 }
 
-/** Weak Words and Speaking start at once (Weak Words only with words to practise); Random needs one more step (›). */
+/** Weak Words and Speaking start at once (Weak Words' button is disabled without words to practise); Random needs one more step (›). */
 @Composable
 private fun PracticeSection(needPractice: Int, onWeak: () -> Unit, onSpeaking: () -> Unit, onRandom: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
@@ -272,9 +265,13 @@ private fun PracticeSection(needPractice: Int, onWeak: () -> Unit, onSpeaking: (
                 stringResource(if (needPractice > 0) R.string.words_you_keep_missing else R.string.no_words_need_practice),
                 Modifier.weight(1f),
             ) {
-                if (needPractice > 0) {
-                    SmallButton(stringResource(R.string.practice_now), onClick = onWeak, modifier = Modifier.fillMaxWidth(), kind = ActionButtonKind.PRACTICE)
-                }
+                SmallButton(
+                    stringResource(R.string.practice_now),
+                    onClick = onWeak,
+                    modifier = Modifier.fillMaxWidth(),
+                    kind = ActionButtonKind.PRACTICE,
+                    enabled = needPractice > 0,
+                )
             }
             PracticeTile(
                 Icons.Filled.Mic, IconBadgeTone.SUCCESS, stringResource(R.string.speaking_practice), stringResource(R.string.say_your_words_out_loud),

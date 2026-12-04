@@ -2,6 +2,7 @@ package com.syll.network
 
 import com.syll.domain.journey.JourneyBar
 import com.syll.domain.journey.JourneyPeriod
+import com.syll.domain.journey.JourneyScale
 import com.syll.domain.journey.JourneyWord
 import com.syll.domain.journey.JourneyWordGroup
 import com.syll.domain.journey.LearningJourney
@@ -138,6 +139,17 @@ class LearningJourneyDecodingTest {
     }
 
     @Test
+    fun theScaleUsesRoundWholeSteps() {
+        assertEquals(listOf(0), JourneyScale.ticks(0))
+        assertEquals(listOf(0, 1), JourneyScale.ticks(1))
+        assertEquals(listOf(0, 1, 2, 3), JourneyScale.ticks(3))
+        assertEquals(listOf(0, 2, 4, 6), JourneyScale.ticks(5))
+        assertEquals(listOf(0, 10, 20, 30, 40), JourneyScale.ticks(40))
+        assertEquals(listOf(0, 100, 200, 300, 400), JourneyScale.ticks(310))
+        assertEquals(listOf(0, 5_000, 10_000, 15_000), JourneyScale.ticks(12_345))
+    }
+
+    @Test
     fun theMonthHasOneBarPerWeek() {
         // November 2026 starts on a Sunday: weeks 1, 2–8, 9–15, 16–22, 23–29, 30; today is the 25th.
         val period = ApiJson.decodeFromString(
@@ -149,6 +161,7 @@ class LearningJourneyDecodingTest {
         val bars = JourneyBar.make(period, JourneyPeriod.MONTH, Locale.US)
         assertEquals(listOf("2026-11-01", "2026-11-02", "2026-11-09", "2026-11-16", "2026-11-23", "2026-11-30"), bars.map { it.start.toString() })
         assertEquals(listOf(4, 0, 16, 0, 10, null), bars.map { it.words })
+        assertEquals(listOf("1/11", "2–8/11", "9–15/11", "16–22/11", "23–29/11", "30/11"), bars.map { it.title })
         assertEquals(4, bars.indexOfFirst { it.isCurrent })
         assertEquals(period.newWords, bars.sumOf { it.words ?: 0 })
     }
@@ -169,7 +182,10 @@ class LearningJourneyDecodingTest {
         assertEquals(12, bars.size)
         assertEquals(List(12) { 10 }, bars.map { it.words })
         assertEquals(listOf("2024", "", "", "", "2025", "", "", "", "2026", "", "", ""), bars.map { it.label })
+        assertEquals("Jan – Mar 2024", bars[0].title)
         assertTrue(bars.last().isCurrent)
+        val few = JourneyBar.make(period.copy(points = period.points.take(6)), JourneyPeriod.ALL, Locale.US)
+        assertEquals("month names would collide", listOf("Jan 24", "", "Jul 24", "", "Jan 25", ""), few.map { it.label })
     }
 
     @Test

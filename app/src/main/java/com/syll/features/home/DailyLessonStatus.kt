@@ -8,7 +8,12 @@ import java.time.Instant
 
 /** iOS `DailyLessonStatus`: what the Daily Lesson card says, from `GET /me/learn-home`. */
 data class DailyLessonStatus(
+    /** The new-word budget the reason lines explain; the card's own count is [sessionNewWords]. */
     val newWords: Int,
+    /** New words the next Daily teaches: auto mode adds expansion slots no known word fills. */
+    val sessionNewWords: Int,
+    /** New meanings of known words the next Daily teaches. */
+    val sessionExpansions: Int,
     val backlog: Int,
     /** Reviews the next daily session holds: the backlog up to the planner's cap. */
     val sessionReviews: Int,
@@ -72,7 +77,17 @@ data class DailyLessonStatus(
                 else -> null
             }
             val minutes = home?.sessionSize?.estimatedMinutes ?: 0
-            return DailyLessonStatus(newWords, backlog, sessionReviews, scope, reason, minutes.takeIf { it > 0 })
+            val content = home?.sessionSize?.content
+            return DailyLessonStatus(
+                newWords = newWords,
+                sessionNewWords = content?.newWords ?: newWords,
+                sessionExpansions = content?.expansions ?: 0,
+                backlog = backlog,
+                sessionReviews = sessionReviews,
+                scope = scope,
+                reason = reason,
+                estimatedMinutes = minutes.takeIf { it > 0 },
+            )
         }
     }
 }

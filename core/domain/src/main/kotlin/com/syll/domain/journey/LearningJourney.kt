@@ -178,8 +178,10 @@ data class JourneyWord(
 data class JourneyBar(
     /** The bucket's first day. */
     val start: LocalDate,
-    /** "T2", "3/11", "2025"; empty when the bar goes unlabelled (All, between years). */
+    /** "T2", "3/11", "2025"; empty when the bar goes unlabelled (All, with many bars). */
     val label: String,
+    /** The whole bucket, for the callout and TalkBack: "Thu, 26 Nov", "23–29/11", "Apr – Jun 2025". */
+    val title: String,
     /** Null for a bucket still ahead (drawn as its label only). */
     val words: Int?,
     /** The bucket in progress, today's. */
@@ -207,7 +209,13 @@ data class JourneyBar(
                     val day = startDate.plusDays(offset)
                     if (day >= endDate) return@mapNotNull null
                     val ahead = today?.let { day > it } ?: true
-                    JourneyBar(day, JourneyLabels.weekday(day, locale), if (ahead) null else words(day, day.plusDays(1)), today == day)
+                    JourneyBar(
+                        start = day,
+                        label = JourneyLabels.weekday(day, locale),
+                        title = JourneyLabels.dayTitle(day, locale),
+                        words = if (ahead) null else words(day, day.plusDays(1)),
+                        isCurrent = today == day,
+                    )
                 }
                 JourneyPeriod.MONTH -> buildList {
                     var weekStart = startDate
@@ -216,7 +224,15 @@ data class JourneyBar(
                         while (next < endDate && next.dayOfWeek != DayOfWeek.MONDAY) next = next.plusDays(1)
                         val ahead = today?.let { weekStart > it } ?: true
                         val current = today?.let { it >= weekStart && it < next } ?: false
-                        add(JourneyBar(weekStart, JourneyLabels.axis(weekStart, "day", locale), if (ahead) null else words(weekStart, next), current))
+                        add(
+                            JourneyBar(
+                                start = weekStart,
+                                label = JourneyLabels.axis(weekStart, "day", locale),
+                                title = JourneyLabels.range(weekStart, next.minusDays(1), locale),
+                                words = if (ahead) null else words(weekStart, next),
+                                isCurrent = current,
+                            ),
+                        )
                         weekStart = next
                     }
                 }
@@ -224,21 +240,55 @@ data class JourneyBar(
                     // Each point closes its bucket; the bucket starts the day after the previous point.
                     var from = startDate
                     var lastYear: Int? = null
+                    val granularity = period.bucketGranularity
+                    val isWide = granularity != "day" && granularity != "year"
                     cumulative.forEachIndexed { index, (date, _) ->
                         val to = date.plusDays(1)
                         val year = from.year
-                        // Few bars: every one labelled; many: only each year's first.
+                        // Few bars: every one labelled, or every second when month names would collide; many: only
+                        // each year's first.
                         val label = when {
-                            cumulative.size <= 8 -> JourneyLabels.axis(from, period.bucketGranularity, locale)
+                            cumulative.size in 5..8 && isWide && index % 2 == 1 -> ""
+                            cumulative.size <= 8 -> JourneyLabels.axis(from, granularity, locale)
                             year != lastYear -> year.toString()
                             else -> ""
                         }
                         lastYear = year
-                        add(JourneyBar(from, label, words(from, to), index == cumulative.size - 1))
+                        add(
+                            JourneyBar(
+                                start = from,
+                                label = label,
+                                title = title(from, date, granularity, locale),
+                                words = words(from, to),
+                                isCurrent = index == cumulative.size - 1,
+                            ),
+                        )
                         from = to
                     }
                 }
             }
+        }
+
+        private fun title(from: LocalDate, through: LocalDate, granularity: String, locale: Locale): String = when (granularity) {
+            "day" -> JourneyLabels.dayTitle(from, locale)
+            "month" -> JourneyLabels.monthTitle(from, locale)
+            "year" -> JourneyLabels.axis(from, granularity, locale)
+            else -> JourneyLabels.monthRange(from, through, locale)
+        }
+    }
+}
+
+/** iOS `JourneyScale`: the y-axis of the bars, whole numbers from 0, a 1 / 2 / 5 × 10ⁿ step, at most four steps. */
+object JourneyScale {
+    fun ticks(max: Int): List<Int> {
+        if (max <= 0) return listOf(0)
+        var magnitude = 1
+        while (true) {
+            for (factor in listOf(1, 2, 5)) {
+                val step = factor * magnitude
+                if (step * 4 >= max) return (0..(max + step - 1) / step).map { it * step }
+            }
+            magnitude *= 10
         }
     }
 }
@@ -301,9 +351,21 @@ object JourneyLabels {
     /** "November 2026". */
     fun monthTitle(day: LocalDate, locale: Locale): String = DateTimeFormatter.ofPattern("LLLL yyyy", locale).format(day)
 
-    /** "23–29/11", or "30/11–6/12" across months. */
+    /** "Apr – Jun 2025"; both ends included. */
+    fun monthRange(from: LocalDate, through: LocalDate, locale: Locale): String {
+        val month = DateTimeFormatter.ofPattern("MMM", locale)
+        val monthYear = DateTimeFormatter.ofPattern("MMM yyyy", locale)
+        return when {
+            from.year != through.year -> "${monthYear.format(from)} – ${monthYear.format(through)}"
+            from.month != through.month -> "${month.format(from)} – ${monthYear.format(through)}"
+            else -> monthYear.format(through)
+        }
+    }
+
+    /** "23–29/11", "30/11–6/12" across months, or "30/11" for a single day. */
     fun range(start: LocalDate, end: LocalDate, locale: Locale): String {
         val dayMonth = DateTimeFormatter.ofPattern("d/M", locale)
+        if (start == end) return dayMonth.format(start)
         return if (start.month == end.month) "${DateTimeFormatter.ofPattern("d", locale).format(start)}–${dayMonth.format(end)}"
         else "${dayMonth.format(start)}–${dayMonth.format(end)}"
     }

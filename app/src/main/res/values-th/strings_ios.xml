@@ -26,8 +26,6 @@
     <string name="advanced">ขั้นสูง</string>
     <string name="adverb">คำกริยาวิเศษณ์</string>
     <string name="after_a_retry">หลังลองใหม่</string>
-    <string name="ai_generated">สร้างโดย AI</string>
-    <string name="ai_translated">แปลโดย AI</string>
     <string name="all">ทั้งหมด</string>
     <string name="all_learned_words">คำศัพท์ที่เรียนแล้วทั้งหมด</string>
     <string name="all_matched">จับคู่ครบแล้ว</string>
@@ -598,6 +596,9 @@
     <string name="reminder">การเตือน</string>
     <string name="reminder_time">เวลาเตือน</string>
     <string name="remove">ลบ</string>
+    <string name="remove_all">ลบทั้งหมด</string>
+    <string name="remove_all_meanings">ลบทุกความหมาย</string>
+    <string name="remove_all_meanings_of_x">ลบทุกความหมายของ “%1$s” ไหม</string>
     <string name="remove_answer">ลบคำตอบ</string>
     <string name="remove_this_meaning">ลบความหมายนี้ไหม</string>
     <string name="remove_this_word">ลบคำนี้ไหม</string>
@@ -645,7 +646,6 @@
     <string name="routine_updated">อัปเดตตารางเรียนแล้ว</string>
     <string name="runs_close_after_a_while_start_a_new_one_from_th">รอบเล่นจะปิดเองหลังผ่านไปสักพัก เริ่มรอบใหม่ได้จากแผนที่</string>
     <string name="s_12_months_x">12 เดือน · %1$s</string>
-    <string name="s_1_new_meaning">+1 ความหมายใหม่</string>
     <string name="s_1_of_1_meaning_learned">เรียนแล้ว 1 จาก 1 ความหมาย</string>
     <string name="s_3_20_letters_numbers_or_starting_with_a_letter">3–20 ตัวอักษร ตัวเลข “_” หรือ “.” และขึ้นต้นด้วยตัวอักษร</string>
     <string name="s_6_digit_code">รหัส 6 หลัก</string>
@@ -725,6 +725,7 @@
     <string name="something_went_wrong_please_try_again">เกิดข้อผิดพลาด โปรดลองอีกครั้ง</string>
     <string name="something_went_wrong_reference_x">เกิดข้อผิดพลาด รหัสอ้างอิง: %1$s</string>
     <string name="sound_didn_t_play_try_again_or_answer_without_it">เสียงไม่เล่น ลองอีกครั้ง หรือตอบโดยไม่ใช้เสียงก็ได้</string>
+    <string name="sound_effects">เสียงเอฟเฟกต์</string>
     <string name="speak_now">พูดเลย</string>
     <string name="speaking">การพูด</string>
     <string name="speaking_never_changes_your_progress">การพูดไม่มีผลต่อความคืบหน้าของคุณ</string>
@@ -880,6 +881,7 @@
     <string name="word_source">แหล่งคำศัพท์</string>
     <string name="word_x">คำ: %1$s</string>
     <string name="words">คำ</string>
+    <string name="words_are_still_read_aloud_when_this_is_off">เมื่อปิดแล้ว ยังได้ยินเสียงอ่านคำศัพท์ตามปกติ</string>
     <string name="words_due_for_review_wait_for_the_next_session">คำที่ถึงกำหนดทบทวนจะรอไปเซสชันถัดไป</string>
     <string name="words_for_daily_conversations_and_life">คำศัพท์สำหรับการสนทนาและชีวิตประจำวัน</string>
     <string name="words_learned">คำที่เรียนแล้ว</string>

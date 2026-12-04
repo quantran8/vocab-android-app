@@ -86,6 +86,8 @@ data class SessionSize(
     val sessionMinutes: Int? = null,
     /** The next Daily's estimated length; 0 when there is nothing to learn. */
     val estimatedMinutes: Int,
+    /** What the next Daily holds, as the planner would pick it. Null from an older backend. */
+    val content: SessionContent? = null,
 ) {
     enum class Mode(val raw: String) {
         AUTO("auto"), FIXED("fixed");
@@ -93,6 +95,15 @@ data class SessionSize(
         object Serializer : LenientEnumSerializer<Mode>("SessionSize.Mode", entries.toTypedArray(), { it.raw }, FIXED)
     }
 }
+
+@Serializable
+data class SessionContent(
+    val reviews: Int,
+    /** New Words, auto mode's unused expansion slots included. */
+    val newWords: Int,
+    /** New meanings of words the learner already knows. */
+    val expansions: Int,
+)
 
 /** `freeAllowance`: present only while the free tier limits new words. */
 @Serializable

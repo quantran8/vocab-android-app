@@ -426,14 +426,14 @@ private data class ReviewSense(
                 id = meaning.id,
                 partOfSpeech = meaning.partOfSpeech,
                 ipa = meaning.ipa,
-                tag = if (meaning.status == ExistingMeaning.Status.TRANSLATION_DRAFT) R.string.ai_translated else null,
+                tag = null,
                 addition = if (meaning.canBeAdded) meaning.addition else null,
                 standing = meaning.standing,
                 draft = CustomWordEditDraft.of(word.lemma, meaning),
             )
         }
 
-        fun of(draft: WordDraft, tag: Int): List<ReviewSense> = draft.senses.mapIndexed { index, sense ->
+        fun of(draft: WordDraft, tag: Int? = null): List<ReviewSense> = draft.senses.mapIndexed { index, sense ->
             ReviewSense(
                 id = index.toString(),
                 partOfSpeech = sense.partOfSpeech,
@@ -465,7 +465,7 @@ private class ReviewState(lookup: CustomWordLookup) {
             }
             is CustomWordLookup.Draft -> {
                 lemma = lookup.draft.lemma
-                senses = ReviewSense.of(lookup.draft, R.string.ai_generated)
+                senses = ReviewSense.of(lookup.draft)
                 closed = emptyList()
                 searchesAgain = false
             }
@@ -520,7 +520,8 @@ private fun ReviewDetails(lookup: CustomWordLookup, state: ReviewState, onStep: 
     val store = LocalCustomWordStore.current
     val appScope = LocalAppScope.current
     val pronunciationsDiffer = state.senses.map { it.ipa.orEmpty() }.toSet().size > 1
-    val pending = state.senses.filter { it.id in state.selectedIds && it.id !in store.addedSenseIds && it.addition != null }
+    val selectable = state.senses.filter { it.addition != null && it.id !in store.addedSenseIds }
+    val pending = selectable.filter { it.id in state.selectedIds }
 
     StepScaffold(bar = {
         store.notice?.let { ErrorText(it.text()) }
@@ -538,10 +539,7 @@ private fun ReviewDetails(lookup: CustomWordLookup, state: ReviewState, onStep: 
         )
     }) {
         WordHeroHeader(state.lemma, state.senses.firstOrNull()?.ipa, playAudio = null, isPlayingAudio = false, showsPronunciation = !pronunciationsDiffer)
-        Row(Modifier.padding(top = Spacing.m), verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.choose_meanings_to_add), style = Typography.emphasis, color = SyllColors.ink, modifier = Modifier.weight(1f))
-            state.senses.firstNotNullOfOrNull { it.tag }?.let { StatusPill(stringResource(it)) }
-        }
+        SelectionHeader(state, selectable, hasAll = pending.size == selectable.size)
         groupByPartOfSpeech(state.senses) { it.partOfSpeech }.forEach { (partOfSpeech, senses) ->
             Eyebrow(localizedPartOfSpeech(partOfSpeech).uppercase())
             senses.forEach { sense -> SenseCard(sense, state, pronunciationsDiffer, onEdit = {
@@ -551,6 +549,27 @@ private fun ReviewDetails(lookup: CustomWordLookup, state: ReviewState, onStep: 
         }
         TextLink(stringResource(R.string.find_another_meaning), onClick = { onStep(ReviewStep.OTHER_MEANING) })
         state.closed.forEach { ClosedMeaningRow(it) }
+    }
+}
+
+/** "Select all" ⇄ "Deselect all" beside the title once there are two meanings to choose from. */
+@Composable
+private fun SelectionHeader(state: ReviewState, selectable: List<ReviewSense>, hasAll: Boolean) {
+    val showsSelectAll = selectable.size > 1
+    // The link's touch target is taller than its text: less padding above keeps the title where it is without the link.
+    Column(Modifier.padding(top = if (showsSelectAll) Spacing.xxs else Spacing.m)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.choose_meanings_to_add), style = Typography.emphasis, color = SyllColors.ink, modifier = Modifier.weight(1f))
+            if (showsSelectAll) {
+                TextLink(
+                    stringResource(if (hasAll) R.string.deselect_all else R.string.select_all),
+                    onClick = { state.selectedIds = if (hasAll) emptySet() else selectable.map { it.id }.toSet() },
+                )
+            }
+        }
+        state.senses.firstNotNullOfOrNull { it.tag }?.let {
+            StatusPill(stringResource(it), modifier = Modifier.padding(top = if (showsSelectAll) 0.dp else Spacing.xs))
+        }
     }
 }
 

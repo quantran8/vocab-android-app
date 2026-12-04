@@ -11,6 +11,5 @@
     <string name="couldn_t_reach_google_play_please_try_again">Google Play에 연결할 수 없어요. 다시 시도해 주세요.</string>
     <!-- Learning journey: new words by topic (iOS adds these in parallel; drop them here once the converter brings them). -->
     <!-- Dropped from the iOS catalog; Android Home still uses it. -->
-    <string name="x_to_review_x_new">복습 %1$d개 · 새 단어 %2$d개</string>
     <string name="without_limits">무제한의</string>
 </resources>

@@ -26,8 +26,6 @@
     <string name="advanced">Nâng cao</string>
     <string name="adverb">trạng từ</string>
     <string name="after_a_retry">sau khi thử lại</string>
-    <string name="ai_generated">Do AI tạo</string>
-    <string name="ai_translated">Do AI dịch</string>
     <string name="all">Tất cả</string>
     <string name="all_learned_words">Tất cả từ đã học</string>
     <string name="all_matched">Đã ghép hết.</string>
@@ -598,6 +596,9 @@
     <string name="reminder">Nhắc nhở</string>
     <string name="reminder_time">Giờ nhắc</string>
     <string name="remove">Xóa</string>
+    <string name="remove_all">Xóa tất cả</string>
+    <string name="remove_all_meanings">Xóa tất cả nghĩa</string>
+    <string name="remove_all_meanings_of_x">Xóa tất cả nghĩa của “%1$s”?</string>
     <string name="remove_answer">Bỏ câu trả lời</string>
     <string name="remove_this_meaning">Xóa nghĩa này?</string>
     <string name="remove_this_word">Xóa từ này?</string>
@@ -646,7 +647,6 @@
     <string name="routine_updated">Đã cập nhật lịch học</string>
     <string name="runs_close_after_a_while_start_a_new_one_from_th">Lượt chơi sẽ tự đóng sau một thời gian. Hãy bắt đầu lượt mới từ bản đồ.</string>
     <string name="s_12_months_x">12 tháng · %1$s</string>
-    <string name="s_1_new_meaning">+1 nghĩa mới</string>
     <string name="s_1_of_1_meaning_learned">Đã học 1 / 1 nghĩa</string>
     <string name="s_3_20_letters_numbers_or_starting_with_a_letter">3–20 ký tự gồm chữ, số, “_” hoặc “.”, bắt đầu bằng chữ cái.</string>
     <string name="s_6_digit_code">Mã 6 chữ số</string>
@@ -726,6 +726,7 @@
     <string name="something_went_wrong_please_try_again">Đã có lỗi xảy ra. Vui lòng thử lại.</string>
     <string name="something_went_wrong_reference_x">Đã có lỗi xảy ra. Mã tham chiếu: %1$s</string>
     <string name="sound_didn_t_play_try_again_or_answer_without_it">Không phát được âm thanh. Hãy thử lại hoặc trả lời mà không cần nghe.</string>
+    <string name="sound_effects">Hiệu ứng âm thanh</string>
     <string name="speak_now">Nói ngay</string>
     <string name="speaking">Nói</string>
     <string name="speaking_never_changes_your_progress">Phần nói không ảnh hưởng tiến độ học của từ.</string>
@@ -882,6 +883,7 @@
     <string name="word_source">Nguồn từ</string>
     <string name="word_x">Từ: %1$s</string>
     <string name="words">từ</string>
+    <string name="words_are_still_read_aloud_when_this_is_off">Khi tắt, bạn vẫn nghe được phát âm của từ</string>
     <string name="words_due_for_review_wait_for_the_next_session">Từ đến hạn còn lại sẽ được ôn ở buổi sau.</string>
     <string name="words_for_daily_conversations_and_life">Từ vựng cho giao tiếp và cuộc sống hằng ngày</string>
     <string name="words_learned">Từ đã học</string>

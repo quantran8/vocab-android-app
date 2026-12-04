@@ -11,6 +11,5 @@
     <string name="couldn_t_reach_google_play_please_try_again">Google Play に接続できませんでした。もう一度お試しください。</string>
     <!-- Learning journey: new words by topic (iOS adds these in parallel; drop them here once the converter brings them). -->
     <!-- Dropped from the iOS catalog; Android Home still uses it. -->
-    <string name="x_to_review_x_new">復習 %1$d語 · 新規 %2$d語</string>
     <string name="without_limits">無制限の</string>
 </resources>

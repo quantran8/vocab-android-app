@@ -26,8 +26,6 @@
     <string name="advanced">Avançado</string>
     <string name="adverb">advérbio</string>
     <string name="after_a_retry">após nova tentativa</string>
-    <string name="ai_generated">Gerado por IA</string>
-    <string name="ai_translated">Traduzido por IA</string>
     <string name="all">Todas</string>
     <string name="all_learned_words">Todas as palavras aprendidas</string>
     <string name="all_matched">Tudo combinado.</string>
@@ -602,6 +600,9 @@
     <string name="reminder">Lembrete</string>
     <string name="reminder_time">Horário do lembrete</string>
     <string name="remove">Remover</string>
+    <string name="remove_all">Remover tudo</string>
+    <string name="remove_all_meanings">Remover todos os significados</string>
+    <string name="remove_all_meanings_of_x">Remover todos os significados de “%1$s”?</string>
     <string name="remove_answer">Remover resposta</string>
     <string name="remove_this_meaning">Remover este significado?</string>
     <string name="remove_this_word">Remover esta palavra?</string>
@@ -651,7 +652,6 @@
     <string name="routine_updated">Rotina atualizada</string>
     <string name="runs_close_after_a_while_start_a_new_one_from_th">As partidas se encerram depois de um tempo. Inicie uma nova pelo mapa.</string>
     <string name="s_12_months_x">12 meses · %1$s</string>
-    <string name="s_1_new_meaning">+1 significado novo</string>
     <string name="s_1_of_1_meaning_learned">1 de 1 significado aprendido</string>
     <string name="s_3_20_letters_numbers_or_starting_with_a_letter">3–20 letras, números, “_” ou “.”, começando com uma letra.</string>
     <string name="s_6_digit_code">Código de 6 dígitos</string>
@@ -733,6 +733,7 @@
     <string name="something_went_wrong_please_try_again">Algo deu errado. Tente novamente.</string>
     <string name="something_went_wrong_reference_x">Algo deu errado. Referência: %1$s</string>
     <string name="sound_didn_t_play_try_again_or_answer_without_it">O som não tocou. Tente de novo ou responda sem ele.</string>
+    <string name="sound_effects">Efeitos sonoros</string>
     <string name="speak_now">Falar agora</string>
     <string name="speaking">Fala</string>
     <string name="speaking_never_changes_your_progress">Falar nunca muda o seu progresso.</string>
@@ -888,6 +889,7 @@
     <string name="word_source">Fonte da palavra</string>
     <string name="word_x">Palavra: %1$s</string>
     <string name="words">palavras</string>
+    <string name="words_are_still_read_aloud_when_this_is_off">As palavras continuam sendo lidas em voz alta com isto desativado</string>
     <string name="words_due_for_review_wait_for_the_next_session">As palavras com revisão pendente aguardam a próxima sessão.</string>
     <string name="words_for_daily_conversations_and_life">Palavras para conversas e situações do dia a dia</string>
     <string name="words_learned">Palavras aprendidas</string>

@@ -26,8 +26,6 @@
     <string name="advanced">متقدم</string>
     <string name="adverb">ظرف</string>
     <string name="after_a_retry">بعد إعادة المحاولة</string>
-    <string name="ai_generated">مُنشأ بالذكاء الاصطناعي</string>
-    <string name="ai_translated">مترجم بالذكاء الاصطناعي</string>
     <string name="all">الكل</string>
     <string name="all_learned_words">كل الكلمات المتعلَّمة</string>
     <string name="all_matched">تمت مطابقة الكل.</string>
@@ -598,6 +596,9 @@
     <string name="reminder">التذكير</string>
     <string name="reminder_time">وقت التذكير</string>
     <string name="remove">إزالة</string>
+    <string name="remove_all">إزالة الكل</string>
+    <string name="remove_all_meanings">إزالة كل المعاني</string>
+    <string name="remove_all_meanings_of_x">هل تريد إزالة كل معاني “%1$s”؟</string>
     <string name="remove_answer">إزالة الإجابة</string>
     <string name="remove_this_meaning">هل تريد إزالة هذا المعنى؟</string>
     <string name="remove_this_word">هل تريد إزالة هذه الكلمة؟</string>
@@ -645,7 +646,6 @@
     <string name="routine_updated">تم تحديث الروتين</string>
     <string name="runs_close_after_a_while_start_a_new_one_from_th">تُغلق الجولات بعد فترة. ابدأ جولة جديدة من الخريطة.</string>
     <string name="s_12_months_x">12 شهرًا · %1$s</string>
-    <string name="s_1_new_meaning">+1 معنى جديد</string>
     <string name="s_1_of_1_meaning_learned">تم تعلّم معنى واحد من أصل معنى واحد</string>
     <string name="s_3_20_letters_numbers_or_starting_with_a_letter">من 3 إلى 20 حرفًا أو رقمًا أو “_” أو “.”، وتبدأ بحرف.</string>
     <string name="s_6_digit_code">رمز من 6 أرقام</string>
@@ -725,6 +725,7 @@
     <string name="something_went_wrong_please_try_again">حدث خطأ ما. يرجى المحاولة مرة أخرى.</string>
     <string name="something_went_wrong_reference_x">حدث خطأ ما. المرجع: %1$s</string>
     <string name="sound_didn_t_play_try_again_or_answer_without_it">لم يعمل الصوت. حاول مرة أخرى أو أجب بدونه.</string>
+    <string name="sound_effects">المؤثرات الصوتية</string>
     <string name="speak_now">تحدّث الآن</string>
     <string name="speaking">التحدث</string>
     <string name="speaking_never_changes_your_progress">التحدث لا يغيّر تقدّمك أبدًا.</string>
@@ -880,6 +881,7 @@
     <string name="word_source">مصدر الكلمة</string>
     <string name="word_x">الكلمة: %1$s</string>
     <string name="words">كلمات</string>
+    <string name="words_are_still_read_aloud_when_this_is_off">ستظل الكلمات تُنطق بصوت عالٍ عند إيقاف هذا الخيار</string>
     <string name="words_due_for_review_wait_for_the_next_session">الكلمات المستحقة للمراجعة تنتظر الجلسة التالية.</string>
     <string name="words_for_daily_conversations_and_life">كلمات للمحادثات والحياة اليومية</string>
     <string name="words_learned">الكلمات المتعلَّمة</string>

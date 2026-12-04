@@ -269,6 +269,7 @@ class StubVocabApi(var storedSession: Boolean = true) : VocabApi {
     var customWordsError: ApiError? = null
     val removed = mutableListOf<String>()
     var removeError: ApiError? = null
+    val removeErrors = mutableMapOf<String, ApiError>()
     val customWordOverrides = mutableListOf<Pair<String, CustomWordEdits>>()
     val clearedOverrides = mutableListOf<String>()
 
@@ -286,8 +287,8 @@ class StubVocabApi(var storedSession: Boolean = true) : VocabApi {
         return customWordList
     }
     override suspend fun removeCustomWord(meaningId: String) {
+        (removeErrors[meaningId] ?: removeError)?.let { throw it }
         removed += meaningId
-        removeError?.let { throw it }
     }
     override suspend fun overrideCustomWord(meaningId: String, edits: CustomWordEdits) {
         customWordOverrides += meaningId to edits

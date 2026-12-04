@@ -83,10 +83,14 @@ import com.syll.designsystem.components.PinnedActionBar
 import com.syll.designsystem.components.PrimaryButton
 import com.syll.designsystem.components.ScreenTitle
 import com.syll.designsystem.components.SecondaryButton
+import com.syll.designsystem.components.SkeletonBlock
+import com.syll.designsystem.components.SkeletonLine
 import com.syll.designsystem.components.StatusPill
 import com.syll.designsystem.components.StatusPillTone
 import com.syll.designsystem.components.cardSurface
 import com.syll.designsystem.components.pressScaleClickable
+import com.syll.designsystem.components.skeletonAccessibility
+import com.syll.designsystem.components.skeletonSweep
 import com.syll.designsystem.tokens.Borders
 import com.syll.designsystem.tokens.Radii
 import com.syll.designsystem.tokens.Spacing
@@ -171,9 +175,7 @@ fun RankingView() {
                 Text(weekSubtitle(mine), style = Typography.secondary, color = SyllColors.mutedInk, modifier = Modifier.padding(top = Spacing.xs))
                 StatsCard(mine, Modifier.padding(top = Spacing.l))
             } else if (ranking.isLoading) {
-                Box(Modifier.fillMaxWidth().padding(top = Spacing.l), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator(color = SyllColors.mutedInk)
-                }
+                RankingSkeleton(showsBoard = !ranking.isBoardClosed)
             }
             ranking.error?.let { Message(it.text(), Modifier.padding(top = Spacing.l)) }
             if (ranking.isBoardClosed) {
@@ -215,6 +217,48 @@ fun RankingView() {
             },
             onDismiss = { reportTarget = null },
         )
+    }
+}
+
+private val SKELETON_NAME_WIDTHS = listOf(120.dp, 88.dp, 136.dp, 104.dp)
+
+/** The week's line, the stats card and the board while the first load runs. */
+@Composable
+private fun RankingSkeleton(showsBoard: Boolean) {
+    Column(Modifier.skeletonAccessibility()) {
+        SkeletonLine(Typography.secondary, 220.dp, Modifier.padding(top = Spacing.xs).skeletonSweep())
+        Row(Modifier.padding(top = Spacing.l).height(IntrinsicSize.Min).cardSurface().skeletonSweep()) {
+            SkeletonFigure(Modifier.weight(1f))
+            Box(Modifier.width(Borders.hairline).fillMaxHeight().background(SyllColors.divider))
+            SkeletonFigure(Modifier.weight(1f))
+        }
+        if (showsBoard) {
+            // As tall and round as the Material segmented buttons.
+            SkeletonBlock(40.dp, Modifier.padding(top = Spacing.l).skeletonSweep(), radius = 20.dp)
+            Column(Modifier.padding(top = Spacing.m).cardSurface().skeletonSweep()) {
+                repeat(6) { index ->
+                    if (index > 0) CardDivider()
+                    Row(
+                        Modifier.fillMaxWidth().defaultMinSize(minHeight = Spacing.tileMinHeight).padding(horizontal = Spacing.m),
+                        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Box(Modifier.width(Spacing.l + Spacing.xxs)) { SkeletonBlock(Spacing.m, width = Spacing.m, radius = Radii.highlight) }
+                        SkeletonBlock(Spacing.iconBadge, width = Spacing.iconBadge, radius = Spacing.iconBadge / 2)
+                        Box(Modifier.weight(1f)) { SkeletonLine(Typography.body, SKELETON_NAME_WIDTHS[index % SKELETON_NAME_WIDTHS.size]) }
+                        SkeletonBlock(Spacing.m, width = 48.dp, radius = Radii.highlight)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SkeletonFigure(modifier: Modifier) {
+    Column(modifier.padding(Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
+        SkeletonLine(Typography.stat, 72.dp)
+        SkeletonLine(Typography.micro, 88.dp)
     }
 }
 

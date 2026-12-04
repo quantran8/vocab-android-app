@@ -26,8 +26,6 @@
     <string name="advanced">Advanced</string>
     <string name="adverb">adverb</string>
     <string name="after_a_retry">after a retry</string>
-    <string name="ai_generated">AI-generated</string>
-    <string name="ai_translated">AI-translated</string>
     <string name="all">All</string>
     <string name="all_learned_words">All learned words</string>
     <string name="all_matched">All matched.</string>
@@ -602,6 +600,9 @@
     <string name="reminder">Reminder</string>
     <string name="reminder_time">Reminder time</string>
     <string name="remove">Remove</string>
+    <string name="remove_all">Remove all</string>
+    <string name="remove_all_meanings">Remove all meanings</string>
+    <string name="remove_all_meanings_of_x">Remove all meanings of “%1$s”?</string>
     <string name="remove_answer">Remove answer</string>
     <string name="remove_this_meaning">Remove this meaning?</string>
     <string name="remove_this_word">Remove this word?</string>
@@ -651,7 +652,6 @@
     <string name="routine_updated">Routine updated</string>
     <string name="runs_close_after_a_while_start_a_new_one_from_th">Runs close after a while. Start a new one from the map.</string>
     <string name="s_12_months_x">12 months · %1$s</string>
-    <string name="s_1_new_meaning">+1 new meaning</string>
     <string name="s_1_of_1_meaning_learned">1 of 1 meaning learned</string>
     <string name="s_3_20_letters_numbers_or_starting_with_a_letter">3–20 letters, numbers, “_” or “.”, starting with a letter.</string>
     <string name="s_6_digit_code">6-digit code</string>
@@ -732,6 +732,7 @@
     <string name="something_went_wrong_please_try_again">Something went wrong. Please try again.</string>
     <string name="something_went_wrong_reference_x">Something went wrong. Reference: %1$s</string>
     <string name="sound_didn_t_play_try_again_or_answer_without_it">Sound didn’t play. Try again, or answer without it.</string>
+    <string name="sound_effects">Sound effects</string>
     <string name="speak_now">Speak now</string>
     <string name="speaking">Speaking</string>
     <string name="speaking_never_changes_your_progress">Speaking never changes your progress.</string>
@@ -889,6 +890,7 @@
     <string name="word_source">Word source</string>
     <string name="word_x">Word: %1$s</string>
     <string name="words">words</string>
+    <string name="words_are_still_read_aloud_when_this_is_off">Words are still read aloud when this is off</string>
     <string name="words_due_for_review_wait_for_the_next_session">Words due for review wait for the next session.</string>
     <string name="words_for_daily_conversations_and_life">Words for daily conversations and life</string>
     <string name="words_learned">Words learned</string>

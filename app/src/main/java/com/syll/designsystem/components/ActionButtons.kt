@@ -233,8 +233,9 @@ fun SmallButton(
     modifier: Modifier = Modifier,
     icon: ImageVector? = null,
     kind: ActionButtonKind = ActionButtonKind.OUTLINE,
+    enabled: Boolean = true,
 ) {
-    ActionButton(kind, onClick, modifier, size = ActionButtonSize.SMALL) {
+    ActionButton(kind, onClick, modifier, enabled, size = ActionButtonSize.SMALL) {
         ActionButtonLabel(title, icon, iconLeading = true)
     }
 }

@@ -29,6 +29,7 @@ import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.Animation
 import androidx.compose.material.icons.outlined.TouchApp
 import androidx.compose.material3.CircularProgressIndicator
@@ -138,6 +139,13 @@ fun AppSettingsView(onBack: () -> Unit) {
     ) {
 
         Group(stringResource(R.string.interaction)) {
+            ToggleRow(
+                Icons.Outlined.MusicNote,
+                stringResource(R.string.sound_effects),
+                settings.soundEffectsEnabled,
+                subtitle = stringResource(R.string.words_are_still_read_aloud_when_this_is_off),
+            ) { settings.soundEffectsEnabled = it }
+            CardDivider()
             ToggleRow(Icons.Outlined.TouchApp, stringResource(R.string.haptics), settings.hapticsEnabled) { settings.hapticsEnabled = it }
             CardDivider()
             ToggleRow(Icons.Outlined.Animation, stringResource(R.string.reduce_motion), settings.reduceMotion) { settings.reduceMotion = it }
@@ -253,7 +261,13 @@ private fun Group(title: String, content: @Composable ColumnScope.() -> Unit) {
 }
 
 @Composable
-private fun SettingRow(icon: ImageVector, title: String, modifier: Modifier = Modifier, trailing: @Composable () -> Unit) {
+private fun SettingRow(
+    icon: ImageVector,
+    title: String,
+    modifier: Modifier = Modifier,
+    subtitle: String? = null,
+    trailing: @Composable () -> Unit,
+) {
     Row(
         modifier
             .fillMaxWidth()
@@ -263,14 +277,17 @@ private fun SettingRow(icon: ImageVector, title: String, modifier: Modifier = Mo
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(icon, null, tint = SyllColors.ink700, modifier = Modifier.width(Spacing.l).size(20.dp))
-        Text(title, style = Typography.body.copy(fontWeight = FontWeight.SemiBold), color = SyllColors.ink, modifier = Modifier.weight(1f))
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
+            Text(title, style = Typography.body.copy(fontWeight = FontWeight.SemiBold), color = SyllColors.ink)
+            subtitle?.let { Text(it, style = Typography.micro, color = SyllColors.mutedInk) }
+        }
         trailing()
     }
 }
 
 @Composable
-private fun ToggleRow(icon: ImageVector, title: String, isOn: Boolean, onChange: (Boolean) -> Unit) {
-    SettingRow(icon, title) { SyllSwitch(isOn, onChange, title) }
+private fun ToggleRow(icon: ImageVector, title: String, isOn: Boolean, subtitle: String? = null, onChange: (Boolean) -> Unit) {
+    SettingRow(icon, title, subtitle = subtitle) { SyllSwitch(isOn, onChange, title) }
 }
 
 /** A value (optional) and a chevron, trailing a row that opens something. */

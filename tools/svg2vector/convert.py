@@ -18,7 +18,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 import re
 
-ART = ["ringcards-spot", "box-card-spot", "newmeaning-spot"]
+ART = ["ringcards-spot", "box-card-spot", "newmeaning-spot", "jar-spot"]
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 SOURCE = ROOT.parent / "ios_app" / "Syll" / "Resources" / "Assets.xcassets" / "Illustrations"
