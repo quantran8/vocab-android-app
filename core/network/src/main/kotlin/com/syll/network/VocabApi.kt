@@ -204,9 +204,11 @@ class LiveVocabApi(private val client: ApiClient) : VocabApi {
     }
 
     override suspend fun changePassword(current: String, new: String) {
-        client.sendRaw(
+        val changed: PasswordChanged = client.send(
             post("me/password", PasswordChange(current, new), PasswordChange.serializer()).copy(method = ApiRequest.Method.PUT),
         )
+        // Changing the password ends every older session, this device's included.
+        changed.session?.let { client.store(it) }
     }
 
     override suspend fun signOut() {

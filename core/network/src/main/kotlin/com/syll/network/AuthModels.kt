@@ -38,3 +38,7 @@ internal data class ResetVerification(val email: String, val code: String, val p
 
 @Serializable
 internal data class PasswordChange(val currentPassword: String, val newPassword: String)
+
+/** [session] is missing on an older backend. */
+@Serializable
+internal data class PasswordChanged(val session: AuthSession? = null)

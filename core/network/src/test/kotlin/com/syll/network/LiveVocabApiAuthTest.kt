@@ -96,13 +96,15 @@ class LiveVocabApiAuthTest {
     @Test
     fun changePasswordIsAnAuthorizedPut() = runBlocking {
         tokens.save(AuthTokens("access", "refresh", System.currentTimeMillis() + 3_600_000))
-        enqueue(status = 204, body = "")
+        enqueue(body = """{"changed":true,"session":{"accessToken":"access-2","refreshToken":"refresh-2","expiresIn":3600,"user":{"id":"u1","email":null}}}""")
         api.changePassword("old12345", "new12345")
         val request = server.takeRequest()
         assertEquals("PUT", request.method)
         assertEquals("/v1/me/password", request.path)
         assertEquals("Bearer access", request.getHeader("Authorization"))
         assertEquals("""{"currentPassword":"old12345","newPassword":"new12345"}""", request.body.readUtf8())
+        // The old refresh token died with the old password.
+        assertEquals("refresh-2", tokens.load()?.refreshToken)
     }
 
     @Test
