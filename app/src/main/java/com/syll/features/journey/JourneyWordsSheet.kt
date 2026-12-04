@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -23,7 +22,6 @@ import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.KeyboardArrowUp
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -56,11 +54,16 @@ import com.syll.R
 import com.syll.app.LocalLearningJourneyStore
 import com.syll.designsystem.components.CardDivider
 import com.syll.designsystem.components.FullScreenDialog
+import com.syll.designsystem.components.SkeletonBlock
+import com.syll.designsystem.components.SkeletonLine
 import com.syll.designsystem.components.SymbolIcons
 import com.syll.designsystem.components.TextLink
 import com.syll.designsystem.components.cardSurface
 import com.syll.designsystem.components.chipSurface
 import com.syll.designsystem.components.pressScaleClickable
+import com.syll.designsystem.components.skeletonAccessibility
+import com.syll.designsystem.components.skeletonSweep
+import com.syll.designsystem.tokens.Radii
 import com.syll.designsystem.tokens.Spacing
 import com.syll.designsystem.tokens.SyllColors
 import com.syll.designsystem.tokens.Typography
@@ -194,12 +197,12 @@ fun JourneyWordsSheet(period: JourneyPeriod, total: Int, topics: List<LearningJo
                             color = SyllColors.mutedInk,
                             modifier = Modifier.padding(vertical = Spacing.s),
                         )
-                        load != LearningJourneyStore.Load.Loaded && (words.isEmpty() || words.size < expected) -> Box(
-                            Modifier.fillMaxWidth().heightIn(min = if (words.isEmpty()) 120.dp else Spacing.minTouchTarget),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            CircularProgressIndicator(Modifier.size(20.dp), color = SyllColors.mutedInk, strokeWidth = 2.dp)
-                        }
+                        load != LearningJourneyStore.Load.Loaded && (words.isEmpty() || words.size < expected) ->
+                            if (words.isEmpty()) {
+                                WordRowsCardSkeleton(count = 8, showsHeader = true)
+                            } else {
+                                WordRowsCardSkeleton(count = 2, showsHeader = false, Modifier.padding(top = Spacing.s))
+                            }
                     }
                 }
             }
@@ -207,6 +210,38 @@ fun JourneyWordsSheet(period: JourneyPeriod, total: Int, topics: List<LearningJo
     }
     openWord?.let { word ->
         WordDetailSheet(wordId = word.wordId, lemma = word.lemma, ipa = null, onDismiss = { openWord = null })
+    }
+}
+
+private val SKELETON_WORD_WIDTHS = listOf(72.dp, 96.dp, 64.dp, 88.dp)
+
+/** A group's label and its card of words; the next page only needs the card. */
+@Composable
+private fun WordRowsCardSkeleton(count: Int, showsHeader: Boolean, modifier: Modifier = Modifier) {
+    Column(modifier.skeletonAccessibility()) {
+        if (showsHeader) {
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .defaultMinSize(minHeight = Spacing.minTouchTarget)
+                    .padding(top = Spacing.s, bottom = Spacing.xxs)
+                    .skeletonSweep(),
+                horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                SkeletonBlock(28.dp, width = 28.dp, radius = Radii.badge)
+                SkeletonLine(Typography.wordClass, 144.dp)
+            }
+        }
+        Column(Modifier.cardSurface().skeletonSweep().padding(horizontal = Spacing.m)) {
+            repeat(count) { index ->
+                if (index > 0) CardDivider()
+                Row(Modifier.fillMaxWidth().padding(vertical = Spacing.s), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                    Box(Modifier.width(96.dp)) { SkeletonLine(Typography.body, SKELETON_WORD_WIDTHS[index % SKELETON_WORD_WIDTHS.size]) }
+                    SkeletonLine(Typography.secondary, 176.dp)
+                }
+            }
+        }
     }
 }
 

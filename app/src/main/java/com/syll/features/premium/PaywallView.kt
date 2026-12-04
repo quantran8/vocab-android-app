@@ -89,6 +89,11 @@ import com.syll.designsystem.components.PremiumGradient
 import com.syll.designsystem.components.PremiumWash
 import com.syll.designsystem.components.PremiumWord
 import com.syll.designsystem.components.PrimaryButton
+import com.syll.designsystem.components.SkeletonBlock
+import com.syll.designsystem.components.SkeletonLine
+import com.syll.designsystem.components.cardSurface
+import com.syll.designsystem.components.skeletonAccessibility
+import com.syll.designsystem.components.skeletonSweep
 import com.syll.designsystem.motion.LocalMotion
 import com.syll.designsystem.motion.MotionSpec
 import com.syll.designsystem.motion.MotionTokens
@@ -532,9 +537,7 @@ private fun PlansStep(selectedId: String?, onSelect: (String) -> Unit, onRedeem:
         val offers = purchases.offers
         if (offers.isEmpty()) {
             if (purchases.activity == PurchaseStore.Activity.LoadingOffers) {
-                Box(Modifier.fillMaxWidth().height(Spacing.rowMinHeight * 2), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator(Modifier.size(28.dp), color = SyllColors.mutedInk, strokeWidth = 2.5.dp)
-                }
+                PlanCardsSkeleton(Modifier.padding(top = Spacing.l))
             }
         } else {
             val selected = offers.firstOrNull { it.id == selectedId } ?: offers.first()
@@ -591,6 +594,26 @@ private fun LegalLink(title: String, enabled: Boolean = true, onClick: () -> Uni
 
 fun android.content.Context.openUrl(url: String) {
     runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+}
+
+/** The yearly and monthly cards while Google Play answers. */
+@Composable
+private fun PlanCardsSkeleton(modifier: Modifier = Modifier) {
+    Column(modifier.skeletonAccessibility(), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        repeat(2) {
+            Column(
+                Modifier.cardSurface().skeletonSweep().padding(Spacing.m),
+                verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.weight(1f)) { SkeletonLine(Typography.wordClass, 80.dp) }
+                    SkeletonBlock(28.dp, width = 28.dp, radius = 14.dp)
+                }
+                SkeletonLine(Typography.stat, 152.dp)
+                SkeletonLine(Typography.secondary, 184.dp)
+            }
+        }
+    }
 }
 
 /**

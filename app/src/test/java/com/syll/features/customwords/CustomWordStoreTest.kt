@@ -191,6 +191,36 @@ class CustomWordStoreTest {
     }
 
     @Test
+    fun removeAllSkipsMeaningsAlreadyGone() = runBlocking<Unit> {
+        val store = store()
+        val meanings = listOf("a", "b", "c").map(::word)
+        api.customWordList = meanings
+        store.loadWords()
+        api.customWordList = emptyList()
+        api.removeErrors["b"] = error(404, "NOT_FOUND")
+        store.removeAll(meanings)
+        assertEquals(listOf("a", "c"), api.removed)
+        assertNull(store.listError)
+        assertTrue(store.words.isEmpty())
+        assertTrue(store.busyMeaningIds.isEmpty())
+    }
+
+    @Test
+    fun removeAllStopsAtAFailureAndShowsWhatIsLeft() = runBlocking<Unit> {
+        val store = store()
+        val meanings = listOf("a", "b", "c").map(::word)
+        api.customWordList = meanings
+        store.loadWords()
+        api.customWordList = meanings.drop(1)
+        api.removeErrors["b"] = ApiError.Transport
+        store.removeAll(meanings)
+        assertEquals(listOf("a"), api.removed)
+        assertNotNull(store.listError)
+        assertEquals(listOf("b", "c"), store.words.map { it.meaningId })
+        assertTrue(store.busyMeaningIds.isEmpty())
+    }
+
+    @Test
     fun failedChangeKeepsTheList() = runBlocking<Unit> {
         val store = store()
         api.customWordList = listOf(word())

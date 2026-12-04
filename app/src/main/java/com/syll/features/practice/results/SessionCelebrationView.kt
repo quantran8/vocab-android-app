@@ -1,6 +1,5 @@
 package com.syll.features.practice.results
 
-import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -23,6 +22,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -134,23 +134,15 @@ fun SessionCelebrationView(celebration: SessionCelebration, onContinue: () -> Un
     val context = LocalContext.current
     val variant = remember { fixedVariant ?: nextCelebrationVariant(SharedPreferencesKeyValueStore(context)) }
     var showsCopy by remember { mutableStateOf(false) }
-    /** Set once the artboard is playing; the sound cues count from then. */
-    var startedAt by remember { mutableStateOf<Long?>(null) }
+    /** Set once the artboard is playing; the soundtrack starts then. */
+    var hasStarted by remember { mutableStateOf(false) }
 
     LaunchedEffect(variant) {
-        sounds.prepareCues(variant.soundCues.map { it.name })
+        sounds.prepareCues(listOf(variant.soundtrack))
         if (!motion.reduceMotion) delay((variant.landingSeconds * 1000).toLong())
         showsCopy = true
     }
-    // Each cue starts at its offset from the start of the animation; leaving early stops the rest.
-    LaunchedEffect(startedAt) {
-        val start = startedAt ?: return@LaunchedEffect
-        variant.soundCues.sortedBy { it.atSeconds }.forEach { cue ->
-            val wait = start + (cue.atSeconds * 1000).toLong() - SystemClock.uptimeMillis()
-            if (wait > 0) delay(wait)
-            sounds.playCue(cue.name)
-        }
-    }
+    DisposableEffect(variant) { onDispose { sounds.stopCue(variant.soundtrack) } }
 
     Column(
         Modifier
@@ -168,7 +160,12 @@ fun SessionCelebrationView(celebration: SessionCelebration, onContinue: () -> Un
                 CelebrateV2(
                     variant, celebration.kind, celebration.perfect,
                     Modifier.fillMaxWidth().height((ARTBOARD_HEIGHT * scale).dp),
-                    onStart = { if (startedAt == null) startedAt = SystemClock.uptimeMillis() },
+                    onStart = {
+                        if (!hasStarted) {
+                            hasStarted = true
+                            sounds.playCue(variant.soundtrack)
+                        }
+                    },
                 )
             }
             Column(

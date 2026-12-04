@@ -9,9 +9,11 @@ import com.syll.data.KeyValueStore
 import com.syll.domain.AppLanguage
 import com.syll.platform.NoOpFeedback
 import com.syll.platform.SettingsAwareFeedback
+import com.syll.platform.SettingsAwareSoundEffects
+import com.syll.platform.SilentSoundEffects
 
 /**
- * iOS `AppSettingsStore` (Phase 0 subset: language, reduce motion, haptics). Main-thread only, like the iOS
+ * iOS `AppSettingsStore` (language, reduce motion, haptics, sound effects). Main-thread only, like the iOS
  * `@MainActor` stores; Compose reads its snapshot state directly.
  *
  * The display language is Android's per-app language: AppCompat stores it and recreates the activity, which
@@ -21,9 +23,12 @@ class AppSettingsStore(
     private val storage: KeyValueStore,
     /** Every haptic goes through this, so the Settings switch silences them all (iOS `settings.feedback`). */
     val feedback: SettingsAwareFeedback = SettingsAwareFeedback(NoOpFeedback),
+    /** Every sound effect goes through this (iOS `settings.sounds`). */
+    val sounds: SettingsAwareSoundEffects = SettingsAwareSoundEffects(SilentSoundEffects),
 ) {
     private var reduceMotionState by mutableStateOf(storage.getBoolean(KEY_REDUCE_MOTION))
     private var hapticsEnabledState by mutableStateOf(storage.getBoolean(KEY_HAPTICS, default = true))
+    private var soundEffectsEnabledState by mutableStateOf(storage.getBoolean(KEY_SOUND_EFFECTS, default = true))
 
     /** Saved as soon as it changes, like the iOS `didSet`. */
     var reduceMotion: Boolean
@@ -41,8 +46,17 @@ class AppSettingsStore(
             feedback.isEnabled = value
         }
 
+    var soundEffectsEnabled: Boolean
+        get() = soundEffectsEnabledState
+        set(value) {
+            soundEffectsEnabledState = value
+            storage.putBoolean(KEY_SOUND_EFFECTS, value)
+            sounds.isEnabled = value
+        }
+
     init {
         feedback.isEnabled = hapticsEnabledState
+        sounds.isEnabled = soundEffectsEnabledState
     }
 
     val language: AppLanguage
@@ -61,5 +75,6 @@ class AppSettingsStore(
     private companion object {
         const val KEY_REDUCE_MOTION = "reduceMotion"
         const val KEY_HAPTICS = "hapticsEnabled"
+        const val KEY_SOUND_EFFECTS = "soundEffectsEnabled"
     }
 }

@@ -26,8 +26,6 @@
     <string name="advanced">उन्नत</string>
     <string name="adverb">क्रिया-विशेषण</string>
     <string name="after_a_retry">दोबारा कोशिश के बाद</string>
-    <string name="ai_generated">AI द्वारा बनाया गया</string>
-    <string name="ai_translated">AI द्वारा अनुवादित</string>
     <string name="all">सभी</string>
     <string name="all_learned_words">सभी सीखे हुए शब्द</string>
     <string name="all_matched">सब मिल गए।</string>
@@ -598,6 +596,9 @@
     <string name="reminder">रिमाइंडर</string>
     <string name="reminder_time">रिमाइंडर का समय</string>
     <string name="remove">हटाएँ</string>
+    <string name="remove_all">सभी हटाएँ</string>
+    <string name="remove_all_meanings">सभी अर्थ हटाएँ</string>
+    <string name="remove_all_meanings_of_x">“%1$s” के सभी अर्थ हटाएँ?</string>
     <string name="remove_answer">उत्तर हटाएँ</string>
     <string name="remove_this_meaning">यह अर्थ हटाएँ?</string>
     <string name="remove_this_word">यह शब्द हटाएँ?</string>
@@ -645,7 +646,6 @@
     <string name="routine_updated">दिनचर्या अपडेट हुई</string>
     <string name="runs_close_after_a_while_start_a_new_one_from_th">राउंड कुछ देर बाद अपने आप बंद हो जाते हैं। मैप से नया शुरू करें।</string>
     <string name="s_12_months_x">12 महीने · %1$s</string>
-    <string name="s_1_new_meaning">+1 नया अर्थ</string>
     <string name="s_1_of_1_meaning_learned">1 में से 1 अर्थ सीखा</string>
     <string name="s_3_20_letters_numbers_or_starting_with_a_letter">3–20 अक्षर, अंक, “_” या “.”, और शुरुआत अक्षर से हो।</string>
     <string name="s_6_digit_code">6 अंकों का कोड</string>
@@ -725,6 +725,7 @@
     <string name="something_went_wrong_please_try_again">कुछ गड़बड़ हो गई। कृपया फिर कोशिश करें।</string>
     <string name="something_went_wrong_reference_x">कुछ गड़बड़ हो गई। संदर्भ: %1$s</string>
     <string name="sound_didn_t_play_try_again_or_answer_without_it">आवाज़ नहीं चली। फिर कोशिश करें, या उसके बिना उत्तर दें।</string>
+    <string name="sound_effects">साउंड इफ़ेक्ट</string>
     <string name="speak_now">अभी बोलें</string>
     <string name="speaking">बोलना</string>
     <string name="speaking_never_changes_your_progress">बोलने से आपकी प्रगति कभी नहीं बदलती।</string>
@@ -880,6 +881,7 @@
     <string name="word_source">शब्द का स्रोत</string>
     <string name="word_x">शब्द: %1$s</string>
     <string name="words">शब्द</string>
+    <string name="words_are_still_read_aloud_when_this_is_off">इसे बंद करने पर भी शब्द बोलकर सुनाए जाएँगे</string>
     <string name="words_due_for_review_wait_for_the_next_session">दोहराव के लिए देय शब्द अगले सत्र में आएँगे।</string>
     <string name="words_for_daily_conversations_and_life">रोज़ की बातचीत और ज़िंदगी के शब्द</string>
     <string name="words_learned">सीखे हुए शब्द</string>

@@ -24,7 +24,6 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.KeyboardArrowUp
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
@@ -45,6 +44,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.syll.R
 import com.syll.app.LocalLearnerStore
@@ -67,9 +67,13 @@ import androidx.compose.material.icons.outlined.Schedule
 import com.syll.designsystem.components.Eyebrow
 import com.syll.designsystem.components.SecondaryButton
 import com.syll.designsystem.components.SectionTitle
+import com.syll.designsystem.components.SkeletonBlock
+import com.syll.designsystem.components.SkeletonLine
 import com.syll.designsystem.components.StatusPill
 import com.syll.designsystem.components.StatusPillTone
 import com.syll.designsystem.components.cardSurface
+import com.syll.designsystem.components.skeletonAccessibility
+import com.syll.designsystem.components.skeletonSweep
 import com.syll.designsystem.components.pressScaleClickable
 import com.syll.designsystem.motion.LocalMotion
 import com.syll.designsystem.motion.MotionTokens
@@ -189,9 +193,7 @@ fun WordDetailSheet(
                         Text(stringResource(R.string.couldn_t_load_this_word), style = Typography.secondary, color = SyllColors.errorInk)
                         SecondaryButton(stringResource(R.string.try_again_2), onClick = { attempt++ }, icon = Icons.Filled.Refresh)
                     }
-                    loaded == null -> Box(Modifier.fillMaxWidth().padding(vertical = Spacing.l), contentAlignment = Alignment.Center) {
-                        CircularProgressIndicator(Modifier.size(24.dp), color = SyllColors.mutedInk, strokeWidth = 2.5.dp)
-                    }
+                    loaded == null -> MeaningCardsSkeleton(Modifier.padding(top = Spacing.s))
                     else -> {
                     // Only for a word the learner knows: an unknown word starts through "Add word" as a new word.
                     val wordIsKnown = loaded.meanings.any { it.learnedAt != null }
@@ -273,6 +275,45 @@ internal fun meaningReportTarget(lemma: String, item: WordDetail.Meaning): Conte
             hasAudio = sense.audio != null,
         ),
     )
+}
+
+/** The meaning cards while the word loads: the first one open, as the sheet opens. */
+@Composable
+private fun MeaningCardsSkeleton(modifier: Modifier = Modifier) {
+    Column(modifier.skeletonAccessibility(), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        SkeletonLine(Typography.eyebrow, 64.dp, Modifier.skeletonSweep())
+        MeaningCardSkeleton(isExpanded = true, textWidth = 144.dp)
+        MeaningCardSkeleton(isExpanded = false, textWidth = 112.dp)
+    }
+}
+
+@Composable
+private fun MeaningCardSkeleton(isExpanded: Boolean, textWidth: Dp) {
+    Column(Modifier.cardSurface().skeletonSweep()) {
+        Row(
+            Modifier.fillMaxWidth().defaultMinSize(minHeight = Spacing.rowMinHeight).padding(horizontal = Spacing.m),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            SkeletonBlock(Spacing.m, width = Spacing.m, radius = Radii.highlight)
+            Box(Modifier.weight(1f)) { SkeletonLine(Typography.emphasis, textWidth) }
+            SkeletonBlock(Spacing.l, width = 72.dp)
+        }
+        if (isExpanded) {
+            Column(
+                Modifier.padding(start = Spacing.xl + Spacing.s, end = Spacing.m, bottom = Spacing.m),
+                verticalArrangement = Arrangement.spacedBy(Spacing.m),
+            ) {
+                repeat(2) {
+                    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
+                        SkeletonLine(Typography.eyebrow, 72.dp)
+                        SkeletonLine(Typography.secondary)
+                        SkeletonLine(Typography.secondary, 176.dp)
+                    }
+                }
+            }
+        }
+    }
 }
 
 @Composable

@@ -11,6 +11,5 @@
     <string name="couldn_t_reach_google_play_please_try_again">เชื่อมต่อ Google Play ไม่ได้ โปรดลองอีกครั้ง</string>
     <!-- Learning journey: new words by topic (iOS adds these in parallel; drop them here once the converter brings them). -->
     <!-- Dropped from the iOS catalog; Android Home still uses it. -->
-    <string name="x_to_review_x_new">ทบทวน %1$d · ใหม่ %2$d</string>
     <string name="without_limits">ไม่จำกัด</string>
 </resources>

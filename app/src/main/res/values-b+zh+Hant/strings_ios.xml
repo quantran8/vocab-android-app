@@ -26,8 +26,6 @@
     <string name="advanced">進階</string>
     <string name="adverb">副詞</string>
     <string name="after_a_retry">重試後</string>
-    <string name="ai_generated">AI 生成</string>
-    <string name="ai_translated">AI 翻譯</string>
     <string name="all">全部</string>
     <string name="all_learned_words">所有已學會的單字</string>
     <string name="all_matched">已全部配對。</string>
@@ -598,6 +596,9 @@
     <string name="reminder">提醒</string>
     <string name="reminder_time">提醒時間</string>
     <string name="remove">移除</string>
+    <string name="remove_all">全部移除</string>
+    <string name="remove_all_meanings">移除所有意思</string>
+    <string name="remove_all_meanings_of_x">要移除“%1$s”的所有意思嗎？</string>
     <string name="remove_answer">移除答案</string>
     <string name="remove_this_meaning">要移除這個意思嗎？</string>
     <string name="remove_this_word">要移除這個單字嗎？</string>
@@ -645,7 +646,6 @@
     <string name="routine_updated">學習時段已更新</string>
     <string name="runs_close_after_a_while_start_a_new_one_from_th">一段時間後就會結束。請從地圖開始新的一局。</string>
     <string name="s_12_months_x">12 個月 · %1$s</string>
-    <string name="s_1_new_meaning">+1 個新詞義</string>
     <string name="s_1_of_1_meaning_learned">已學會 1／1 個詞義</string>
     <string name="s_3_20_letters_numbers_or_starting_with_a_letter">3–20 個字元，可使用字母、數字、“_”或“.”，且必須以字母開頭。</string>
     <string name="s_6_digit_code">6 位數驗證碼</string>
@@ -725,6 +725,7 @@
     <string name="something_went_wrong_please_try_again">發生錯誤，請再試一次。</string>
     <string name="something_went_wrong_reference_x">發生錯誤。參考代碼：%1$s</string>
     <string name="sound_didn_t_play_try_again_or_answer_without_it">聲音沒有播放。請再試一次，或不用聲音直接作答。</string>
+    <string name="sound_effects">音效</string>
     <string name="speak_now">馬上開口說</string>
     <string name="speaking">口說</string>
     <string name="speaking_never_changes_your_progress">口說結果不會影響你的學習進度。</string>
@@ -880,6 +881,7 @@
     <string name="word_source">單字來源</string>
     <string name="word_x">單字：%1$s</string>
     <string name="words">個單字</string>
+    <string name="words_are_still_read_aloud_when_this_is_off">關閉後仍會播放單字發音</string>
     <string name="words_due_for_review_wait_for_the_next_session">到期要複習的單字會等到下次練習。</string>
     <string name="words_for_daily_conversations_and_life">日常對話與生活用語</string>
     <string name="words_learned">已學會的單字</string>

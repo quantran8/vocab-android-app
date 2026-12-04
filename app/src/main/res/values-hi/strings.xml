@@ -11,6 +11,5 @@
     <string name="couldn_t_reach_google_play_please_try_again">Google Play से कनेक्ट नहीं हो सका। कृपया फिर से कोशिश करें।</string>
     <!-- Learning journey: new words by topic (iOS adds these in parallel; drop them here once the converter brings them). -->
     <!-- Dropped from the iOS catalog; Android Home still uses it. -->
-    <string name="x_to_review_x_new">%1$d दोहराने हैं · %2$d नए</string>
     <string name="without_limits">असीमित</string>
 </resources>

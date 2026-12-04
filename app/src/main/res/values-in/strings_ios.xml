@@ -26,8 +26,6 @@
     <string name="advanced">Mahir</string>
     <string name="adverb">kata keterangan</string>
     <string name="after_a_retry">setelah mencoba lagi</string>
-    <string name="ai_generated">Dibuat oleh AI</string>
-    <string name="ai_translated">Diterjemahkan oleh AI</string>
     <string name="all">Semua</string>
     <string name="all_learned_words">Semua kata yang sudah dipelajari</string>
     <string name="all_matched">Semua cocok.</string>
@@ -598,6 +596,9 @@
     <string name="reminder">Pengingat</string>
     <string name="reminder_time">Waktu pengingat</string>
     <string name="remove">Hapus</string>
+    <string name="remove_all">Hapus semua</string>
+    <string name="remove_all_meanings">Hapus semua arti</string>
+    <string name="remove_all_meanings_of_x">Hapus semua arti “%1$s”?</string>
     <string name="remove_answer">Hapus jawaban</string>
     <string name="remove_this_meaning">Hapus arti ini?</string>
     <string name="remove_this_word">Hapus kata ini?</string>
@@ -645,7 +646,6 @@
     <string name="routine_updated">Rutinitas diperbarui</string>
     <string name="runs_close_after_a_while_start_a_new_one_from_th">Ronde akan ditutup setelah beberapa waktu. Mulai ronde baru dari peta.</string>
     <string name="s_12_months_x">12 bulan · %1$s</string>
-    <string name="s_1_new_meaning">+1 arti baru</string>
     <string name="s_1_of_1_meaning_learned">1 dari 1 arti dipelajari</string>
     <string name="s_3_20_letters_numbers_or_starting_with_a_letter">3–20 huruf, angka, “_” atau “.”, diawali huruf.</string>
     <string name="s_6_digit_code">Kode 6 digit</string>
@@ -725,6 +725,7 @@
     <string name="something_went_wrong_please_try_again">Terjadi kesalahan. Silakan coba lagi.</string>
     <string name="something_went_wrong_reference_x">Terjadi kesalahan. Referensi: %1$s</string>
     <string name="sound_didn_t_play_try_again_or_answer_without_it">Suara tidak diputar. Coba lagi, atau jawab tanpa suara.</string>
+    <string name="sound_effects">Efek suara</string>
     <string name="speak_now">Bicara sekarang</string>
     <string name="speaking">Berbicara</string>
     <string name="speaking_never_changes_your_progress">Berbicara tidak pernah mengubah progresmu.</string>
@@ -880,6 +881,7 @@
     <string name="word_source">Sumber kata</string>
     <string name="word_x">Kata: %1$s</string>
     <string name="words">kata</string>
+    <string name="words_are_still_read_aloud_when_this_is_off">Kata tetap dibacakan saat ini dimatikan</string>
     <string name="words_due_for_review_wait_for_the_next_session">Kata yang jatuh tempo diulas menunggu sesi berikutnya.</string>
     <string name="words_for_daily_conversations_and_life">Kata untuk percakapan dan kehidupan sehari-hari</string>
     <string name="words_learned">Kata dipelajari</string>

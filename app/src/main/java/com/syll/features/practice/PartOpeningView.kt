@@ -1,6 +1,7 @@
 package com.syll.features.practice
 
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -25,6 +26,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -57,6 +59,7 @@ import com.syll.designsystem.tokens.SyllColors
 import com.syll.designsystem.tokens.Typography
 import com.syll.domain.practice.PartOpening
 import com.syll.domain.practice.SessionPart
+import kotlinx.coroutines.delay
 
 private val ART_SIZE = 136.dp
 private val TILE_MIN_HEIGHT = 56.dp
@@ -113,7 +116,7 @@ fun PartOpeningView(opening: PartOpening, onStart: () -> Unit) {
                 contentDescription = null,
                 modifier = Modifier.padding(top = Spacing.m).size(ART_SIZE),
             )
-            opening.groups.forEach { group ->
+            opening.groups.forEachIndexed { groupIndex, group ->
                 if (isMixed) {
                     Text(
                         stringResource(
@@ -131,7 +134,9 @@ fun PartOpeningView(opening: PartOpening, onStart: () -> Unit) {
                     horizontalArrangement = Arrangement.spacedBy(Spacing.xs, Alignment.CenterHorizontally),
                     verticalArrangement = Arrangement.spacedBy(Spacing.xs),
                 ) {
-                    group.words.forEach { WordTile(it, group.kind) }
+                    group.words.forEachIndexed { index, word ->
+                        WordTile(word, Modifier.tileEntrance(tileDelay(opening, groupIndex, index)))
+                    }
                 }
             }
         }
@@ -149,6 +154,34 @@ fun PartOpeningView(opening: PartOpening, onStart: () -> Unit) {
         PinnedActionBar(gutter = Spacing.practiceGutter) {
             PrimaryButton(stringResource(R.string.start), onClick = onStart)
         }
+    }
+}
+
+/** Seconds: tiles pop in one by one in reading order, across groups, once the screen has slid in. */
+private fun tileDelay(opening: PartOpening, groupIndex: Int, index: Int): Double {
+    val counts = opening.groups.map { it.words.size }
+    val position = counts.take(groupIndex).sum() + index
+    val gaps = maxOf(counts.sum() - 1, 1)
+    val stagger = minOf(MotionTokens.partTileStagger, MotionTokens.partTileStaggerLimit / gaps)
+    return MotionTokens.transitionDuration + position * stagger
+}
+
+/** Only drawn differently: the tile keeps its place from the first frame, so the layout never jumps. */
+@Composable
+private fun Modifier.tileEntrance(delaySeconds: Double): Modifier {
+    if (LocalMotion.current.reduceMotion) return this
+    val progress = remember { Animatable(0f) }
+    LaunchedEffect(Unit) {
+        delay((delaySeconds * 1000).toLong())
+        progress.animateTo(1f, MotionTokens.partTile.spec())
+    }
+    return graphicsLayer {
+        val t = progress.value
+        val scale = MotionTokens.partTileScale + (1 - MotionTokens.partTileScale) * t
+        scaleX = scale
+        scaleY = scale
+        translationY = (1 - t) * Spacing.xs.toPx()
+        alpha = t.coerceIn(0f, 1f)
     }
 }
 
@@ -194,10 +227,10 @@ private fun art(kind: SessionPart.Kind): Int = when (kind) {
 }
 
 @Composable
-private fun WordTile(word: PartOpening.Word, kind: SessionPart.Kind) {
+private fun WordTile(word: PartOpening.Word, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(Radii.tile)
     Column(
-        Modifier
+        modifier
             .semantics(mergeDescendants = true) {}
             .padding(bottom = Spacing.tileDepth)
             .drawBehind {
@@ -215,11 +248,6 @@ private fun WordTile(word: PartOpening.Word, kind: SessionPart.Kind) {
         verticalArrangement = Arrangement.Center,
     ) {
         Text(word.text, style = Typography.wordClass.copy(fontWeight = FontWeight.Bold), color = SyllColors.ink)
-        val topic = word.topic
-        if (topic != null) {
-            Text(topic, style = Typography.tab, color = SyllColors.mutedInk)
-        } else if (kind == SessionPart.Kind.NEW_MEANINGS) {
-            Text(stringResource(R.string.s_1_new_meaning), style = Typography.tab, color = SyllColors.selectedInk)
-        }
+        word.topic?.let { Text(it, style = Typography.tab, color = SyllColors.mutedInk) }
     }
 }

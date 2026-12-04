@@ -39,6 +39,7 @@ import com.syll.features.plan.KeyValuePreferencesStore
 import com.syll.features.plan.LearningPlanStore
 import com.syll.platform.FeedbackProviding
 import com.syll.platform.SettingsAwareFeedback
+import com.syll.platform.SettingsAwareSoundEffects
 import com.syll.platform.VibratorFeedback
 import com.syll.features.ads.AdMobInterstitials
 import com.syll.features.ads.AdStore
@@ -59,7 +60,11 @@ import kotlinx.coroutines.withContext
 class AppContainer(context: Context) {
     val apiClient = ApiClient(baseUrl = BuildConfig.API_URL, tokens = KeystoreTokenStore(context))
     private val storage = SharedPreferencesKeyValueStore(context)
-    val settings = AppSettingsStore(storage, SettingsAwareFeedback(VibratorFeedback(context)))
+    val settings = AppSettingsStore(
+        storage,
+        SettingsAwareFeedback(VibratorFeedback(context)),
+        SettingsAwareSoundEffects(SoundEffects(context)),
+    )
     private val haptics: FeedbackProviding = settings.feedback
     /** The app's own scope for work that outlives a screen (iOS unstructured `Task`s). Main thread. */
     val appScope = MainScope()
@@ -73,7 +78,7 @@ class AppContainer(context: Context) {
     val placement = PlacementTestStore(api, haptics, appScope)
     /** Attached by `MainActivity`, which hosts the system permission dialog. */
     val microphone = MicrophonePermission(context, storage)
-    val sounds = SoundEffects(context)
+    val sounds: SoundEffectsPlaying = settings.sounds
     val speech = SpeechPlayer(context)
     val practice = PracticeSessionStore(
         api, AudioClipPlayer(context), VoiceRecorder(microphone), haptics, appScope,

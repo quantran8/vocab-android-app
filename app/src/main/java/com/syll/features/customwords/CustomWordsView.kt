@@ -18,7 +18,6 @@ import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.MoreHoriz
 import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -59,6 +58,8 @@ import com.syll.designsystem.components.FullScreenDialog
 import com.syll.designsystem.components.SecondaryButton
 import com.syll.designsystem.components.StatusPill
 import com.syll.designsystem.components.StatusPillTone
+import com.syll.designsystem.components.TextLink
+import com.syll.designsystem.components.WordRowsSkeleton
 import com.syll.designsystem.components.cardSurface
 import com.syll.designsystem.components.pressScaleClickable
 import com.syll.designsystem.tokens.Borders
@@ -88,6 +89,7 @@ fun CustomWordsView(onDismiss: () -> Unit) {
     var editing by remember { mutableStateOf<CustomWord?>(null) }
     var acting by remember { mutableStateOf<CustomWordGroup?>(null) }
     var removing by remember { mutableStateOf<CustomWord?>(null) }
+    var removingAll by remember { mutableStateOf<CustomWordGroup?>(null) }
     var isRefreshing by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) { store.loadWords() }
@@ -114,9 +116,11 @@ fun CustomWordsView(onDismiss: () -> Unit) {
             modifier = Modifier.fillMaxSize().padding(padding),
         ) {
             when (val phase = store.listPhase) {
-                CustomWordStore.ListPhase.Loading -> Box(Modifier.fillMaxSize().padding(top = Spacing.xl), contentAlignment = Alignment.TopCenter) {
-                    CircularProgressIndicator(color = SyllColors.mutedInk)
-                }
+                CustomWordStore.ListPhase.Loading -> WordRowsSkeleton(
+                    count = 6,
+                    modifier = Modifier.padding(horizontal = Spacing.screenGutter, vertical = Spacing.s),
+                    verticalPadding = Spacing.m,
+                )
                 is CustomWordStore.ListPhase.Failed -> Column(
                     Modifier.fillMaxWidth().padding(horizontal = Spacing.screenGutter, vertical = Spacing.s),
                     verticalArrangement = Arrangement.spacedBy(Spacing.m),
@@ -175,6 +179,9 @@ fun CustomWordsView(onDismiss: () -> Unit) {
         MeaningsSheet(group, onAction = { action, word ->
             acting = null
             perform(action, word)
+        }, onRemoveAll = {
+            acting = null
+            removingAll = group
         }, onDismiss = { acting = null })
     }
     removing?.let { word ->
@@ -189,6 +196,20 @@ fun CustomWordsView(onDismiss: () -> Unit) {
             onConfirm = {
                 removing = null
                 appScope.launch { store.remove(word) }
+            },
+        )
+    }
+    removingAll?.let { group ->
+        ConfirmSheet(
+            style = ConfirmSheetStyle.Destructive(Icons.Outlined.Delete),
+            title = stringResource(R.string.remove_all_meanings_of_x, group.lemma),
+            message = stringResource(R.string.it_won_t_be_scheduled_for_review_and_your_edits),
+            cancelTitle = stringResource(R.string.cancel),
+            confirmTitle = stringResource(R.string.remove_all),
+            onDismiss = { removingAll = null },
+            onConfirm = {
+                removingAll = null
+                appScope.launch { store.removeAll(group.meanings) }
             },
         )
     }
@@ -289,10 +310,18 @@ private fun ActionMenu(word: CustomWord, enabled: Boolean = true, onAction: (Row
     }
 }
 
-/** The ⋯ sheet: the word, then one card with a row per added meaning; each row's ⋯ is a menu of its actions. */
+/**
+ * The ⋯ sheet: the word, then one card with a row per added meaning; each row's ⋯ is a menu of its actions. Below the
+ * card, one link removes them all.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun MeaningsSheet(group: CustomWordGroup, onAction: (RowAction, CustomWord) -> Unit, onDismiss: () -> Unit) {
+private fun MeaningsSheet(
+    group: CustomWordGroup,
+    onAction: (RowAction, CustomWord) -> Unit,
+    onRemoveAll: () -> Unit,
+    onDismiss: () -> Unit,
+) {
     val store = LocalCustomWordStore.current
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -326,6 +355,13 @@ private fun MeaningsSheet(group: CustomWordGroup, onAction: (RowAction, CustomWo
                     }
                 }
             }
+            TextLink(
+                stringResource(R.string.remove_all_meanings),
+                onClick = onRemoveAll,
+                modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = Spacing.xs),
+                color = SyllColors.destructiveInk,
+                icon = Icons.Outlined.Delete,
+            )
         }
     }
 }

@@ -8,6 +8,8 @@ import com.syll.domain.NewWordReason
 import com.syll.network.ReviewLoad
 import com.syll.network.ScopeState
 import com.syll.network.ScopeStatus
+import com.syll.network.SessionContent
+import com.syll.network.SessionSize
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -30,6 +32,18 @@ class DailyLessonStatusTest {
         assertEquals(5, status.newWords)
         assertEquals(DailyLessonStatus.Scope.Ok, status.scope)
         assertNull(status.reason)
+    }
+
+    @Test
+    fun cardCountsTheSessionContentWithItsNewMeanings() {
+        val size = SessionSize(SessionSize.Mode.FIXED, estimatedMinutes = 4, content = SessionContent(reviews = 0, newWords = 3, expansions = 2))
+        val status = DailyLessonStatus.of(home(load = load(effective = 2)).copy(sessionSize = size), 5)
+        assertEquals("the reason lines keep the budget", 2, status.newWords)
+        assertEquals(3, status.sessionNewWords)
+        assertEquals(2, status.sessionExpansions)
+        val older = DailyLessonStatus.of(home(load = load(effective = 3)), 5)
+        assertEquals(3, older.sessionNewWords)
+        assertEquals("an older backend sends no content", 0, older.sessionExpansions)
     }
 
     @Test

@@ -227,6 +227,31 @@ class CustomWordStore(
         onRoadmapChanged?.invoke()
     }
 
+    /** One request per meaning. Stops at the first failure: the meanings left stay in the list, with the error above it. */
+    suspend fun removeAll(meanings: List<CustomWord>) {
+        val ids = meanings.map { it.meaningId }.toSet()
+        busyMeaningIds = busyMeaningIds + ids
+        listError = null
+        try {
+            for (meaning in meanings) {
+                try {
+                    api.removeCustomWord(meaning.meaningId)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    val failure = e.asApiError
+                    if (failure.status == 404) continue
+                    listError = UserMessage.Api(failure)
+                    break
+                }
+            }
+            loadWords()
+            onRoadmapChanged?.invoke()
+        } finally {
+            busyMeaningIds = busyMeaningIds - ids
+        }
+    }
+
     suspend fun saveOverride(edits: CustomWordEdits, word: CustomWord) {
         change(word) { api.overrideCustomWord(word.meaningId, edits) }
     }

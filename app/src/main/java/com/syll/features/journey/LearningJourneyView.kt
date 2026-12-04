@@ -1,22 +1,28 @@
 package com.syll.features.journey
 
+import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -27,7 +33,6 @@ import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.outlined.EmojiEvents
 import androidx.compose.material.icons.outlined.Route
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SegmentedButton
@@ -38,6 +43,7 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -50,10 +56,12 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -61,8 +69,13 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.syll.R
@@ -74,8 +87,14 @@ import com.syll.designsystem.components.IconBadgeTone
 import com.syll.designsystem.components.PageScaffold
 import com.syll.designsystem.components.SecondaryButton
 import com.syll.designsystem.components.SectionTitle
+import com.syll.designsystem.components.SkeletonBlock
+import com.syll.designsystem.components.SkeletonLine
 import com.syll.designsystem.components.cardSurface
 import com.syll.designsystem.components.pressScaleClickable
+import com.syll.designsystem.components.skeletonAccessibility
+import com.syll.designsystem.components.skeletonSweep
+import com.syll.designsystem.motion.LocalMotion
+import com.syll.designsystem.motion.MotionTokens
 import com.syll.designsystem.tokens.Borders
 import com.syll.designsystem.tokens.Radii
 import com.syll.designsystem.tokens.Spacing
@@ -83,10 +102,12 @@ import com.syll.designsystem.tokens.SyllColors
 import com.syll.designsystem.tokens.Typography
 import com.syll.domain.journey.JourneyBar
 import com.syll.domain.journey.JourneyPeriod
+import com.syll.domain.journey.JourneyScale
 import com.syll.domain.journey.JourneyWord
 import com.syll.domain.journey.LearningJourney
 import com.syll.features.words.WordDetailSheet
 import kotlinx.coroutines.launch
+import java.time.LocalDate
 
 /**
  * iOS `LearningJourneyView`: pushed from Home's journey card (docs/ui-mockup.html, 7.1). The period control under
@@ -164,6 +185,12 @@ fun LearningJourneyView(onBack: () -> Unit) {
 
                     SectionTitle(stringResource(JourneyCopy.activityTitle(period)), Modifier.padding(top = Spacing.xl))
                     JourneyActivityCard(period, data)
+                } else if (journey.periodLoads[period] !is LearningJourneyStore.Load.Failed) {
+                    SectionTitle(stringResource(JourneyCopy.newWordsTitle(period)), Modifier.padding(top = Spacing.xl))
+                    Box(Modifier.cardSurface().padding(Spacing.m)) { JourneyTilesSkeleton() }
+
+                    SectionTitle(stringResource(JourneyCopy.activityTitle(period)), Modifier.padding(top = Spacing.xl))
+                    JourneyActivitySkeleton()
                 }
             }
         }
@@ -215,9 +242,7 @@ private fun VocabularyCard(period: JourneyPeriod, data: LearningJourney?, load: 
                 Text(load.message.text(), style = Typography.secondary, color = SyllColors.errorInk)
                 SecondaryButton(stringResource(R.string.try_again_2), onClick = onRetry, icon = Icons.Filled.Refresh)
             }
-            else -> Box(Modifier.fillMaxWidth().heightIn(min = 180.dp), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(Modifier.size(24.dp), color = SyllColors.mutedInk, strokeWidth = 2.5.dp)
-            }
+            else -> JourneyVocabularySkeleton()
         }
     }
 }
@@ -254,70 +279,224 @@ private fun Vocabulary(period: JourneyPeriod, data: LearningJourney.Period) {
             color = SyllColors.mutedInk,
         )
     }
-    JourneyBars(JourneyBar.make(data, period, appLocale()))
+    key(period) { JourneyBars(JourneyBar.make(data, period, appLocale())) }
 }
 
 /**
- * One bar of new words per bucket. Blue 300, the bucket in progress Blue 500, the tallest bar carries its number; a
- * bucket with nothing learned is a 4 dp Ink 200 stub, a day still ahead only its label. No axes, no grid.
+ * One bar of new words per bucket over a y-axis. Blue 300, the bucket in progress Blue 500; a tap on a column shows its
+ * count in the band above the plot (Blue 700 bar), a second tap hides it. A bucket with nothing learned is a 4 dp Ink
+ * 200 stub, a day still ahead only its label.
  */
 @Composable
 private fun JourneyBars(bars: List<JourneyBar>) {
-    val top = bars.mapNotNull { it.words }.maxOrNull() ?: 0
-    val topIndex = if (top > 0) bars.indexOfFirst { it.words == top } else -1
+    val motion = LocalMotion.current
+    var selectedStart by remember { mutableStateOf<LocalDate?>(null) }
+    val ticks = JourneyScale.ticks(bars.mapNotNull { it.words }.maxOrNull() ?: 0)
+    val top = maxOf(ticks.last(), 1)
     val title = stringResource(R.string.new_words_per_period)
-    val value = bars.mapNotNull { bar -> bar.words?.let { "${bar.label} $it" } }.joinToString(", ")
-    val numbers = java.text.NumberFormat.getIntegerInstance(appLocale())
     Row(
-        Modifier
-            .fillMaxWidth()
-            .height(BAR_HEIGHT + 44.dp)
-            .clearAndSetSemantics {
-                contentDescription = title
-                stateDescription = value
-            },
-        horizontalArrangement = Arrangement.spacedBy(if (bars.size > 8) Spacing.xxs else Spacing.xs),
-        verticalAlignment = Alignment.Bottom,
+        Modifier.fillMaxWidth().height(BARS_FRAME_HEIGHT).semantics { contentDescription = title },
+        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
-        bars.forEachIndexed { index, bar ->
-            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
-                if (index == topIndex && bar.words != null) {
-                    Text(
-                        numbers.format(bar.words),
-                        style = Typography.caption.copy(fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum"),
-                        color = SyllColors.ink700,
-                        maxLines = 1,
-                        softWrap = false,
-                    )
-                }
-                when (val words = bar.words) {
-                    null -> Unit
-                    0 -> Box(Modifier.widthIn(max = 28.dp).fillMaxWidth().height(4.dp).background(SyllColors.ink200, CircleShape))
-                    else -> Box(
-                        Modifier
-                            .widthIn(max = 28.dp)
-                            .fillMaxWidth()
-                            .height(maxOf(6.dp, BAR_HEIGHT * (words.toFloat() / maxOf(top, 1))))
-                            .background(
-                                if (bar.isCurrent) SyllColors.blue500 else SyllColors.blue300,
-                                RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp, bottomStart = 2.dp, bottomEnd = 2.dp),
-                            ),
-                    )
-                }
+        Box(Modifier.clearAndSetSemantics {}, contentAlignment = Alignment.TopEnd) {
+            ticks.forEach { tick ->
                 Text(
-                    bar.label,
-                    style = Typography.caption,
+                    formatNumber(tick),
+                    style = Typography.caption.copy(fontFeatureSettings = "tnum"),
                     color = SyllColors.mutedInk,
                     maxLines = 1,
                     softWrap = false,
-                    modifier = Modifier.height(16.dp),
+                    modifier = Modifier
+                        .offset(y = lineY(tick, top) - BAR_LABEL_HEIGHT / 2)
+                        .height(BAR_LABEL_HEIGHT)
+                        .wrapContentSize(unbounded = true),
                 )
+            }
+        }
+        Box(Modifier.weight(1f)) {
+            ticks.forEach { tick ->
+                Box(
+                    Modifier
+                        .offset(y = lineY(tick, top))
+                        .fillMaxWidth()
+                        .height(1.dp)
+                        .background(if (tick == 0) SyllColors.ink200 else SyllColors.ink100),
+                )
+            }
+            Row(Modifier.fillMaxSize()) {
+                bars.forEach { bar ->
+                    val isSelected = bar.start == selectedStart
+                    BarColumn(bar, top, isSelected, isDense = bars.size > 8, Modifier.weight(1f)) {
+                        selectedStart = if (isSelected || bar.words == null) null else bar.start
+                    }
+                }
+            }
+            Crossfade(
+                bars.indexOfFirst { it.start == selectedStart },
+                animationSpec = motion.animation(MotionTokens.press),
+                label = "barCallout",
+            ) { index ->
+                bars.getOrNull(index)?.let { BarCallout(it, center = (index + 0.5f) / bars.size) }
             }
         }
     }
 }
 
+/** Distance of a value's line from the top of the frame. */
+private fun lineY(value: Int, top: Int): Dp = CALLOUT_BAND + BAR_HEIGHT * (1 - value.toFloat() / top)
+
+@Composable
+private fun BarColumn(bar: JourneyBar, top: Int, isSelected: Boolean, isDense: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val words = bar.words
+    val value = pluralStringResource(R.plurals.x_words_2, words ?: 0, words ?: 0)
+    val tap = Modifier.clickable(remember { MutableInteractionSource() }, indication = null, role = Role.Button, onClick = onClick)
+    Column(
+        modifier.then(
+            if (words == null) {
+                Modifier.clearAndSetSemantics {}.then(tap)
+            } else {
+                tap.clearAndSetSemantics {
+                    contentDescription = bar.title
+                    stateDescription = value
+                }
+            },
+        ),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Column(Modifier.fillMaxWidth().height(CALLOUT_BAND + BAR_HEIGHT), horizontalAlignment = Alignment.CenterHorizontally) {
+            Box(Modifier.width(1.dp).weight(1f).background(if (isSelected) SyllColors.ink300 else Color.Transparent))
+            val mark = Modifier.padding(horizontal = if (isDense) Spacing.xxs / 2 else Spacing.xxs).widthIn(max = 28.dp).fillMaxWidth()
+            when (words) {
+                null -> Unit
+                0 -> Box(mark.height(4.dp).background(if (isSelected) SyllColors.ink400 else SyllColors.ink200, CircleShape))
+                else -> Box(
+                    mark
+                        .height(maxOf(6.dp, BAR_HEIGHT * (words.toFloat() / top)))
+                        .background(
+                            when {
+                                isSelected -> SyllColors.blue700
+                                bar.isCurrent -> SyllColors.blue500
+                                else -> SyllColors.blue300
+                            },
+                            RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp, bottomStart = 2.dp, bottomEnd = 2.dp),
+                        ),
+                )
+            }
+        }
+        Spacer(Modifier.height(Spacing.xxs))
+        // Unbounded: a long label spills over its neighbours without widening the column.
+        Text(
+            bar.label,
+            style = Typography.caption,
+            color = SyllColors.mutedInk,
+            maxLines = 1,
+            softWrap = false,
+            modifier = Modifier.height(BAR_LABEL_HEIGHT).wrapContentSize(unbounded = true),
+        )
+    }
+}
+
+/** "+40 words · 16–22/11", centred on its bar ([center] is a share of the width) and kept inside both edges. */
+@Composable
+private fun BarCallout(bar: JourneyBar, center: Float) {
+    val count = bar.words ?: return
+    val words = pluralStringResource(R.plurals.x_words_2, count, count)
+    Layout(
+        content = {
+            Box(
+                Modifier
+                    .height(24.dp)
+                    .background(SyllColors.ink800, RoundedCornerShape(Radii.badge))
+                    .padding(horizontal = Spacing.xs),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    buildAnnotatedString {
+                        withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(words) }
+                        append(" · ${bar.title}")
+                    },
+                    style = Typography.caption.copy(fontFeatureSettings = "tnum"),
+                    color = SyllColors.surface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        },
+        modifier = Modifier.fillMaxWidth().clearAndSetSemantics {},
+    ) { measurables, constraints ->
+        val label = measurables.first().measure(constraints.copy(minWidth = 0, minHeight = 0))
+        val x = (constraints.maxWidth * center - label.width / 2f).toInt().coerceIn(0, constraints.maxWidth - label.width)
+        layout(constraints.maxWidth, label.height) { label.placeRelative(x, 0) }
+    }
+}
+
 private val BAR_HEIGHT = 112.dp
+private val BAR_LABEL_HEIGHT = 16.dp
+/** Always reserved, so the callout never covers a bar or moves the page. */
+private val CALLOUT_BAND = 32.dp
+private val BARS_FRAME_HEIGHT = CALLOUT_BAND + BAR_HEIGHT + Spacing.xxs + BAR_LABEL_HEIGHT
+
+// Loading
+
+@Composable
+private fun JourneyVocabularySkeleton() {
+    Column(Modifier.fillMaxWidth().skeletonSweep().skeletonAccessibility(), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
+            SkeletonLine(Typography.display, 176.dp)
+            SkeletonLine(Typography.secondary, 208.dp)
+        }
+        Row(
+            Modifier.fillMaxWidth().height(BARS_FRAME_HEIGHT),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
+            verticalAlignment = Alignment.Bottom,
+        ) {
+            listOf(48.dp, 80.dp, 64.dp, 112.dp, 72.dp).forEach { height ->
+                Column(
+                    Modifier.weight(1f),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
+                ) {
+                    SkeletonBlock(height, width = 28.dp, radius = Radii.highlight)
+                    SkeletonBlock(Spacing.s, width = 28.dp, radius = Spacing.xxs)
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun JourneyTilesSkeleton() {
+    FlowRow(
+        Modifier.fillMaxWidth().skeletonSweep().skeletonAccessibility(),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+    ) {
+        listOf(88.dp, 112.dp, 72.dp, 96.dp, 120.dp, 80.dp, 104.dp, 64.dp).forEach { width ->
+            SkeletonBlock(32.dp + Spacing.tileDepth, width = width, radius = Radii.tile)
+        }
+    }
+}
+
+@Composable
+private fun JourneyActivitySkeleton() {
+    Column(Modifier.cardSurface().skeletonSweep().skeletonAccessibility()) {
+        repeat(3) { index ->
+            if (index > 0) CardDivider()
+            Row(
+                Modifier.fillMaxWidth().padding(Spacing.m),
+                horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                SkeletonBlock(44.dp, width = 48.dp)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
+                    SkeletonLine(Typography.wordClass, 160.dp)
+                    SkeletonLine(Typography.secondary, 112.dp)
+                }
+            }
+        }
+    }
+}
 
 // New words
 
@@ -366,9 +545,7 @@ private fun WordPreview(period: JourneyPeriod, total: Int, onOpenWord: (JourneyW
                 }
                 journey.topicWordLoads[key] is LearningJourneyStore.Load.Failed ->
                     Text(stringResource(R.string.couldn_t_load), style = Typography.secondary, color = SyllColors.mutedInk)
-                else -> Box(Modifier.fillMaxWidth().heightIn(min = 80.dp), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator(Modifier.size(24.dp), color = SyllColors.mutedInk, strokeWidth = 2.5.dp)
-                }
+                else -> JourneyTilesSkeleton()
             }
         }
         CardDivider()

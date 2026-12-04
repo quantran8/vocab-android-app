@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -35,7 +36,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.KeyboardArrowUp
@@ -60,10 +60,12 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
@@ -83,13 +85,19 @@ import com.syll.designsystem.components.HomeSyllieScene
 import com.syll.designsystem.components.HomeSyllieView
 import com.syll.designsystem.components.IconBadge
 import com.syll.designsystem.components.IconBadgeTone
+import com.syll.designsystem.components.Illustration
 import com.syll.designsystem.components.PrimaryButton
 import com.syll.designsystem.components.ActionButtonKind
 import com.syll.designsystem.components.ProgressTrack
 import com.syll.designsystem.components.SecondaryButton
+import com.syll.designsystem.components.SkeletonBlock
+import com.syll.designsystem.components.SkeletonLine
+import com.syll.designsystem.components.SpotTile
 import com.syll.designsystem.components.SymbolIcons
 import com.syll.designsystem.components.TextLink
 import com.syll.designsystem.components.cardSurface
+import com.syll.designsystem.components.skeletonAccessibility
+import com.syll.designsystem.components.skeletonSweep
 import com.syll.designsystem.motion.LocalMotion
 import com.syll.designsystem.tokens.Borders
 import com.syll.designsystem.tokens.Radii
@@ -103,6 +111,7 @@ import com.syll.features.plan.CollectionMarkColor
 import com.syll.features.plan.displayName
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.text.NumberFormat
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -260,14 +269,73 @@ private fun LessonMascot() {
 
 // Daily lesson
 
-/** What the next session holds, naming only the parts it has ("8 new", not "0 to review · 8 new"). */
+/** What the next session holds, naming only the parts it has ("8 new", not "0 to review · 8 new"). For TalkBack. */
 @Composable
-private fun sessionCounts(status: DailyLessonStatus): String? = when {
-    status.sessionReviews > 0 && status.newWords > 0 -> stringResource(R.string.x_to_review_x_new, status.sessionReviews, status.newWords)
-    status.sessionReviews > 0 -> stringResource(R.string.x_to_review, status.sessionReviews)
-    status.newWords > 0 -> stringResource(R.string.x_new, status.newWords)
-    else -> null
+private fun sessionCounts(status: DailyLessonStatus): String = listOfNotNull(
+    if (status.sessionReviews > 0) stringResource(R.string.x_to_review, status.sessionReviews) else null,
+    if (status.sessionNewWords > 0) stringResource(R.string.x_new, status.sessionNewWords) else null,
+    if (status.sessionExpansions > 0) stringResource(R.string.x_new_meanings_2, status.sessionExpansions) else null,
+).joinToString(" · ")
+
+/**
+ * One column per part of the session, in session order, each with its Spot (docs/ui-mockup.html, 1.1). The picture names
+ * the kind of part, never the amount; a part with nothing in it has no column.
+ */
+@Composable
+private fun SessionParts(status: DailyLessonStatus, modifier: Modifier = Modifier) {
+    val parts = listOf(
+        Triple(Illustration.REVIEW_CARDS, status.sessionReviews, R.string.to_review),
+        Triple(Illustration.NEW_WORD_BOX, status.sessionNewWords, R.string.new_words_2),
+        Triple(Illustration.NEW_MEANING, status.sessionExpansions, R.string.new_meanings_2),
+    ).filter { it.second > 0 }
+    if (parts.isEmpty()) return
+    val label = sessionCounts(status)
+    val numbers = NumberFormat.getIntegerInstance(appLocale())
+    Row(
+        modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = label },
+        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
+    ) {
+        parts.forEach { (art, count, caption) ->
+            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                SpotTile(art)
+                Text(
+                    numbers.format(count),
+                    style = Typography.screenTitle.copy(fontWeight = FontWeight.ExtraBold, fontFeatureSettings = "tnum"),
+                    color = SyllColors.ink,
+                    modifier = Modifier.padding(top = Spacing.xs),
+                )
+                Text(
+                    stringResource(caption),
+                    style = Typography.micro,
+                    color = SyllColors.mutedInk,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(top = Spacing.xxs),
+                )
+            }
+        }
+        // Three columns always share the width, so one or two parts keep their place from the start edge.
+        repeat(SESSION_PART_COLUMNS - parts.size) { Spacer(Modifier.weight(1f)) }
+    }
 }
+
+/** [SessionParts] before the server answers: no picture and no number, so nothing is shown that may turn out wrong. */
+@Composable
+private fun SessionPartsSkeleton(modifier: Modifier = Modifier) {
+    Row(
+        modifier.fillMaxWidth().skeletonSweep().skeletonAccessibility(),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
+    ) {
+        repeat(SESSION_PART_COLUMNS) {
+            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                SkeletonBlock(72.dp, width = 72.dp, radius = Radii.card)
+                SkeletonLine(Typography.screenTitle.copy(fontWeight = FontWeight.ExtraBold), 32.dp, Modifier.padding(top = Spacing.xs))
+                SkeletonLine(Typography.micro, 64.dp, Modifier.padding(top = Spacing.xxs))
+            }
+        }
+    }
+}
+
+private const val SESSION_PART_COLUMNS = 3
 
 /** The footer offers reviews beyond this session's allocation. Out of new words, the card's own button already reviews. */
 private fun showsExtraReview(status: DailyLessonStatus): Boolean =
@@ -280,23 +348,39 @@ private fun DailyLessonCard(status: DailyLessonStatus, due: Int, actions: HomeAc
     var paywallReason by remember { mutableStateOf<PaywallReason?>(null) }
     paywallReason?.let { PaywallView(it, onDismiss = { paywallReason = null }) }
     val plan = LocalLearningPlanStore.current
+    val isLoading = LocalLearnerStore.current.isLoadingHome
     val heroStyle = Typography.screenTitle.copy(fontWeight = FontWeight.ExtraBold)
     Column(modifier.cardSurface()) {
         Column(Modifier.fillMaxWidth().padding(Spacing.m)) {
             Row(Modifier.defaultMinSize(minHeight = Spacing.l), verticalAlignment = Alignment.CenterVertically) {
-                Eyebrow(stringResource(R.string.today_s_lesson), Modifier.semantics { heading() })
-                if (status.scope != DailyLessonStatus.Scope.ExhaustedNoCustom && status.freeWordsUsedUp == null) {
-                    LessonInfoButton(status, actions.onChooseTopics)
+                // The title gives way to the minutes, not the other way round.
+                Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+                    Eyebrow(stringResource(R.string.today_s_lesson), Modifier.weight(1f, fill = false).semantics { heading() })
+                    if (status.scope != DailyLessonStatus.Scope.ExhaustedNoCustom && status.freeWordsUsedUp == null) {
+                        LessonInfoButton(status, actions.onChooseTopics)
+                    }
+                }
+                val minutes = status.estimatedMinutes
+                if (isLoading) {
+                    Box(Modifier.padding(start = Spacing.xs).width(80.dp).skeletonSweep().clearAndSetSemantics {}) { SkeletonLine(Typography.micro) }
+                } else if (status.scope != DailyLessonStatus.Scope.ExhaustedNoCustom && minutes != null) {
+                    Text(
+                        stringResource(R.string.about_x_min, minutes),
+                        style = Typography.micro.copy(fontFeatureSettings = "tnum"),
+                        color = SyllColors.mutedInk,
+                        modifier = Modifier.padding(start = Spacing.xs),
+                    )
                 }
             }
 
             val freeMax = status.freeWordsUsedUp
             when {
+                isLoading -> SessionPartsSkeleton(Modifier.padding(top = Spacing.m))
                 status.scope == DailyLessonStatus.Scope.ExhaustedNoCustom -> Row(
                     Modifier.padding(top = Spacing.s),
                     horizontalArrangement = Arrangement.spacedBy(Spacing.s),
                 ) {
-                    IconBadge(Icons.Filled.EmojiEvents, IconBadgeTone.REWARD)
+                    SpotTile(Illustration.JAR)
                     Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                         Text(
                             if (plan.current.hasAllTopics) {
@@ -326,23 +410,12 @@ private fun DailyLessonCard(status: DailyLessonStatus, due: Int, actions: HomeAc
                         )
                     }
                 }
-                else -> sessionCounts(status)?.let {
-                    Text(it, style = heroStyle, color = SyllColors.ink, modifier = Modifier.padding(top = Spacing.xxs))
-                }
-            }
-
-            val minutes = status.estimatedMinutes
-            if (status.scope != DailyLessonStatus.Scope.ExhaustedNoCustom && minutes != null) {
-                Text(
-                    stringResource(R.string.about_x_min, minutes),
-                    style = Typography.secondary.copy(fontFeatureSettings = "tnum"),
-                    color = SyllColors.mutedInk,
-                    modifier = Modifier.padding(top = Spacing.xxs),
-                )
+                else -> SessionParts(status, Modifier.padding(top = Spacing.m))
             }
 
             Column(Modifier.padding(top = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                 when {
+                    isLoading -> PrimaryButton(stringResource(R.string.start), onClick = {}, enabled = false, kind = ActionButtonKind.PRACTICE)
                     status.scope == DailyLessonStatus.Scope.ExhaustedNoCustom || freeMax != null -> {
                         // Free words used up: Daily, not review-only, since it still brings new meanings of known words.
                         if (freeMax != null && status.scope != DailyLessonStatus.Scope.ExhaustedNoCustom &&
@@ -400,7 +473,7 @@ private fun DailyLessonCard(status: DailyLessonStatus, due: Int, actions: HomeAc
                 Modifier
                     .fillMaxWidth()
                     .clickable(remember { MutableInteractionSource() }, indication = null, role = Role.Button, onClick = actions.onStartReviewOnly)
-                    .padding(horizontal = Spacing.screenGutter, vertical = Spacing.m),
+                    .padding(Spacing.m),
                 horizontalArrangement = Arrangement.spacedBy(Spacing.s),
                 verticalAlignment = Alignment.CenterVertically,
             ) {

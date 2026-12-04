@@ -71,6 +71,23 @@ interface SoundEffectsPlaying {
     fun prepareCues(names: List<String>) {}
     /** Plays a named cue; it may overlap other cues. A missing file is skipped. */
     fun playCue(name: String) {}
+    /** Fades out a cue that is still playing. */
+    fun stopCue(name: String) {}
+}
+
+/**
+ * iOS `SettingsAwareSoundEffects`: forwards to another player only while sound effects are switched on in Settings. Word
+ * audio doesn't go through here.
+ */
+class SettingsAwareSoundEffects(private val base: SoundEffectsPlaying) : SoundEffectsPlaying {
+    var isEnabled = true
+
+    override fun playCorrect() { if (isEnabled) base.playCorrect() }
+    override fun playWrong() { if (isEnabled) base.playWrong() }
+    override fun playClick() { if (isEnabled) base.playClick() }
+    override fun prepareCues(names: List<String>) { if (isEnabled) base.prepareCues(names) }
+    override fun playCue(name: String) { if (isEnabled) base.playCue(name) }
+    override fun stopCue(name: String) = base.stopCue(name)
 }
 
 /** iOS `SilentSoundEffects`. */

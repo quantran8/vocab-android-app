@@ -1,7 +1,6 @@
 package com.syll.features.journey
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -28,7 +26,6 @@ import androidx.compose.material.icons.outlined.CheckCircleOutline
 import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.Remove
 import androidx.compose.material.icons.outlined.Route
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SegmentedButton
@@ -68,11 +65,14 @@ import com.syll.designsystem.components.IconBadgeTone
 import com.syll.designsystem.components.PageScaffold
 import com.syll.designsystem.components.SecondaryButton
 import com.syll.designsystem.components.SectionTitle
+import com.syll.designsystem.components.SkeletonLine
 import com.syll.designsystem.components.StatusPill
 import com.syll.designsystem.components.StatusPillTone
 import com.syll.designsystem.components.TextLink
 import com.syll.designsystem.components.cardSurface
 import com.syll.designsystem.components.pressScaleClickable
+import com.syll.designsystem.components.skeletonAccessibility
+import com.syll.designsystem.components.skeletonSweep
 import com.syll.designsystem.tokens.Spacing
 import com.syll.designsystem.tokens.SyllColors
 import com.syll.designsystem.tokens.Typography
@@ -168,14 +168,31 @@ fun LearningJourneyCard(onOpen: () -> Unit, modifier: Modifier = Modifier) {
                 Spacer(Modifier.width(Spacing.xs))
                 TextLink(stringResource(R.string.try_again_2), onClick = { scope.launch { journey.refreshSummary(force = true) } })
             }
-            else -> Box(Modifier.fillMaxWidth().height(160.dp).cardSurface().clearAndSetSemantics {}) {
-                Column(Modifier.padding(Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                    Box(Modifier.size(64.dp, 28.dp).background(SyllColors.ink100, RoundedCornerShape(6.dp)))
-                    Box(Modifier.size(160.dp, 16.dp).background(SyllColors.ink100, RoundedCornerShape(6.dp)))
-                    Box(Modifier.size(180.dp, 56.dp).background(SyllColors.ink100, RoundedCornerShape(6.dp)))
-                }
-            }
+            else -> JourneyCardSkeleton()
         }
+    }
+}
+
+@Composable
+private fun JourneyCardSkeleton() {
+    Column(Modifier.cardSurface().skeletonSweep().skeletonAccessibility()) {
+        Column(Modifier.padding(Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            JourneyFigureSkeleton()
+            SkeletonLine(Typography.secondary)
+        }
+        CardDivider()
+        Column(Modifier.padding(Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            JourneyFigureSkeleton()
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) { repeat(3) { EmptyStampSlot(56.dp) } }
+        }
+    }
+}
+
+@Composable
+private fun JourneyFigureSkeleton() {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
+        SkeletonLine(Typography.screenTitle.copy(fontWeight = FontWeight.ExtraBold), 56.dp)
+        SkeletonLine(Typography.micro, 136.dp)
     }
 }
 

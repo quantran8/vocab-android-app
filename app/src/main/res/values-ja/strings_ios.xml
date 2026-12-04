@@ -26,8 +26,6 @@
     <string name="advanced">上級</string>
     <string name="adverb">副詞</string>
     <string name="after_a_retry">やり直し後</string>
-    <string name="ai_generated">AI生成</string>
-    <string name="ai_translated">AI翻訳</string>
     <string name="all">すべて</string>
     <string name="all_learned_words">学習済みの単語すべて</string>
     <string name="all_matched">すべて成功しました。</string>
@@ -598,6 +596,9 @@
     <string name="reminder">リマインダー</string>
     <string name="reminder_time">リマインド時刻</string>
     <string name="remove">削除</string>
+    <string name="remove_all">すべて削除</string>
+    <string name="remove_all_meanings">すべての意味を削除</string>
+    <string name="remove_all_meanings_of_x">“%1$s” の意味をすべて削除しますか？</string>
     <string name="remove_answer">答えを取り消す</string>
     <string name="remove_this_meaning">この意味を削除しますか？</string>
     <string name="remove_this_word">この単語を削除しますか？</string>
@@ -645,7 +646,6 @@
     <string name="routine_updated">学習スケジュールを更新しました</string>
     <string name="runs_close_after_a_while_start_a_new_one_from_th">プレイはしばらくすると終了します。マップから新しく始めてください。</string>
     <string name="s_12_months_x">12か月 · %1$s</string>
-    <string name="s_1_new_meaning">+1 新しい意味</string>
     <string name="s_1_of_1_meaning_learned">学習済みの意味 1 / 1</string>
     <string name="s_3_20_letters_numbers_or_starting_with_a_letter">3〜20文字の英字、数字、“_”、“.” で、先頭は英字にしてください。</string>
     <string name="s_6_digit_code">6桁のコード</string>
@@ -725,6 +725,7 @@
     <string name="something_went_wrong_please_try_again">問題が発生しました。もう一度お試しください。</string>
     <string name="something_went_wrong_reference_x">問題が発生しました。参照番号: %1$s</string>
     <string name="sound_didn_t_play_try_again_or_answer_without_it">音が再生されませんでした。もう一度試すか、音なしで答えてください。</string>
+    <string name="sound_effects">効果音</string>
     <string name="speak_now">今すぐ話す</string>
     <string name="speaking">スピーキング</string>
     <string name="speaking_never_changes_your_progress">発音の結果は学習の進み具合に影響しません。</string>
@@ -880,6 +881,7 @@
     <string name="word_source">単語の出典</string>
     <string name="word_x">単語: %1$s</string>
     <string name="words">語</string>
+    <string name="words_are_still_read_aloud_when_this_is_off">オフにしても単語の音声は再生されます</string>
     <string name="words_due_for_review_wait_for_the_next_session">期限の来た単語は、次のセッションで復習します。</string>
     <string name="words_for_daily_conversations_and_life">日常会話と生活のための単語</string>
     <string name="words_learned">学習した単語</string>

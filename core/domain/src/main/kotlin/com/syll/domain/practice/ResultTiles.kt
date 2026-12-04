@@ -417,25 +417,15 @@ data class CelebrationCounts(
 /** iOS `CelebrationKind`: a finished collection adds the trophy and the turning rays. */
 enum class CelebrationKind { SESSION, COLLECTION }
 
-/** iOS `CelebrationVariant`, with when Syllie lands (the copy appears then) and its sound cues. */
+/** iOS `CelebrationVariant`, with when Syllie lands (the copy appears then) and its soundtrack. */
 enum class CelebrationVariant(val raw: String, val landingSeconds: Double) {
     PUFF("puff", 2.8), FIREWORKS("fireworks", 3.0), FLIP("flip", 2.3), LOOP("loop", 2.6), BOUNCE("bounce", 2.8);
 
-    /** A sound in `res/raw` and when it starts, counted from the start of the animation. */
-    data class SoundCue(val name: String, val atSeconds: Double)
-
-    /** Matched to the variant's timeline in `syllie.riv` (60 fps): keep in sync when the timing changes there. */
-    val soundCues: List<SoundCue>
-        get() = when (this) {
-            PUFF -> listOf(SoundCue("celebrate_puff_inhale", 0.30), SoundCue("celebrate_puff_pop", 0.95), SoundCue("celebrate_puff_land", 1.95))
-            FIREWORKS -> listOf(SoundCue("celebrate_fireworks_rise", 0.0), SoundCue("celebrate_fireworks_finale", 2.08))
-            FLIP -> listOf(SoundCue("celebrate_flip_jump", 0.60), SoundCue("celebrate_flip_spin", 0.85), SoundCue("celebrate_flip_land", 2.15))
-            LOOP -> listOf(SoundCue("celebrate_loop_swoosh", 0.35), SoundCue("celebrate_loop_sparkle", 2.45))
-            BOUNCE -> listOf(
-                SoundCue("celebrate_bounce_boing", 0.78), SoundCue("celebrate_bounce_boing", 1.38),
-                SoundCue("celebrate_bounce_launch", 1.55), SoundCue("celebrate_bounce_land", 2.48),
-            )
-        }
+    /**
+     * The sound in `res/raw` for the whole animation, scored to its frames in `syllie.riv`
+     * (ios_app design/sounds/README.md).
+     */
+    val soundtrack: String get() = "celebrate_$raw"
 
     companion object {
         /** A random variant, never the one shown last time. */

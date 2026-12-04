@@ -88,6 +88,9 @@ object MotionTokens {
     const val shimmerSweep = 1.4
     /** Time from one shimmer sweep to the next, including the pause between them. */
     const val shimmerCycle = 4.0
+    /** Time for the light to cross a loading skeleton, and from one sweep to the next. */
+    const val skeletonSweep = 1.2
+    const val skeletonCycle = 1.6
 
     // Word introduction recipes (visual only — never a navigation gate)
     val introLetter = iosSpring(0.38, 0.82)
@@ -98,6 +101,13 @@ object MotionTokens {
     const val introLetterStagger = 0.055
     const val introChunkStagger = 0.22
     const val introChunkHold = 0.45
+
+    // Word tiles of a part's opening screen (visual only — "Start" works from the first frame)
+    val partTile = iosSpring(0.36, 0.74)
+    const val partTileStagger = 0.06
+    /** The last tile starts at most this long after the first, however many words there are. */
+    const val partTileStaggerLimit = 0.5
+    const val partTileScale = 0.85f
 
     // Scored read-aloud (visual only)
     const val scoreRingFillDuration = 0.9
