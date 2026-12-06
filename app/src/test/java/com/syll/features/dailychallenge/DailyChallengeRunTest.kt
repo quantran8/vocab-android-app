@@ -113,17 +113,13 @@ class DailyChallengeRunTest {
         run.decideWager(true)
         assertTrue("From the start: showing it later would be a hint", run.canConfirmWagerWord)
 
-        // A right letter offers choices too, and replacing it is not judged yet.
+        // A right letter opens the keyboard too, and replacing it is not judged yet.
         assertEquals(true, run.tapWagerLetter(0))
-        val options = wager.options(0, "p")
-        assertEquals(3, options.size)
-        assertFalse("p" in options)
-        assertEquals(true, run.pickWagerFix(options[0]))
+        assertEquals(true, run.pickWagerFix("b"))
         assertEquals(Phase.WagerSpelling, run.phase)
-        assertEquals(options[0], run.wagerLetters[0])
-        // Its original comes back among the choices.
+        assertEquals("b", run.wagerLetters[0])
+        // Typing its original puts it back.
         assertEquals(true, run.tapWagerLetter(0))
-        assertTrue("p" in wager.options(0, options[0]))
         assertEquals(true, run.pickWagerFix("p"))
         assertEquals(emptyMap<Int, String>(), run.wagerEdits)
 
@@ -164,17 +160,70 @@ class DailyChallengeRunTest {
     }
 
     @Test
-    fun everyLetterOfAWageredWordOffersThreeChoices() {
-        for (wager in sets.mapNotNull { it.wager }) {
-            for (index in wager.letters.indices) {
-                val options = wager.options(index, wager.letters[index])
-                assertEquals("${wager.word} $index", 3, options.toSet().size)
-                assertFalse("${wager.word} $index", wager.letters[index] in options)
-            }
-            for (error in wager.errors) {
-                assertTrue(error.correctFix in wager.options(error.wrongIndex, wager.letters[error.wrongIndex]))
-            }
-        }
+    fun aWageredLetterTakesAnyLetterOrRemoveAndNothingElse() {
+        val run = atWager(sets[5])
+        run.decideWager(true)
+        assertEquals(true, run.tapWagerLetter(2))
+        for (bad in listOf("E", "ab", "1", "é")) assertNull(bad, run.pickWagerFix(bad))
+        assertEquals(true, run.pickWagerFix("z"))
+        assertEquals(true, run.tapWagerLetter(2))
+        assertEquals(true, run.pickWagerFix(""))
+    }
+
+    @Test
+    fun undoTakesTheWageredWordBackOneChangeAtATime() {
+        val wager = sets[5].wager!!
+        val run = atWager(sets[5])
+        run.decideWager(true)
+        assertFalse("Nothing to take back yet", run.canUndoWagerEdit)
+
+        // Remove a letter, then replace another.
+        assertEquals(true, run.tapWagerLetter(0))
+        assertEquals(true, run.pickWagerFix(""))
+        assertEquals(true, run.tapWagerLetter(3))
+        assertEquals(true, run.pickWagerFix("z"))
+        assertEquals("", run.wagerLetters[0])
+        val sent = run.events.size
+
+        // The latest change goes first, then the removed letter comes back in its place.
+        assertEquals(3, run.undoWagerEdit())
+        assertEquals(wager.letters[3], run.wagerLetters[3])
+        assertEquals(0, run.undoWagerEdit())
+        assertEquals(wager.letters[0], run.wagerLetters[0])
+        assertEquals(emptyMap<Int, String>(), run.wagerEdits)
+        assertFalse(run.canUndoWagerEdit)
+        assertNull(run.undoWagerEdit())
+        // Each undo is sent like typing the letter back, which the server accepts on a removed letter too.
+        assertEquals(
+            listOf(PuzzleEvent.WagerLetter(3, wager.letters[3]), PuzzleEvent.WagerLetter(0, wager.letters[0])),
+            run.events.drop(sent),
+        )
+    }
+
+    @Test
+    fun undoBringsBackAnEarlierReplacementAndSkipsNoChange() {
+        val run = atWager(sets[5])
+        run.decideWager(true)
+        assertEquals(true, run.tapWagerLetter(4))
+        assertEquals(true, run.pickWagerFix("k"))
+        assertEquals(true, run.tapWagerLetter(4))
+        assertEquals(true, run.pickWagerFix("x"))
+        // Typing what is already there changes nothing, so there is nothing to undo for it.
+        assertEquals(true, run.tapWagerLetter(4))
+        assertEquals(true, run.pickWagerFix("x"))
+        assertEquals(4, run.undoWagerEdit())
+        assertEquals("k", run.wagerLetters[4])
+    }
+
+    @Test
+    fun theWordCanBeConfirmedWithALetterPicked() {
+        val run = atWager(sets[5])
+        run.decideWager(true)
+        assertEquals(true, run.tapWagerLetter(1))
+        assertTrue("The keyboard stays on screen, so nothing has to be closed first", run.canConfirmWagerWord)
+        assertEquals(false, run.confirmWagerWord())
+        assertNull(run.wagerPick)
+        assertFalse("Judged: nothing left to undo", run.canUndoWagerEdit)
     }
 
     @Test
@@ -359,7 +408,7 @@ class DailyChallengeRunTest {
     fun aFixThatAddsALetterIsInvalid() {
         val set = sets[0]
         val missingLetter = DailyChallengeSet.SpellingItem(
-            word = "afford", meaning = "đủ tiền mua", shown = "aford", wrongIndex = 1, fixes = listOf("v", "b", "ff"), correctFix = "ff",
+            word = "afford", meaning = "đủ tiền mua", shown = "aford", wrongIndex = 1, fixes = listOf("v", "b", "d", "ff", ""), correctFix = "ff",
         )
         val invalid = set.copy(spelling = listOf(missingLetter) + set.spelling.drop(1))
         assertEquals(1, DailyChallengeLibrary(listOf(invalid)).validate().size)

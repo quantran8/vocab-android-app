@@ -337,6 +337,7 @@
     <string name="keep_it_under_x_characters">Keep it under %1$d characters.</string>
     <string name="keep_it_under_x_characters_2">Keep it under %1$d characters</string>
     <string name="keep_learning">Keep Learning</string>
+    <string name="keep_learning_2">Keep learning</string>
     <string name="keep_learning_as_usual">Keep learning as usual</string>
     <string name="keep_playing">Keep playing</string>
     <string name="keep_practicing">Keep practicing</string>
@@ -550,6 +551,7 @@
     <string name="opens_the_word">Opens the word.</string>
     <string name="opens_your_learning_history">Opens your learning history</string>
     <string name="or">or</string>
+    <string name="or_2">Or</string>
     <string name="or_choose_it_yourself">Or choose it yourself</string>
     <string name="other_meanings">Other meanings</string>
     <string name="other_meanings_of_x">Other meanings of “%1$s”</string>
@@ -592,6 +594,7 @@
     <string name="practice_round">Practice round</string>
     <string name="practicing">Practicing</string>
     <string name="practise">Practise</string>
+    <string name="practise_just_the_words_you_often_miss">Practise just the words you often miss</string>
     <string name="practise_untimed">Practise untimed</string>
     <string name="premium_includes_every_benefit_in_the_list_the_f">Premium includes every benefit in the list. The free plan includes daily lessons and reviews.</string>
     <string name="premium_isn_t_available_right_now_please_try_aga">Premium isn’t available right now. Please try again later.</string>
@@ -723,6 +726,7 @@
     <string name="save_image">Save image</string>
     <string name="save_x_x">Save %1$d%%</string>
     <string name="save_your_study_plan">Save your study plan</string>
+    <string name="saving">Saving…</string>
     <string name="saving_your_plan">Saving your plan</string>
     <string name="saving_your_progress">Saving your progress</string>
     <string name="saving_your_result">Saving your result</string>
@@ -931,12 +935,15 @@
     <string name="type_the_word">Type the word</string>
     <string name="unavailable">Unavailable</string>
     <string name="unclear_recordings">unclear recordings</string>
+    <string name="undo">Undo</string>
+    <string name="undone_letter_x_position_x">Undone: letter %1$s, position %2$d</string>
     <string name="unlimited_new_words">Unlimited new words</string>
     <string name="unlimited_new_words_every_topic_a_score_for_ever">Unlimited new words, every topic, a score for every syllable, no ads.</string>
     <string name="until_10_or_fewer_words_are_waiting">Until 10 or fewer words are waiting</string>
     <string name="until_the_end_of_sunday">Until the end of Sunday</string>
     <string name="until_x">Until %1$s</string>
     <string name="untimed">Untimed</string>
+    <string name="up_next">Up next</string>
     <string name="upgrade_to_get_a_pronunciation_score_and_see_how">Upgrade to get a pronunciation score and see how you said each syllable.</string>
     <string name="upgrade_to_premium">Upgrade to Premium</string>
     <string name="upgrade_to_premium_to_keep_learning_new_words_yo">Upgrade to Premium to keep learning new words. You can still practise the words you learned.</string>
@@ -1110,6 +1117,10 @@
         <item quantity="other">+%1$d words</item>
     </plurals>
     <string name="x_words_learned">%1$d words learned</string>
+    <plurals name="x_words_need_practice">
+        <item quantity="one">%1$d word needs practice</item>
+        <item quantity="other">%1$d words need practice</item>
+    </plurals>
     <string name="x_words_waiting_for_review">%1$d words waiting for review</string>
     <plurals name="x_words_you_haven_t_learned_yet">
         <item quantity="one">%1$d word you haven’t learned yet.</item>

@@ -42,6 +42,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Backspace
+import androidx.compose.material.icons.automirrored.outlined.Undo
 import androidx.compose.material.icons.filled.Cancel
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Favorite
@@ -107,6 +109,7 @@ import com.syll.designsystem.components.PrimaryButton
 import com.syll.designsystem.components.ProgressTrack
 import com.syll.designsystem.components.SecondaryButton
 import com.syll.designsystem.components.SyllieMood
+import com.syll.designsystem.components.TextLink
 import com.syll.designsystem.components.WordTileState
 import com.syll.designsystem.components.cardSurface
 import com.syll.designsystem.components.pressScaleClickable
@@ -130,6 +133,7 @@ import com.syll.features.practice.LetterBox
 import com.syll.features.practice.LetterBoxMetrics
 import com.syll.features.practice.LetterFlyer
 import com.syll.features.practice.LetterFrameId
+import com.syll.features.practice.LetterKeyboard
 import com.syll.features.practice.LetterTone
 import com.syll.features.practice.SyllieReactionView
 import com.syll.features.practice.TileFrames
@@ -226,12 +230,10 @@ private fun Play(run: DailyChallengeRun, onLeave: () -> Unit) {
             }
 
             if (run.phase == Phase.WagerSpelling) {
-                // There from the start: showing it only after a change would hint that something is wrong. Hidden while a
-                // letter's choices are open.
-                val canConfirm = run.canConfirmWagerWord
-                val alpha by animateFloatAsState(if (canConfirm) 1f else 0f, motion.animation(MotionTokens.snap), label = "confirm")
-                PinnedActionBar(Modifier.alpha(alpha), gutter = Spacing.practiceGutter) {
-                    PrimaryButton(stringResource(R.string.this_word_is_right), onClick = { store.confirmWagerWord() }, enabled = canConfirm)
+                // There from the start, and always usable: showing it only after a change would hint that something is wrong,
+                // and the keyboard stays on screen, so nothing has to be closed first.
+                PinnedActionBar(gutter = Spacing.practiceGutter) {
+                    PrimaryButton(stringResource(R.string.this_word_is_right), onClick = { store.confirmWagerWord() }, enabled = run.canConfirmWagerWord)
                 }
             } else {
                 AnswerLabel(run, Modifier.navigationBarsPadding().padding(bottom = Spacing.m))
@@ -818,14 +820,14 @@ private fun SpellingStage(run: DailyChallengeRun, item: DailyChallengeSet.Spelli
                 enter = if (motion.reduceMotion) fadeIn(motion.animation(MotionTokens.snap)) else slideInVertically(MotionTokens.snap.spec()) { it } + fadeIn(MotionTokens.snap.spec()),
                 exit = fadeOut(motion.animation(MotionTokens.snap)),
             ) {
-                FixRow(item.fixes) { fix ->
+                FixRow(item.fixes) { fix, tileModifier ->
                     val isRight = isAnswered && fix == item.correctFix
                     val isWrong = isAnswered && fix == pickedFix && !isRight
                     FixTile(
                         fix = fix,
                         state = if (isRight) WordTileState.CORRECT else if (isWrong) WordTileState.INCORRECT else WordTileState.IDLE,
                         enabled = !isAnswered,
-                        modifier = Modifier.weight(1f).onGloballyPositioned { frames.place(LetterFrameId.Key(fix), it) },
+                        modifier = tileModifier.onGloballyPositioned { frames.place(LetterFrameId.Key(fix), it) },
                     ) {
                         pickedFix = fix
                         store.pickFix(fix)
@@ -866,20 +868,39 @@ private fun LetterRow(count: Int, content: @Composable (Dp) -> Unit) {
     }
 }
 
-/** "Replace with" and the choices, one row of answer tiles. */
+/**
+ * iOS `FixChoices`: the ways to repair a letter, in one row of tiles of one width: the letters under "Replace with", then
+ * "Or" over the ⌫ key (icon only, a grey function key), so "Remove" never reads as a letter to put in. One tap each.
+ */
 @Composable
-private fun FixRow(fixes: List<String>, tile: @Composable androidx.compose.foundation.layout.RowScope.(String) -> Unit) {
+private fun FixRow(fixes: List<String>, tile: @Composable (String, Modifier) -> Unit) {
+    val swaps = fixes.filter { it.isNotEmpty() }
+    val removes = fixes.filter { it.isEmpty() }
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val groupGap = if (removes.isEmpty()) 0.dp else Spacing.m
+        val tiles = swaps.size + removes.size
+        val gaps = Spacing.xs * (maxOf(swaps.size - 1, 0) + maxOf(removes.size - 1, 0))
+        val tileWidth = if (tiles == 0) 0.dp else (maxWidth - groupGap - gaps) / tiles
+        Row(horizontalArrangement = Arrangement.spacedBy(groupGap)) {
+            FixGroup(stringResource(R.string.replace_with), swaps, tileWidth, tile)
+            if (removes.isNotEmpty()) FixGroup(stringResource(R.string.or_2), removes, tileWidth, tile)
+        }
+    }
+}
+
+@Composable
+private fun FixGroup(title: String, fixes: List<String>, tileWidth: Dp, tile: @Composable (String, Modifier) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-        Eyebrow(stringResource(R.string.replace_with))
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            fixes.forEach { tile(it) }
+        Eyebrow(title)
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+            fixes.forEach { tile(it, Modifier.width(tileWidth)) }
         }
     }
 }
 
 /**
- * iOS `FixTile`: one way to repair the letter: another letter, or "Remove". An answer tile, not a keyboard key: one
- * tap settles the question. "Remove" is set smaller, so it reads as an action beside the letters.
+ * iOS `FixTile`: one way to repair the letter: another letter, or "Remove": the ⌫ alone on a grey function key, named
+ * "Remove" for TalkBack. An answer tile, not a keyboard key: one tap settles the question.
  */
 @Composable
 private fun FixTile(fix: String, state: WordTileState, enabled: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
@@ -889,7 +910,9 @@ private fun FixTile(fix: String, state: WordTileState, enabled: Boolean, modifie
         state = state,
         onClick = { if (enabled) onClick() },
         minHeight = Spacing.tileMinHeight,
-        style = if (fix.isEmpty()) Typography.tile else Typography.tileLarge,
+        style = Typography.tileLarge,
+        icon = if (fix.isEmpty()) Icons.AutoMirrored.Outlined.Backspace else null,
+        isFunctionKey = fix.isEmpty(),
         modifier = modifier.shake(if (state == WordTileState.INCORRECT) 1 else 0),
     )
 }
@@ -1017,12 +1040,19 @@ private fun WagerStage(run: DailyChallengeRun, wager: DailyChallengeSet.Wager) {
 
 /**
  * iOS `WagerSpellingStage`: like [SpellingStage], but nothing is judged until the learner says the word is right: any
- * letter can be replaced, a replaced letter stays neutral, and nothing tells how many letters are wrong.
+ * letter can be replaced or removed, a replaced letter stays neutral, and nothing tells how many letters are wrong. The
+ * keyboard stays on screen until the word is judged (a wager usually needs several fixes); a removed letter leaves the
+ * word, which closes up, and "Undo" takes the changes back one at a time.
  */
 @Composable
 private fun WagerSpellingStage(run: DailyChallengeRun, wager: DailyChallengeSet.Wager) {
     val store = LocalDailyChallengeStore.current
     val motion = LocalMotion.current
+    val view = LocalView.current
+    val scope = rememberCoroutineScope()
+    // The letter "Undo" just brought back, lit for a beat so the learner sees what returned.
+    var restored by remember { mutableStateOf<Int?>(null) }
+    val undoneText = stringResource(R.string.undone_letter_x_position_x)
     val isLost = run.phase == Phase.WagerAnswered(false)
     val isSpelled = run.phase == Phase.WagerSpelled
     val letters = wager.letters
@@ -1043,8 +1073,9 @@ private fun WagerSpellingStage(run: DailyChallengeRun, wager: DailyChallengeSet.
                 // While answering: the learner's letters, replaced ones tinted. Once judged: the right word, with the
                 // learner's mistakes in red.
                 val text = if (isLost) right else mine
+                // A removed letter leaves the word, which closes up and reads as it will be judged; "Undo" brings it back.
                 if (text.isNotEmpty()) {
-                    val isSelected = run.wagerPick == index
+                    val isSelected = run.wagerPick == index || restored == index
                     val isEdited = run.wagerEdits[index] != null
                     val label = stringResource(R.string.letter_x_of_x_x, index + 1, letters.size, text)
                     LetterBox(
@@ -1069,24 +1100,46 @@ private fun WagerSpellingStage(run: DailyChallengeRun, wager: DailyChallengeSet.
             }
         }
 
-        val pick = run.wagerPick
-        AnimatedContent(
-            targetState = pick,
-            transitionSpec = {
-                if (motion.reduceMotion) {
-                    fadeIn(motion.animation(MotionTokens.snap)) togetherWith fadeOut(motion.animation(MotionTokens.snap))
-                } else {
-                    (slideInVertically(MotionTokens.snap.spec()) { it } + fadeIn(MotionTokens.snap.spec())) togetherWith
-                        (slideOutVertically(MotionTokens.snap.spec()) { it } + fadeOut(MotionTokens.snap.spec()))
+        // The lesson's spelling keyboard (the surgery task's), the same for every letter, dimmed until a letter is picked.
+        // Gone once the word is judged: nothing is left to fix, and a keyboard on screen would invite more.
+        AnimatedVisibility(
+            visible = run.phase == Phase.WagerSpelling,
+            enter = fadeIn(motion.animation(MotionTokens.snap)),
+            exit = if (motion.reduceMotion) fadeOut(motion.animation(MotionTokens.snap)) else slideOutVertically(MotionTokens.snap.spec()) { it } + fadeOut(MotionTokens.snap.spec()),
+        ) {
+            Column(
+                Modifier.cardSurface().padding(horizontal = Spacing.xs, vertical = Spacing.s),
+                verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+            ) {
+                Row(Modifier.fillMaxWidth().padding(horizontal = Spacing.xxs), verticalAlignment = Alignment.CenterVertically) {
+                    Eyebrow(stringResource(R.string.replace_with), Modifier.weight(1f))
+                    TextLink(
+                        title = stringResource(R.string.undo),
+                        onClick = {
+                            val index = store.undoWagerEdit() ?: return@TextLink
+                            val letter = store.run?.wagerLetters?.getOrNull(index).orEmpty()
+                            view.announceForAccessibility(undoneText.format(letter, index + 1))
+                            restored = index
+                            scope.launch {
+                                delay(RESTORED_HOLD_MS)
+                                if (restored == index) restored = null
+                            }
+                        },
+                        color = if (run.canUndoWagerEdit) SyllColors.link else SyllColors.ink300,
+                        icon = Icons.AutoMirrored.Outlined.Undo,
+                        enabled = run.canUndoWagerEdit,
+                    )
                 }
-            },
-            label = "options",
-        ) { index ->
-            if (index != null) {
-                FixRow(wager.options(index, run.wagerLetters[index])) { option ->
-                    FixTile(option, WordTileState.IDLE, enabled = true, modifier = Modifier.weight(1f)) { store.pickWagerFix(option) }
-                }
+                LetterKeyboard(
+                    enabled = run.wagerPick != null,
+                    onLetter = { store.pickWagerFix(it) },
+                    onDelete = { store.pickWagerFix("") },
+                    onKeyPlaced = { _, _ -> },
+                )
             }
         }
     }
 }
+
+/** How long a letter "Undo" brought back stays lit. */
+private const val RESTORED_HOLD_MS = 600L

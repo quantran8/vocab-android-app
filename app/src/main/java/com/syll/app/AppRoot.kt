@@ -225,6 +225,7 @@ fun AppRoot() {
 fun homeActions(practice: PracticeSessionStore, scope: CoroutineScope) = HomeActions(
     onStartDaily = { scope.launch { practice.start(SessionMode.DAILY) } },
     onStartReviewOnly = { scope.launch { practice.startReviewOnly() } },
+    onStartWeakWords = { scope.launch { practice.start(SessionMode.WEAK_WORDS_PRACTICE) } },
     isPracticeActive = { practice.isActive },
 )
 

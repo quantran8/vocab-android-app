@@ -335,6 +335,7 @@
     <string name="keep_it_under_x_characters">Hãy giữ dưới %1$d ký tự.</string>
     <string name="keep_it_under_x_characters_2">Tối đa %1$d ký tự</string>
     <string name="keep_learning">Tiếp tục học</string>
+    <string name="keep_learning_2">Học thêm</string>
     <string name="keep_learning_as_usual">Học như bình thường</string>
     <string name="keep_playing">Chơi tiếp</string>
     <string name="keep_practicing">Luyện thêm nhé</string>
@@ -545,6 +546,7 @@
     <string name="opens_the_word">Mở trang từ.</string>
     <string name="opens_your_learning_history">Mở lịch sử học của bạn</string>
     <string name="or">hoặc</string>
+    <string name="or_2">Hoặc</string>
     <string name="or_choose_it_yourself">Hoặc tự chọn</string>
     <string name="other_meanings">Nghĩa khác</string>
     <string name="other_meanings_of_x">Các nghĩa khác của “%1$s”</string>
@@ -587,6 +589,7 @@
     <string name="practice_round">Lượt luyện tập</string>
     <string name="practicing">Đang luyện</string>
     <string name="practise">Luyện tập</string>
+    <string name="practise_just_the_words_you_often_miss">Luyện riêng những từ bạn hay sai</string>
     <string name="practise_untimed">Luyện tập không giới hạn giờ</string>
     <string name="premium_includes_every_benefit_in_the_list_the_f">Premium có mọi quyền lợi trong danh sách. Gói miễn phí có bài học và ôn tập hằng ngày.</string>
     <string name="premium_isn_t_available_right_now_please_try_aga">Hiện chưa thể mua Premium. Vui lòng thử lại sau.</string>
@@ -717,6 +720,7 @@
     <string name="save_image">Lưu ảnh</string>
     <string name="save_x_x">Tiết kiệm %1$d%%</string>
     <string name="save_your_study_plan">Lưu kế hoạch học của bạn</string>
+    <string name="saving">Đang lưu…</string>
     <string name="saving_your_plan">Đang lưu kế hoạch học</string>
     <string name="saving_your_progress">Đang lưu tiến độ</string>
     <string name="saving_your_result">Đang lưu kết quả</string>
@@ -922,12 +926,15 @@
     <string name="type_the_word">Nhập từ</string>
     <string name="unavailable">Không khả dụng</string>
     <string name="unclear_recordings">ghi âm không rõ</string>
+    <string name="undo">Hoàn tác</string>
+    <string name="undone_letter_x_position_x">Đã hoàn tác: chữ %1$s, vị trí %2$d</string>
     <string name="unlimited_new_words">Không giới hạn từ mới</string>
     <string name="unlimited_new_words_every_topic_a_score_for_ever">Học từ mới không giới hạn, mọi chủ đề, chấm phát âm từng âm tiết, không quảng cáo.</string>
     <string name="until_10_or_fewer_words_are_waiting">Đến khi còn tối đa 10 từ chờ ôn</string>
     <string name="until_the_end_of_sunday">Đến hết Chủ Nhật</string>
     <string name="until_x">Đến %1$s</string>
     <string name="untimed">Không giới hạn giờ</string>
+    <string name="up_next">Buổi tiếp theo</string>
     <string name="upgrade_to_get_a_pronunciation_score_and_see_how">Nâng cấp để được chấm điểm phát âm và xem bạn đọc từng âm tiết thế nào.</string>
     <string name="upgrade_to_premium">Nâng cấp Premium</string>
     <string name="upgrade_to_premium_to_keep_learning_new_words_yo">Nâng cấp Premium để tiếp tục học từ mới. Bạn vẫn có thể luyện các từ đã học.</string>
@@ -1089,6 +1096,9 @@
         <item quantity="other">+%1$d từ</item>
     </plurals>
     <string name="x_words_learned">Đã học %1$d từ</string>
+    <plurals name="x_words_need_practice">
+        <item quantity="other">Còn %1$d từ cần luyện thêm</item>
+    </plurals>
     <string name="x_words_waiting_for_review">%1$d từ chờ ôn</string>
     <plurals name="x_words_you_haven_t_learned_yet">
         <item quantity="other">%1$d từ bạn chưa học.</item>

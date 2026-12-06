@@ -38,6 +38,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.syll.R
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import com.syll.app.LocalAppScope
+import com.syll.app.userMessage
+import com.syll.network.asApiError
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 import com.syll.app.LocalAppSettingsStore
 import com.syll.app.LocalLearnerStore
 import com.syll.app.LocalPlacementTestStore
@@ -64,6 +73,9 @@ import com.syll.features.plan.displayName
 /**
  * The plan editors as Material full-screen dialogs: the title and ✕ in the top app bar, the form scrolling, and its
  * notes and "Save changes" pinned at the bottom. Dismissing discards the draft.
+ *
+ * iOS `PlanSaveButton`: the dialog stays open while [onSave] runs (it can't be closed then) and when it throws, with
+ * the error above the button and the draft kept. On success [onSave] itself closes the dialog and confirms.
  */
 @Composable
 private fun PlanEditorDialog(
@@ -71,17 +83,56 @@ private fun PlanEditorDialog(
     onDismiss: () -> Unit,
     canSave: Boolean,
     requirement: String,
-    onSave: () -> Unit,
+    onSave: suspend () -> Unit,
     notes: @Composable ColumnScope.() -> Unit = {},
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val settings = LocalAppSettingsStore.current
+    val context = LocalContext.current
+    // The save closes this dialog when it succeeds, so it runs in a scope that outlives it (iOS `Task {}`).
+    val appScope = LocalAppScope.current
+    var isSaving by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
     FullScreenDialog(
         title = title,
-        onDismiss = onDismiss,
+        // A save in flight is bounded by the API timeout; closing then would lose its answer.
+        onDismiss = { if (!isSaving) onDismiss() },
         bottomBar = {
             PinnedActionBar {
                 notes()
-                PrimaryButton(stringResource(R.string.save_changes), requirement = requirement, enabled = canSave, onClick = onSave)
+                error?.let {
+                    Text(
+                        it,
+                        style = Typography.micro.copy(fontWeight = FontWeight.SemiBold),
+                        color = SyllColors.errorInk,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .semantics { liveRegion = LiveRegionMode.Polite },
+                    )
+                }
+                PrimaryButton(
+                    stringResource(if (isSaving) R.string.saving else R.string.save_changes),
+                    // The requirement only explains a button the draft keeps off, not one busy saving.
+                    requirement = requirement.takeUnless { isSaving },
+                    enabled = canSave && !isSaving,
+                    onClick = {
+                        isSaving = true
+                        appScope.launch {
+                            try {
+                                onSave()
+                                settings.feedback.success()
+                            } catch (e: CancellationException) {
+                                throw e
+                            } catch (e: Exception) {
+                                error = e.asApiError.userMessage(context)
+                                settings.feedback.error()
+                            } finally {
+                                isSaving = false
+                            }
+                        }
+                    },
+                )
             }
         },
     ) { padding ->
@@ -99,7 +150,7 @@ private fun PlanEditorDialog(
 
 /** iOS `EditLevelView`: take the placement test, or choose the level. */
 @Composable
-fun EditLevelSheet(initial: CefrLevel?, onSave: (CefrLevel) -> Unit, onPlaced: () -> Unit, onDismiss: () -> Unit) {
+fun EditLevelSheet(initial: CefrLevel?, onSave: suspend (CefrLevel) -> Unit, onPlaced: () -> Unit, onDismiss: () -> Unit) {
     val settings = LocalAppSettingsStore.current
     val placement = LocalPlacementTestStore.current
     /** What the server holds. A finished test changes it while this sheet stays open. */
@@ -111,12 +162,7 @@ fun EditLevelSheet(initial: CefrLevel?, onSave: (CefrLevel) -> Unit, onPlaced: (
         stringResource(R.string.your_level),
         onDismiss,
         canSave = draft != null && draft != saved,
-        onSave = {
-            draft?.let {
-                settings.feedback.success()
-                onSave(it)
-            }
-        },
+        onSave = { draft?.let { onSave(it) } },
         requirement = stringResource(R.string.choose_your_level),
     ) {
         PlacementTestCard(onClick = {
@@ -162,7 +208,7 @@ private const val NAMED_DROP_LIMIT = 2
 /** iOS `EditFocusView`: the collection and its topics; the routine is untouched. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun EditFocusSheet(initial: LearningPreferences, onSave: (LearningPreferences) -> Unit, onDismiss: () -> Unit) {
+fun EditFocusSheet(initial: LearningPreferences, onSave: suspend (LearningPreferences) -> Unit, onDismiss: () -> Unit) {
     val settings = LocalAppSettingsStore.current
     val learner = LocalLearnerStore.current
     var draft by remember { mutableStateOf(initial) }
@@ -177,10 +223,7 @@ fun EditFocusSheet(initial: LearningPreferences, onSave: (LearningPreferences) -
         stringResource(R.string.your_focus),
         onDismiss,
         canSave = draft.isComplete && withinLimit,
-        onSave = {
-            settings.feedback.success()
-            onSave(draft)
-        },
+        onSave = { onSave(draft) },
         notes = {
             if (dropped.isNotEmpty()) {
                 val note = if (dropped.size <= NAMED_DROP_LIMIT) {
@@ -275,17 +318,14 @@ fun EditFocusSheet(initial: LearningPreferences, onSave: (LearningPreferences) -
  * "Learn more meanings" are switches on the Profile card instead.
  */
 @Composable
-fun EditRoutineSheet(initial: LearningPreferences, onSave: (LearningPreferences) -> Unit, onDismiss: () -> Unit) {
+fun EditRoutineSheet(initial: LearningPreferences, onSave: suspend (LearningPreferences) -> Unit, onDismiss: () -> Unit) {
     val settings = LocalAppSettingsStore.current
     var draft by remember { mutableStateOf(initial) }
     PlanEditorDialog(
         stringResource(R.string.your_routine),
         onDismiss,
         canSave = draft.isComplete,
-        onSave = {
-            settings.feedback.success()
-            onSave(draft)
-        },
+        onSave = { onSave(draft) },
         requirement = stringResource(R.string.choose_at_least_one_learning_day),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.l)) {

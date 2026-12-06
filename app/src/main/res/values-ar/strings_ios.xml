@@ -334,6 +334,7 @@
     <string name="keep_it_under_x_characters">اجعله أقل من %1$d حرفًا.</string>
     <string name="keep_it_under_x_characters_2">الحد الأقصى للأحرف: %1$d</string>
     <string name="keep_learning">واصل التعلّم</string>
+    <string name="keep_learning_2">تعلّم المزيد</string>
     <string name="keep_learning_as_usual">واصل التعلّم كالمعتاد</string>
     <string name="keep_playing">واصل اللعب</string>
     <string name="keep_practicing">واصل التدريب</string>
@@ -546,6 +547,7 @@
     <string name="opens_the_word">يفتح الكلمة.</string>
     <string name="opens_your_learning_history">يفتح سجل تعلّمك</string>
     <string name="or">أو</string>
+    <string name="or_2">أو</string>
     <string name="or_choose_it_yourself">أو اختره بنفسك</string>
     <string name="other_meanings">معانٍ أخرى</string>
     <string name="other_meanings_of_x">معانٍ أخرى لـ “%1$s”</string>
@@ -587,6 +589,7 @@
     <string name="practice_round">جولة تدريب</string>
     <string name="practicing">قيد التدريب</string>
     <string name="practise">تدرّب</string>
+    <string name="practise_just_the_words_you_often_miss">تدرّب فقط على الكلمات التي تخطئ فيها كثيرًا</string>
     <string name="practise_untimed">تدرّب بلا وقت محدد</string>
     <string name="premium_includes_every_benefit_in_the_list_the_f">يتضمن Premium كل المزايا في القائمة. تتضمن الخطة المجانية الدروس والمراجعات اليومية.</string>
     <string name="premium_isn_t_available_right_now_please_try_aga">Premium غير متاح الآن. حاول لاحقًا.</string>
@@ -716,6 +719,7 @@
     <string name="save_image">احفظ الصورة</string>
     <string name="save_x_x">وفّر %1$d%%</string>
     <string name="save_your_study_plan">احفظ خطتك الدراسية</string>
+    <string name="saving">جارٍ الحفظ…</string>
     <string name="saving_your_plan">جارٍ حفظ خطتك</string>
     <string name="saving_your_progress">جارٍ حفظ تقدّمك</string>
     <string name="saving_your_result">جارٍ حفظ نتيجتك</string>
@@ -920,12 +924,15 @@
     <string name="type_the_word">اكتب الكلمة</string>
     <string name="unavailable">غير متاح</string>
     <string name="unclear_recordings">تسجيلات غير واضحة</string>
+    <string name="undo">تراجع</string>
+    <string name="undone_letter_x_position_x">تم التراجع: الحرف %1$s، الموضع %2$d</string>
     <string name="unlimited_new_words">كلمات جديدة بلا حدود</string>
     <string name="unlimited_new_words_every_topic_a_score_for_ever">كلمات جديدة بلا حدود، وكل المواضيع، وتقييم لكل مقطع، وبلا إعلانات.</string>
     <string name="until_10_or_fewer_words_are_waiting">حتى يتبقى 10 كلمات أو أقل بالانتظار</string>
     <string name="until_the_end_of_sunday">حتى نهاية يوم الأحد</string>
     <string name="until_x">حتى %1$s</string>
     <string name="untimed">بلا وقت محدد</string>
+    <string name="up_next">الجلسة التالية</string>
     <string name="upgrade_to_get_a_pronunciation_score_and_see_how">رقِّ لتحصل على تقييم للنطق وترى كيف نطقت كل مقطع.</string>
     <string name="upgrade_to_premium">الترقية إلى Premium</string>
     <string name="upgrade_to_premium_to_keep_learning_new_words_yo">رقِّ إلى Premium لمواصلة تعلّم كلمات جديدة. لا يزال بإمكانك التدرّب على الكلمات التي تعلّمتها.</string>
@@ -1107,6 +1114,14 @@
         <item quantity="other">الكلمات: +%1$d</item>
     </plurals>
     <string name="x_words_learned">الكلمات المتعلَّمة: %1$d</string>
+    <plurals name="x_words_need_practice">
+        <item quantity="zero">لا كلمات تحتاج إلى تدريب</item>
+        <item quantity="one">كلمة واحدة تحتاج إلى تدريب</item>
+        <item quantity="two">كلمتان تحتاجان إلى تدريب</item>
+        <item quantity="few">%1$d كلمات تحتاج إلى تدريب</item>
+        <item quantity="many">%1$d كلمة تحتاج إلى تدريب</item>
+        <item quantity="other">%1$d كلمة تحتاج إلى تدريب</item>
+    </plurals>
     <string name="x_words_waiting_for_review">كلمات بانتظار المراجعة: %1$d</string>
     <plurals name="x_words_you_haven_t_learned_yet">
         <item quantity="zero">لا كلمات جديدة.</item>

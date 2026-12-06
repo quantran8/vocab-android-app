@@ -334,6 +334,7 @@
     <string name="keep_it_under_x_characters">इसे %1$d अक्षरों से कम रखें।</string>
     <string name="keep_it_under_x_characters_2">अधिकतम %1$d वर्ण</string>
     <string name="keep_learning">सीखते रहें</string>
+    <string name="keep_learning_2">और सीखें</string>
     <string name="keep_learning_as_usual">हमेशा की तरह सीखते रहें</string>
     <string name="keep_playing">खेलते रहें</string>
     <string name="keep_practicing">अभ्यास जारी रखें</string>
@@ -546,6 +547,7 @@
     <string name="opens_the_word">शब्द खोलता है।</string>
     <string name="opens_your_learning_history">आपका सीखने का इतिहास खोलता है</string>
     <string name="or">या</string>
+    <string name="or_2">या</string>
     <string name="or_choose_it_yourself">या खुद चुनें</string>
     <string name="other_meanings">दूसरे अर्थ</string>
     <string name="other_meanings_of_x">“%1$s” के दूसरे अर्थ</string>
@@ -587,6 +589,7 @@
     <string name="practice_round">अभ्यास राउंड</string>
     <string name="practicing">अभ्यास जारी</string>
     <string name="practise">अभ्यास करें</string>
+    <string name="practise_just_the_words_you_often_miss">सिर्फ़ उन शब्दों का अभ्यास करें जिनमें आप अक्सर गलती करते हैं</string>
     <string name="practise_untimed">बिना समय-सीमा अभ्यास करें</string>
     <string name="premium_includes_every_benefit_in_the_list_the_f">Premium में सूची के सभी फ़ायदे हैं। मुफ़्त प्लान में रोज़ के पाठ और दोहराव हैं।</string>
     <string name="premium_isn_t_available_right_now_please_try_aga">Premium अभी उपलब्ध नहीं है। कृपया बाद में कोशिश करें।</string>
@@ -716,6 +719,7 @@
     <string name="save_image">तस्वीर सेव करें</string>
     <string name="save_x_x">%1$d%% बचाएँ</string>
     <string name="save_your_study_plan">अपनी पढ़ाई की योजना सहेजें</string>
+    <string name="saving">सेव हो रहा है…</string>
     <string name="saving_your_plan">आपकी योजना सहेजी जा रही है</string>
     <string name="saving_your_progress">आपकी प्रगति सेव हो रही है</string>
     <string name="saving_your_result">आपका नतीजा सेव हो रहा है</string>
@@ -920,12 +924,15 @@
     <string name="type_the_word">शब्द लिखें</string>
     <string name="unavailable">उपलब्ध नहीं</string>
     <string name="unclear_recordings">अस्पष्ट रिकॉर्डिंग</string>
+    <string name="undo">पूर्ववत करें</string>
+    <string name="undone_letter_x_position_x">पूर्ववत किया गया: अक्षर %1$s, स्थान %2$d</string>
     <string name="unlimited_new_words">असीमित नए शब्द</string>
     <string name="unlimited_new_words_every_topic_a_score_for_ever">असीमित नए शब्द, हर विषय, हर अक्षर का स्कोर, कोई विज्ञापन नहीं।</string>
     <string name="until_10_or_fewer_words_are_waiting">जब तक 10 या उससे कम शब्द इंतज़ार में न हों</string>
     <string name="until_the_end_of_sunday">रविवार के अंत तक</string>
     <string name="until_x">%1$s तक</string>
     <string name="untimed">बिना समय-सीमा</string>
+    <string name="up_next">अगला सत्र</string>
     <string name="upgrade_to_get_a_pronunciation_score_and_see_how">उच्चारण स्कोर पाने और हर अक्षर-ध्वनि कैसे बोली, यह देखने के लिए अपग्रेड करें।</string>
     <string name="upgrade_to_premium">Premium में अपग्रेड करें</string>
     <string name="upgrade_to_premium_to_keep_learning_new_words_yo">नए शब्द सीखते रहने के लिए Premium में अपग्रेड करें। आप सीखे हुए शब्दों का अभ्यास अब भी कर सकते हैं।</string>
@@ -1091,6 +1098,10 @@
         <item quantity="other">+%1$d शब्द</item>
     </plurals>
     <string name="x_words_learned">%1$d शब्द सीखे</string>
+    <plurals name="x_words_need_practice">
+        <item quantity="one">%1$d शब्द को अभ्यास की ज़रूरत है</item>
+        <item quantity="other">%1$d शब्दों को अभ्यास की ज़रूरत है</item>
+    </plurals>
     <string name="x_words_waiting_for_review">%1$d शब्द दोहराव के इंतज़ार में</string>
     <plurals name="x_words_you_haven_t_learned_yet">
         <item quantity="one">%1$d शब्द जो आपने अभी तक नहीं सीखा है।</item>

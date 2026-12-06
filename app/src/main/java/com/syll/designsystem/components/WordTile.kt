@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -29,6 +30,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -63,8 +65,16 @@ fun WordTile(
     minHeight: Dp = Spacing.tileMinHeight,
     bounceTrigger: Int = 0,
     style: TextStyle = Typography.tile,
+    /** Shown in place of the text, e.g. the puzzle's ⌫ key; the caller gives it a content description. */
+    icon: ImageVector? = null,
+    /**
+     * An action among answer tiles (the puzzle's "Remove"): Ink 100 face on an Ink 300 edge until it is picked, like a
+     * keyboard's function key next to its letter keys. Feedback states look like any tile.
+     */
+    isFunctionKey: Boolean = false,
 ) {
     val motion = LocalMotion.current
+    val isKeyFace = isFunctionKey && (state == WordTileState.IDLE || state == WordTileState.PRESSED || state == WordTileState.DISABLED)
     val shape = RoundedCornerShape(Radii.tile)
     val spec = motion.animation<Color>(if (state == WordTileState.PRESSED) MotionTokens.press else MotionTokens.lift)
     val face by animateColorAsState(
@@ -72,7 +82,7 @@ fun WordTile(
             WordTileState.SELECTED, WordTileState.DRAGGING -> SyllColors.selectedSurface
             WordTileState.CORRECT -> SyllColors.successSurface
             WordTileState.INCORRECT -> SyllColors.errorSurface
-            else -> SyllColors.surface
+            else -> if (isKeyFace) SyllColors.ink100 else SyllColors.surface
         },
         spec, label = "tileFace",
     )
@@ -81,7 +91,7 @@ fun WordTile(
         WordTileState.DRAGGING -> Color.Transparent
         WordTileState.CORRECT -> SyllColors.successDepth
         WordTileState.INCORRECT -> SyllColors.errorDepth
-        else -> SyllColors.tileDepth
+        else -> if (isKeyFace) SyllColors.ink300 else SyllColors.tileDepth
     }
     val border = when (state) {
         WordTileState.PRESSED, WordTileState.SELECTED, WordTileState.DRAGGING -> SyllColors.interactive
@@ -94,7 +104,7 @@ fun WordTile(
         WordTileState.INCORRECT -> SyllColors.errorInk
         WordTileState.SELECTED, WordTileState.DRAGGING -> SyllColors.selectedInk
         WordTileState.DISABLED -> SyllColors.ink400
-        else -> SyllColors.ink
+        else -> if (isKeyFace) SyllColors.ink800 else SyllColors.ink
     }
 
     val maxSink = Spacing.tileDepth - 1.dp
@@ -120,7 +130,11 @@ fun WordTile(
             .padding(horizontal = Spacing.s, vertical = Spacing.m),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, style = style, color = foreground, textAlign = TextAlign.Center)
+        if (icon != null) {
+            Icon(icon, contentDescription = null, tint = foreground)
+        } else {
+            Text(text, style = style, color = foreground, textAlign = TextAlign.Center)
+        }
     }
 }
 
@@ -133,6 +147,9 @@ fun ChoiceTileButton(
     modifier: Modifier = Modifier,
     minHeight: Dp = Spacing.tileMinHeight,
     style: TextStyle = Typography.choice,
+    /** Drawn instead of [text], which still names the tile for TalkBack. */
+    icon: ImageVector? = null,
+    isFunctionKey: Boolean = false,
 ) {
     val motion = LocalMotion.current
     val interaction = remember { MutableInteractionSource() }
@@ -151,6 +168,8 @@ fun ChoiceTileButton(
         minHeight = minHeight,
         bounceTrigger = bounce,
         style = style,
+        icon = icon,
+        isFunctionKey = isFunctionKey,
         modifier = modifier
             .clickable(interaction, indication = null, enabled = enabled, role = Role.Button) {
                 if (!motion.reduceMotion) bounce += 1

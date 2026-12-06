@@ -284,7 +284,7 @@ private val KEYBOARD_ROWS = listOf(
 
 /** iOS `LetterKeyboard`: a QWERTY letter pad for the fix; the last row ends with a key that removes the letter. */
 @Composable
-private fun LetterKeyboard(
+internal fun LetterKeyboard(
     enabled: Boolean,
     onLetter: (String) -> Unit,
     onDelete: () -> Unit,

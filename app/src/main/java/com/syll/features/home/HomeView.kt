@@ -1,16 +1,11 @@
 package com.syll.features.home
 
-import com.syll.features.premium.PaywallReason
-import com.syll.features.premium.PaywallView
-import androidx.compose.material.icons.filled.WorkspacePremium
-
-import com.syll.designsystem.motion.MotionTokens
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.shrinkVertically
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.AnimatedVisibility
 import android.icu.text.ListFormatter
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -36,6 +31,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.GpsFixed
+import androidx.compose.material.icons.filled.WorkspacePremium
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.KeyboardArrowUp
@@ -58,6 +55,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -75,9 +73,9 @@ import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import androidx.core.os.ConfigurationCompat
 import com.syll.R
-import com.syll.features.ranking.LifetimeLPPill
 import com.syll.app.LocalLearnerStore
 import com.syll.app.LocalLearningPlanStore
+import com.syll.designsystem.components.ActionButtonKind
 import com.syll.designsystem.components.CardDivider
 import com.syll.designsystem.components.CollectionMarkDot
 import com.syll.designsystem.components.Eyebrow
@@ -87,7 +85,6 @@ import com.syll.designsystem.components.IconBadge
 import com.syll.designsystem.components.IconBadgeTone
 import com.syll.designsystem.components.Illustration
 import com.syll.designsystem.components.PrimaryButton
-import com.syll.designsystem.components.ActionButtonKind
 import com.syll.designsystem.components.ProgressTrack
 import com.syll.designsystem.components.SecondaryButton
 import com.syll.designsystem.components.SkeletonBlock
@@ -99,6 +96,7 @@ import com.syll.designsystem.components.cardSurface
 import com.syll.designsystem.components.skeletonAccessibility
 import com.syll.designsystem.components.skeletonSweep
 import com.syll.designsystem.motion.LocalMotion
+import com.syll.designsystem.motion.MotionTokens
 import com.syll.designsystem.tokens.Borders
 import com.syll.designsystem.tokens.Radii
 import com.syll.designsystem.tokens.Spacing
@@ -109,17 +107,22 @@ import com.syll.domain.VocabCollection
 import com.syll.features.plan.CatalogState
 import com.syll.features.plan.CollectionMarkColor
 import com.syll.features.plan.displayName
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
+import com.syll.features.premium.PaywallReason
+import com.syll.features.premium.PaywallView
+import com.syll.features.ranking.LifetimeLPPill
 import java.text.NumberFormat
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /** Where Home's actions lead. Practice, Random practice and Focus arrive with later steps; the shell wires them. */
 class HomeActions(
     val onStartDaily: () -> Unit = {},
     val onStartReviewOnly: () -> Unit = {},
+    /** Weak Words at once, like "Practice now" on My Words. */
+    val onStartWeakWords: () -> Unit = {},
     val onOpenRandomPractice: () -> Unit = {},
     /** Opens the Focus editor (topics and collection). */
     val onChooseTopics: () -> Unit = {},
@@ -356,14 +359,22 @@ private fun DailyLessonCard(status: DailyLessonStatus, due: Int, actions: HomeAc
     var paywallReason by remember { mutableStateOf<PaywallReason?>(null) }
     paywallReason?.let { PaywallView(it, onDismiss = { paywallReason = null }) }
     val plan = LocalLearningPlanStore.current
-    val isLoading = LocalLearnerStore.current.isLoadingHome
+    val learner = LocalLearnerStore.current
+    val isLoading = learner.isLoadingHome
+    // Today is already a study day (ios_app docs/ui-mockup.html 1.1c): the card offers the next session as an extra.
+    // Unknown while the journey hasn't loaded, and then the card stays as before.
+    val hasStudiedToday = com.syll.app.LocalLearningJourneyStore.current.summary?.hasStudied(java.time.Instant.now()) == true
+    // Words the learner keeps missing, offered in the footer once today is a study day: the day's first action is the lesson.
+    val weakWords = learner.wordStats?.needPracticeWords?.takeIf { hasStudiedToday && !isLoading && it > 0 }
     val heroStyle = Typography.screenTitle.copy(fontWeight = FontWeight.ExtraBold)
     Column(modifier.cardSurface()) {
         Column(Modifier.fillMaxWidth().padding(Spacing.m)) {
             Row(Modifier.defaultMinSize(minHeight = Spacing.l), verticalAlignment = Alignment.CenterVertically) {
                 // The title gives way to the minutes, not the other way round.
                 Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
-                    Eyebrow(stringResource(R.string.today_s_lesson), Modifier.weight(1f, fill = false).semantics { heading() })
+                    // Out of new words, the card says so itself and keeps its name.
+                    val title = if (hasStudiedToday && !isLoading && status.scope != DailyLessonStatus.Scope.ExhaustedNoCustom) R.string.up_next else R.string.today_s_lesson
+                    Eyebrow(stringResource(title), Modifier.weight(1f, fill = false).semantics { heading() })
                     if (status.scope != DailyLessonStatus.Scope.ExhaustedNoCustom && status.freeWordsUsedUp == null) {
                         LessonInfoButton(status, actions.onChooseTopics)
                     }
@@ -430,7 +441,7 @@ private fun DailyLessonCard(status: DailyLessonStatus, due: Int, actions: HomeAc
                             (due > 0 || status.estimatedMinutes != null)
                         ) {
                             PrimaryButton(
-                                stringResource(R.string.start),
+                                stringResource(if (hasStudiedToday) R.string.keep_learning_2 else R.string.start),
                                 onClick = actions.onStartDaily,
                                 kind = ActionButtonKind.PRACTICE,
                                 shimmers = true,
@@ -466,7 +477,7 @@ private fun DailyLessonCard(status: DailyLessonStatus, due: Int, actions: HomeAc
                         }
                     }
                     else -> PrimaryButton(
-                        stringResource(if (due > 0) R.string.start else R.string.start_flow),
+                        stringResource(if (hasStudiedToday) R.string.keep_learning_2 else if (due > 0) R.string.start else R.string.start_flow),
                         onClick = actions.onStartDaily,
                         kind = ActionButtonKind.PRACTICE,
                         shimmers = true,
@@ -475,7 +486,33 @@ private fun DailyLessonCard(status: DailyLessonStatus, due: Int, actions: HomeAc
             }
         }
 
-        if (showsExtraReview(status)) {
+        // At most one footer row: weak words once today is studied, otherwise the extra reviews.
+        if (weakWords != null) {
+            CardDivider()
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .clickable(remember { MutableInteractionSource() }, indication = null, role = Role.Button, onClick = actions.onStartWeakWords)
+                    .padding(Spacing.m),
+                horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                IconBadge(Icons.Filled.GpsFixed, IconBadgeTone.ERROR)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
+                    Text(
+                        pluralStringResource(R.plurals.x_words_need_practice, weakWords, weakWords),
+                        style = Typography.secondary.copy(fontWeight = FontWeight.Bold),
+                        color = SyllColors.ink,
+                    )
+                    Text(
+                        stringResource(R.string.practise_just_the_words_you_often_miss),
+                        style = Typography.micro,
+                        color = SyllColors.mutedInk,
+                    )
+                }
+                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = SyllColors.ink400)
+            }
+        } else if (showsExtraReview(status)) {
             CardDivider()
             Row(
                 Modifier
@@ -606,7 +643,7 @@ private fun noteLines(status: DailyLessonStatus): List<String> {
 
 // Learning now
 
-private const val COLLAPSED_TOPIC_LIMIT = 5
+private const val COLLAPSED_TOPIC_LIMIT = 3
 
 /**
  * The collection being learned and its chosen topics (the first five until expanded); bars use the collection's

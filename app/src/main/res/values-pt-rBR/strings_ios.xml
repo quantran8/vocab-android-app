@@ -338,6 +338,7 @@
     <string name="keep_it_under_x_characters">Use menos de %1$d caracteres.</string>
     <string name="keep_it_under_x_characters_2">No máximo %1$d caracteres</string>
     <string name="keep_learning">Continuar aprendendo</string>
+    <string name="keep_learning_2">Aprender mais</string>
     <string name="keep_learning_as_usual">Continuar aprendendo normalmente</string>
     <string name="keep_playing">Continuar jogando</string>
     <string name="keep_practicing">Continue praticando</string>
@@ -552,6 +553,7 @@
     <string name="opens_the_word">Abre a palavra.</string>
     <string name="opens_your_learning_history">Abre seu histórico de estudo</string>
     <string name="or">ou</string>
+    <string name="or_2">Ou</string>
     <string name="or_choose_it_yourself">Ou escolha você mesmo</string>
     <string name="other_meanings">Outros significados</string>
     <string name="other_meanings_of_x">Outros significados de “%1$s”</string>
@@ -593,6 +595,7 @@
     <string name="practice_round">Rodada de prática</string>
     <string name="practicing">Praticando</string>
     <string name="practise">Praticar</string>
+    <string name="practise_just_the_words_you_often_miss">Pratique só as palavras que você costuma errar</string>
     <string name="practise_untimed">Praticar sem tempo</string>
     <string name="premium_includes_every_benefit_in_the_list_the_f">O Premium inclui todos os benefícios da lista. O plano gratuito inclui lições e revisões diárias.</string>
     <string name="premium_isn_t_available_right_now_please_try_aga">O Premium não está disponível agora. Tente mais tarde.</string>
@@ -724,6 +727,7 @@
     <string name="save_image">Salvar imagem</string>
     <string name="save_x_x">Economize %1$d%%</string>
     <string name="save_your_study_plan">Salve seu plano de estudos</string>
+    <string name="saving">Salvando…</string>
     <string name="saving_your_plan">Salvando seu plano</string>
     <string name="saving_your_progress">Salvando seu progresso</string>
     <string name="saving_your_result">Salvando seu resultado</string>
@@ -932,12 +936,15 @@
     <string name="type_the_word">Digite a palavra</string>
     <string name="unavailable">Indisponível</string>
     <string name="unclear_recordings">gravações pouco claras</string>
+    <string name="undo">Desfazer</string>
+    <string name="undone_letter_x_position_x">Desfeito: letra %1$s, posição %2$d</string>
     <string name="unlimited_new_words">Palavras novas ilimitadas</string>
     <string name="unlimited_new_words_every_topic_a_score_for_ever">Palavras novas ilimitadas, todos os temas, nota para cada sílaba e sem anúncios.</string>
     <string name="until_10_or_fewer_words_are_waiting">Até haver 10 palavras ou menos aguardando</string>
     <string name="until_the_end_of_sunday">Até o fim do domingo</string>
     <string name="until_x">Até %1$s</string>
     <string name="untimed">Sem tempo</string>
+    <string name="up_next">Próxima sessão</string>
     <string name="upgrade_to_get_a_pronunciation_score_and_see_how">Assine para receber uma nota de pronúncia e ver como você falou cada sílaba.</string>
     <string name="upgrade_to_premium">Assinar o Premium</string>
     <string name="upgrade_to_premium_to_keep_learning_new_words_yo">Assine o Premium para continuar aprendendo palavras novas. Você ainda pode praticar as palavras que aprendeu.</string>
@@ -1123,6 +1130,11 @@
         <item quantity="other">+%1$d palavras</item>
     </plurals>
     <string name="x_words_learned">%1$d palavras aprendidas</string>
+    <plurals name="x_words_need_practice">
+        <item quantity="one">%1$d palavra precisa de prática</item>
+        <item quantity="many">%1$d palavras precisam de prática</item>
+        <item quantity="other">%1$d palavras precisam de prática</item>
+    </plurals>
     <string name="x_words_waiting_for_review">%1$d palavras aguardando revisão</string>
     <plurals name="x_words_you_haven_t_learned_yet">
         <item quantity="one">%1$d palavra que você ainda não aprendeu.</item>

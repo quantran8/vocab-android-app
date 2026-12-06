@@ -112,23 +112,6 @@ data class DailyChallengeSet(
         fun fault(index: Int): Int? = errors.indexOfFirst { index in acceptedIndices(it.wrongIndex, it.correctFix, letters) }
             .takeIf { it >= 0 }
 
-        /**
-         * Three replacements for any letter, so the choices never tell whether it is wrong: a wrong letter offers its
-         * fixes, a right one letters that look or sound alike. A letter already replaced offers its original back
-         * instead of what it shows now.
-         */
-        fun options(index: Int, showing: String): List<String> {
-            val original = letters[index]
-            val options = (fault(index)?.let { errors[it].fixes } ?: lookalikes(original, index)).toMutableList()
-            if (showing != original) {
-                val slot = options.indexOf(showing).takeIf { it >= 0 }
-                    ?: options.indexOfLast { it.isNotEmpty() }.takeIf { it >= 0 }
-                    ?: 0
-                options[slot] = original
-            }
-            return options
-        }
-
         fun applying(faults: Iterable<Int>): String {
             val letters = letters.toMutableList()
             for (fault in faults) letters[errors[fault].wrongIndex] = errors[fault].correctFix
@@ -136,20 +119,11 @@ data class DailyChallengeSet(
         }
 
         companion object {
-            private val lookalikeGroups = listOf("aeiouy", "ckqsxz", "bpdt", "mn", "fvwh", "gjk", "lr")
-
-            /** Fixed for each place in the word, so the same letter shows the same choices every time. */
-            private fun lookalikes(letter: String, index: Int): List<String> {
-                val group = lookalikeGroups.firstOrNull { it.contains(letter) } ?: ""
-                var pool = group.map { it.toString() }.filter { it != letter }
-                val shift = if (pool.isEmpty()) 0 else index % pool.size
-                pool = pool.drop(shift) + pool.take(shift)
-                val result = pool.toMutableList()
-                for (filler in "eaiostnrl".map { it.toString() }) {
-                    if (result.size < 3 && filler != letter && filler !in result) result += filler
-                }
-                return result.take(3)
-            }
+            /**
+             * What a letter of the wagered word can become: any letter a–z, or "" (removed), like the backend's
+             * `wager_letter`. The keyboard offers them all for every letter, so no set of choices tells whether a letter is wrong.
+             */
+            fun isFix(fix: String): Boolean = fix.isEmpty() || (fix.length == 1 && fix[0] in 'a'..'z')
         }
     }
 
@@ -256,7 +230,12 @@ data class DailyChallengeLibrary(val sets: List<DailyChallengeSet>) {
                 continue
             }
             check(item.fixes.all { it.length <= 1 }, "${item.word}: a fix swaps or removes one letter, never adds one")
-            check("" !in item.fixes.dropLast(1), "${item.word}: removing comes last")
+            // Like the backend: four letters then removing for every error. Removing only for an extra letter would give it
+            // away, and since removing is rarely right, the letters alone must keep a guess at one in four.
+            check(
+                item.fixes.size == 5 && item.fixes.last() == "" && item.fixes.dropLast(1).toSet().size == 4 && "" !in item.fixes.dropLast(1),
+                "${item.word}: four letters, then removing",
+            )
             check(item.fixes.filter { item.applying(it) == item.word } == listOf(item.correctFix), "${item.word}: needs one right fix")
         }
         set.wager?.let { wager ->
