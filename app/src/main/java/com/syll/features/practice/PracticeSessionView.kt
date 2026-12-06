@@ -8,7 +8,6 @@ import com.syll.features.words.OtherMeaningsSheet
 import com.syll.features.words.OtherMeaningsLink
 import com.syll.app.LocalLearnerStore
 import com.syll.network.WordDetail
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.runtime.saveable.rememberSaveable
 import com.syll.app.LocalAppScope
 import com.syll.features.practice.results.SessionCelebrationView
@@ -232,7 +231,6 @@ private fun PracticeFlowView(opening: PartOpening?) {
 
     BackHandler(onBack = leave)
 
-    Box(Modifier.fillMaxSize()) {
     Column(Modifier.fillMaxSize().statusBarsPadding().imePadding()) {
         FlowHeader(
             stage = stringResource(
@@ -258,28 +256,30 @@ private fun PracticeFlowView(opening: PartOpening?) {
         } else {
             null
         }
-        CompositionLocalProvider(LocalStepActionBarHost provides host) {
-            AnimatedContent(
-                targetState = FlowPage(store.stepIndex, opening),
-                // No SizeTransform: the pinned bar changes height on step change, and an animated size would shift the step.
-                transitionSpec = { motion.stepTransition(isMovingBack = false) using null },
-                contentKey = { it.order },
-                label = "practiceStep",
-                modifier = Modifier.weight(1f).fillMaxWidth(),
-            ) { page ->
-                CompositionLocalProvider(LocalStepIndex provides page.order, LocalContentReportAction provides reportAction) {
-                    if (page.opening != null) {
-                        PartOpeningView(page.opening, onStart = store::startPart)
-                    } else {
-                        store.steps.getOrNull(page.index)?.let { StepView(it) }
+        // The snackbar sits at the foot of the step, right above its pinned bar: never over Check or Continue (M3).
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            CompositionLocalProvider(LocalStepActionBarHost provides host) {
+                AnimatedContent(
+                    targetState = FlowPage(store.stepIndex, opening),
+                    // No SizeTransform: the pinned bar changes height on step change, and an animated size would shift the step.
+                    transitionSpec = { motion.stepTransition(isMovingBack = false) using null },
+                    contentKey = { it.order },
+                    label = "practiceStep",
+                    modifier = Modifier.fillMaxSize(),
+                ) { page ->
+                    CompositionLocalProvider(LocalStepIndex provides page.order, LocalContentReportAction provides reportAction) {
+                        if (page.opening != null) {
+                            PartOpeningView(page.opening, onStart = store::startPart)
+                        } else {
+                            store.steps.getOrNull(page.index)?.let { StepView(it) }
+                        }
                     }
                 }
             }
+            SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter))
         }
         // Only the step content slides; its bottom bar is drawn here and stays in place.
         host.bar?.invoke()
-    }
-    SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).navigationBarsPadding())
     }
 
     reportTarget?.let { target ->
