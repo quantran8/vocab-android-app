@@ -8,6 +8,12 @@ import com.syll.domain.report.ContentReportTarget
 import com.syll.domain.challenge.ChallengeCommitResponse
 import com.syll.domain.challenge.ChallengeMap
 import com.syll.domain.challenge.ChallengeRunPlan
+import com.syll.domain.dailychallenge.PuzzleAttemptPlan
+import com.syll.domain.dailychallenge.PuzzleCollectionResponse
+import com.syll.domain.dailychallenge.PuzzleCommitResponse
+import com.syll.domain.dailychallenge.PuzzleOverview
+import com.syll.domain.dailychallenge.PuzzlePlacementResponse
+import com.syll.domain.dailychallenge.PuzzleState
 import com.syll.domain.challenge.IssueChallengeRunBody
 import com.syll.domain.challenge.ChallengeRunStatus
 import com.syll.domain.customwords.CustomWord
@@ -137,6 +143,19 @@ interface VocabApi {
     suspend fun learningJourneyWords(period: JourneyPeriod, topicId: String?, limit: Int, offset: Int): com.syll.domain.journey.JourneyWordsPage
     /** Safe to retry: the server replays its first answer for the same `clientReportId`. */
     suspend fun submitContentReport(report: ContentReportRequest): ContentReportReceipt
+
+    // Puzzle Challenge (FRONTEND_FLOW §19). Nothing here changes learning. Older test doubles and previews keep
+    // compiling: these calls just fail offline (the overview says hidden).
+    suspend fun puzzleOverview(): PuzzleOverview = PuzzleOverview(state = PuzzleState.HIDDEN)
+    suspend fun puzzleCollection(): PuzzleCollectionResponse = throw ApiError.Transport
+    /** Opens the ready turn (201), or returns the attempt still open (200). */
+    suspend fun openPuzzleTurn(): PuzzleAttemptPlan = throw ApiError.Transport
+    /** [grant] is "ad" or "ad_unavailable" when the overview says an ad is required. */
+    suspend fun replayPuzzleTurn(turnId: String, grant: String?): PuzzleAttemptPlan = throw ApiError.Transport
+    /** [body] is sent as is: a retried commit must repeat the first attempt's bytes. */
+    suspend fun commitPuzzleAttempt(attemptId: String, body: ByteArray): PuzzleCommitResponse = throw ApiError.Transport
+    /** [picture] from 1. */
+    suspend fun placePuzzlePiece(setId: String, picture: Int, piece: Int): PuzzlePlacementResponse = throw ApiError.Transport
 }
 
 /** iOS `ContentReportReceipt`. */
@@ -409,6 +428,37 @@ class LiveVocabApi(private val client: ApiClient) : VocabApi {
 
     override suspend fun submitContentReport(report: ContentReportRequest): ContentReportReceipt =
         client.send(postJson("me/content-reports", report.toJson()).copy(retries = READ_RETRIES), ContentReportReceipt.serializer())
+
+    override suspend fun puzzleOverview(): PuzzleOverview = client.send(get("me/puzzle"), PuzzleOverview.serializer())
+
+    override suspend fun puzzleCollection(): PuzzleCollectionResponse =
+        client.send(get("me/puzzle/collection"), PuzzleCollectionResponse.serializer())
+
+    // Safe to repeat: the server returns the attempt it already opened.
+    override suspend fun openPuzzleTurn(): PuzzleAttemptPlan =
+        client.send(emptyPost("puzzle/turns").copy(retries = READ_RETRIES), PuzzleAttemptPlan.serializer())
+
+    override suspend fun replayPuzzleTurn(turnId: String, grant: String?): PuzzleAttemptPlan = client.send(
+        post("puzzle/turns/$turnId/replay", PuzzleReplayBody(grant), PuzzleReplayBody.serializer()).copy(retries = READ_RETRIES),
+        PuzzleAttemptPlan.serializer(),
+    )
+
+    override suspend fun commitPuzzleAttempt(attemptId: String, body: ByteArray): PuzzleCommitResponse {
+        val request = ApiRequest(ApiRequest.Method.POST, "puzzle/attempts/$attemptId/commit", body = body, retries = COMMIT_RETRIES)
+        return client.send(request, PuzzleCommitResponse.serializer())
+    }
+
+    // Placing a piece already placed answers as before, so a retry is safe.
+    override suspend fun placePuzzlePiece(setId: String, picture: Int, piece: Int): PuzzlePlacementResponse = client.send(
+        post("puzzle/placements", PuzzlePlacementBody(setId, picture, piece), PuzzlePlacementBody.serializer()).copy(retries = READ_RETRIES),
+        PuzzlePlacementResponse.serializer(),
+    )
+
+    @kotlinx.serialization.Serializable
+    private data class PuzzleReplayBody(val grant: String?)
+
+    @kotlinx.serialization.Serializable
+    private data class PuzzlePlacementBody(val setId: String, val picture: Int, val piece: Int)
 
     @kotlinx.serialization.Serializable
     private data class CustomWordsResponse(val words: List<CustomWord>)

@@ -1,0 +1,1004 @@
+{
+  "sets": [
+    {
+      "id": 1,
+      "order": [
+        "match",
+        "stress",
+        "spelling"
+      ],
+      "pairs": [
+        {
+          "word": "nurse",
+          "meaning": "y tá"
+        },
+        {
+          "word": "price",
+          "meaning": "giá"
+        },
+        {
+          "word": "password",
+          "meaning": "mật khẩu"
+        },
+        {
+          "word": "salary",
+          "meaning": "lương"
+        },
+        {
+          "word": "screen",
+          "meaning": "màn hình"
+        },
+        {
+          "word": "cheap",
+          "meaning": "rẻ"
+        }
+      ],
+      "stress": [
+        {
+          "word": "fever",
+          "ipa": "/ˈfiːvər/",
+          "syllables": [
+            "fe",
+            "ver"
+          ],
+          "stressedIndex": 0
+        },
+        {
+          "word": "device",
+          "ipa": "/dɪˈvaɪs/",
+          "syllables": [
+            "de",
+            "vice"
+          ],
+          "stressedIndex": 1
+        },
+        {
+          "word": "hospital",
+          "ipa": "/ˈhɑːspɪtl/",
+          "syllables": [
+            "hos",
+            "pi",
+            "tal"
+          ],
+          "stressedIndex": 0
+        },
+        {
+          "word": "expensive",
+          "ipa": "/ɪkˈspensɪv/",
+          "syllables": [
+            "ex",
+            "pen",
+            "sive"
+          ],
+          "stressedIndex": 1
+        }
+      ],
+      "spelling": [
+        {
+          "word": "afford",
+          "meaning": "đủ tiền mua",
+          "shown": "affort",
+          "wrongIndex": 5,
+          "fixes": [
+            "k",
+            "d",
+            "p"
+          ],
+          "correctFix": "d"
+        },
+        {
+          "word": "medicine",
+          "meaning": "thuốc",
+          "shown": "medecine",
+          "wrongIndex": 3,
+          "fixes": [
+            "y",
+            "a",
+            "i"
+          ],
+          "correctFix": "i"
+        },
+        {
+          "word": "customer",
+          "meaning": "khách hàng",
+          "shown": "custumer",
+          "wrongIndex": 4,
+          "fixes": [
+            "o",
+            "a",
+            "e"
+          ],
+          "correctFix": "o"
+        }
+      ],
+      "wager": {
+        "word": "qualification",
+        "ipa": "/ˌkwɑːlɪfɪˈkeɪʃn/",
+        "syllables": [
+          "qual",
+          "i",
+          "fi",
+          "ca",
+          "tion"
+        ],
+        "stressedIndex": 3,
+        "shown": "qualafikation",
+        "errors": [
+          {
+            "wrongIndex": 4,
+            "fixes": [
+              "e",
+              "i",
+              "y"
+            ],
+            "correctFix": "i"
+          },
+          {
+            "wrongIndex": 7,
+            "fixes": [
+              "c",
+              "g",
+              "s"
+            ],
+            "correctFix": "c"
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "order": [
+        "stress",
+        "spelling",
+        "match"
+      ],
+      "pairs": [
+        {
+          "word": "basket",
+          "meaning": "giỏ"
+        },
+        {
+          "word": "brand",
+          "meaning": "thương hiệu"
+        },
+        {
+          "word": "doctor",
+          "meaning": "bác sĩ"
+        },
+        {
+          "word": "website",
+          "meaning": "trang web"
+        },
+        {
+          "word": "pain",
+          "meaning": "cơn đau"
+        },
+        {
+          "word": "hire",
+          "meaning": "tuyển dụng"
+        }
+      ],
+      "stress": [
+        {
+          "word": "resign",
+          "ipa": "/rɪˈzaɪn/",
+          "syllables": [
+            "re",
+            "sign"
+          ],
+          "stressedIndex": 1
+        },
+        {
+          "word": "campaign",
+          "ipa": "/kæmˈpeɪn/",
+          "syllables": [
+            "cam",
+            "paign"
+          ],
+          "stressedIndex": 1
+        },
+        {
+          "word": "pharmacy",
+          "ipa": "/ˈfɑːrməsi/",
+          "syllables": [
+            "phar",
+            "ma",
+            "cy"
+          ],
+          "stressedIndex": 0
+        },
+        {
+          "word": "promotion",
+          "ipa": "/prəˈmoʊʃn/",
+          "syllables": [
+            "pro",
+            "mo",
+            "tion"
+          ],
+          "stressedIndex": 1
+        }
+      ],
+      "spelling": [
+        {
+          "word": "profit",
+          "meaning": "lợi nhuận",
+          "shown": "proffit",
+          "wrongIndex": 3,
+          "fixes": [
+            "v",
+            "b",
+            ""
+          ],
+          "correctFix": ""
+        },
+        {
+          "word": "benefit",
+          "meaning": "phúc lợi",
+          "shown": "benifit",
+          "wrongIndex": 3,
+          "fixes": [
+            "a",
+            "e",
+            "y"
+          ],
+          "correctFix": "e"
+        },
+        {
+          "word": "experience",
+          "meaning": "kinh nghiệm",
+          "shown": "experiance",
+          "wrongIndex": 6,
+          "fixes": [
+            "o",
+            "i",
+            "e"
+          ],
+          "correctFix": "e"
+        }
+      ],
+      "wager": {
+        "word": "supervisor",
+        "ipa": "/ˈsuːpərvaɪzər/",
+        "syllables": [
+          "su",
+          "per",
+          "vi",
+          "sor"
+        ],
+        "stressedIndex": 0,
+        "shown": "superviser",
+        "errors": [
+          {
+            "wrongIndex": 8,
+            "fixes": [
+              "a",
+              "u",
+              "o"
+            ],
+            "correctFix": "o"
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "order": [
+        "spelling",
+        "match",
+        "stress"
+      ],
+      "pairs": [
+        {
+          "word": "shelf",
+          "meaning": "kệ"
+        },
+        {
+          "word": "fever",
+          "meaning": "sốt"
+        },
+        {
+          "word": "refund",
+          "meaning": "khoản hoàn tiền"
+        },
+        {
+          "word": "software",
+          "meaning": "phần mềm"
+        },
+        {
+          "word": "colleague",
+          "meaning": "đồng nghiệp"
+        },
+        {
+          "word": "trend",
+          "meaning": "xu hướng"
+        }
+      ],
+      "stress": [
+        {
+          "word": "cashier",
+          "ipa": "/kæˈʃɪr/",
+          "syllables": [
+            "cash",
+            "ier"
+          ],
+          "stressedIndex": 1
+        },
+        {
+          "word": "symptom",
+          "ipa": "/ˈsɪmptəm/",
+          "syllables": [
+            "symp",
+            "tom"
+          ],
+          "stressedIndex": 0
+        },
+        {
+          "word": "journalist",
+          "ipa": "/ˈdʒɜːrnəlɪst/",
+          "syllables": [
+            "jour",
+            "nal",
+            "ist"
+          ],
+          "stressedIndex": 0
+        },
+        {
+          "word": "department",
+          "ipa": "/dɪˈpɑːrtmənt/",
+          "syllables": [
+            "de",
+            "part",
+            "ment"
+          ],
+          "stressedIndex": 1
+        }
+      ],
+      "spelling": [
+        {
+          "word": "supplier",
+          "meaning": "nhà cung cấp",
+          "shown": "supplyer",
+          "wrongIndex": 5,
+          "fixes": [
+            "a",
+            "e",
+            "i"
+          ],
+          "correctFix": "i"
+        },
+        {
+          "word": "appointment",
+          "meaning": "lịch hẹn",
+          "shown": "appointmant",
+          "wrongIndex": 8,
+          "fixes": [
+            "o",
+            "i",
+            "e"
+          ],
+          "correctFix": "e"
+        },
+        {
+          "word": "warranty",
+          "meaning": "bảo hành",
+          "shown": "warrenty",
+          "wrongIndex": 4,
+          "fixes": [
+            "a",
+            "i",
+            "o"
+          ],
+          "correctFix": "a"
+        }
+      ],
+      "wager": {
+        "word": "certificate",
+        "ipa": "/sərˈtɪfɪkət/",
+        "syllables": [
+          "cer",
+          "tif",
+          "i",
+          "cate"
+        ],
+        "stressedIndex": 1,
+        "shown": "sertifacate",
+        "errors": [
+          {
+            "wrongIndex": 0,
+            "fixes": [
+              "c",
+              "z",
+              "k"
+            ],
+            "correctFix": "c"
+          },
+          {
+            "wrongIndex": 6,
+            "fixes": [
+              "e",
+              "i",
+              "o"
+            ],
+            "correctFix": "i"
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "order": [
+        "match",
+        "spelling",
+        "stress"
+      ],
+      "pairs": [
+        {
+          "word": "cough",
+          "meaning": "cơn ho"
+        },
+        {
+          "word": "network",
+          "meaning": "mạng"
+        },
+        {
+          "word": "size",
+          "meaning": "kích cỡ"
+        },
+        {
+          "word": "resign",
+          "meaning": "từ chức"
+        },
+        {
+          "word": "launch",
+          "meaning": "ra mắt"
+        },
+        {
+          "word": "healthy",
+          "meaning": "khỏe mạnh"
+        }
+      ],
+      "stress": [
+        {
+          "word": "demand",
+          "ipa": "/dɪˈmænd/",
+          "syllables": [
+            "de",
+            "mand"
+          ],
+          "stressedIndex": 1
+        },
+        {
+          "word": "profit",
+          "ipa": "/ˈprɑːfɪt/",
+          "syllables": [
+            "prof",
+            "it"
+          ],
+          "stressedIndex": 0
+        },
+        {
+          "word": "digital",
+          "ipa": "/ˈdɪdʒɪtl/",
+          "syllables": [
+            "dig",
+            "i",
+            "tal"
+          ],
+          "stressedIndex": 0
+        },
+        {
+          "word": "delivery",
+          "ipa": "/dɪˈlɪvəri/",
+          "syllables": [
+            "de",
+            "liv",
+            "er",
+            "y"
+          ],
+          "stressedIndex": 1
+        }
+      ],
+      "spelling": [
+        {
+          "word": "exercise",
+          "meaning": "tập thể dục",
+          "shown": "excercise",
+          "wrongIndex": 2,
+          "fixes": [
+            "s",
+            "k",
+            ""
+          ],
+          "correctFix": ""
+        },
+        {
+          "word": "salary",
+          "meaning": "lương",
+          "shown": "salery",
+          "wrongIndex": 3,
+          "fixes": [
+            "i",
+            "a",
+            "o"
+          ],
+          "correctFix": "a"
+        },
+        {
+          "word": "strategy",
+          "meaning": "chiến lược",
+          "shown": "stratagy",
+          "wrongIndex": 5,
+          "fixes": [
+            "i",
+            "e",
+            "o"
+          ],
+          "correctFix": "e"
+        }
+      ],
+      "wager": {
+        "word": "competitor",
+        "ipa": "/kəmˈpetɪtər/",
+        "syllables": [
+          "com",
+          "pet",
+          "i",
+          "tor"
+        ],
+        "stressedIndex": 1,
+        "shown": "cumpetater",
+        "errors": [
+          {
+            "wrongIndex": 1,
+            "fixes": [
+              "a",
+              "o",
+              "e"
+            ],
+            "correctFix": "o"
+          },
+          {
+            "wrongIndex": 6,
+            "fixes": [
+              "i",
+              "e",
+              "o"
+            ],
+            "correctFix": "i"
+          },
+          {
+            "wrongIndex": 8,
+            "fixes": [
+              "a",
+              "i",
+              "o"
+            ],
+            "correctFix": "o"
+          }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "order": [
+        "stress",
+        "match",
+        "spelling"
+      ],
+      "pairs": [
+        {
+          "word": "diet",
+          "meaning": "chế độ ăn"
+        },
+        {
+          "word": "bargain",
+          "meaning": "món hời"
+        },
+        {
+          "word": "headline",
+          "meaning": "tiêu đề báo"
+        },
+        {
+          "word": "training",
+          "meaning": "đào tạo"
+        },
+        {
+          "word": "sneeze",
+          "meaning": "hắt hơi"
+        },
+        {
+          "word": "device",
+          "meaning": "thiết bị"
+        }
+      ],
+      "stress": [
+        {
+          "word": "exchange",
+          "ipa": "/ɪksˈtʃeɪndʒ/",
+          "syllables": [
+            "ex",
+            "change"
+          ],
+          "stressedIndex": 1
+        },
+        {
+          "word": "market",
+          "ipa": "/ˈmɑːrkɪt/",
+          "syllables": [
+            "mar",
+            "ket"
+          ],
+          "stressedIndex": 0
+        },
+        {
+          "word": "customer",
+          "ipa": "/ˈkʌstəmər/",
+          "syllables": [
+            "cus",
+            "tom",
+            "er"
+          ],
+          "stressedIndex": 0
+        },
+        {
+          "word": "employer",
+          "ipa": "/ɪmˈplɔɪər/",
+          "syllables": [
+            "em",
+            "ploy",
+            "er"
+          ],
+          "stressedIndex": 1
+        }
+      ],
+      "spelling": [
+        {
+          "word": "allergy",
+          "meaning": "dị ứng",
+          "shown": "allargy",
+          "wrongIndex": 3,
+          "fixes": [
+            "o",
+            "i",
+            "e"
+          ],
+          "correctFix": "e"
+        },
+        {
+          "word": "pharmacy",
+          "meaning": "hiệu thuốc",
+          "shown": "pharmecy",
+          "wrongIndex": 5,
+          "fixes": [
+            "i",
+            "a",
+            "o"
+          ],
+          "correctFix": "a"
+        },
+        {
+          "word": "applicant",
+          "meaning": "ứng viên",
+          "shown": "applicent",
+          "wrongIndex": 6,
+          "fixes": [
+            "o",
+            "i",
+            "a"
+          ],
+          "correctFix": "a"
+        }
+      ],
+      "wager": {
+        "word": "environment",
+        "ipa": "/ɪnˈvaɪrənmənt/",
+        "syllables": [
+          "en",
+          "vi",
+          "ron",
+          "ment"
+        ],
+        "stressedIndex": 1,
+        "shown": "enviranmant",
+        "errors": [
+          {
+            "wrongIndex": 5,
+            "fixes": [
+              "o",
+              "e",
+              "u"
+            ],
+            "correctFix": "o"
+          },
+          {
+            "wrongIndex": 8,
+            "fixes": [
+              "i",
+              "o",
+              "e"
+            ],
+            "correctFix": "e"
+          }
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "order": [
+        "spelling",
+        "stress",
+        "match"
+      ],
+      "pairs": [
+        {
+          "word": "injury",
+          "meaning": "chấn thương"
+        },
+        {
+          "word": "coupon",
+          "meaning": "phiếu giảm giá"
+        },
+        {
+          "word": "loyal",
+          "meaning": "trung thành"
+        },
+        {
+          "word": "download",
+          "meaning": "tải xuống"
+        },
+        {
+          "word": "client",
+          "meaning": "khách hàng"
+        },
+        {
+          "word": "symptom",
+          "meaning": "triệu chứng"
+        }
+      ],
+      "stress": [
+        {
+          "word": "network",
+          "ipa": "/ˈnetwɜːrk/",
+          "syllables": [
+            "net",
+            "work"
+          ],
+          "stressedIndex": 0
+        },
+        {
+          "word": "basket",
+          "ipa": "/ˈbæskɪt/",
+          "syllables": [
+            "bas",
+            "ket"
+          ],
+          "stressedIndex": 0
+        },
+        {
+          "word": "privacy",
+          "ipa": "/ˈpraɪvəsi/",
+          "syllables": [
+            "pri",
+            "va",
+            "cy"
+          ],
+          "stressedIndex": 0
+        },
+        {
+          "word": "supplier",
+          "ipa": "/səˈplaɪər/",
+          "syllables": [
+            "sup",
+            "pli",
+            "er"
+          ],
+          "stressedIndex": 1
+        }
+      ],
+      "spelling": [
+        {
+          "word": "innovation",
+          "meaning": "sự đổi mới",
+          "shown": "innavation",
+          "wrongIndex": 3,
+          "fixes": [
+            "e",
+            "o",
+            "i"
+          ],
+          "correctFix": "o"
+        },
+        {
+          "word": "hospital",
+          "meaning": "bệnh viện",
+          "shown": "hospitel",
+          "wrongIndex": 6,
+          "fixes": [
+            "i",
+            "a",
+            "o"
+          ],
+          "correctFix": "a"
+        },
+        {
+          "word": "delivery",
+          "meaning": "việc giao hàng",
+          "shown": "delivary",
+          "wrongIndex": 5,
+          "fixes": [
+            "i",
+            "e",
+            "o"
+          ],
+          "correctFix": "e"
+        }
+      ],
+      "wager": {
+        "word": "prescription",
+        "ipa": "/prɪˈskrɪpʃn/",
+        "syllables": [
+          "pre",
+          "scrip",
+          "tion"
+        ],
+        "stressedIndex": 1,
+        "shown": "priscribtion",
+        "errors": [
+          {
+            "wrongIndex": 2,
+            "fixes": [
+              "a",
+              "e",
+              "o"
+            ],
+            "correctFix": "e"
+          },
+          {
+            "wrongIndex": 7,
+            "fixes": [
+              "d",
+              "p",
+              "t"
+            ],
+            "correctFix": "p"
+          }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "order": [
+        "match",
+        "stress",
+        "spelling"
+      ],
+      "pairs": [
+        {
+          "word": "interview",
+          "meaning": "buổi phỏng vấn"
+        },
+        {
+          "word": "purchase",
+          "meaning": "mua"
+        },
+        {
+          "word": "sample",
+          "meaning": "hàng mẫu"
+        },
+        {
+          "word": "recover",
+          "meaning": "hồi phục"
+        },
+        {
+          "word": "employer",
+          "meaning": "người sử dụng lao động"
+        },
+        {
+          "word": "vacancy",
+          "meaning": "vị trí trống"
+        }
+      ],
+      "stress": [
+        {
+          "word": "promote",
+          "ipa": "/prəˈmoʊt/",
+          "syllables": [
+            "pro",
+            "mote"
+          ],
+          "stressedIndex": 1
+        },
+        {
+          "word": "wallet",
+          "ipa": "/ˈwɑːlɪt/",
+          "syllables": [
+            "wal",
+            "let"
+          ],
+          "stressedIndex": 0
+        },
+        {
+          "word": "benefit",
+          "ipa": "/ˈbenɪfɪt/",
+          "syllables": [
+            "ben",
+            "e",
+            "fit"
+          ],
+          "stressedIndex": 0
+        },
+        {
+          "word": "appointment",
+          "ipa": "/əˈpɔɪntmənt/",
+          "syllables": [
+            "ap",
+            "point",
+            "ment"
+          ],
+          "stressedIndex": 1
+        }
+      ],
+      "spelling": [
+        {
+          "word": "headache",
+          "meaning": "đau đầu",
+          "shown": "headeche",
+          "wrongIndex": 4,
+          "fixes": [
+            "i",
+            "a",
+            "o"
+          ],
+          "correctFix": "a"
+        },
+        {
+          "word": "revenue",
+          "meaning": "doanh thu",
+          "shown": "revanue",
+          "wrongIndex": 3,
+          "fixes": [
+            "e",
+            "i",
+            "o"
+          ],
+          "correctFix": "e"
+        },
+        {
+          "word": "department",
+          "meaning": "phòng ban",
+          "shown": "departmant",
+          "wrongIndex": 7,
+          "fixes": [
+            "o",
+            "i",
+            "e"
+          ],
+          "correctFix": "e"
+        }
+      ],
+      "wager": {
+        "word": "experience",
+        "ipa": "/ɪkˈspɪriəns/",
+        "syllables": [
+          "ex",
+          "pe",
+          "ri",
+          "ence"
+        ],
+        "stressedIndex": 1,
+        "shown": "experiense",
+        "errors": [
+          {
+            "wrongIndex": 8,
+            "fixes": [
+              "k",
+              "c",
+              "z"
+            ],
+            "correctFix": "c"
+          }
+        ]
+      }
+    }
+  ]
+}

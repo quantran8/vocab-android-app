@@ -9,6 +9,8 @@
     <!-- Learning-day reminders (iOS UserNotifications), set again after a reboot. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Saving a finished puzzle picture to the photos before Android 10 (iOS NSPhotoLibraryAddUsageDescription). -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
 
     <!-- On-device speech recognition for the free plan: lets SpeechRecognizer find the recognition service. -->
     <queries>
@@ -64,6 +66,17 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
+
+        <!-- Sharing a finished puzzle picture: the image is written to the cache and handed over by content URI. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
 
         <!-- AdMob app ID (-PadmobAppId; Google's test ID by default). Interstitials for free learners only. -->
         <meta-data

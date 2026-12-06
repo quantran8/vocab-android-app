@@ -3,6 +3,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation,UnusedResources,TypographyEllipsis,TypographyDashes,PluralsCandidate">
     <string name="a_90_second_round_with_example_words">Uma rodada de 90 segundos com palavras de exemplo.</string>
     <string name="a_milestone_for_the_long_stretch_you_ve_given_to">Um marco pelo longo tempo que você dedicou ao aprendizado.</string>
+    <string name="a_piece_is_waiting_for_its_place">Há uma peça esperando o lugar dela</string>
     <string name="about_balancing_reviews_and_new_words">Sobre equilibrar revisões e palavras novas</string>
     <string name="about_learning_more_meanings">Sobre aprender mais significados</string>
     <string name="about_lp">Sobre os LP</string>
@@ -27,11 +28,13 @@
     <string name="adverb">advérbio</string>
     <string name="after_a_retry">após nova tentativa</string>
     <string name="all">Todas</string>
+    <string name="all_correct">Tudo certo</string>
     <string name="all_learned_words">Todas as palavras aprendidas</string>
     <string name="all_matched">Tudo combinado.</string>
     <string name="all_pairs_matched">Todos os pares combinados</string>
     <string name="all_pairs_matched_2">Todos os pares combinados.</string>
     <string name="all_sounds_were_good">Todos os sons ficaram bons</string>
+    <string name="all_three_rounds_cleared">Três rodadas vencidas!</string>
     <string name="all_time">Tudo</string>
     <string name="all_words">Todas as palavras</string>
     <string name="allow_microphone_access_in_settings_to_practice">Permita o acesso ao microfone em Ajustes para praticar a fala.</string>
@@ -76,6 +79,7 @@
     <string name="blank">lacuna</string>
     <string name="build">Montar</string>
     <string name="build_completed">Montagem concluída</string>
+    <string name="build_the_picture">Monte o quadro</string>
     <string name="building_up">Em construção</string>
     <plurals name="busiest_day_x_sessions">
         <item quantity="one">Dia mais ativo: %1$d sessão</item>
@@ -128,6 +132,7 @@
     <string name="choose_your_x_plan">Escolha seu plano %1$s</string>
     <string name="chunk_merge">Chunk Merge</string>
     <string name="clear_all">Limpar tudo</string>
+    <string name="clear_all_three_rounds_to_place_a_piece">Vença as três rodadas para encaixar uma peça.</string>
     <string name="clear_chapter_x_to_unlock_this_chapter">Conclua o Capítulo %1$d para desbloquear este capítulo.</string>
     <string name="clear_search">Limpar busca</string>
     <string name="clear_the_previous_level_to_unlock">Conclua o nível anterior para desbloquear.</string>
@@ -150,6 +155,7 @@
     <string name="complete_the_previous_step_to_unlock">Conclua a etapa anterior para desbloquear</string>
     <string name="complete_the_sentence">Complete a frase</string>
     <string name="completed">concluído</string>
+    <string name="congratulations">Parabéns!</string>
     <string name="conjunction">conjunção</string>
     <string name="continue_daily">Continuar Lição Diária</string>
     <string name="continue_to_recall">Continuar para Lembrar</string>
@@ -163,6 +169,7 @@
     <string name="couldn_t_connect">Não foi possível conectar</string>
     <string name="couldn_t_get_your_result">Não foi possível obter seu resultado</string>
     <string name="couldn_t_load">Não foi possível carregar</string>
+    <string name="couldn_t_load_the_challenge_check_your_connectio">Não foi possível carregar o desafio. Verifique sua conexão e tente de novo.</string>
     <string name="couldn_t_load_the_plans_check_your_connection_an">Não foi possível carregar os planos. Confira sua conexão e tente de novo.</string>
     <string name="couldn_t_load_the_test">Não foi possível carregar o teste</string>
     <string name="couldn_t_load_this_word">Não foi possível carregar esta palavra</string>
@@ -240,6 +247,7 @@
     <string name="expanded">Expandido</string>
     <string name="expires">Expira em</string>
     <string name="extra_practice_x">Prática extra +%1$d</string>
+    <string name="face_down_piece">Peça virada para baixo</string>
     <string name="fewer_new_words_for_now">Menos palavras novas por enquanto</string>
     <string name="fewer_new_words_while_many_words_wait_for_review">Menos palavras novas enquanto muitas aguardam revisão</string>
     <string name="fill_in_every_field">Preencha todos os campos</string>
@@ -252,6 +260,7 @@
     <string name="finish_your_first_session_to_begin">Conclua sua primeira sessão para começar.</string>
     <string name="finished">Finalizado</string>
     <string name="first_steps">Primeiros passos</string>
+    <string name="fix_the_spelling">Corrija a ortografia</string>
     <string name="flip_letters">Flip Letters</string>
     <string name="flow_complete">Sessão concluída</string>
     <string name="fluent_before_not_right_this_time">Antes com fluência, desta vez não</string>
@@ -279,6 +288,7 @@
     <string name="haptics">Vibração</string>
     <string name="have_a_code">Tem um código?</string>
     <string name="health">Saúde</string>
+    <string name="hearts">Corações</string>
     <string name="here_s_the_answer">Aqui está a resposta</string>
     <string name="hi_i_m_syllie">Oi, eu sou o Syllie</string>
     <string name="hide_password">Ocultar senha</string>
@@ -286,12 +296,14 @@
     <string name="hiring">Contratação</string>
     <string name="home">Início</string>
     <string name="how_long_do_you_want_each_session_to_be">Quanto tempo você quer que cada sessão dure?</string>
+    <string name="how_the_words_are_picked">Como as palavras são escolhidas</string>
     <string name="i_know_this_meaning">Já sei este significado</string>
     <string name="i_know_this_word">Eu já sei esta palavra</string>
     <string name="ielts">IELTS</string>
     <string name="if_you_join_your_name_avatar_tier_and_lp_this_we">Se você participar, seu nome, avatar, divisão e LP da semana serão públicos.</string>
     <string name="if_you_join_your_name_avatar_tier_and_lp_this_we_2">Se você participar, seu nome, avatar, divisão e LP da semana serão públicos. Seu e-mail, nível e palavras nunca são exibidos.</string>
     <string name="if_you_leave_syll_saves_it_the_next_time_you_ope">Se você sair, o Syll salva na próxima vez que você abrir o app.</string>
+    <string name="image_saved">Imagem salva</string>
     <string name="in_context">No contexto</string>
     <string name="in_motion">Em movimento</string>
     <string name="in_progress">Em andamento</string>
@@ -312,6 +324,7 @@
     <string name="intermediate">Intermediário</string>
     <string name="interviews">Entrevistas</string>
     <string name="ipa_x">IPA: %1$s</string>
+    <string name="it_doesn_t_fit_there_try_another_place">Não encaixa aí. Tente outro lugar.</string>
     <string name="it_joins_your_sessions_once_the_translation_is_r">Ela entra nas suas sessões quando a tradução estiver pronta.</string>
     <string name="it_took_more_than_one_try_so_x_is_listed_for_rev">Foi preciso mais de uma tentativa, então “%1$s” está na lista de revisão.</string>
     <string name="it_won_t_be_scheduled_for_review_and_your_edits">Ela não será agendada para revisão e suas edições serão excluídas. Seu histórico de aprendizado continua.</string>
@@ -321,6 +334,7 @@
     <string name="journey">Jornada</string>
     <string name="keep_going">Continue</string>
     <string name="keep_going_at_your_own_pace">Continue no seu ritmo.</string>
+    <string name="keep_it_or_try_for_two">Ficar com ela ou tentar duas?</string>
     <string name="keep_it_under_x_characters">Use menos de %1$d caracteres.</string>
     <string name="keep_it_under_x_characters_2">No máximo %1$d caracteres</string>
     <string name="keep_learning">Continuar aprendendo</string>
@@ -329,7 +343,9 @@
     <string name="keep_practicing">Continue praticando</string>
     <string name="keep_practising">Continuar praticando</string>
     <string name="keep_this_under_x_characters">Use menos de %1$d caracteres.</string>
+    <string name="lab_tools">Ferramentas do Lab</string>
     <string name="language">Idioma</string>
+    <string name="last_question">Última pergunta</string>
     <string name="last_score_x_best_x">Última pontuação %1$d · melhor %2$d</string>
     <string name="lasting_mark">Marca duradoura</string>
     <string name="later">Depois</string>
@@ -344,6 +360,11 @@
     <string name="learn_this_meaning">Aprender este significado</string>
     <string name="learn_without_limits_cancel_anytime">Aprenda sem limites. Cancele quando quiser.</string>
     <string name="learn_without_limits_with">Aprenda sem limites com</string>
+    <plurals name="learn_x_more_words_to_unlock">
+        <item quantity="one">Aprenda mais %1$d palavra para desbloquear</item>
+        <item quantity="many">Aprenda mais %1$d palavras para desbloquear</item>
+        <item quantity="other">Aprenda mais %1$d palavras para desbloquear</item>
+    </plurals>
     <string name="learn_x_more_words_to_unlock_chapter_x">Aprenda mais %1$d palavras para desbloquear o Capítulo %2$d.</string>
     <string name="learned">Aprendidas</string>
     <string name="learned_words_with_a_pronunciation_will_show_up">As palavras aprendidas com pronúncia aparecerão aqui.</string>
@@ -355,6 +376,7 @@
     <string name="learning_journey">Jornada de estudo</string>
     <string name="leave">Sair</string>
     <string name="leave_and_reset">Sair e reiniciar</string>
+    <string name="leave_for_now">Sair por enquanto?</string>
     <string name="leave_it_to_start_this_one_it_won_t_count_as_a_w">Saia dele para iniciar este. Não contará como vitória.</string>
     <string name="leave_practice">Sair da prática</string>
     <string name="leave_practice_2">Sair da prática?</string>
@@ -435,6 +457,7 @@
     <string name="new_meanings_2">significados novos</string>
     <string name="new_milestone">Novo marco</string>
     <string name="new_password">Nova senha</string>
+    <string name="new_turn_ready">Nova rodada pronta</string>
     <string name="new_word">Palavra nova</string>
     <string name="new_words">Palavras novas</string>
     <string name="new_words_2">palavras novas</string>
@@ -452,6 +475,7 @@
     <string name="next_level">Próximo nível</string>
     <string name="next_review_x">Próxima revisão %1$s</string>
     <string name="next_session">Próxima sessão</string>
+    <string name="next_turn">Próxima rodada</string>
     <string name="next_word">Próxima palavra</string>
     <string name="nice_run">Boa partida.</string>
     <string name="nice_work">Bom trabalho</string>
@@ -459,11 +483,15 @@
     <string name="nicely_done">Muito bem!</string>
     <string name="no_ads">Sem anúncios</string>
     <string name="no_longer_available">Não está mais disponível</string>
+    <string name="no_mistakes_brilliant">Nenhum erro. Brilhante!</string>
+    <string name="no_new_turn_for_now">Nenhuma rodada nova por enquanto</string>
     <string name="no_new_words_left_in_your_topics_x_words_you_add">Não há mais palavras novas nos seus temas. Ainda faltam aprender %1$d palavras que você adicionou.</string>
     <string name="no_new_words_this_month_yet">Ainda não há palavras novas neste mês.</string>
     <string name="no_new_words_this_week_yet">Ainda não há palavras novas nesta semana.</string>
     <string name="no_new_words_today">sem palavras novas hoje</string>
     <string name="no_new_words_yet">Ainda não há palavras novas.</string>
+    <string name="no_piece_this_turn">Nenhuma peça nesta rodada.</string>
+    <string name="no_piece_yet_look_at_these_words_again_then_have">Ainda sem peça. Reveja estas palavras e tente de novo.</string>
     <string name="no_reviews_today">sem revisões hoje</string>
     <string name="no_sessions_this_month_yet_finish_one_and_your_a">Ainda não há sessões neste mês. Conclua uma e sua atividade aparece aqui.</string>
     <string name="no_sessions_this_week_yet_finish_one_and_your_ac">Ainda não há sessões nesta semana. Conclua uma e sua atividade aparece aqui.</string>
@@ -487,6 +515,7 @@
     <string name="not_on_the_board">Fora do ranking</string>
     <string name="not_passed_on_the_first_try">Não passou na primeira tentativa</string>
     <string name="not_passed_yet_x">Ainda não passou (%1$d)</string>
+    <string name="not_pieced_yet">Ainda não montado</string>
     <string name="not_quite">Quase lá</string>
     <string name="not_quite_try_another_word">Quase — tente outra palavra</string>
     <string name="not_recalled">Não lembrada</string>
@@ -511,6 +540,11 @@
     <string name="offensive_name">Nome ofensivo</string>
     <string name="office">Escritório</string>
     <string name="on_your_path">No seu caminho</string>
+    <string name="one_long_word_of_x_letters_fix_the_spelling_then">Uma palavra longa de %1$d letras: corrija a ortografia e encontre a sílaba tônica.</string>
+    <string name="one_mistake">Um erro</string>
+    <string name="one_more_try_at_the_x_round_with_3_new_hearts">Resta mais uma tentativa na rodada “%1$s”, com 3 corações novos</string>
+    <string name="one_more_try_left">Resta mais uma tentativa</string>
+    <string name="one_more_try_left_with_3_new_hearts">Resta mais uma tentativa, com 3 corações novos</string>
     <string name="one_session_isn_t_mastery_come_back_to_the_words">Uma sessão não é domínio — volte às palavras abaixo em um ou dois dias.</string>
     <string name="only_shown_on_the_leaderboard_if_you_join_it_you">Só aparece no ranking se você participar. Seu e-mail nunca é exibido.</string>
     <string name="only_x_new_words_left_today_in_x">Restam só %1$d palavras novas hoje em %2$s</string>
@@ -527,16 +561,30 @@
     <string name="password">Senha</string>
     <string name="perfect_recall_first_try_no_hints">Lembrança perfeita — de primeira, sem dicas.</string>
     <string name="phrasal_verb">phrasal verb</string>
+    <string name="pick_a_piece_then_drag_it_to_the_place_it_fits">Escolha uma peça e arraste até onde ela encaixa.</string>
     <string name="pick_one_you_can_change_it_any_time">Escolha um. Você pode mudar quando quiser.</string>
+    <string name="pick_the_fix">Escolha a correção</string>
     <string name="picked_another_answer">Escolheu outra resposta</string>
     <string name="picked_up">aprendida</string>
     <string name="picked_up_right_away_x">Aprendidas de primeira (%1$d)</string>
+    <string name="picture_collection">Coleção de quadros</string>
+    <string name="picture_complete">Imagem completa!</string>
+    <string name="picture_in_progress">Quadro em andamento</string>
+    <string name="picture_x_of_x">Quadro %1$d de %2$d</string>
+    <string name="picture_x_x">Quadro %1$d/%2$d</string>
+    <string name="pieces_x_of_x">Peças: %1$d de %2$d</string>
+    <string name="pinch_to_zoom">Faça pinça para ampliar</string>
+    <string name="place_it">Encaixar</string>
     <string name="placement_test">Teste de nivelamento</string>
     <string name="plan">Plano</string>
     <string name="play">Jogar</string>
+    <string name="play_a_turn">Jogar uma rodada</string>
     <string name="play_again">Jogar de novo</string>
     <string name="play_another_round">Jogar outra rodada</string>
+    <string name="play_as_premium">Jogar como Premium</string>
+    <string name="play_on">Continuar jogando</string>
     <string name="play_pronunciation">Ouvir pronúncia</string>
+    <string name="play_the_x_round_again_with_3_new_hearts_rounds">Jogue de novo a rodada “%1$s” com 3 corações novos. As rodadas concluídas continuam valendo.</string>
     <string name="playing">Tocando</string>
     <string name="practice">Praticar</string>
     <string name="practice_again">Praticar de novo</string>
@@ -571,7 +619,13 @@
     <string name="pronunciation_scoring_is_used_up_for_now_this_ta">Por enquanto, seus minutos de pontuação de pronúncia acabaram. Esta gravação foi verificada no seu aparelho.</string>
     <string name="pronunciation_scoring_is_used_up_until_x_this_ta">Seus minutos de pontuação de pronúncia acabaram até %1$s. Esta gravação foi verificada no seu aparelho.</string>
     <string name="purchasing">Compras</string>
+    <string name="puts_it_in_its_place">Coloca a peça no lugar.</string>
+    <string name="puzzle_challenge">Desafio do quebra-cabeça</string>
     <string name="question_x_of_x">Pergunta %1$d de %2$d</string>
+    <string name="questions_come_from_words_you_ve_learned">As perguntas vêm de palavras que você já aprendeu.</string>
+    <string name="questions_come_from_words_you_ve_learned_some_wo">As perguntas vêm de palavras que você já aprendeu. Algumas se repetem porque poucas palavras suas se encaixam ainda: aprender novas traz outras.</string>
+    <string name="questions_come_from_words_you_ve_learned_some_wo_2">As perguntas vêm de palavras que você já aprendeu. Algumas se repetem porque poucas palavras suas se encaixam ainda: aprender novas traz outras.Esta rodada é mais curta porque ainda não há palavras suficientes para todas as etapas.</string>
+    <string name="questions_come_from_words_you_ve_learned_this_tu">As perguntas vêm de palavras que você já aprendeu. Esta rodada é mais curta porque ainda não há palavras suficientes para todas as etapas.</string>
     <string name="random_practice">Prática aleatória</string>
     <string name="ranking">Ranking</string>
     <string name="reached">Atingido</string>
@@ -653,7 +707,9 @@
     <string name="runs_close_after_a_while_start_a_new_one_from_th">As partidas se encerram depois de um tempo. Inicie uma nova pelo mapa.</string>
     <string name="s_12_months_x">12 meses · %1$s</string>
     <string name="s_1_of_1_meaning_learned">1 de 1 significado aprendido</string>
+    <string name="s_1_wager">1 aposta</string>
     <string name="s_3_20_letters_numbers_or_starting_with_a_letter">3–20 letras, números, “_” ou “.”, começando com uma letra.</string>
+    <string name="s_3_hearts_each_mistake_costs_one">3 corações. Cada erro custa um.</string>
     <string name="s_6_digit_code">Código de 6 dígitos</string>
     <string name="s_continue">Continuar</string>
     <string name="said_fluently">Ditas com fluência</string>
@@ -661,13 +717,17 @@
     <string name="said_right_again_and_again">Ditas certo várias vezes</string>
     <string name="said_right_x">Falou certo (%1$d)</string>
     <string name="said_right_x_of_x_words">Ditas certo: %1$d de %2$d palavras</string>
+    <string name="same_words_3_new_hearts_clear_all_three_rounds_t">As mesmas palavras, 3 corações novos. Vença as três rodadas para encaixar 1 peça.</string>
+    <string name="sample_ad">Anúncio de exemplo</string>
     <string name="save">Salvar</string>
     <string name="save_changes">Salvar alterações</string>
+    <string name="save_image">Salvar imagem</string>
     <string name="save_x_x">Economize %1$d%%</string>
     <string name="save_your_study_plan">Salve seu plano de estudos</string>
     <string name="saving_your_plan">Salvando seu plano</string>
     <string name="saving_your_progress">Salvando seu progresso</string>
     <string name="saving_your_result">Salvando seu resultado</string>
+    <string name="saving_your_turn">Salvando sua rodada…</string>
     <string name="saw_it_just_before">Tinha visto logo antes</string>
     <string name="saw_the_answer">Viu a resposta</string>
     <string name="saw_the_answer_or_ran_out_of_tries">Viu a resposta ou ficou sem tentativas</string>
@@ -678,6 +738,7 @@
     <string name="score_x">Pontuação %1$d</string>
     <string name="scoring">Avaliando…</string>
     <string name="search_your_words">Buscar suas palavras</string>
+    <string name="see_all">Ver tudo</string>
     <plurals name="see_all_x_words">
         <item quantity="one">Ver a %1$d palavra</item>
         <item quantity="many">Ver todas as %1$d palavras</item>
@@ -689,6 +750,7 @@
     <string name="see_plans">Ver planos</string>
     <string name="see_results">Ver resultados</string>
     <string name="see_session_details">Ver detalhes da sessão</string>
+    <string name="see_the_collection">Ver a coleção</string>
     <string name="segment_review">Revisão</string>
     <string name="segment_x">Etapa %1$d</string>
     <string name="segment_x_x_of_x_sessions">Etapa %1$d · %2$d de %3$d sessões</string>
@@ -706,6 +768,8 @@
     <string name="session_x">Sessão %1$d</string>
     <string name="set_new_password">Definir nova senha</string>
     <string name="settings">Ajustes</string>
+    <string name="share">Compartilhar</string>
+    <string name="share_trial_results">Compartilhar resultados do teste</string>
     <string name="shopping">Compras</string>
     <string name="shopping_asking_the_way_daily_errands">Compras, pedir informações, tarefas do dia a dia</string>
     <string name="shorten_your_note">Encurte sua nota</string>
@@ -717,6 +781,7 @@
     <string name="show_word_now">Mostrar palavra agora</string>
     <string name="shows_all_topics">Mostra todos os temas</string>
     <string name="shows_every_meaning_of_the_word">Mostra todos os significados da palavra</string>
+    <string name="shows_the_picture_full_screen">Mostra o quadro em tela cheia</string>
     <string name="shows_the_results_screen">Mostra a tela de resultados.</string>
     <string name="shows_the_words">Mostra as palavras.</string>
     <string name="shows_your_review_result">Mostra o resultado da sua revisão</string>
@@ -724,9 +789,12 @@
     <string name="sign_up_with_email">Cadastrar-se com e-mail</string>
     <string name="signed_up_with_google_or_apple_log_out_and_use_f">Cadastrou-se com Google ou Apple? Saia da conta e use “Esqueceu a senha?” para definir uma senha.</string>
     <string name="skip">Pular</string>
+    <string name="skip_to_the_set_s_last_piece">Ir para a última peça do conjunto</string>
+    <string name="skip_to_this_picture_s_last_piece">Ir para a última peça deste quadro</string>
     <string name="skips_learning_this_meaning">Pula o aprendizado deste significado</string>
     <string name="skips_learning_this_word">Pula o aprendizado desta palavra</string>
     <string name="small_sessions_have_added_up_to_a_clear_achievem">Pequenas sessões somaram uma conquista clara.</string>
+    <string name="so_close_nearly_two_pieces">Por pouco! Quase duas peças</string>
     <string name="society">Sociedade</string>
     <string name="something_else">Outro motivo</string>
     <string name="something_went_wrong_on_our_side_please_try_agai">Algo deu errado do nosso lado. Tente novamente mais tarde.</string>
@@ -746,6 +814,7 @@
     <string name="start_flow">Iniciar sessão</string>
     <string name="start_free_trial">Começar teste grátis</string>
     <string name="start_my_first_lesson">Começar minha primeira lição</string>
+    <string name="start_over">Recomeçar</string>
     <string name="start_practice">Começar a praticar</string>
     <string name="start_recording">Iniciar gravação</string>
     <string name="starts_a_practice_round">Inicia uma rodada de prática.</string>
@@ -754,8 +823,16 @@
     <string name="steady_effort">Esforço constante</string>
     <string name="step_x_of_x">Etapa %1$d de %2$d</string>
     <string name="still_to_practise">Ainda para praticar</string>
+    <string name="stop_and_place_1_piece">Parar e encaixar 1 peça</string>
     <string name="stop_recording">Parar gravação</string>
     <string name="study_days_this_week">Dias de estudo nesta semana</string>
+    <string name="study_now">Estudar agora</string>
+    <string name="study_today_to_play_again">Estude hoje para jogar de novo</string>
+    <plurals name="study_x_more_days_to_play_again">
+        <item quantity="one">Estude mais %1$d dia para jogar de novo</item>
+        <item quantity="many">Estude mais %1$d dias para jogar de novo</item>
+        <item quantity="other">Estude mais %1$d dias para jogar de novo</item>
+    </plurals>
     <string name="subscribe">Assinar</string>
     <string name="subscriptions_renew_automatically_unless_cancell">As assinaturas são renovadas automaticamente, a menos que sejam canceladas pelo menos 24 horas antes do fim do período. Gerencie ou cancele nos ajustes da sua conta da App Store.</string>
     <string name="suspicious_activity">Atividade suspeita</string>
@@ -766,9 +843,13 @@
     <string name="syllie_animations">Animações do Syllie</string>
     <string name="syllie_is_asleep">O Syllie está dormindo</string>
     <string name="takes_are_checked_on_your_device_until_x">Até %1$s, suas gravações são verificadas no seu aparelho.</string>
+    <string name="tap_a_letter_to_replace_it">Toque em uma letra para trocá-la.</string>
+    <string name="tap_a_word_then_its_meaning">Toque em uma palavra e depois no significado.</string>
     <string name="tap_a_word_then_its_meaning_in_either_order_wron">Toque em uma palavra e depois no significado, em qualquer ordem. Pares errados só zeram seu combo.</string>
     <string name="tap_a_word_tile_to_place_it_here_then_check">Toque em uma palavra para colocá-la aqui e depois verifique.</string>
     <string name="tap_the_microphone_and_read_aloud">Toque no microfone e leia em voz alta.</string>
+    <string name="tap_the_stressed_syllable">Toque na sílaba tônica</string>
+    <string name="tap_the_wrong_letter">Toque na letra errada</string>
     <string name="technology">Tecnologia</string>
     <string name="tell_us_what_s_wrong">Conte o que está errado</string>
     <string name="telling_stories_talking_about_work">Contar histórias, falar sobre trabalho</string>
@@ -785,6 +866,7 @@
     <string name="that_meaning_is_no_longer_available">Esse significado não está mais disponível.</string>
     <string name="that_name_is_taken_try_another_one">Esse nome já está em uso. Tente outro.</string>
     <string name="that_name_isn_t_allowed_try_another_one">Esse nome não é permitido. Tente outro.</string>
+    <string name="that_piece_couldn_t_be_saved_so_it_s_back_in_the">Não deu para salvar essa peça, então ela voltou para a bandeja. Encaixe-a de novo.</string>
     <string name="the_answer_is_x">A resposta é “%1$s”</string>
     <string name="the_correct_answer">A resposta correta</string>
     <string name="the_definition_is_wrong">A definição está errada</string>
@@ -795,11 +877,14 @@
     <string name="the_free_plan_includes_x_topics_upgrade_to_learn">O plano gratuito inclui %1$d temas. Assine para aprender com todos os temas que quiser.</string>
     <string name="the_free_plan_keeps_the_first_collection_you_cho">O plano gratuito mantém a primeira coleção que você escolheu. Faça upgrade para o Premium para trocar.</string>
     <string name="the_free_plan_keeps_the_first_collection_you_cho_2">O plano gratuito mantém a primeira coleção que você escolheu. Faça upgrade para trocar para qualquer coleção.</string>
+    <string name="the_image_couldn_t_be_saved_check_photo_access_f">Não foi possível salvar a imagem. Verifique o acesso do Syll às fotos no app Ajustes.</string>
     <string name="the_leaderboard_isn_t_open_yet">O ranking ainda não está aberto.</string>
     <string name="the_leaderboard_opens_soon_your_lp_and_tier_alre">O ranking abre em breve. Seus LP e sua divisão já contam.</string>
     <string name="the_meaning_or_translation_is_wrong">O significado ou a tradução está errado</string>
+    <string name="the_other_pieces_stay_here_for_next_time">As outras peças ficam aqui para a próxima.</string>
     <string name="the_purchase_didn_t_go_through_you_haven_t_been">A compra não foi concluída. Você não foi cobrado.</string>
     <string name="the_question_or_answer_doesn_t_make_sense">A pergunta ou a resposta não faz sentido</string>
+    <string name="the_right_place_is_lit_up">O lugar certo está iluminado.</string>
     <string name="the_same_board_with_no_clock_at_your_own_pace">O mesmo tabuleiro sem relógio, no seu ritmo.</string>
     <string name="the_test_isn_t_ready_yet">O teste ainda não está pronto</string>
     <string name="this_challenge_isn_t_available_right_now">Este desafio não está disponível no momento</string>
@@ -817,7 +902,9 @@
     <string name="this_run_won_t_be_saved_as_a_win">Esta partida não será salva como vitória.</string>
     <string name="this_session_is_no_longer_available_start_a_new">Esta sessão não está mais disponível. Inicie uma nova para continuar.</string>
     <string name="this_subscription_belongs_to_another_syll_accoun">Esta assinatura pertence a outra conta do Syll. Entre nessa conta para usá-la.</string>
+    <string name="this_turn_x">Nesta rodada: %1$s</string>
     <string name="this_word_is_no_longer_on_your_learning_path">Esta palavra não está mais no seu caminho de aprendizado.</string>
+    <string name="this_word_is_right">A palavra está certa</string>
     <string name="time_for_your_flow">Hora da sua sessão</string>
     <string name="time_left">Tempo restante</string>
     <string name="time_s">Tempo (s)</string>
@@ -825,6 +912,7 @@
     <string name="to_review">para revisar</string>
     <string name="today_s_lesson">Lição de hoje</string>
     <string name="toeic">TOEIC</string>
+    <string name="too_bad_you_re_out_of_hearts">Que pena, acabaram os corações</string>
     <string name="too_many_tries_please_wait_a_minute_and_try_agai">Muitas tentativas. Aguarde um minuto e tente de novo.</string>
     <string name="topics_x_x">Temas · %1$d/%2$d</string>
     <string name="total_attempts">Total de tentativas</string>
@@ -838,6 +926,7 @@
     <string name="try_another_word">Tentar outra palavra</string>
     <string name="try_any_exercise_template_results_here_are_pract">Experimente qualquer modelo de exercício. Os resultados aqui são só de prática — não alteram sua sessão.</string>
     <string name="try_saving_again">Tentar salvar de novo</string>
+    <string name="turn_in_progress">Rodada em andamento</string>
     <string name="type_an_english_word">Digite uma palavra em inglês</string>
     <string name="type_the_english_word">Digite a palavra em inglês</string>
     <string name="type_the_word">Digite a palavra</string>
@@ -860,6 +949,7 @@
     <string name="used_a_hint">Usou uma dica</string>
     <string name="verb">verbo</string>
     <string name="vietnamese_meaning_x">Significado em vietnamita: %1$s</string>
+    <string name="watch_an_ad_to_play_again">Ver um anúncio para jogar de novo</string>
     <string name="we_couldn_t_check_this_run">Não foi possível verificar esta partida</string>
     <string name="we_couldn_t_confirm_this_purchase_please_try_aga">Não conseguimos confirmar esta compra. Tente de novo.</string>
     <string name="we_couldn_t_hear_you_clearly">Não conseguimos ouvir você com clareza.</string>
@@ -887,6 +977,7 @@
     <string name="word_added">Palavra adicionada</string>
     <string name="word_assemble">Word Assemble</string>
     <string name="word_source">Fonte da palavra</string>
+    <string name="word_stress">Sílaba tônica</string>
     <string name="word_x">Palavra: %1$s</string>
     <string name="words">palavras</string>
     <string name="words_are_still_read_aloud_when_this_is_off">As palavras continuam sendo lidas em voz alta com isto desativado</string>
@@ -894,6 +985,7 @@
     <string name="words_for_daily_conversations_and_life">Palavras para conversas e situações do dia a dia</string>
     <string name="words_learned">Palavras aprendidas</string>
     <string name="words_reviewed">Palavras revisadas</string>
+    <string name="words_to_look_at_again">Palavras para rever</string>
     <string name="words_to_practise">palavras para praticar</string>
     <string name="words_to_review">Palavras para revisar</string>
     <string name="words_you_add_will_collect_here">As palavras que você adicionar aparecerão aqui.</string>
@@ -977,6 +1069,7 @@
     <string name="x_of_x_matched_x_mistakes_longest_combo_x">%1$d de %2$d combinados · %3$d erros · maior combo %4$d</string>
     <string name="x_of_x_meanings_learned">%1$d de %2$d significados aprendidos</string>
     <string name="x_of_x_min_left">Restam %1$d de %2$d min</string>
+    <string name="x_of_x_pictures_finished">Quadros completos: %1$d de %2$d</string>
     <string name="x_of_x_stars">%1$d de %2$d estrelas</string>
     <string name="x_of_x_study_days_this_week">%1$d de %2$d dias de estudo nesta semana</string>
     <string name="x_of_x_words_learned">%1$d de %2$d palavras aprendidas</string>
@@ -984,12 +1077,33 @@
     <string name="x_option">%1$s, opção</string>
     <string name="x_pairs_matched">%1$d pares combinados</string>
     <string name="x_pairs_visible_at_once">%1$d pares visíveis ao mesmo tempo</string>
+    <string name="x_pictures_x_pieces_all_placed_by_you">%1$d quadros e %2$d peças, tudo montado por você</string>
+    <plurals name="x_pieces">
+        <item quantity="one">%1$d peça</item>
+        <item quantity="many">%1$d peças</item>
+        <item quantity="other">%1$d peças</item>
+    </plurals>
+    <plurals name="x_pieces_to_place">
+        <item quantity="one">%1$d peça para encaixar</item>
+        <item quantity="many">%1$d peças para encaixar</item>
+        <item quantity="other">%1$d peças para encaixar</item>
+    </plurals>
     <string name="x_points">%1$d pontos</string>
     <string name="x_resets_x">%1$s · Reinicia %2$s</string>
     <string name="x_saw_the_answer">%1$d viram a resposta</string>
     <string name="x_seconds">%1$d segundos</string>
     <string name="x_seconds_left">Restam %1$d segundos</string>
+    <plurals name="x_spelling_questions">
+        <item quantity="one">%1$d pergunta de ortografia</item>
+        <item quantity="many">%1$d perguntas de ortografia</item>
+        <item quantity="other">%1$d perguntas de ortografia</item>
+    </plurals>
     <string name="x_stars_in_total">%1$d estrelas no total</string>
+    <plurals name="x_stress_questions">
+        <item quantity="one">%1$d pergunta de sílaba tônica</item>
+        <item quantity="many">%1$d perguntas de sílaba tônica</item>
+        <item quantity="other">%1$d perguntas de sílaba tônica</item>
+    </plurals>
     <string name="x_studied_on_x">%1$s, estudou em %2$s</string>
     <string name="x_study_days_this_week">Dias de estudo nesta semana: %1$d</string>
     <string name="x_to_practise_again">%1$d para praticar de novo</string>
@@ -997,6 +1111,11 @@
     <string name="x_to_review">%1$d para revisar</string>
     <string name="x_topics">%1$d temas</string>
     <string name="x_topics_selected">%1$d temas selecionados</string>
+    <plurals name="x_word_pairs">
+        <item quantity="one">%1$d par de palavras</item>
+        <item quantity="many">%1$d pares de palavras</item>
+        <item quantity="other">%1$d pares de palavras</item>
+    </plurals>
     <string name="x_words">%1$d palavras</string>
     <plurals name="x_words_2">
         <item quantity="one">+%1$d palavra</item>
@@ -1024,6 +1143,7 @@
     <string name="x_x_likely_to_remember_now">%1$d%% de chance de lembrar agora</string>
     <string name="x_x_lp">%1$d / %2$d LP</string>
     <string name="x_x_new_words">%1$d / %2$d palavras novas</string>
+    <string name="x_x_placed">%1$d/%2$d colocadas</string>
     <string name="x_x_stars_in_this_chapter">%1$d / %2$d estrelas neste capítulo</string>
     <string name="x_x_topics">%1$s · %2$d temas</string>
     <string name="x_x_weeks_on_goal">%1$d/%2$d semanas com a meta cumprida</string>
@@ -1040,12 +1160,16 @@
     <string name="you_already_know_this_word_now_learn_one_more_me">Você já conhece esta palavra. Agora aprenda mais um significado.</string>
     <string name="you_can_change_this_in_profile">Você pode mudar isso em Perfil.</string>
     <string name="you_can_change_your_name_again_on_x">Você poderá mudar seu nome novamente em %1$s</string>
+    <string name="you_can_pick_up_where_you_left_off">Você pode continuar de onde parou.</string>
     <string name="you_can_still_review_and_practise_the_words_you">Você ainda pode revisar e praticar as palavras que aprendeu. Escolha outra coleção para aprender palavras novas.</string>
     <string name="you_can_still_review_and_practise_the_words_you_2">Você ainda pode revisar e praticar as palavras que aprendeu. Escolha outro tema ou coleção para aprender palavras novas.</string>
     <string name="you_can_t_add_more_words_right_now_please_try_ag">Você não pode adicionar mais palavras agora. Tente novamente mais tarde.</string>
     <string name="you_changed_your_name_recently_you_can_change_it">Você mudou seu nome recentemente. Poderá mudá-lo de novo mais tarde.</string>
     <string name="you_earn_lp_by_learning_new_words_reviewing_word">Você ganha LP aprendendo palavras novas, revisando palavras no prazo e praticando extra. Respostas certas e erradas rendem o mesmo. Os LP semanais recomeçam toda segunda-feira.</string>
     <string name="you_example_com">you@example.com</string>
+    <string name="you_get_2_pieces">Você ganha 2 peças</string>
+    <string name="you_get_to_place_2_pieces">Você pode encaixar 2 peças!</string>
+    <string name="you_have_1_puzzle_piece">Você tem 1 peça</string>
     <string name="you_have_x_learned_words_waiting_for_review">Você tem %1$d palavras aprendidas aguardando revisão.</string>
     <string name="you_haven_t_learned_any_words_from_this_source_y">Você ainda não aprendeu nenhuma palavra desta fonte.</string>
     <string name="you_learned_x_new_meanings">Você aprendeu %1$d significados novos.</string>
@@ -1053,6 +1177,12 @@
     <string name="you_learned_x_new_words_and_x_new_meanings">Você aprendeu %1$d palavras novas e %2$d significados novos.</string>
     <string name="you_learned_x_new_words_x_new_meanings_and_revie">Você aprendeu %1$d palavras novas, %2$d significados novos e revisou %3$d palavras.</string>
     <string name="you_ll_learn_this_meaning_in_your_next_session">Você vai aprender este significado na próxima sessão.</string>
+    <string name="you_lose_this_piece">Você perde esta peça</string>
+    <plurals name="you_placed_x_pieces">
+        <item quantity="one">Você encaixou %1$d peça</item>
+        <item quantity="many">Você encaixou %1$d peças</item>
+        <item quantity="other">Você encaixou %1$d peças</item>
+    </plurals>
     <string name="you_re_not_on_the_leaderboard">Você não está no ranking</string>
     <string name="you_re_premium">Agora você é Premium!</string>
     <string name="you_recalled_every_word_on_the_first_try_without">Você lembrou todas as palavras de primeira, sem dicas.</string>
@@ -1060,6 +1190,7 @@
     <string name="you_unlocked_x">Você desbloqueou %1$s</string>
     <string name="you_used_hints_so_x_is_listed_for_review">Você usou dicas, então “%1$s” está na lista de revisão.</string>
     <string name="you_ve_already_used_this_code">Você já usou este código.</string>
+    <string name="you_ve_collected_the_whole_x_set">Você completou a coleção de %1$s</string>
     <string name="you_ve_learned_all_of_x">Você aprendeu tudo de %1$s</string>
     <string name="you_ve_learned_all_your_free_words">Você aprendeu todas as suas palavras grátis</string>
     <string name="you_ve_learned_all_your_selected_topics">Você aprendeu todos os temas selecionados</string>
@@ -1106,5 +1237,6 @@
     <string name="your_routine">Sua rotina</string>
     <string name="your_sessions_are_adding_up_into_your_first_stre">Suas sessões estão se somando no seu primeiro trecho de progresso.</string>
     <string name="your_stars_are_safe">Suas estrelas estão seguras.</string>
+    <string name="your_turn_is_saved_on_this_phone_it_will_be_sent">Sua rodada está salva neste celular. Ela será enviada quando você voltar a ficar online.</string>
     <string name="your_vocabulary">Seu vocabulário</string>
 </resources>

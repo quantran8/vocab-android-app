@@ -75,10 +75,8 @@ import com.syll.domain.practice.PracticeAnswer
 import com.syll.domain.practice.TaskAttempt
 import com.syll.domain.practice.TaskBody
 
-private val LETTER_TEXT = TextStyle(fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 22.sp)
-private val LETTER_WIDTH = 38.dp
-private val LETTER_HEIGHT = 50.dp
-private val LETTER_GAP = Spacing.xxs
+private val LETTER_WIDTH = LetterBoxMetrics.width
+private val LETTER_GAP = LetterBoxMetrics.gap
 
 /**
  * iOS `SurgeryTaskView`: select a slot, then tap its replacement on the letter keyboard; Remove deletes the
@@ -100,8 +98,8 @@ fun SurgeryTaskView(attempt: TaskAttempt) {
     /** The slot a letter is flying into; it is a gray stand-in until the letter lands. */
     var landingIndex by remember { mutableStateOf<Int?>(null) }
     var isSwapping by remember { mutableStateOf(false) }
-    val frames = remember { TileFrames<SurgeryFrame>() }
-    val flyers = remember { mutableStateListOf<Flyer>() }
+    val frames = remember { TileFrames<LetterFrameId>() }
+    val flyers = remember { mutableStateListOf<LetterFlyer>() }
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(attempt.status) {
@@ -138,34 +136,21 @@ fun SurgeryTaskView(attempt: TaskAttempt) {
             if (letter.isNotEmpty() && PracticeAnswer.normalize(letter) == PracticeAnswer.normalize(original)) fixes.remove(index) else fixes[index] = letter
             isKeyboardOpen = false
         }
-        val box = frames[SurgeryFrame.Letter(index)]
+        val box = frames[LetterFrameId.Letter(index)]
         if (letter == outgoing || motion.reduceMotion || box == null) {
             apply()
             return
         }
         isSwapping = true
-        val center = box.center
         if (outgoing.isNotEmpty()) {
-            // Lobbed up in a parabola: the apex sits well above the box, then it drops away off one side.
-            val side = if (Random.nextBoolean()) 1f else -1f
-            val lift = Random.nextInt(420, 561).toFloat() * density.density
-            val reach = density.density
-            val thrown = Flyer(
-                letter = outgoing,
-                from = center,
-                control = Offset(center.x + side * 260 * reach, center.y - lift * 2),
-                to = Offset(center.x + side * 640 * reach, center.y + 80 * reach),
-                size = box.size,
-                spin = side * Random.nextInt(120, 241),
-                isThrown = true,
-            )
+            val thrown = LetterFlyer.thrown(outgoing, box, density)
             flyers += thrown
             scope.launch {
-                delay(THROW_DURATION_MS)
+                delay(LetterFlyer.THROW_DURATION_MS)
                 flyers.remove(thrown)
             }
         }
-        val key = frames[SurgeryFrame.Key(letter)]
+        val key = frames[LetterFrameId.Key(letter)]
         if (letter.isEmpty() || key == null) {
             apply()
             scope.launch {
@@ -177,21 +162,11 @@ fun SurgeryTaskView(attempt: TaskAttempt) {
         landingIndex = index
         // The key's frame is already captured, so the keyboard can leave while the letter flies.
         apply()
-        val start = key.center
-        // Rises from the key and arcs over into the slot.
-        val incoming = Flyer(
-            letter = letter,
-            from = start,
-            control = Offset((start.x + center.x) / 2, minOf(start.y, center.y) - 60 * density.density),
-            to = center,
-            size = box.size,
-            spin = 0f,
-            isThrown = false,
-        )
+        val incoming = LetterFlyer.incoming(letter, key, box, density)
         scope.launch {
-            delay(INCOMING_DELAY_MS)
+            delay(LetterFlyer.INCOMING_DELAY_MS)
             flyers += incoming
-            delay(INCOMING_FLIGHT_MS)
+            delay(LetterFlyer.INCOMING_FLIGHT_MS)
             landingIndex = null
             flyers.remove(incoming)
             isSwapping = false
@@ -209,7 +184,7 @@ fun SurgeryTaskView(attempt: TaskAttempt) {
                     val width = minOf(LETTER_WIDTH, (maxWidth - LETTER_GAP * (letters.size - 1)) / letters.size)
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(LETTER_GAP, Alignment.CenterHorizontally)) {
                         letters.forEachIndexed { index, letter ->
-                            LetterBox(
+                            SurgeryLetter(
                                 letter = letter,
                                 fix = fixes[index],
                                 isSelected = selectedIndex == index,
@@ -218,7 +193,7 @@ fun SurgeryTaskView(attempt: TaskAttempt) {
                                 enabled = enabled,
                                 onClick = { select(index) },
                                 isLanding = landingIndex == index,
-                                modifier = Modifier.width(width).onGloballyPositioned { frames.place(SurgeryFrame.Letter(index), it) },
+                                modifier = Modifier.width(width).onGloballyPositioned { frames.place(LetterFrameId.Letter(index), it) },
                             )
                         }
                     }
@@ -248,14 +223,14 @@ fun SurgeryTaskView(attempt: TaskAttempt) {
                             enabled = enabled,
                             onLetter = ::pick,
                             onDelete = { pick("") },
-                            onKeyPlaced = { letter, layout -> frames.place(SurgeryFrame.Key(letter), layout) },
+                            onKeyPlaced = { letter, layout -> frames.place(LetterFrameId.Key(letter), layout) },
                         )
                     }
                 }
             }
             // The flying letters, above the boxes and the keyboard.
             Box(Modifier.matchParentSize()) {
-                flyers.forEach { flyer -> key(flyer.id) { FlyingPiece(flyer) } }
+                flyers.forEach { flyer -> key(flyer.id) { FlyingLetter(flyer) } }
             }
             }
         },
@@ -273,8 +248,9 @@ fun SurgeryTaskView(attempt: TaskAttempt) {
     )
 }
 
+/** A slot of the word: the shared [LetterBox], tinted once fixed, a grey stand-in once deleted or while a letter lands. */
 @Composable
-private fun LetterBox(
+private fun SurgeryLetter(
     letter: String,
     fix: String?,
     isSelected: Boolean,
@@ -285,49 +261,19 @@ private fun LetterBox(
     isLanding: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val shape = RoundedCornerShape(Radii.chip)
-    // A deleted slot, or one a letter is landing in, is a gray stand-in like the reorder drop preview.
-    val isPlaceholder = fix == "" || isLanding
-    val isTinted = isSelected || fix != null
-    Box(
-        modifier
-            .height(LETTER_HEIGHT)
-            // The selected box gets a 4 dp Blue 100 halo, like a focused field.
-            .drawBehind {
-                if (isSelected) {
-                    val inset = Borders.focusHalo.toPx()
-                    drawRoundRect(
-                        SyllColors.focusHalo,
-                        topLeft = Offset(-inset, -inset),
-                        size = Size(size.width + inset * 2, size.height + inset * 2),
-                        cornerRadius = CornerRadius(Radii.chip.toPx() + inset),
-                    )
-                }
-            }
-            .background(if (isPlaceholder) SyllColors.neutralSurface else if (isTinted) SyllColors.selectedSurface else SyllColors.surface, shape)
-            .then(
-                when {
-                    isSelected -> Modifier.border(Borders.card, SyllColors.interactive, shape)
-                    !isPlaceholder -> Modifier.border(Borders.card, if (fix != null) SyllColors.selectedDepth else SyllColors.stroke, shape)
-                    else -> Modifier
-                },
-            )
+    LetterBox(
+        text = fix ?: letter,
+        tone = if (isSelected || fix != null) LetterTone.TINTED else LetterTone.PLAIN,
+        isSelected = isSelected,
+        isPlaceholder = fix == "" || isLanding,
+        modifier = modifier
             .pressScaleClickable(enabled = enabled, onClick = onClick)
             .semantics(mergeDescendants = true) {
                 contentDescription = label
                 selected = isSelected
                 if (fix == "") stateDescription = deleted
             },
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            if (isPlaceholder) " " else fix ?: letter,
-            style = LETTER_TEXT,
-            color = if (isTinted) SyllColors.selectedInk else SyllColors.ink,
-            maxLines = 1,
-            overflow = TextOverflow.Clip,
-        )
-    }
+    )
 }
 
 private val KEYBOARD_ROWS = listOf(
@@ -393,65 +339,4 @@ private fun Key(
     ) { content() }
 }
 
-private sealed interface SurgeryFrame {
-    data class Letter(val index: Int) : SurgeryFrame
-    data class Key(val letter: String) : SurgeryFrame
-}
-
-private const val THROW_DURATION_MS = 700L
-/** The key's letter leaves just after the old one is thrown, so the two don't overlap in the slot. */
-private const val INCOMING_DELAY_MS = 120L
-/** `snap` mostly settles in this time; the slot then shows the letter for real. */
-private const val INCOMING_FLIGHT_MS = 420L
 private const val DELETE_SETTLE_MS = 300L
-
-private class Flyer(
-    val letter: String,
-    val from: Offset,
-    val control: Offset,
-    val to: Offset,
-    val size: Size,
-    val spin: Float,
-    /** True for the discarded letter (flies off screen); false for the key's letter flying into the slot. */
-    val isThrown: Boolean,
-) {
-    val id = nextId++
-
-    private companion object {
-        var nextId = 0L
-    }
-}
-
-/** iOS `FlyingPiece` + `ArcEffect`: a letter moving along a quadratic Bézier, centred on the curve. */
-@Composable
-private fun FlyingPiece(flyer: Flyer) {
-    val progress = remember { Animatable(0f) }
-    LaunchedEffect(Unit) {
-        progress.animateTo(1f, if (flyer.isThrown) tween(650, easing = Curves.easeIn) else MotionTokens.snap.spec())
-    }
-    val shape = RoundedCornerShape(Radii.chip)
-    val density = LocalDensity.current
-    // Both pieces wear the selected look: the slot they leave or land in is the selected one.
-    Box(
-        Modifier
-            .size(with(density) { flyer.size.width.toDp() }, with(density) { flyer.size.height.toDp() })
-            .graphicsLayer {
-                val t = progress.value
-                val u = 1 - t
-                val x = u * u * flyer.from.x + 2 * u * t * flyer.control.x + t * t * flyer.to.x
-                val y = u * u * flyer.from.y + 2 * u * t * flyer.control.y + t * t * flyer.to.y
-                translationX = x - flyer.size.width / 2
-                translationY = y - flyer.size.height / 2
-                val scale = if (flyer.isThrown) 1.3f + 0.1f * t else 0.8f + 0.2f * t
-                scaleX = scale
-                scaleY = scale
-                rotationZ = flyer.spin * t
-                alpha = if (flyer.isThrown) 1 - t else 1f
-            }
-            .background(SyllColors.selectedSurface, shape)
-            .border(Borders.card, SyllColors.interactive, shape),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(flyer.letter, style = LETTER_TEXT, color = SyllColors.selectedInk, maxLines = 1)
-    }
-}

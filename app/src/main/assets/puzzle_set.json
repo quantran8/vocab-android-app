@@ -1,0 +1,161 @@
+{
+  "id": "2027",
+  "pictures": [
+    {
+      "pieces": 5,
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "side": 1
+      },
+      "order": [3, 2, 4, 0, 1],
+      "names": {
+        "vi": "Cá voi trên bến cảng",
+        "en": "Whale over the Harbour"
+      }
+    },
+    {
+      "pieces": 5,
+      "crop": {
+        "x": 0.03,
+        "y": 0.58,
+        "side": 0.36
+      },
+      "order": [3, 2, 4, 0, 1],
+      "names": {
+        "vi": "Mèo tam thể canh mái ngói",
+        "en": "The Rooftop Watcher"
+      }
+    },
+    {
+      "pieces": 5,
+      "crop": {
+        "x": 0.6,
+        "y": 0.48,
+        "side": 0.26
+      },
+      "order": [3, 2, 4, 0, 1],
+      "names": {
+        "vi": "Thuyền về bến",
+        "en": "Sailing Home"
+      }
+    },
+    {
+      "pieces": 8,
+      "crop": {
+        "x": 0.34,
+        "y": 0.68,
+        "side": 0.32
+      },
+      "order": [6, 5, 7, 4, 3, 0, 2, 1],
+      "names": {
+        "vi": "Dây phơi trong gió chiều",
+        "en": "Washing in the Wind"
+      }
+    },
+    {
+      "pieces": 8,
+      "crop": {
+        "x": 0.54,
+        "y": 0.04,
+        "side": 0.45
+      },
+      "order": [6, 5, 7, 4, 3, 0, 2, 1],
+      "names": {
+        "vi": "Nụ cười của cá voi",
+        "en": "The Whale’s Smile"
+      }
+    },
+    {
+      "pieces": 8,
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "side": 0.4
+      },
+      "order": [6, 5, 7, 4, 3, 0, 2, 1],
+      "names": {
+        "vi": "Chiếc đuôi sau tầng mây",
+        "en": "Tail Behind the Clouds"
+      }
+    },
+    {
+      "pieces": 10,
+      "crop": {
+        "x": 0.7,
+        "y": 0.4,
+        "side": 0.3
+      },
+      "order": [8, 7, 9, 3, 6, 5, 4, 0, 2, 1],
+      "names": {
+        "vi": "Bến tàu lên đèn",
+        "en": "Lights on the Pier"
+      }
+    },
+    {
+      "pieces": 10,
+      "crop": {
+        "x": 0.66,
+        "y": 0.62,
+        "side": 0.34
+      },
+      "order": [8, 7, 9, 3, 6, 5, 4, 0, 2, 1],
+      "names": {
+        "vi": "Xóm nhỏ bên vịnh",
+        "en": "Village by the Bay"
+      }
+    },
+    {
+      "pieces": 10,
+      "crop": {
+        "x": 0.28,
+        "y": 0.46,
+        "side": 0.3
+      },
+      "order": [8, 7, 9, 3, 6, 5, 4, 0, 2, 1],
+      "names": {
+        "vi": "Sóng vỗ chân phố",
+        "en": "Waves at the Doorstep"
+      }
+    },
+    {
+      "pieces": 15,
+      "crop": {
+        "x": 0,
+        "y": 0.34,
+        "side": 0.4
+      },
+      "order": [11, 14, 12, 13, 7, 10, 9, 8, 4, 6, 0, 3, 5, 1, 2],
+      "names": {
+        "vi": "Khói bếp ban chiều",
+        "en": "Evening Smoke"
+      }
+    },
+    {
+      "pieces": 15,
+      "crop": {
+        "x": 0.22,
+        "y": 0.7,
+        "side": 0.3
+      },
+      "order": [11, 14, 12, 13, 7, 10, 9, 8, 4, 6, 0, 3, 5, 1, 2],
+      "names": {
+        "vi": "Giấc ngủ của mèo đen",
+        "en": "The Black Cat’s Nap"
+      }
+    },
+    {
+      "pieces": 15,
+      "crop": {
+        "x": 0.18,
+        "y": 0.02,
+        "side": 0.6
+      },
+      "order": [11, 14, 12, 13, 7, 10, 9, 8, 4, 6, 0, 3, 5, 1, 2],
+      "names": {
+        "vi": "Bay qua thành phố",
+        "en": "Over the City"
+      }
+    }
+  ]
+}

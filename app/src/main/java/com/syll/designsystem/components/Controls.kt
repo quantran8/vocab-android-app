@@ -169,12 +169,14 @@ fun PinnedActionBar(
     modifier: Modifier = Modifier,
     endsWithText: Boolean = false,
     gutter: Dp = Spacing.screenGutter,
+    /** The screen's own background, for the few screens that aren't on the canvas (the puzzle gallery). */
+    background: Color = SyllColors.canvas,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(
         modifier
             .fillMaxWidth()
-            .background(SyllColors.canvas)
+            .background(background)
             .navigationBarsPadding()
             .padding(horizontal = gutter)
             .padding(top = Spacing.m, bottom = if (endsWithText) 0.dp else pinnedBarBottom()),

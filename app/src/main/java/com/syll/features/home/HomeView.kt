@@ -127,6 +127,8 @@ class HomeActions(
     val isPracticeActive: () -> Boolean = { false },
     /** Pushes the learning journey (history) onto Home. */
     val onOpenJourney: () -> Unit = {},
+    /** Pushes the Puzzle Challenge onto Home. */
+    val onOpenPuzzle: () -> Unit = {},
 )
 
 /** iOS `HomeView`. */
@@ -136,6 +138,7 @@ fun HomeView(actions: HomeActions, modifier: Modifier = Modifier) {
     val learner = LocalLearnerStore.current
     val plan = LocalLearningPlanStore.current
     val journey = com.syll.app.LocalLearningJourneyStore.current
+    val puzzle = com.syll.app.LocalDailyChallengeStore.current
     val scope = rememberCoroutineScope()
     var isRefreshing by remember { mutableStateOf(false) }
     var isChoosingReviewLoad by remember { mutableStateOf(false) }
@@ -156,6 +159,7 @@ fun HomeView(actions: HomeActions, modifier: Modifier = Modifier) {
                 kotlinx.coroutines.coroutineScope {
                     launch { learner.refresh() }
                     launch { journey.refreshSummary(force = true) }
+                    launch { puzzle.refresh() }
                 }
                 isRefreshing = false
             }
@@ -172,6 +176,10 @@ fun HomeView(actions: HomeActions, modifier: Modifier = Modifier) {
         ) {
             Header()
             DailyLessonCard(status, due, actions, Modifier.padding(top = LessonMascot.BOTTOM_MARGIN))
+            // Learn first, play after. Hidden until the first session is saved, and whenever loading failed.
+            if (puzzle.snapshot != null && puzzle.status != com.syll.features.dailychallenge.DailyChallengeStore.Status.Hidden) {
+                com.syll.features.dailychallenge.PuzzleEntryCard(actions.onOpenPuzzle, Modifier.padding(top = Spacing.m))
+            }
             CatalogState.collection(plan.current.collectionId)?.let { collection ->
                 LearningSection(collection, actions.onChooseTopics, Modifier.padding(top = Spacing.xl))
             }

@@ -86,6 +86,13 @@ fun OfflineOnboarding(onClose: () -> Unit, startOnChallengeMap: Boolean = false)
 
     val purchases = remember { com.syll.features.premium.PurchaseStore(com.syll.features.premium.NoPlayBilling, api, learner, scope) }
     val ads = remember { com.syll.features.ads.AdStore(com.syll.features.ads.NoInterstitialAds, learner, scope) }
+    // The offline API answers `hidden`, so Home shows no puzzle card; the Lab's trial is the app's own.
+    val puzzle = remember {
+        com.syll.features.dailychallenge.DailyChallengeStore(
+            com.syll.features.dailychallenge.LivePuzzleSource(api), NoOpFeedback, com.syll.platform.SilentSoundEffects,
+            com.syll.platform.SilentSpeech, scope,
+        )
+    }
 
     // The app's Lab: it never touches the backend, so it works the same here.
     val lab = LocalTemplateSandboxStore.current
@@ -110,6 +117,8 @@ fun OfflineOnboarding(onClose: () -> Unit, startOnChallengeMap: Boolean = false)
         LocalCustomWordStore provides customWords,
         com.syll.app.LocalPurchaseStore provides purchases,
         com.syll.app.LocalAdStore provides ads,
+        com.syll.app.LocalDailyChallengeStore provides puzzle,
+        com.syll.app.LocalLabPuzzle provides container.labPuzzle,
         LocalAppScope provides scope,
         LocalSoundEffects provides container.sounds,
         LocalSpeechPlayer provides container.speech,
