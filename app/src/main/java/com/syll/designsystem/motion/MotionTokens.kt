@@ -144,4 +144,31 @@ object MotionTokens {
     const val comboMilestone = 5
     /** The "Start" callout over the current map level bobbing up and down (repeats, reverses). */
     val mapCalloutBob = iosEaseInOut(0.9)
+
+    // The puzzle gallery (ios_app docs/ui-mockup.html 10.17)
+    /** A picture being hung: it settles from a small tilt with one swing. */
+    val galleryHang = MotionSpec.Spring(response = 0.7, dampingFraction = 0.45)
+    const val galleryHangTilt = 2.5f
+    /** The label appears once the picture hangs. */
+    val galleryLabel = iosEaseOut(0.3, delay = 0.35)
+    /** The picture opening full screen, and back. */
+    val galleryFullScreen = iosEaseInOut(0.25)
+    const val galleryMaxZoom = 3f
+
+    // Puzzle Challenge (ios_app docs/daily-challenge.md §2)
+    /** A matched pair flying into each other, after [matchCorrectHold]. */
+    const val matchMergeDuration = 0.2
+    val matchMerge = MotionSpec.Tween(matchMergeDuration, Curves.easeIn)
+    /** The stressed syllable swelling while the word is read, and roughly how long a word takes to read. */
+    val stressSwell = MotionSpec.Spring(response = 0.28, dampingFraction = 0.55)
+    /** Small enough that the widest tile (two syllables) stays inside its 8 dp gap and the 16 dp margin. */
+    const val stressSwellScale = 1.06f
+    const val stressSwellHold = 0.35
+    const val spokenWord = 0.7
+    /** A placed puzzle piece turning over to show its part of the picture. */
+    const val pieceFlip = 0.5
+    /** A lost heart falling apart. */
+    val heartBreak = MotionSpec.Tween(0.5, Curves.easeIn)
+    /** From one heartbeat of the wager to the next. */
+    const val wagerPulse = 1.1
 }

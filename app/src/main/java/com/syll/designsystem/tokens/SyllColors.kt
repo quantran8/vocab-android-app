@@ -149,6 +149,22 @@ object SyllColors {
     val resultWeakSurface = blue50
     val resultWeakStripe = blue300
 
+    // Puzzle picture gallery only (ios_app docs/ui-mockup.html 10.17–10.17c): an ivory wall, outside the five ramps on
+    // purpose, so the pictures hang like in a gallery; a light step from the white canvas, never a dark room.
+    val galleryWall = Color(0xFFF5F0E6)
+    /** The frame's mat (warm paper white), its bevelled core, and an empty window for a picture not reached yet. */
+    val galleryMat = Color(0xFFFBF9F4)
+    val galleryBevel = Color(0xFFEEE9DE)
+    val galleryEmpty = Color(0xFFECE6DA)
+    /** The museum label's card. */
+    val galleryLabel = Color(0xFFFFFEFB)
+    /** Matte black moulding, lit from above: top, middle and bottom of its face. */
+    val galleryMouldingTop = Color(0xFF3B3A40)
+    val galleryMoulding = Color(0xFF1E1D22)
+    val galleryMouldingBottom = Color(0xFF121115)
+    /** Warm shadow of a frame or label on the wall. */
+    val galleryShadow = Color(0xFF3C2D14)
+
     val track = ink100
     val slotTargetedSurface = blue100
 }

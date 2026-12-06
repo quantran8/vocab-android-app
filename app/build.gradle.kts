@@ -30,6 +30,9 @@ val appleRedirectUri: String = providers.gradleProperty("appleRedirectUri").orNu
 val admobAppId: String = providers.gradleProperty("admobAppId").orNull ?: "ca-app-pub-3940256099942544~3347511713"
 val admobInterstitialUnitId: String = providers.gradleProperty("admobInterstitialUnitId").orNull
     ?: "ca-app-pub-3940256099942544/1033173712"
+/** The Puzzle Challenge's second try (iOS `AdMobRewardedUnitID`): `-PadmobRewardedUnitId=…`; Google's test unit by default. */
+val admobRewardedUnitId: String = providers.gradleProperty("admobRewardedUnitId").orNull
+    ?: "ca-app-pub-3940256099942544/5224354917"
 
 /** Links next to the subscription (iOS `PremiumLinks`): `-PtermsUrl=…`, `-PprivacyPolicyUrl=…`; empty leaves a link out. */
 val termsUrl: String = providers.gradleProperty("termsUrl").orNull.orEmpty()
@@ -49,6 +52,7 @@ android {
         buildConfigField("String", "APPLE_SERVICE_ID", "\"$appleServiceId\"")
         buildConfigField("String", "APPLE_REDIRECT_URI", "\"$appleRedirectUri\"")
         buildConfigField("String", "ADMOB_INTERSTITIAL_UNIT_ID", "\"$admobInterstitialUnitId\"")
+        buildConfigField("String", "ADMOB_REWARDED_UNIT_ID", "\"$admobRewardedUnitId\"")
         buildConfigField("String", "TERMS_URL", "\"$termsUrl\"")
         buildConfigField("String", "PRIVACY_POLICY_URL", "\"$privacyPolicyUrl\"")
         manifestPlaceholders["admobAppId"] = admobAppId

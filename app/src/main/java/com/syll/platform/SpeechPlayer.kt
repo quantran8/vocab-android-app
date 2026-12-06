@@ -10,12 +10,27 @@ import android.os.Handler
 import android.os.Looper
 import java.util.Locale
 
+/** iOS `SpeechProviding`: what a store needs to have a word spoken. */
+interface SpeechProviding {
+    val isAvailable: Boolean
+    /** Returns false when the device can't speak right now. */
+    fun speak(text: String): Boolean
+    fun stop()
+}
+
+/** iOS `SilentSpeech`, for tests and previews. */
+object SilentSpeech : SpeechProviding {
+    override val isAvailable = false
+    override fun speak(text: String) = false
+    override fun stop() {}
+}
+
 /**
  * iOS `SpeechPlayer` (`SpeechProviding`): the device speaks a word when it has no recorded clip. American English,
  * like the clips. [isAvailable] is false until the engine is ready, or when it has no English voice.
  */
-class SpeechPlayer(context: Context) {
-    var isAvailable by mutableStateOf(false)
+class SpeechPlayer(context: Context) : SpeechProviding {
+    override var isAvailable by mutableStateOf(false)
         private set
     var isSpeaking by mutableStateOf(false)
         private set
@@ -42,14 +57,14 @@ class SpeechPlayer(context: Context) {
     }
 
     /** Returns false when the device can't speak right now. */
-    fun speak(text: String): Boolean {
+    override fun speak(text: String): Boolean {
         val tts = engine?.takeIf { isAvailable } ?: return false
         spokenText = text
         isSpeaking = true
         return tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, UTTERANCE) == TextToSpeech.SUCCESS
     }
 
-    fun stop() {
+    override fun stop() {
         engine?.stop()
         finish()
     }

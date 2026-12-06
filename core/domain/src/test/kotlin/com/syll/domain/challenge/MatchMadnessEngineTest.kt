@@ -92,7 +92,7 @@ class ChallengeBoardSlotsTest {
 
 /** iOS `MatchMadnessEngineTests`. */
 class MatchMadnessEngineTest {
-    private val plan = ChallengeRunPlan.sandbox(visiblePairs = 4, goalMatches = 6)
+    private val plan = ChallengeRunPlan.sandbox(visiblePairs = 4, goalMatches = 6, refill = ChallengeBoardRefill.TOGETHER)
     private val engine = MatchMadnessEngine(plan)
 
     private fun run(actions: List<MatchMadnessAction>, from: MatchMadnessState? = null): Pair<MatchMadnessState, List<MatchMadnessFeedback>> {
@@ -109,7 +109,8 @@ class MatchMadnessEngineTest {
     @Test
     fun initialBoardShowsTheFirstVisiblePairsInSeededOrder() {
         val state = engine.initialState()
-        assertEquals(listOf("p1", "p2", "p3", "p4"), state.activePairIds)
+        assertEquals(listOf("p1", "p2", "p3", "p4"), state.wordPairIds)
+        assertEquals(listOf("p1", "p2", "p3", "p4"), state.meaningPairIds)
         assertEquals(listOf("p5", "p6"), state.pendingPairIds)
         assertEquals(listOf("w4", "w3", "w2", "w1"), state.wordOrder)
         assertEquals(listOf("m2", "m4", "m1", "m3"), state.meaningOrder)
@@ -168,7 +169,7 @@ class MatchMadnessEngineTest {
     @Test
     fun correctPairIsReplacedFromTheQueueAndColumnsReorder() {
         val (state, _) = run(listOf(TapWord("w1", 100), TapMeaning("m1", 200)))
-        assertEquals(listOf("p2", "p3", "p4", "p5"), state.activePairIds)
+        assertEquals(listOf("p2", "p3", "p4", "p5"), state.matchablePairIds)
         assertEquals(listOf("p6"), state.pendingPairIds)
         assertEquals(listOf("w3", "w4", "w5", "w2"), state.wordOrder)
         assertEquals(listOf("m4", "m3", "m5", "m2"), state.meaningOrder)
@@ -197,7 +198,7 @@ class MatchMadnessEngineTest {
         // Same word twice in a row of the queue: the second waits, and nothing behind it jumps ahead of the rule.
         val engine = MatchMadnessEngine(repeatPlan(listOf(occurrence("a", "allocate"), occurrence("b", "allocate"), occurrence("c", "clarify")), visible = 2))
         val state = engine.initialState()
-        assertEquals(listOf("a", "c"), state.activePairIds)
+        assertEquals(listOf("a", "c"), state.matchablePairIds)
         assertEquals(listOf("b"), state.pendingPairIds)
         assertNull(state.provisionalScore)
     }
@@ -210,19 +211,19 @@ class MatchMadnessEngineTest {
         )
         val engine = MatchMadnessEngine(repeatPlan(pairs, visible = 2))
         var state = engine.initialState()
-        assertEquals(listOf("a", "b"), state.activePairIds)
+        assertEquals(listOf("a", "b"), state.matchablePairIds)
         fun match(id: String) {
             state = engine.reduce(state, TapWord("w-$id", state.events.size * 100)).state
             state = engine.reduce(state, TapMeaning("m-$id", state.events.size * 100)).state
         }
         match("a") // "one" matched at count 1
-        assertEquals(listOf("b", "c"), state.activePairIds)
+        assertEquals(listOf("b", "c"), state.matchablePairIds)
         match("b")
-        assertEquals(listOf("c", "d"), state.activePairIds)
+        assertEquals(listOf("c", "d"), state.matchablePairIds)
         match("c") // count 3: "one" still too recent, so "five" comes on first
-        assertEquals(listOf("d", "e"), state.activePairIds)
+        assertEquals(listOf("d", "e"), state.matchablePairIds)
         match("d") // count 4: 4 − 1 ≥ 3, the repeat may come back
-        assertEquals(listOf("e", "a2"), state.activePairIds)
+        assertEquals(listOf("e", "a2"), state.matchablePairIds)
     }
 
     @Test
@@ -277,6 +278,102 @@ class MatchMadnessEngineTest {
                 """{"elapsedMs":200,"meaningTileId":"m2","seq":1,"type":"match","wordTileId":"w1"},""" +
                 """{"elapsedMs":400,"meaningTileId":"m1","seq":2,"type":"match","wordTileId":"w1"}]}""",
             body.encoded().toString(Charsets.UTF_8),
+        )
+    }
+}
+
+/** iOS `MatchMadnessStaggeredRefillTests`: `staggered` refill (FRONTEND_FLOW §12.3 rule 1), a new pair comes on one tile at a time. */
+class MatchMadnessStaggeredRefillTest {
+    private fun staggered(visible: Int = 4, goal: Int = 6) =
+        MatchMadnessEngine(ChallengeRunPlan.sandbox(visiblePairs = visible, goalMatches = goal, refill = ChallengeBoardRefill.STAGGERED))
+
+    private fun match(id: Int, state: MatchMadnessState, engine: MatchMadnessEngine): MatchMadnessEngine.Step {
+        val tapped = engine.reduce(state, TapWord("w$id", state.events.size * 100 + 50)).state
+        return engine.reduce(tapped, TapMeaning("m$id", tapped.events.size * 100 + 100))
+    }
+
+    @Test
+    fun theSpecExample() {
+        val engine = staggered()
+        var state = engine.initialState()
+        assertEquals(listOf("p1", "p2", "p3", "p4"), state.wordPairIds)
+        assertEquals(listOf("p1", "p2", "p3", "p4"), state.meaningPairIds)
+
+        state = match(2, state, engine).state
+        assertEquals(listOf("p1", "p3", "p4", "p5"), state.wordPairIds)
+        assertEquals("the new word and the new meaning are not a pair", listOf("p1", "p3", "p4", "p6"), state.meaningPairIds)
+        assertEquals(listOf("p1", "p3", "p4"), state.matchablePairIds)
+
+        state = match(1, state, engine).state
+        assertEquals(listOf("p3", "p4", "p5", "p6"), state.wordPairIds)
+        assertEquals(listOf("p3", "p4", "p6", "p5"), state.meaningPairIds)
+        assertEquals(listOf("p3", "p4", "p5", "p6"), state.matchablePairIds)
+    }
+
+    @Test
+    fun aTileWhosePartnerIsNotOnTheBoardIsAWrongMatch() {
+        val engine = staggered()
+        var state = match(2, engine.initialState(), engine).state
+        state = engine.reduce(state, TapWord("w5", 1_000)).state
+        val wrong = engine.reduce(state, TapMeaning("m6", 1_100))
+        assertEquals(MatchMadnessFeedback.Wrong("w5", "m6"), wrong.feedback)
+        assertEquals(1, wrong.state.wrongCount)
+        assertEquals(
+            "w5's meaning isn't on the board yet",
+            MatchMadnessFeedback.None,
+            engine.reduce(wrong.state, TapMeaning("m5", 1_200)).feedback,
+        )
+    }
+
+    @Test
+    fun everyBoardSizeRunsToTheGoalWithoutPairingNewTiles() {
+        for (visible in 3..5) {
+            val engine = staggered(visible, goal = 16)
+            var state = engine.initialState()
+            var feedback: MatchMadnessFeedback = MatchMadnessFeedback.None
+            while (state.phase == MatchMadnessState.Phase.PLAYING) {
+                assertTrue("$visible pairs: the board never stalls", state.matchablePairIds.isNotEmpty())
+                assertTrue(state.wordPairIds.count { it !in state.meaningPairIds } <= 1)
+                assertTrue(state.meaningPairIds.count { it !in state.wordPairIds } <= 1)
+                val beforeWords = state.wordPairIds.toSet()
+                val beforeMeanings = state.meaningPairIds.toSet()
+                val pairId = state.matchablePairIds.last()
+                val step = match(pairId.drop(1).toInt(), state, engine)
+                state = step.state
+                feedback = step.feedback
+                if (beforeWords.size <= 1) continue
+                val newWords = state.wordPairIds.toSet() - beforeWords
+                val newMeanings = state.meaningPairIds.toSet() - beforeMeanings
+                assertTrue("$visible pairs after ${state.correctCount} matches", newWords.intersect(newMeanings).isEmpty())
+            }
+            assertEquals(MatchMadnessFeedback.GoalReached, feedback)
+            assertEquals(16, state.correctCount)
+        }
+    }
+
+    @Test
+    fun plansWithoutRefillKeepTheOldRule() {
+        val plan = ChallengeRunPlan.sandbox(visiblePairs = 4, goalMatches = 6).copy(refill = null)
+        val engine = MatchMadnessEngine(plan)
+        val state = match(2, engine.initialState(), engine).state
+        assertEquals(listOf("p1", "p3", "p4", "p5"), state.wordPairIds)
+        assertEquals(listOf("p1", "p3", "p4", "p5"), state.meaningPairIds)
+
+        val json = """{"runId":"r","gameMode":"match_madness","chapterNo":1,"levelNo":1,"policyVersion":"v","explanationLocale":null,"goalMatches":1,"visiblePairs":3,"timeLimitMs":90000,"minMatchesBetweenRepeats":3,"starCriteria":{"two":{"maxElapsedMs":1,"maxMistakes":1},"three":{"maxElapsedMs":1,"maxMistakes":1}},"boardSeed":"s","pairs":[]}"""
+        assertNull(Json { ignoreUnknownKeys = true }.decodeFromString(ChallengeRunPlan.serializer(), json).refill)
+    }
+
+    @Test
+    fun anUnknownRefillFailsThePlan() {
+        val json = """{"runId":"r","gameMode":"match_madness","chapterNo":1,"levelNo":1,"policyVersion":"v","goalMatches":1,"visiblePairs":3,"timeLimitMs":90000,"minMatchesBetweenRepeats":3,"starCriteria":{"two":{"maxElapsedMs":1,"maxMistakes":1},"three":{"maxElapsedMs":1,"maxMistakes":1}},"boardSeed":"s","pairs":[],"refill":"sideways"}"""
+        assertTrue(runCatching { Json { ignoreUnknownKeys = true }.decodeFromString(ChallengeRunPlan.serializer(), json) }.isFailure)
+    }
+
+    @Test
+    fun issueAsksForEveryRefillTheEngineCanReplay() {
+        assertEquals(
+            """{"boardRefills":["together","staggered"]}""",
+            Json { encodeDefaults = true }.encodeToString(IssueChallengeRunBody.serializer(), IssueChallengeRunBody()),
         )
     }
 }

@@ -107,6 +107,8 @@ fun ProfileView(onEditLevel: () -> Unit, onEditFocus: () -> Unit, onEditRoutine:
     val plan = LocalLearningPlanStore.current
     val learner = LocalLearnerStore.current
     val ranking = LocalRankingStore.current
+    val puzzle = com.syll.app.LocalDailyChallengeStore.current
+    var isShowingPuzzleCollection by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     var saveError by remember { mutableStateOf<UserMessage?>(null) }
     var isEditingPublicProfile by remember { mutableStateOf(false) }
@@ -119,6 +121,7 @@ fun ProfileView(onEditLevel: () -> Unit, onEditFocus: () -> Unit, onEditRoutine:
     LaunchedEffect(profileSummary) {
         if (profileSummary != null) ranking.refreshTier()
     }
+    LaunchedEffect(Unit) { puzzle.refresh() }
 
     fun save(change: suspend () -> Unit) {
         scope.launch {
@@ -168,6 +171,11 @@ fun ProfileView(onEditLevel: () -> Unit, onEditFocus: () -> Unit, onEditRoutine:
             ProfileTierCard(summary, next, Modifier.padding(top = Spacing.m))
         }
 
+        // What the learner has won sits by the Tier; shown once a piece is placed, only to look at.
+        puzzle.board?.takeIf { it.hasPlacedAny }?.let { board ->
+            com.syll.features.dailychallenge.PuzzleShelf(board, onSeeAll = { isShowingPuzzleCollection = true }, Modifier.padding(top = Spacing.xl))
+        }
+
         LevelSection(learner.profile?.proficiencyLevel?.name, onEditLevel, Modifier.padding(top = Spacing.xl))
         FocusSection(preferences, onEditFocus, Modifier.padding(top = Spacing.xl))
         RoutineSection(
@@ -194,6 +202,12 @@ fun ProfileView(onEditLevel: () -> Unit, onEditFocus: () -> Unit, onEditRoutine:
     if (isEditingPublicProfile) EditPublicProfileSheet(onDismiss = { isEditingPublicProfile = false })
     paywallReason?.let { PaywallView(it, onDismiss = { paywallReason = null }) }
     if (isShowingPlan) PremiumPlanSheet(onDismiss = { isShowingPlan = false })
+    if (isShowingPuzzleCollection) {
+        com.syll.features.dailychallenge.DailyChallengeFullScreen(
+            startsAt = com.syll.features.dailychallenge.DailyChallengeStore.Screen.COLLECTION,
+            onClose = { isShowingPuzzleCollection = false },
+        )
+    }
 }
 
 /**

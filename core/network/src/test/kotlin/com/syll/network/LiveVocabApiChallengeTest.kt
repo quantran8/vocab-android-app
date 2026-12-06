@@ -117,7 +117,7 @@ class LiveVocabApiChallengeTest {
 
         val issue = server.takeRequest()
         assertEquals("POST /v1/challenge/chapters/1/levels/2/runs", "${issue.method} ${issue.path}")
-        assertEquals("{}", issue.body.readUtf8())
+        assertEquals("""{"boardRefills":["together","staggered"]}""", issue.body.readUtf8())
         assertEquals("POST /v1/challenge/runs/run-1/start", server.takeRequest().let { "${it.method} ${it.path}" })
         val commit = server.takeRequest()
         assertEquals("POST /v1/challenge/runs/run-1/commit", "${commit.method} ${commit.path}")

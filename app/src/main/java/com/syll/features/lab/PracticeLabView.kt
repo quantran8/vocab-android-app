@@ -32,6 +32,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -86,6 +87,8 @@ fun PracticeLabView(sandbox: TemplateSandboxStore) {
         ResultLabFixture.decode(ApiJson, context.assets.open("results_lab.json").bufferedReader().use { it.readText() })
     }
     var shownResult by remember { mutableStateOf<ResultLabFixture?>(null) }
+    val labPuzzle = com.syll.app.LocalLabPuzzle.current
+    var isPlayingPuzzle by remember { mutableStateOf(false) }
 
     BackHandler { sandbox.closeLab() }
 
@@ -123,6 +126,13 @@ fun PracticeLabView(sandbox: TemplateSandboxStore) {
             }
             Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                 SectionHeader(stringResource(R.string.challenge_games))
+                if (labPuzzle != null && labPuzzle.lab?.isAvailable == true) {
+                    // The card Home shows, on the Lab's trial.
+                    CompositionLocalProvider(com.syll.app.LocalDailyChallengeStore provides labPuzzle) {
+                        com.syll.features.dailychallenge.PuzzleEntryCard(onClick = { isPlayingPuzzle = true })
+                    }
+                    LaunchedEffect(labPuzzle) { labPuzzle.refresh() }
+                }
                 // A static plan on the same engine as a live run: no API, no commit, no stars.
                 LabCard(
                     stringResource(R.string.match_madness), stringResource(R.string.a_90_second_round_with_example_words), Icons.Outlined.Timer,
@@ -142,6 +152,12 @@ fun PracticeLabView(sandbox: TemplateSandboxStore) {
                     }
                 }
             }
+        }
+    }
+
+    if (isPlayingPuzzle && labPuzzle != null) {
+        CompositionLocalProvider(com.syll.app.LocalDailyChallengeStore provides labPuzzle) {
+            com.syll.features.dailychallenge.DailyChallengeFullScreen(onClose = { isPlayingPuzzle = false })
         }
     }
 

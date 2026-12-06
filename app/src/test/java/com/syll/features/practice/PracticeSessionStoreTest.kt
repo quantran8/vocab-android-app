@@ -690,6 +690,8 @@ class PracticeSessionStoreTest {
         val store = makeStore(review)
         api.commitResults += Result.success(CommitResponse("s1", CommitSummary(review = reviewed, newWords = NewWordSummary())))
         api.commitResults += Result.success(CommitResponse("s2", CommitSummary(review = ReviewSummary(), newWords = learned)))
+        var commits = 0
+        store.onCommitted = { commits += 1 }
         store.start(SessionMode.DAILY)
         store.submitOption(3)
         api.plan = Result.success(SessionPlan("s2", SessionMode.DAILY, learnAndChoice))
@@ -697,6 +699,7 @@ class PracticeSessionStoreTest {
         settled(store)
         assertOpening(store, listOf(SessionPart.Kind.NEW_WORDS), after = SessionPart.Kind.REVIEW)
         assertEquals(reviewed, store.pendingReviewSummary)
+        assertEquals("the review is saved even if the learner leaves here", 1, commits)
 
         store.startPart()
         store.advance()
@@ -707,6 +710,7 @@ class PracticeSessionStoreTest {
         assertEquals(reviewed, finished.review)
         assertEquals(learned, finished.newWords)
         assertNull(store.pendingReviewSummary)
+        assertEquals(2, commits)
     }
 
     /** iOS `RankingTests.testSessionAddsUpReviewAndNewWordCommitsAndCelebratesTheHighestTier`. */

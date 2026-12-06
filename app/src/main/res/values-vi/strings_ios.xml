@@ -3,6 +3,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation,UnusedResources,TypographyEllipsis,TypographyDashes,PluralsCandidate">
     <string name="a_90_second_round_with_example_words">Một lượt 90 giây với từ ví dụ.</string>
     <string name="a_milestone_for_the_long_stretch_you_ve_given_to">Đây là dấu mốc cho một chặng dài bạn đã dành cho việc học.</string>
+    <string name="a_piece_is_waiting_for_its_place">Có mảnh tranh chờ ghép</string>
     <string name="about_balancing_reviews_and_new_words">Giới thiệu về tự cân bằng ôn và từ mới</string>
     <string name="about_learning_more_meanings">Về học thêm nghĩa mới</string>
     <string name="about_lp">Về LP</string>
@@ -27,11 +28,13 @@
     <string name="adverb">trạng từ</string>
     <string name="after_a_retry">sau khi thử lại</string>
     <string name="all">Tất cả</string>
+    <string name="all_correct">Đúng hết</string>
     <string name="all_learned_words">Tất cả từ đã học</string>
     <string name="all_matched">Đã ghép hết.</string>
     <string name="all_pairs_matched">Đã ghép hết các cặp</string>
     <string name="all_pairs_matched_2">Đã ghép đúng tất cả các cặp.</string>
     <string name="all_sounds_were_good">Các âm đều tốt</string>
+    <string name="all_three_rounds_cleared">Qua cả ba chặng!</string>
     <string name="all_time">Tất cả</string>
     <string name="all_words">Tất cả từ</string>
     <string name="allow_microphone_access_in_settings_to_practice">Hãy cho phép dùng micrô trong Cài đặt để luyện nói.</string>
@@ -76,6 +79,7 @@
     <string name="blank">chỗ trống</string>
     <string name="build">Ghép câu</string>
     <string name="build_completed">Đã hoàn thành ghép câu</string>
+    <string name="build_the_picture">Ghép tranh</string>
     <string name="building_up">Tích lũy</string>
     <plurals name="busiest_day_x_sessions">
         <item quantity="other">Ngày chăm nhất: %1$d buổi</item>
@@ -126,6 +130,7 @@
     <string name="choose_your_x_plan">Chọn gói %1$s</string>
     <string name="chunk_merge">Ghép khối</string>
     <string name="clear_all">Bỏ chọn tất cả</string>
+    <string name="clear_all_three_rounds_to_place_a_piece">Qua ba chặng để ghép một mảnh.</string>
     <string name="clear_chapter_x_to_unlock_this_chapter">Hoàn thành Chương %1$d để mở khoá chương này.</string>
     <string name="clear_search">Xóa tìm kiếm</string>
     <string name="clear_the_previous_level_to_unlock">Vượt cấp trước để mở khoá.</string>
@@ -149,6 +154,7 @@
     <string name="complete_the_previous_step_to_unlock">Hoàn thành bước trước để mở</string>
     <string name="complete_the_sentence">Hoàn thành câu</string>
     <string name="completed">đã hoàn thành</string>
+    <string name="congratulations">Chúc mừng bạn!</string>
     <string name="conjunction">liên từ</string>
     <string name="continue_daily">Tiếp tục bài hằng ngày</string>
     <string name="continue_to_recall">Tiếp tục nhớ lại</string>
@@ -162,6 +168,7 @@
     <string name="couldn_t_connect">Không kết nối được</string>
     <string name="couldn_t_get_your_result">Không lấy được kết quả</string>
     <string name="couldn_t_load">Không tải được</string>
+    <string name="couldn_t_load_the_challenge_check_your_connectio">Chưa tải được thử thách. Kiểm tra kết nối rồi thử lại nhé.</string>
     <string name="couldn_t_load_the_plans_check_your_connection_an">Không tải được các gói. Kiểm tra kết nối và thử lại.</string>
     <string name="couldn_t_load_the_test">Không tải được bài test</string>
     <string name="couldn_t_load_this_word">Không tải được từ này</string>
@@ -239,6 +246,7 @@
     <string name="expanded">Đang mở rộng</string>
     <string name="expires">Hết hạn</string>
     <string name="extra_practice_x">Luyện thêm +%1$d</string>
+    <string name="face_down_piece">Mảnh úp</string>
     <string name="fewer_new_words_for_now">Giảm từ mới tạm thời</string>
     <string name="fewer_new_words_while_many_words_wait_for_review">Bớt từ mới khi có nhiều từ chờ ôn</string>
     <string name="fill_in_every_field">Hãy điền đủ mọi ô</string>
@@ -251,6 +259,7 @@
     <string name="finish_your_first_session_to_begin">Hoàn thành buổi học đầu tiên để bắt đầu.</string>
     <string name="finished">Đã học xong</string>
     <string name="first_steps">Bước đầu</string>
+    <string name="fix_the_spelling">Sửa chính tả</string>
     <string name="flip_letters">Lật chữ</string>
     <string name="flow_complete">Hoàn thành flow</string>
     <string name="fluent_before_not_right_this_time">Trước đã thành thạo, lần này chưa đúng</string>
@@ -278,6 +287,7 @@
     <string name="haptics">Rung phản hồi</string>
     <string name="have_a_code">Có mã?</string>
     <string name="health">Sức khỏe</string>
+    <string name="hearts">Mạng</string>
     <string name="here_s_the_answer">Đáp án đây</string>
     <string name="hi_i_m_syllie">Chào bạn, mình là Syllie</string>
     <string name="hide_password">Ẩn mật khẩu</string>
@@ -285,12 +295,14 @@
     <string name="hiring">Tuyển dụng</string>
     <string name="home">Trang chủ</string>
     <string name="how_long_do_you_want_each_session_to_be">Mỗi buổi bạn muốn học khoảng bao lâu?</string>
+    <string name="how_the_words_are_picked">Từ được chọn thế nào</string>
     <string name="i_know_this_meaning">Tôi biết nghĩa này</string>
     <string name="i_know_this_word">Tôi biết từ này</string>
     <string name="ielts">IELTS</string>
     <string name="if_you_join_your_name_avatar_tier_and_lp_this_we">Nếu tham gia, tên, ảnh đại diện, Tier và LP tuần này của bạn sẽ công khai.</string>
     <string name="if_you_join_your_name_avatar_tier_and_lp_this_we_2">Nếu tham gia, tên, ảnh đại diện, Tier và LP tuần này của bạn sẽ công khai. Email, trình độ và các từ bạn học không bao giờ được hiển thị.</string>
     <string name="if_you_leave_syll_saves_it_the_next_time_you_ope">Nếu bạn rời đi, Syll sẽ lưu kết quả vào lần tới bạn mở app.</string>
+    <string name="image_saved">Đã lưu ảnh</string>
     <string name="in_context">Trong ngữ cảnh</string>
     <string name="in_motion">Vào nhịp</string>
     <string name="in_progress">Đang chơi</string>
@@ -309,6 +321,7 @@
     <string name="intermediate">Trung cấp</string>
     <string name="interviews">Phỏng vấn</string>
     <string name="ipa_x">IPA: %1$s</string>
+    <string name="it_doesn_t_fit_there_try_another_place">Chưa khớp. Thử ô khác nhé.</string>
     <string name="it_joins_your_sessions_once_the_translation_is_r">Từ này sẽ vào các buổi học khi bản dịch sẵn sàng.</string>
     <string name="it_took_more_than_one_try_so_x_is_listed_for_rev">Bạn cần nhiều hơn một lần thử, nên “%1$s” đã được đưa vào danh sách ôn tập.</string>
     <string name="it_won_t_be_scheduled_for_review_and_your_edits">Từ này sẽ không được lên lịch ôn và các chỉnh sửa của bạn sẽ bị xóa. Lịch sử học vẫn được giữ lại.</string>
@@ -318,6 +331,7 @@
     <string name="journey">Hành trình</string>
     <string name="keep_going">Làm tiếp</string>
     <string name="keep_going_at_your_own_pace">Cứ tiếp tục theo nhịp của bạn.</string>
+    <string name="keep_it_or_try_for_two">Giữ lại, hay thử lấy hai mảnh?</string>
     <string name="keep_it_under_x_characters">Hãy giữ dưới %1$d ký tự.</string>
     <string name="keep_it_under_x_characters_2">Tối đa %1$d ký tự</string>
     <string name="keep_learning">Tiếp tục học</string>
@@ -326,7 +340,9 @@
     <string name="keep_practicing">Luyện thêm nhé</string>
     <string name="keep_practising">Tiếp tục luyện tập</string>
     <string name="keep_this_under_x_characters">Hãy giữ nội dung này dưới %1$d ký tự.</string>
+    <string name="lab_tools">Công cụ Lab</string>
     <string name="language">Ngôn ngữ</string>
+    <string name="last_question">Câu cuối</string>
     <string name="last_score_x_best_x">Điểm gần nhất %1$d · cao nhất %2$d</string>
     <string name="lasting_mark">Dấu ấn dài lâu</string>
     <string name="later">Để sau</string>
@@ -341,6 +357,9 @@
     <string name="learn_this_meaning">Học nghĩa này</string>
     <string name="learn_without_limits_cancel_anytime">Học không giới hạn. Hủy bất cứ lúc nào.</string>
     <string name="learn_without_limits_with">Học không giới hạn với</string>
+    <plurals name="learn_x_more_words_to_unlock">
+        <item quantity="other">Học thêm %1$d từ để mở</item>
+    </plurals>
     <string name="learn_x_more_words_to_unlock_chapter_x">Học thêm %1$d từ để mở khoá Chương %2$d.</string>
     <string name="learned">Đã học</string>
     <string name="learned_words_with_a_pronunciation_will_show_up">Những từ đã học có phát âm sẽ hiện ở đây.</string>
@@ -352,6 +371,7 @@
     <string name="learning_journey">Hành trình học tập</string>
     <string name="leave">Rời đi</string>
     <string name="leave_and_reset">Rời đi và đặt lại</string>
+    <string name="leave_for_now">Tạm dừng?</string>
     <string name="leave_it_to_start_this_one_it_won_t_count_as_a_w">Rời lượt đó để bắt đầu lượt này. Lượt đó sẽ không được tính là thắng.</string>
     <string name="leave_practice">Rời luyện tập</string>
     <string name="leave_practice_2">Rời lượt luyện tập?</string>
@@ -431,6 +451,7 @@
     <string name="new_meanings_2">nghĩa mới</string>
     <string name="new_milestone">Dấu mốc mới</string>
     <string name="new_password">Mật khẩu mới</string>
+    <string name="new_turn_ready">Có lượt chơi mới</string>
     <string name="new_word">Từ mới</string>
     <string name="new_words">Từ mới</string>
     <string name="new_words_2">từ mới</string>
@@ -447,6 +468,7 @@
     <string name="next">Tiếp</string>
     <string name="next_level">Cấp tiếp theo</string>
     <string name="next_session">Buổi tới</string>
+    <string name="next_turn">Lượt tiếp theo</string>
     <string name="next_word">Từ tiếp theo</string>
     <string name="nice_run">Chơi hay lắm.</string>
     <string name="nice_work">Làm tốt lắm</string>
@@ -454,11 +476,15 @@
     <string name="nicely_done">Tuyệt lắm!</string>
     <string name="no_ads">Không quảng cáo</string>
     <string name="no_longer_available">Không còn khả dụng</string>
+    <string name="no_mistakes_brilliant">Không sai câu nào. Quá giỏi!</string>
+    <string name="no_new_turn_for_now">Chưa có lượt mới</string>
     <string name="no_new_words_left_in_your_topics_x_words_you_add">Hết từ mới trong Topic. Còn %1$d từ bạn tự thêm.</string>
     <string name="no_new_words_this_month_yet">Chưa có từ mới tháng này.</string>
     <string name="no_new_words_this_week_yet">Chưa có từ mới tuần này.</string>
     <string name="no_new_words_today">không có từ mới</string>
     <string name="no_new_words_yet">Chưa có từ mới.</string>
+    <string name="no_piece_this_turn">Lượt này không có mảnh tranh.</string>
+    <string name="no_piece_yet_look_at_these_words_again_then_have">Lần này chưa có mảnh tranh. Xem lại các từ này rồi thử lại nhé.</string>
     <string name="no_reviews_today">không có từ ôn</string>
     <string name="no_sessions_this_month_yet_finish_one_and_your_a">Chưa học buổi nào tháng này. Học xong một buổi, hoạt động sẽ hiện ở đây.</string>
     <string name="no_sessions_this_week_yet_finish_one_and_your_ac">Chưa học buổi nào tuần này. Học xong một buổi, hoạt động sẽ hiện ở đây.</string>
@@ -482,6 +508,7 @@
     <string name="not_on_the_board">Không tham gia bảng</string>
     <string name="not_passed_on_the_first_try">Lần nói đầu tiên chưa đạt</string>
     <string name="not_passed_yet_x">Chưa đạt (%1$d)</string>
+    <string name="not_pieced_yet">Chưa ghép</string>
     <string name="not_quite">Chưa đúng</string>
     <string name="not_quite_try_another_word">Chưa đúng — thử từ khác nhé</string>
     <string name="not_recalled">Chưa nhớ được</string>
@@ -506,6 +533,11 @@
     <string name="offensive_name">Tên phản cảm</string>
     <string name="office">Văn phòng</string>
     <string name="on_your_path">Trong lộ trình</string>
+    <string name="one_long_word_of_x_letters_fix_the_spelling_then">Một từ dài %1$d chữ cái: sửa hết lỗi chính tả, rồi tìm trọng âm.</string>
+    <string name="one_mistake">Sai một chỗ</string>
+    <string name="one_more_try_at_the_x_round_with_3_new_hearts">Còn 1 lần chơi lại chặng “%1$s”, với 3 mạng mới</string>
+    <string name="one_more_try_left">Còn 1 lần chơi lại</string>
+    <string name="one_more_try_left_with_3_new_hearts">Còn 1 lần chơi lại, với 3 mạng mới</string>
     <string name="one_session_isn_t_mastery_come_back_to_the_words">Một buổi học chưa đủ để thành thạo — hãy quay lại với các từ dưới đây sau một hai ngày.</string>
     <string name="only_shown_on_the_leaderboard_if_you_join_it_you">Chỉ hiện trên bảng xếp hạng nếu bạn tham gia. Email của bạn không bao giờ được hiển thị.</string>
     <string name="only_x_new_words_left_today_in_x">Hôm nay còn %1$d từ mới trong %2$s</string>
@@ -523,16 +555,30 @@
     <string name="perfect_recall_first_try_no_hints">Nhớ hoàn hảo — đúng ngay lần đầu, không cần gợi ý.</string>
     <string name="perfect_session">Buổi học hoàn hảo</string>
     <string name="phrasal_verb">cụm động từ</string>
+    <string name="pick_a_piece_then_drag_it_to_the_place_it_fits">Chọn một mảnh, rồi kéo vào ô khớp hình.</string>
     <string name="pick_one_you_can_change_it_any_time">Chọn một bộ. Đổi lại được bất cứ lúc nào.</string>
+    <string name="pick_the_fix">Chọn cách sửa</string>
     <string name="picked_another_answer">Chọn nhầm đáp án</string>
     <string name="picked_up">nắm ngay</string>
     <string name="picked_up_right_away_x">Nắm ngay (%1$d)</string>
+    <string name="picture_collection">Bộ sưu tập</string>
+    <string name="picture_complete">Ghép xong tranh!</string>
+    <string name="picture_in_progress">Bức đang ghép</string>
+    <string name="picture_x_of_x">Bức %1$d trong %2$d</string>
+    <string name="picture_x_x">Bức %1$d/%2$d</string>
+    <string name="pieces_x_of_x">Mảnh tranh: %1$d/%2$d</string>
+    <string name="pinch_to_zoom">Chụm hai ngón để phóng to</string>
+    <string name="place_it">Ghép mảnh</string>
     <string name="placement_test">Bài test xếp trình độ</string>
     <string name="plan">Gói</string>
     <string name="play">Chơi</string>
+    <string name="play_a_turn">Chơi một lượt</string>
     <string name="play_again">Chơi lại lần nữa</string>
     <string name="play_another_round">Chơi thêm một lượt</string>
+    <string name="play_as_premium">Chơi như Premium</string>
+    <string name="play_on">Chơi tiếp</string>
     <string name="play_pronunciation">Phát âm</string>
+    <string name="play_the_x_round_again_with_3_new_hearts_rounds">Chơi lại chặng “%1$s” với 3 mạng mới. Chặng đã qua được giữ nguyên.</string>
     <string name="playing">Đang phát</string>
     <string name="practice">Luyện tập</string>
     <string name="practice_again">Luyện tiếp</string>
@@ -567,7 +613,13 @@
     <string name="pronunciation_scoring_is_used_up_for_now_this_ta">Bạn đã dùng hết thời lượng chấm phát âm. Lượt đọc này được kiểm tra trên máy.</string>
     <string name="pronunciation_scoring_is_used_up_until_x_this_ta">Bạn đã dùng hết thời lượng chấm phát âm đến %1$s. Lượt đọc này được kiểm tra trên máy.</string>
     <string name="purchasing">Mua hàng</string>
+    <string name="puts_it_in_its_place">Đặt mảnh vào đúng chỗ.</string>
+    <string name="puzzle_challenge">Thử thách ghép tranh</string>
     <string name="question_x_of_x">Câu %1$d/%2$d</string>
+    <string name="questions_come_from_words_you_ve_learned">Câu hỏi lấy từ những từ bạn đã học.</string>
+    <string name="questions_come_from_words_you_ve_learned_some_wo">Câu hỏi lấy từ những từ bạn đã học. Vài từ sẽ gặp lại vì bạn chưa học nhiều từ phù hợp. Học thêm từ mới để gặp nhiều từ khác hơn.</string>
+    <string name="questions_come_from_words_you_ve_learned_some_wo_2">Câu hỏi lấy từ những từ bạn đã học. Vài từ sẽ gặp lại vì bạn chưa học nhiều từ phù hợp. Học thêm từ mới để gặp nhiều từ khác hơn.Lượt này ít câu hơn vì chưa đủ từ phù hợp cho mọi phần chơi.</string>
+    <string name="questions_come_from_words_you_ve_learned_this_tu">Câu hỏi lấy từ những từ bạn đã học. Lượt này ít câu hơn vì chưa đủ từ phù hợp cho mọi phần chơi.</string>
     <string name="random_practice">Luyện tập ngẫu nhiên</string>
     <string name="ranking">Xếp hạng</string>
     <string name="reached">Đã đạt</string>
@@ -648,7 +700,9 @@
     <string name="runs_close_after_a_while_start_a_new_one_from_th">Lượt chơi sẽ tự đóng sau một thời gian. Hãy bắt đầu lượt mới từ bản đồ.</string>
     <string name="s_12_months_x">12 tháng · %1$s</string>
     <string name="s_1_of_1_meaning_learned">Đã học 1 / 1 nghĩa</string>
+    <string name="s_1_wager">1 câu cược</string>
     <string name="s_3_20_letters_numbers_or_starting_with_a_letter">3–20 ký tự gồm chữ, số, “_” hoặc “.”, bắt đầu bằng chữ cái.</string>
+    <string name="s_3_hearts_each_mistake_costs_one">Có 3 mạng, mỗi lần sai mất một.</string>
     <string name="s_6_digit_code">Mã 6 chữ số</string>
     <string name="s_continue">Tiếp tục</string>
     <string name="said_fluently">Nói thành thạo</string>
@@ -656,13 +710,17 @@
     <string name="said_right_again_and_again">Nói đúng nhiều lần liên tiếp</string>
     <string name="said_right_x">Nói đúng (%1$d)</string>
     <string name="said_right_x_of_x_words">Nói đúng: %1$d/%2$d từ</string>
+    <string name="same_words_3_new_hearts_clear_all_three_rounds_t">Vẫn những từ này, 3 mạng mới. Qua ba chặng thì được ghép 1 mảnh.</string>
+    <string name="sample_ad">Quảng cáo mẫu</string>
     <string name="save">Lưu</string>
     <string name="save_changes">Lưu thay đổi</string>
+    <string name="save_image">Lưu ảnh</string>
     <string name="save_x_x">Tiết kiệm %1$d%%</string>
     <string name="save_your_study_plan">Lưu kế hoạch học của bạn</string>
     <string name="saving_your_plan">Đang lưu kế hoạch học</string>
     <string name="saving_your_progress">Đang lưu tiến độ</string>
     <string name="saving_your_result">Đang lưu kết quả</string>
+    <string name="saving_your_turn">Đang lưu lượt chơi…</string>
     <string name="saw_it_just_before">Vừa thấy từ ngay trước đó</string>
     <string name="saw_the_answer">Xem đáp án</string>
     <string name="saw_the_answer_or_ran_out_of_tries">Xem đáp án hoặc hết lượt thử</string>
@@ -673,6 +731,7 @@
     <string name="score_x">Điểm %1$d</string>
     <string name="scoring">Đang chấm điểm…</string>
     <string name="search_your_words">Tìm trong từ của bạn</string>
+    <string name="see_all">Xem tất cả</string>
     <plurals name="see_all_x_words">
         <item quantity="other">Xem tất cả %1$d từ</item>
     </plurals>
@@ -682,6 +741,7 @@
     <string name="see_plans">Xem các gói</string>
     <string name="see_results">Xem kết quả</string>
     <string name="see_session_details">Xem chi tiết buổi học</string>
+    <string name="see_the_collection">Xem bộ sưu tập</string>
     <string name="segment_review">Tổng ôn</string>
     <string name="segment_x">Chặng %1$d</string>
     <string name="segment_x_x_of_x_sessions">Chặng %1$d · %2$d/%3$d phiên học</string>
@@ -699,6 +759,8 @@
     <string name="session_x">Phiên học %1$d</string>
     <string name="set_new_password">Đặt mật khẩu mới</string>
     <string name="settings">Cài đặt</string>
+    <string name="share">Chia sẻ</string>
+    <string name="share_trial_results">Chia sẻ kết quả chơi thử</string>
     <string name="shopping">Mua sắm</string>
     <string name="shopping_asking_the_way_daily_errands">Mua sắm, hỏi đường, việc hằng ngày</string>
     <string name="shorten_your_note">Hãy rút gọn ghi chú</string>
@@ -710,6 +772,7 @@
     <string name="show_word_now">Hiện từ ngay</string>
     <string name="shows_all_topics">Hiện tất cả chủ đề</string>
     <string name="shows_every_meaning_of_the_word">Hiện mọi nghĩa của từ</string>
+    <string name="shows_the_picture_full_screen">Mở tranh toàn màn hình</string>
     <string name="shows_the_results_screen">Xem màn kết quả.</string>
     <string name="shows_the_words">Xem các từ.</string>
     <string name="shows_your_review_result">Xem kết quả Tổng ôn</string>
@@ -717,9 +780,12 @@
     <string name="sign_up_with_email">Đăng ký bằng email</string>
     <string name="signed_up_with_google_or_apple_log_out_and_use_f">Đăng ký bằng Google hoặc Apple? Hãy đăng xuất rồi chọn “Quên mật khẩu?” để tạo mật khẩu.</string>
     <string name="skip">Bỏ qua</string>
+    <string name="skip_to_the_set_s_last_piece">Tới mảnh cuối của cả bộ</string>
+    <string name="skip_to_this_picture_s_last_piece">Tới mảnh cuối của bức này</string>
     <string name="skips_learning_this_meaning">Bỏ qua phần học nghĩa này</string>
     <string name="skips_learning_this_word">Bỏ qua phần học từ này</string>
     <string name="small_sessions_have_added_up_to_a_clear_achievem">Công sức từ từng buổi học nhỏ đã cộng dồn thành một thành tích rõ ràng.</string>
+    <string name="so_close_nearly_two_pieces">Tiếc ghê, suýt nữa là hai mảnh</string>
     <string name="society">Xã hội</string>
     <string name="something_else">Lý do khác</string>
     <string name="something_went_wrong_on_our_side_please_try_agai">Hệ thống của chúng tôi gặp sự cố. Vui lòng thử lại sau.</string>
@@ -738,6 +804,7 @@
     <string name="start_flow">Bắt đầu flow</string>
     <string name="start_free_trial">Bắt đầu dùng thử miễn phí</string>
     <string name="start_my_first_lesson">Học bài đầu tiên</string>
+    <string name="start_over">Chơi lại từ đầu</string>
     <string name="start_practice">Bắt đầu luyện tập</string>
     <string name="start_recording">Bắt đầu ghi âm</string>
     <string name="starts_a_practice_round">Bắt đầu một lượt luyện tập.</string>
@@ -746,8 +813,14 @@
     <string name="steady_effort">Nỗ lực đều đặn</string>
     <string name="step_x_of_x">Bước %1$d/%2$d</string>
     <string name="still_to_practise">Còn cần luyện</string>
+    <string name="stop_and_place_1_piece">Dừng, ghép 1 mảnh</string>
     <string name="stop_recording">Dừng ghi âm</string>
     <string name="study_days_this_week">Ngày học tuần này</string>
+    <string name="study_now">Học ngay</string>
+    <string name="study_today_to_play_again">Học hôm nay để chơi tiếp</string>
+    <plurals name="study_x_more_days_to_play_again">
+        <item quantity="other">Học thêm %1$d ngày để chơi tiếp</item>
+    </plurals>
     <string name="subscribe">Đăng ký</string>
     <string name="subscriptions_renew_automatically_unless_cancell">Gói đăng ký tự động gia hạn trừ khi bạn hủy ít nhất 24 giờ trước khi kỳ hạn kết thúc. Quản lý hoặc hủy trong cài đặt tài khoản App Store.</string>
     <string name="summary">Tổng kết</string>
@@ -759,10 +832,14 @@
     <string name="syllie_animations">Hoạt ảnh Syllie</string>
     <string name="syllie_is_asleep">Syllie đang ngủ</string>
     <string name="takes_are_checked_on_your_device_until_x">Đến %1$s, các lượt đọc được kiểm tra trên máy.</string>
+    <string name="tap_a_letter_to_replace_it">Chạm một chữ để thay.</string>
+    <string name="tap_a_word_then_its_meaning">Chạm một từ, rồi chạm nghĩa của nó.</string>
     <string name="tap_a_word_then_its_meaning_in_either_order_wron">Chạm một từ rồi chạm nghĩa của nó, theo thứ tự nào cũng được. Ghép sai chỉ làm mất chuỗi combo.</string>
     <string name="tap_a_word_tile_to_place_it_here_then_check">Chạm vào một ô từ để đặt vào đây, rồi kiểm tra.</string>
     <string name="tap_replay_to_play_it_full_screen_as_after_a_ses">Chạm Phát lại để xem toàn màn hình, như sau một buổi học.</string>
     <string name="tap_the_microphone_and_read_aloud">Chạm vào micro và đọc to.</string>
+    <string name="tap_the_stressed_syllable">Chạm âm tiết được nhấn</string>
+    <string name="tap_the_wrong_letter">Chạm chữ viết sai</string>
     <string name="technology">Công nghệ</string>
     <string name="tell_us_what_s_wrong">Hãy mô tả vấn đề</string>
     <string name="telling_stories_talking_about_work">Kể chuyện, nói về công việc</string>
@@ -779,6 +856,7 @@
     <string name="that_meaning_is_no_longer_available">Nghĩa này không còn khả dụng.</string>
     <string name="that_name_is_taken_try_another_one">Tên này đã có người dùng. Hãy thử tên khác.</string>
     <string name="that_name_isn_t_allowed_try_another_one">Tên này không được phép. Hãy thử tên khác.</string>
+    <string name="that_piece_couldn_t_be_saved_so_it_s_back_in_the">Chưa lưu được mảnh đó nên nó đã về lại khay. Hãy ghép lại nhé.</string>
     <string name="the_answer_is_x">Đáp án là “%1$s”</string>
     <string name="the_correct_answer">Đáp án đúng</string>
     <string name="the_definition_is_wrong">Định nghĩa chưa đúng</string>
@@ -789,11 +867,14 @@
     <string name="the_free_plan_includes_x_topics_upgrade_to_learn">Gói miễn phí có %1$d chủ đề. Nâng cấp để học mọi chủ đề bạn thích.</string>
     <string name="the_free_plan_keeps_the_first_collection_you_cho">Gói miễn phí giữ bộ từ vựng bạn chọn đầu tiên. Nâng cấp Premium để đổi.</string>
     <string name="the_free_plan_keeps_the_first_collection_you_cho_2">Gói miễn phí giữ bộ từ vựng bạn chọn đầu tiên. Nâng cấp để đổi sang bộ từ vựng bất kỳ.</string>
+    <string name="the_image_couldn_t_be_saved_check_photo_access_f">Chưa lưu được ảnh. Kiểm tra quyền truy cập ảnh của Syll trong ứng dụng Cài đặt.</string>
     <string name="the_leaderboard_isn_t_open_yet">Bảng xếp hạng chưa mở.</string>
     <string name="the_leaderboard_opens_soon_your_lp_and_tier_alre">Bảng xếp hạng sắp mở. LP và Tier của bạn đã được ghi nhận.</string>
     <string name="the_meaning_or_translation_is_wrong">Nghĩa hoặc bản dịch chưa đúng</string>
+    <string name="the_other_pieces_stay_here_for_next_time">Các mảnh còn lại để dành cho lượt sau.</string>
     <string name="the_purchase_didn_t_go_through_you_haven_t_been">Giao dịch không thành công. Bạn chưa bị trừ tiền.</string>
     <string name="the_question_or_answer_doesn_t_make_sense">Câu hỏi hoặc đáp án chưa hợp lý</string>
+    <string name="the_right_place_is_lit_up">Ô đúng đang sáng lên.</string>
     <string name="the_same_board_with_no_clock_at_your_own_pace">Cùng bàn chơi nhưng không tính giờ, theo nhịp của bạn.</string>
     <string name="the_test_isn_t_ready_yet">Bài test chưa sẵn sàng</string>
     <string name="this_challenge_isn_t_available_right_now">Thử thách này hiện chưa sẵn sàng</string>
@@ -811,7 +892,9 @@
     <string name="this_run_won_t_be_saved_as_a_win">Lượt này sẽ không được tính là thắng.</string>
     <string name="this_session_is_no_longer_available_start_a_new">Buổi học này không còn khả dụng. Hãy bắt đầu buổi mới để tiếp tục.</string>
     <string name="this_subscription_belongs_to_another_syll_accoun">Gói đăng ký này thuộc về một tài khoản Syll khác. Hãy đăng nhập tài khoản đó để sử dụng.</string>
+    <string name="this_turn_x">Lượt này: %1$s</string>
     <string name="this_word_is_no_longer_on_your_learning_path">Từ này không còn trong lộ trình học của bạn.</string>
+    <string name="this_word_is_right">Từ này đúng rồi</string>
     <string name="time_for_your_flow">Đến giờ học flow rồi</string>
     <string name="time_left">Thời gian còn lại</string>
     <string name="time_s">Thời gian (giây)</string>
@@ -819,6 +902,7 @@
     <string name="to_review">từ ôn</string>
     <string name="today_s_lesson">Bài học hôm nay</string>
     <string name="toeic">TOEIC</string>
+    <string name="too_bad_you_re_out_of_hearts">Tiếc quá, hết mạng rồi</string>
     <string name="too_many_tries_please_wait_a_minute_and_try_agai">Bạn đã thử quá nhiều lần. Vui lòng đợi một phút rồi thử lại.</string>
     <string name="topics_x_x">Chủ đề · %1$d/%2$d</string>
     <string name="total_attempts">Tổng số lần thử</string>
@@ -832,6 +916,7 @@
     <string name="try_another_word">Thử từ khác</string>
     <string name="try_any_exercise_template_results_here_are_pract">Thử bất kỳ dạng bài tập nào. Kết quả ở đây chỉ để luyện tập — không ảnh hưởng đến buổi học của bạn.</string>
     <string name="try_saving_again">Thử lưu lại</string>
+    <string name="turn_in_progress">Đang chơi dở</string>
     <string name="type_an_english_word">Nhập một từ tiếng Anh</string>
     <string name="type_the_english_word">Nhập từ tiếng Anh</string>
     <string name="type_the_word">Nhập từ</string>
@@ -854,6 +939,7 @@
     <string name="used_a_hint">Dùng gợi ý</string>
     <string name="verb">động từ</string>
     <string name="vietnamese_meaning_x">Nghĩa tiếng Việt: %1$s</string>
+    <string name="watch_an_ad_to_play_again">Xem quảng cáo để chơi lại</string>
     <string name="we_couldn_t_check_this_run">Chúng tôi không kiểm tra được lượt chơi này</string>
     <string name="we_couldn_t_confirm_this_purchase_please_try_aga">Chưa xác nhận được giao dịch này. Vui lòng thử lại.</string>
     <string name="we_couldn_t_hear_you_clearly">Chúng tôi chưa nghe rõ bạn nói.</string>
@@ -881,6 +967,7 @@
     <string name="word_added">Đã thêm từ</string>
     <string name="word_assemble">Lắp ghép từ</string>
     <string name="word_source">Nguồn từ</string>
+    <string name="word_stress">Trọng âm</string>
     <string name="word_x">Từ: %1$s</string>
     <string name="words">từ</string>
     <string name="words_are_still_read_aloud_when_this_is_off">Khi tắt, bạn vẫn nghe được phát âm của từ</string>
@@ -888,6 +975,7 @@
     <string name="words_for_daily_conversations_and_life">Từ vựng cho giao tiếp và cuộc sống hằng ngày</string>
     <string name="words_learned">Từ đã học</string>
     <string name="words_reviewed">Từ đã ôn</string>
+    <string name="words_to_look_at_again">Từ nên xem lại</string>
     <string name="words_to_practise">từ cần luyện</string>
     <string name="words_to_review">Từ cần ôn</string>
     <string name="words_you_add_will_collect_here">Các từ bạn thêm sẽ hiện ở đây.</string>
@@ -959,6 +1047,7 @@
     <string name="x_of_x_matched_x_mistakes_longest_combo_x">Đã ghép %1$d/%2$d · %3$d lỗi sai · combo dài nhất %4$d</string>
     <string name="x_of_x_meanings_learned">Đã học %1$d / %2$d nghĩa</string>
     <string name="x_of_x_min_left">Còn %1$d/%2$d phút</string>
+    <string name="x_of_x_pictures_finished">Đã ghép %1$d/%2$d bức</string>
     <string name="x_of_x_stars">%1$d trên %2$d sao</string>
     <string name="x_of_x_study_days_this_week">%1$d/%2$d ngày học tuần này</string>
     <string name="x_of_x_words_learned">Đã học %1$d trên %2$d từ</string>
@@ -966,12 +1055,25 @@
     <string name="x_option">%1$s, lựa chọn</string>
     <string name="x_pairs_matched">Đã ghép %1$d cặp</string>
     <string name="x_pairs_visible_at_once">Hiển thị %1$d cặp cùng lúc</string>
+    <string name="x_pictures_x_pieces_all_placed_by_you">%1$d bức tranh, %2$d mảnh tự tay bạn ghép</string>
+    <plurals name="x_pieces">
+        <item quantity="other">%1$d mảnh</item>
+    </plurals>
+    <plurals name="x_pieces_to_place">
+        <item quantity="other">Còn %1$d mảnh để ghép</item>
+    </plurals>
     <string name="x_points">%1$d điểm</string>
     <string name="x_resets_x">%1$s · Đặt lại %2$s</string>
     <string name="x_saw_the_answer">%1$d xem đáp án</string>
     <string name="x_seconds">%1$d giây</string>
     <string name="x_seconds_left">Còn %1$d giây</string>
+    <plurals name="x_spelling_questions">
+        <item quantity="other">%1$d câu chính tả</item>
+    </plurals>
     <string name="x_stars_in_total">Tổng cộng %1$d sao</string>
+    <plurals name="x_stress_questions">
+        <item quantity="other">%1$d câu trọng âm</item>
+    </plurals>
     <string name="x_studied_on_x">%1$s, đã học vào %2$s</string>
     <string name="x_study_days_this_week">%1$d ngày học tuần này</string>
     <string name="x_to_practise_again">%1$d cần luyện lại</string>
@@ -979,6 +1081,9 @@
     <string name="x_to_review">%1$d từ ôn</string>
     <string name="x_topics">%1$d chủ đề</string>
     <string name="x_topics_selected">Đã chọn %1$d chủ đề</string>
+    <plurals name="x_word_pairs">
+        <item quantity="other">%1$d cặp từ</item>
+    </plurals>
     <string name="x_words">%1$d từ</string>
     <plurals name="x_words_2">
         <item quantity="other">+%1$d từ</item>
@@ -999,6 +1104,7 @@
     <string name="x_x_learned">Đã học %1$d / %2$d</string>
     <string name="x_x_lp">%1$d / %2$d LP</string>
     <string name="x_x_new_words">%1$d / %2$d từ mới</string>
+    <string name="x_x_placed">đã ghép %1$d/%2$d</string>
     <string name="x_x_stars_in_this_chapter">%1$d / %2$d sao trong chương này</string>
     <string name="x_x_topics">%1$s · %2$d chủ đề</string>
     <string name="x_x_weeks_on_goal">%1$d/%2$d tuần đạt mục tiêu</string>
@@ -1015,12 +1121,16 @@
     <string name="you_already_know_this_word_now_learn_one_more_me">Bạn đã biết từ này. Giờ học thêm một nghĩa nữa.</string>
     <string name="you_can_change_this_in_profile">Đổi lại được trong Hồ sơ.</string>
     <string name="you_can_change_your_name_again_on_x">Bạn có thể đổi tên lại vào %1$s</string>
+    <string name="you_can_pick_up_where_you_left_off">Bạn có thể chơi tiếp từ chỗ này.</string>
     <string name="you_can_still_review_and_practise_the_words_you">Bạn vẫn ôn và luyện được từ đã học. Chọn Collection khác để học từ mới.</string>
     <string name="you_can_still_review_and_practise_the_words_you_2">Bạn vẫn ôn và luyện được từ đã học. Chọn Topic hoặc Collection khác để học từ mới.</string>
     <string name="you_can_t_add_more_words_right_now_please_try_ag">Hiện bạn chưa thể thêm từ. Vui lòng thử lại sau.</string>
     <string name="you_changed_your_name_recently_you_can_change_it">Bạn vừa đổi tên gần đây. Bạn có thể đổi lại sau.</string>
     <string name="you_earn_lp_by_learning_new_words_reviewing_word">Bạn nhận LP khi học từ mới, ôn từ đến hạn và luyện thêm. Trả lời đúng hay sai đều nhận như nhau. LP tuần bắt đầu lại mỗi Thứ Hai.</string>
     <string name="you_example_com">ban@example.com</string>
+    <string name="you_get_2_pieces">Được 2 mảnh</string>
+    <string name="you_get_to_place_2_pieces">Bạn được ghép 2 mảnh!</string>
+    <string name="you_have_1_puzzle_piece">Bạn đã có 1 mảnh tranh</string>
     <string name="you_have_x_learned_words_waiting_for_review">Bạn có %1$d từ đã học đang chờ ôn.</string>
     <string name="you_haven_t_learned_any_words_from_this_source_y">Bạn chưa học từ nào trong nguồn này.</string>
     <string name="you_learned_x_new_meanings">Bạn đã học %1$d nghĩa mới.</string>
@@ -1030,6 +1140,10 @@
     <string name="you_learned_x_new_words_and_x_new_meanings">Bạn đã học %1$d từ mới và %2$d nghĩa mới.</string>
     <string name="you_learned_x_new_words_x_new_meanings_and_revie">Bạn đã học %1$d từ mới, %2$d nghĩa mới và ôn %3$d từ.</string>
     <string name="you_ll_learn_this_meaning_in_your_next_session">Bạn sẽ học nghĩa này ở buổi tới.</string>
+    <string name="you_lose_this_piece">Mất mảnh vừa có</string>
+    <plurals name="you_placed_x_pieces">
+        <item quantity="other">Đã ghép %1$d mảnh</item>
+    </plurals>
     <string name="you_re_not_on_the_leaderboard">Bạn chưa có trên bảng xếp hạng</string>
     <string name="you_re_premium">Bạn đã là Premium!</string>
     <string name="you_recalled_every_word_on_the_first_try_without">Bạn đã nhớ mọi từ ngay lần đầu mà không cần gợi ý.</string>
@@ -1038,6 +1152,7 @@
     <string name="you_unlocked_x">Bạn vừa mở khóa %1$s</string>
     <string name="you_used_hints_so_x_is_listed_for_review">Bạn đã dùng gợi ý, nên “%1$s” được đưa vào danh sách ôn tập.</string>
     <string name="you_ve_already_used_this_code">Bạn đã dùng mã này rồi.</string>
+    <string name="you_ve_collected_the_whole_x_set">Bạn đã sưu tập đủ bộ tranh năm %1$s</string>
     <string name="you_ve_learned_all_of_x">Bạn đã học hết %1$s</string>
     <string name="you_ve_learned_all_your_free_words">Bạn đã học hết từ miễn phí</string>
     <string name="you_ve_learned_all_your_selected_topics">Bạn đã học hết các chủ đề đang chọn</string>
@@ -1084,5 +1199,6 @@
     <string name="your_routine">Lịch học của bạn</string>
     <string name="your_sessions_are_adding_up_into_your_first_stre">Những lần học đang nối tiếp nhau, tạo nên tiến trình đầu tiên.</string>
     <string name="your_stars_are_safe">Các ngôi sao của bạn vẫn được giữ nguyên.</string>
+    <string name="your_turn_is_saved_on_this_phone_it_will_be_sent">Lượt chơi đã được lưu trên máy. Khi có mạng, lượt sẽ được gửi đi.</string>
     <string name="your_vocabulary">Vốn từ của bạn</string>
 </resources>

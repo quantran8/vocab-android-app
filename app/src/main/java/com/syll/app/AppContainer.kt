@@ -42,6 +42,13 @@ import com.syll.platform.SettingsAwareFeedback
 import com.syll.platform.SettingsAwareSoundEffects
 import com.syll.platform.VibratorFeedback
 import com.syll.features.ads.AdMobInterstitials
+import com.syll.features.ads.AdMobRewardedAds
+import com.syll.features.dailychallenge.DailyChallengeStore
+import com.syll.features.dailychallenge.LabPuzzleSource
+import com.syll.features.dailychallenge.LivePuzzleSource
+import com.syll.domain.dailychallenge.DailyChallengeLibrary
+import com.syll.domain.dailychallenge.PuzzleSet
+import kotlinx.coroutines.launch
 import com.syll.features.ads.AdStore
 import com.syll.features.premium.LivePlayBilling
 import com.syll.features.premium.PurchaseStore
@@ -106,11 +113,37 @@ class AppContainer(context: Context) {
     /** Attached by `MainActivity`, which hosts the consent form and the ads. */
     val adProvider = AdMobInterstitials(context, BuildConfig.ADMOB_INTERSTITIAL_UNIT_ID)
     val ads = AdStore(adProvider, learner, appScope, storage)
+    /** The live Puzzle Challenge. */
+    val puzzle = DailyChallengeStore(
+        LivePuzzleSource(api), haptics, sounds, speech, appScope,
+        ads = AdMobRewardedAds(context, BuildConfig.ADMOB_REWARDED_UNIT_ID, adProvider),
+        audio = AudioClipPlayer(context),
+        storage = storage,
+    )
+    /** The Practice Lab's trial of it: bundled sets, on the device. */
+    val labPuzzle = DailyChallengeStore(
+        LabPuzzleSource(
+            sets = runCatching {
+                DailyChallengeLibrary.decode(context.assets.open("daily_challenge.json").bufferedReader().use { it.readText() }).sets
+            }.getOrDefault(emptyList()),
+            puzzle = runCatching {
+                PuzzleSet.decode(context.assets.open("puzzle_set.json").bufferedReader().use { it.readText() })
+            }.getOrDefault(PuzzleSet(id = "", pictures = emptyList())),
+            storage = storage,
+        ),
+        haptics, sounds, speech, appScope,
+        storage = storage,
+    )
 
     init {
         // Renewals, pending payments completing and purchases from elsewhere arrive from launch on.
         purchases.listen()
         practice.onSessionFinished = { ads.sessionFinished() }
+        // A finished session can open the next turn.
+        practice.onCommitted = {
+            journey.invalidate()
+            appScope.launch { puzzle.refresh() }
+        }
         apiClient.setSessionEndedHandler {
             withContext(Dispatchers.Main) { auth.sessionEnded() }
         }
@@ -165,6 +198,9 @@ val LocalLearningJourneyStore = staticCompositionLocalOf<LearningJourneyStore> {
 val LocalContentReportStore = staticCompositionLocalOf<ContentReportStore> { error("ContentReportStore not provided") }
 val LocalPurchaseStore = staticCompositionLocalOf<PurchaseStore> { error("PurchaseStore not provided") }
 val LocalAdStore = staticCompositionLocalOf<AdStore> { error("AdStore not provided") }
+val LocalDailyChallengeStore = staticCompositionLocalOf<DailyChallengeStore> { error("DailyChallengeStore not provided") }
+/** iOS `\.labPuzzle`: the Practice Lab's trial of the Puzzle Challenge. Null in previews. */
+val LocalLabPuzzle = staticCompositionLocalOf<DailyChallengeStore?> { null }
 val LocalPlacementTestStore = staticCompositionLocalOf<PlacementTestStore> { error("PlacementTestStore not provided") }
 
 @Composable
@@ -186,6 +222,8 @@ fun ProvideStores(container: AppContainer, content: @Composable () -> Unit) {
         LocalTemplateSandboxStore provides container.lab,
         LocalPurchaseStore provides container.purchases,
         LocalAdStore provides container.ads,
+        LocalDailyChallengeStore provides container.puzzle,
+        LocalLabPuzzle provides container.labPuzzle,
         LocalAppScope provides container.appScope,
         LocalSoundEffects provides container.sounds,
         LocalSpeechPlayer provides container.speech,

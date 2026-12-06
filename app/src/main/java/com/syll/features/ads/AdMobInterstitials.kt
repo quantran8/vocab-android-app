@@ -29,6 +29,11 @@ class AdMobInterstitials(context: Context, private val unitId: String) : Interst
     private var isPrepared = false
     private var isStarted = false
 
+    /** The activity ads are shown over; also used by [AdMobRewardedAds]. */
+    internal val host: Activity? get() = activity
+    /** Consent given and the SDK started: ads may be requested. */
+    internal val canRequestAds: Boolean get() = isStarted && consent.canRequestAds()
+
     fun attach(activity: Activity) {
         this.activity = activity
     }
