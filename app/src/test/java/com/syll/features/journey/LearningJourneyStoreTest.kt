@@ -49,6 +49,19 @@ class LearningJourneyStoreTest {
     }
 
     @Test
+    fun aCommitMakesAFreshPeriodReloadButKeepsItOnScreen() = runBlocking {
+        api.journeyResults[JourneyPeriod.MONTH] = Result.success(journey)
+        val store = LearningJourneyStore(api)
+        store.load(JourneyPeriod.MONTH)
+        store.load(JourneyPeriod.MONTH)
+        assertEquals(listOf(JourneyPeriod.MONTH), api.journeyPeriodsRequested)
+        store.invalidate()
+        assertNotNull(store.periods[JourneyPeriod.MONTH])
+        store.load(JourneyPeriod.MONTH)
+        assertEquals(listOf(JourneyPeriod.MONTH, JourneyPeriod.MONTH), api.journeyPeriodsRequested)
+    }
+
+    @Test
     fun resetDropsEverythingForTheNextAccount() = runBlocking {
         api.journeyResults[JourneyPeriod.MONTH] = Result.success(journey)
         val store = LearningJourneyStore(api)

@@ -111,6 +111,7 @@ class AppContainer(context: Context) {
         // Renewals, pending payments completing and purchases from elsewhere arrive from launch on.
         purchases.listen()
         practice.onSessionFinished = { ads.sessionFinished() }
+        practice.onCommitted = { journey.invalidate() }
         apiClient.setSessionEndedHandler {
             withContext(Dispatchers.Main) { auth.sessionEnded() }
         }

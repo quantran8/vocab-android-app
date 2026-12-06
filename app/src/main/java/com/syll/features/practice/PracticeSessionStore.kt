@@ -194,6 +194,8 @@ class PracticeSessionStore(
     var onSpeechQuotaUsedUp: (SpeechAllowance?) -> Unit = {}
     /** A session was saved and its results are on screen (not the Lab). The ads count these. */
     var onSessionFinished: () -> Unit = {}
+    /** Every saved commit, so a daily chain fires twice, and once if it is left after the review. */
+    var onCommitted: () -> Unit = {}
 
     private var sessionId: String? = null
     private var lastRequest: Request? = null
@@ -770,6 +772,7 @@ class PracticeSessionStore(
     }
 
     private fun record(response: CommitResponse) {
+        onCommitted()
         scopeEvents = response.scopeEvents
         val lp = response.lp ?: return
         effort = (effort ?: SessionEffort()).adding(lp, response.tier)
