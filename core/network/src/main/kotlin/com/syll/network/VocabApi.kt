@@ -8,6 +8,7 @@ import com.syll.domain.report.ContentReportTarget
 import com.syll.domain.challenge.ChallengeCommitResponse
 import com.syll.domain.challenge.ChallengeMap
 import com.syll.domain.challenge.ChallengeRunPlan
+import com.syll.domain.challenge.IssueChallengeRunBody
 import com.syll.domain.challenge.ChallengeRunStatus
 import com.syll.domain.customwords.CustomWord
 import com.syll.domain.customwords.CustomWordAdded
@@ -309,7 +310,10 @@ class LiveVocabApi(private val client: ApiClient) : VocabApi {
     override suspend fun challengeMap(): ChallengeMap = client.send(get("me/challenge-map"), ChallengeMap.serializer())
 
     override suspend fun issueChallengeRun(chapterNo: Int, levelNo: Int): ChallengeRunPlan =
-        client.send(emptyPost("challenge/chapters/$chapterNo/levels/$levelNo/runs"), ChallengeRunPlan.serializer())
+        client.send(
+            post("challenge/chapters/$chapterNo/levels/$levelNo/runs", IssueChallengeRunBody(), IssueChallengeRunBody.serializer()),
+            ChallengeRunPlan.serializer(),
+        )
 
     override suspend fun startChallengeRun(runId: String) {
         // Idempotent on the server, so it may retry.

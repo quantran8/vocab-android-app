@@ -2,8 +2,13 @@ package com.syll.domain.challenge
 
 /** iOS `MatchMadnessState`: Match Madness game state. Pure value: no clock, network or animation. */
 data class MatchMadnessState(
-    /** Pair IDs on the board, in the order they came on. */
-    val activePairIds: List<String>,
+    /** Pairs whose word tile is on the board, in the order they came on. */
+    val wordPairIds: List<String> = emptyList(),
+    /**
+     * Pairs whose meaning tile is on the board, in the order they came on. With `staggered` refill it may differ from
+     * [wordPairIds] by one pair on each side.
+     */
+    val meaningPairIds: List<String> = emptyList(),
     /** Pair IDs still queued, in queue order. A pair that can't come on yet keeps its place. */
     val pendingPairIds: List<String>,
     /** Per meaning (`word`), the `correctCount` right after it was last matched. */
@@ -24,6 +29,9 @@ data class MatchMadnessState(
     val events: List<MatchAttemptEvent> = emptyList(),
     val phase: Phase = Phase.PLAYING,
 ) {
+    /** Pairs with both tiles on the board: the only ones that can be matched. */
+    val matchablePairIds: List<String> get() = wordPairIds.filter { it in meaningPairIds }
+
     enum class Phase {
         PLAYING,
         /** `goalMatches` correct pairs: the store stops the clock and commits. */
@@ -67,11 +75,10 @@ class MatchMadnessEngine(val plan: ChallengeRunPlan) {
 
     fun initialState(): MatchMadnessState {
         val state = MatchMadnessState(
-            activePairIds = emptyList(),
             pendingPairIds = plan.pairs.map { it.pairId },
             provisionalScore = if (plan.score == null) null else 0,
         )
-        return reorder(fill(state))
+        return reorder(fillTogether(state))
     }
 
     fun reduce(state: MatchMadnessState, action: MatchMadnessAction): Step {
@@ -130,10 +137,11 @@ class MatchMadnessEngine(val plan: ChallengeRunPlan) {
             combo = combo,
             longestCombo = maxOf(next.longestCombo, combo),
             provisionalScore = if (score != null) (next.provisionalScore ?: 0) + score.points(combo) else next.provisionalScore,
-            activePairIds = next.activePairIds - pairId,
+            wordPairIds = next.wordPairIds - pairId,
+            meaningPairIds = next.meaningPairIds - pairId,
             matchedAt = next.matchedAt + (pair.word to correct),
         )
-        next = reorder(fill(next))
+        next = reorder(if (plan.refill == ChallengeBoardRefill.STAGGERED) fillStaggered(next) else fillTogether(next))
 
         if (next.correctCount >= goal) {
             val current = next.provisionalScore
@@ -147,38 +155,62 @@ class MatchMadnessEngine(val plan: ChallengeRunPlan) {
     }
 
     /**
-     * Tops the board up to `visiblePairs` with the first queued pair whose meaning is neither on the board nor matched
-     * in the last `minMatchesBetweenRepeats` correct matches. If none qualifies and the board is empty, the head of the
-     * queue comes on anyway.
+     * Both tiles of each new pair, up to `visiblePairs`: the first queued pair whose meaning is neither on the board nor
+     * matched in the last `minMatchesBetweenRepeats` correct matches. If none qualifies and the board is empty, the head
+     * of the queue comes on anyway. The first board and every `together` refill.
      */
-    private fun fill(state: MatchMadnessState): MatchMadnessState {
-        val active = state.activePairIds.toMutableList()
+    private fun fillTogether(state: MatchMadnessState): MatchMadnessState {
+        val words = state.wordPairIds.toMutableList()
+        val meanings = state.meaningPairIds.toMutableList()
         val pending = state.pendingPairIds.toMutableList()
-        while (active.size < plan.visiblePairs && pending.isNotEmpty()) {
-            var index = pending.indexOfFirst { canShow(it, active, state) }
-            if (index < 0 && active.isEmpty()) index = 0
+        while (words.size < plan.visiblePairs && pending.isNotEmpty()) {
+            var index = pending.indexOfFirst { canShow(it, words + meanings, state) }
+            if (index < 0 && words.isEmpty() && meanings.isEmpty()) index = 0
             if (index < 0) break
-            active.add(pending.removeAt(index))
+            val pairId = pending.removeAt(index)
+            words.add(pairId)
+            meanings.add(pairId)
         }
-        return state.copy(activePairIds = active, pendingPairIds = pending)
+        return state.copy(wordPairIds = words, meaningPairIds = meanings, pendingPairIds = pending)
+    }
+
+    /** A pair's two tiles never come on in the same refill, so the tiles that just appeared never pair up. */
+    private fun fillStaggered(state: MatchMadnessState): MatchMadnessState {
+        // 1. A pair with one tile on the board gets the other. Each column just freed a slot, so it always fits.
+        val wordOnly = state.wordPairIds.filter { it !in state.meaningPairIds }
+        val meaningOnly = state.meaningPairIds.filter { it !in state.wordPairIds }
+        val words = (state.wordPairIds + meaningOnly).toMutableList()
+        val meanings = (state.meaningPairIds + wordOnly).toMutableList()
+        // An empty board starts over like the first one, or it would hold only unmatchable tiles.
+        if (words.isEmpty()) return fillTogether(state.copy(wordPairIds = words, meaningPairIds = meanings))
+        val pending = state.pendingPairIds.toMutableList()
+        fun take(): String? {
+            val index = pending.indexOfFirst { canShow(it, words + meanings, state) }
+            return if (index < 0) null else pending.removeAt(index)
+        }
+        // 2. Each column with a free slot takes one tile of a different new pair: the word column first.
+        if (words.size < plan.visiblePairs) take()?.let(words::add)
+        if (meanings.size < plan.visiblePairs) take()?.let(meanings::add)
+        return state.copy(wordPairIds = words, meaningPairIds = meanings, pendingPairIds = pending)
     }
 
     /** "Same meaning" is the same `word`: a chapter never holds two meanings with one word. */
-    private fun canShow(pairId: String, active: List<String>, state: MatchMadnessState): Boolean {
+    private fun canShow(pairId: String, onBoard: List<String>, state: MatchMadnessState): Boolean {
         val pair = pairsById[pairId] ?: return false
-        if (active.any { pairsById[it]?.word == pair.word }) return false
+        if (onBoard.any { pairsById[it]?.word == pair.word }) return false
         val last = state.matchedAt[pair.word] ?: return true
         return state.correctCount - last >= plan.minMatchesBetweenRepeats
     }
 
     private fun reorder(state: MatchMadnessState): MatchMadnessState {
-        val active = state.activePairIds.mapNotNull(pairsById::get)
         return state.copy(
             wordOrder = ChallengeBoardOrdering.order(
-                active.map { it.wordTileId }, plan.boardSeed, state.correctCount, ChallengeBoardOrdering.Side.WORD,
+                state.wordPairIds.mapNotNull { pairsById[it]?.wordTileId }, plan.boardSeed, state.correctCount,
+                ChallengeBoardOrdering.Side.WORD,
             ),
             meaningOrder = ChallengeBoardOrdering.order(
-                active.map { it.meaningTileId }, plan.boardSeed, state.correctCount, ChallengeBoardOrdering.Side.MEANING,
+                state.meaningPairIds.mapNotNull { pairsById[it]?.meaningTileId }, plan.boardSeed, state.correctCount,
+                ChallengeBoardOrdering.Side.MEANING,
             ),
         )
     }

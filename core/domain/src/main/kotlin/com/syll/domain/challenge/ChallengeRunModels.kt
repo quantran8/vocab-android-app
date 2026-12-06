@@ -2,6 +2,7 @@ package com.syll.domain.challenge
 
 import com.syll.domain.Iso8601InstantSerializer
 import com.syll.domain.LenientEnumSerializer
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
@@ -42,6 +43,8 @@ data class ChallengeRunPlan(
      * it, and then the live score stays hidden.
      */
     val score: ChallengeScoreRule? = null,
+    /** How the board refills, frozen with the plan. Null on plans issued before the backend sent it: `together`. */
+    val refill: ChallengeBoardRefill? = null,
 ) {
     companion object {
         const val MATCH_MADNESS = "match_madness"
@@ -50,7 +53,12 @@ data class ChallengeRunPlan(
          * A local plan for previews, tests and the Practice Lab. Never committed. Values mirror the trial policy for
          * level 2 so the round feels the same; they decide nothing.
          */
-        fun sandbox(timeLimitMs: Int = 90_000, visiblePairs: Int = 4, goalMatches: Int = 12): ChallengeRunPlan {
+        fun sandbox(
+            timeLimitMs: Int = 90_000,
+            visiblePairs: Int = 4,
+            goalMatches: Int = 12,
+            refill: ChallengeBoardRefill = ChallengeBoardRefill.STAGGERED,
+        ): ChallengeRunPlan {
             val words = listOf(
                 "reimburse" to "hoàn trả chi phí",
                 "allocate" to "phân bổ",
@@ -93,10 +101,32 @@ data class ChallengeRunPlan(
                 boardSeed = "sandbox-seed",
                 pairs = pairs,
                 score = ChallengeScoreRule(match = 100, streakStep = 10, maxStreakSteps = 5, mistake = 20, perSecondLeft = 5),
+                refill = refill,
             )
         }
     }
 }
+
+/**
+ * iOS `ChallengeBoardRefill`: the plan's `refill` (FRONTEND_FLOW §12.3 rule 1). The client asks only for the rules it
+ * can replay ([SUPPORTED]), so any other value is a broken plan, not one to guess at: it fails the decode.
+ */
+@Serializable
+enum class ChallengeBoardRefill(val raw: String) {
+    /** Both tiles of a new pair come on together: the two tiles that just appeared are always a pair. */
+    @SerialName("together") TOGETHER("together"),
+    /** A new pair comes on one tile at a time, so the tiles that just appeared never pair with each other. */
+    @SerialName("staggered") STAGGERED("staggered");
+
+    companion object {
+        /** Sent as `boardRefills` when issuing a run. */
+        val SUPPORTED: List<ChallengeBoardRefill> = entries
+    }
+}
+
+/** iOS `IssueChallengeRunBody`: `POST /v1/challenge/chapters/{chapterNo}/levels/{levelNo}/runs` body. */
+@Serializable
+data class IssueChallengeRunBody(val boardRefills: List<ChallengeBoardRefill> = ChallengeBoardRefill.SUPPORTED)
 
 /** One star is any clear. Two and three need both their time and their mistake bound. */
 @Serializable
