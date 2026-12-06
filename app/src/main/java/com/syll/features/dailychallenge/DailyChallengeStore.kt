@@ -557,6 +557,16 @@ class DailyChallengeStore(
         answer { it.confirmWagerWord() }
     }
 
+    /** Takes back the wagered word's latest change. Returns the letter's index, for the screen to light it up. */
+    fun undoWagerEdit(): Int? {
+        val run = run?.copy() ?: return null
+        val index = run.undoWagerEdit() ?: return null
+        saved = saved.copy(active = saved.active?.copy(run = run))
+        save()
+        picked()
+        return index
+    }
+
     fun decideWager(plays: Boolean) {
         if (run?.phase != Phase.WagerOffer) return
         stopFlow()

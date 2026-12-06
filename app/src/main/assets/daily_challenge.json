@@ -82,7 +82,9 @@
           "fixes": [
             "k",
             "d",
-            "p"
+            "p",
+            "b",
+            ""
           ],
           "correctFix": "d"
         },
@@ -94,7 +96,9 @@
           "fixes": [
             "y",
             "a",
-            "i"
+            "i",
+            "o",
+            ""
           ],
           "correctFix": "i"
         },
@@ -106,7 +110,9 @@
           "fixes": [
             "o",
             "a",
-            "e"
+            "e",
+            "i",
+            ""
           ],
           "correctFix": "o"
         }
@@ -129,7 +135,9 @@
             "fixes": [
               "e",
               "i",
-              "y"
+              "y",
+              "o",
+              ""
             ],
             "correctFix": "i"
           },
@@ -138,7 +146,9 @@
             "fixes": [
               "c",
               "g",
-              "s"
+              "s",
+              "q",
+              ""
             ],
             "correctFix": "c"
           }
@@ -227,6 +237,8 @@
           "fixes": [
             "v",
             "b",
+            "w",
+            "h",
             ""
           ],
           "correctFix": ""
@@ -239,7 +251,9 @@
           "fixes": [
             "a",
             "e",
-            "y"
+            "y",
+            "o",
+            ""
           ],
           "correctFix": "e"
         },
@@ -251,7 +265,9 @@
           "fixes": [
             "o",
             "i",
-            "e"
+            "e",
+            "u",
+            ""
           ],
           "correctFix": "e"
         }
@@ -273,7 +289,9 @@
             "fixes": [
               "a",
               "u",
-              "o"
+              "o",
+              "i",
+              ""
             ],
             "correctFix": "o"
           }
@@ -362,7 +380,9 @@
           "fixes": [
             "a",
             "e",
-            "i"
+            "i",
+            "o",
+            ""
           ],
           "correctFix": "i"
         },
@@ -374,7 +394,9 @@
           "fixes": [
             "o",
             "i",
-            "e"
+            "e",
+            "u",
+            ""
           ],
           "correctFix": "e"
         },
@@ -386,7 +408,9 @@
           "fixes": [
             "a",
             "i",
-            "o"
+            "o",
+            "u",
+            ""
           ],
           "correctFix": "a"
         }
@@ -408,7 +432,9 @@
             "fixes": [
               "c",
               "z",
-              "k"
+              "k",
+              "q",
+              ""
             ],
             "correctFix": "c"
           },
@@ -417,7 +443,9 @@
             "fixes": [
               "e",
               "i",
-              "o"
+              "o",
+              "u",
+              ""
             ],
             "correctFix": "i"
           }
@@ -507,6 +535,8 @@
           "fixes": [
             "s",
             "k",
+            "q",
+            "x",
             ""
           ],
           "correctFix": ""
@@ -519,7 +549,9 @@
           "fixes": [
             "i",
             "a",
-            "o"
+            "o",
+            "u",
+            ""
           ],
           "correctFix": "a"
         },
@@ -531,7 +563,9 @@
           "fixes": [
             "i",
             "e",
-            "o"
+            "o",
+            "u",
+            ""
           ],
           "correctFix": "e"
         }
@@ -553,7 +587,9 @@
             "fixes": [
               "a",
               "o",
-              "e"
+              "e",
+              "i",
+              ""
             ],
             "correctFix": "o"
           },
@@ -562,7 +598,9 @@
             "fixes": [
               "i",
               "e",
-              "o"
+              "o",
+              "u",
+              ""
             ],
             "correctFix": "i"
           },
@@ -571,7 +609,9 @@
             "fixes": [
               "a",
               "i",
-              "o"
+              "o",
+              "u",
+              ""
             ],
             "correctFix": "o"
           }
@@ -660,7 +700,9 @@
           "fixes": [
             "o",
             "i",
-            "e"
+            "e",
+            "u",
+            ""
           ],
           "correctFix": "e"
         },
@@ -672,7 +714,9 @@
           "fixes": [
             "i",
             "a",
-            "o"
+            "o",
+            "u",
+            ""
           ],
           "correctFix": "a"
         },
@@ -684,7 +728,9 @@
           "fixes": [
             "o",
             "i",
-            "a"
+            "a",
+            "u",
+            ""
           ],
           "correctFix": "a"
         }
@@ -706,7 +752,9 @@
             "fixes": [
               "o",
               "e",
-              "u"
+              "u",
+              "i",
+              ""
             ],
             "correctFix": "o"
           },
@@ -715,7 +763,9 @@
             "fixes": [
               "i",
               "o",
-              "e"
+              "e",
+              "u",
+              ""
             ],
             "correctFix": "e"
           }
@@ -804,7 +854,9 @@
           "fixes": [
             "e",
             "o",
-            "i"
+            "i",
+            "u",
+            ""
           ],
           "correctFix": "o"
         },
@@ -816,7 +868,9 @@
           "fixes": [
             "i",
             "a",
-            "o"
+            "o",
+            "u",
+            ""
           ],
           "correctFix": "a"
         },
@@ -828,7 +882,9 @@
           "fixes": [
             "i",
             "e",
-            "o"
+            "o",
+            "u",
+            ""
           ],
           "correctFix": "e"
         }
@@ -849,7 +905,9 @@
             "fixes": [
               "a",
               "e",
-              "o"
+              "o",
+              "u",
+              ""
             ],
             "correctFix": "e"
           },
@@ -858,7 +916,9 @@
             "fixes": [
               "d",
               "p",
-              "t"
+              "t",
+              "e",
+              ""
             ],
             "correctFix": "p"
           }
@@ -947,7 +1007,9 @@
           "fixes": [
             "i",
             "a",
-            "o"
+            "o",
+            "u",
+            ""
           ],
           "correctFix": "a"
         },
@@ -959,7 +1021,9 @@
           "fixes": [
             "e",
             "i",
-            "o"
+            "o",
+            "u",
+            ""
           ],
           "correctFix": "e"
         },
@@ -971,7 +1035,9 @@
           "fixes": [
             "o",
             "i",
-            "e"
+            "e",
+            "u",
+            ""
           ],
           "correctFix": "e"
         }
@@ -993,7 +1059,9 @@
             "fixes": [
               "k",
               "c",
-              "z"
+              "z",
+              "q",
+              ""
             ],
             "correctFix": "c"
           }

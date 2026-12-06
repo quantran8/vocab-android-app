@@ -20,6 +20,10 @@ class DailyChallengeRun private constructor(
     val rules: Rules,
     val reward: Reward,
 ) {
+    /** One change to the wagered word: the letter's place and its edit before it (null: the letter as shown). */
+    @Serializable
+    data class WagerChange(val index: Int, val previous: String? = null)
+
     /** Read from the server's plan; the Lab uses the defaults. */
     @Serializable
     data class Rules(
@@ -78,6 +82,9 @@ class DailyChallengeRun private constructor(
         private set
     /** The letter whose replacement is being picked. */
     var wagerPick: Int? = null
+        private set
+    /** The wagered word's changes, oldest first, for "Undo": each one's place and what it showed before. Empty in older saves. */
+    var wagerHistory: List<WagerChange> = emptyList()
         private set
     /** The wrong letter has been found; the fix is still to be picked. */
     var foundLetter: Boolean = false
@@ -260,24 +267,46 @@ class DailyChallengeRun private constructor(
         return true
     }
 
-    /** Replaces the letter, or puts the original back. Right or wrong is not told yet. */
+    /** Replaces the letter with any letter, removes it (""), or puts the original back. Right or wrong is not told yet. */
     fun pickWagerFix(fix: String): Boolean? {
         val pick = wagerPick
         val wager = content.wager
         if (phase != Phase.WagerSpelling || pick == null || wager == null) return null
-        if (fix !in wager.options(pick, wagerLetters[pick])) return null
+        if (!DailyChallengeSet.Wager.isFix(fix)) return null
+        if (fix != wagerLetters[pick]) wagerHistory = wagerHistory + WagerChange(pick, wagerEdits[pick])
         wagerEdits = if (fix == wager.letters[pick]) wagerEdits - pick else wagerEdits + (pick to fix)
         wagerPick = null
         events = events + PuzzleEvent.WagerLetter(pick, fix)
         return true
     }
 
-    /** The learner says the word is right: the only moment the spelling is judged. */
-    val canConfirmWagerWord: Boolean get() = phase == Phase.WagerSpelling && wagerPick == null
+    val canUndoWagerEdit: Boolean get() = phase == Phase.WagerSpelling && wagerHistory.isNotEmpty()
+
+    /**
+     * Takes back the latest change: the letter shows what it did before, a removed one comes back in its place. Sent
+     * like typing that letter, which the server accepts on a removed letter too. Returns the letter's index.
+     */
+    fun undoWagerEdit(): Int? {
+        val wager = content.wager
+        val last = wagerHistory.lastOrNull()
+        if (!canUndoWagerEdit || wager == null || last == null) return null
+        wagerHistory = wagerHistory.dropLast(1)
+        wagerEdits = if (last.previous == null) wagerEdits - last.index else wagerEdits + (last.index to last.previous)
+        wagerPick = null
+        events = events + PuzzleEvent.WagerLetter(last.index, last.previous ?: wager.letters[last.index])
+        return last.index
+    }
+
+    /**
+     * The learner says the word is right: the only moment the spelling is judged. Allowed with a letter picked too: the
+     * keyboard stays on screen, so nothing has to be closed first.
+     */
+    val canConfirmWagerWord: Boolean get() = phase == Phase.WagerSpelling
 
     fun confirmWagerWord(): Boolean? {
         val wager = content.wager
         if (!canConfirmWagerWord || wager == null) return null
+        wagerPick = null
         events = events + PuzzleEvent.WagerWordDone
         if (wagerLetters.joinToString("") != wager.word) return endWager(false)
         phase = Phase.WagerSpelled
@@ -358,6 +387,7 @@ class DailyChallengeRun private constructor(
         it.outcome = outcome
         it.wagerEdits = wagerEdits
         it.wagerPick = wagerPick
+        it.wagerHistory = wagerHistory
         it.foundLetter = foundLetter
         it.foundIndex = foundIndex
         it.events = events
@@ -368,7 +398,7 @@ class DailyChallengeRun private constructor(
 
     private fun state(): List<Any?> = listOf(
         content, isReplay, startSegment, rules, reward, phase, segmentIndex, questionIndex, hearts, missed, outcome, wagerEdits,
-        wagerPick, foundLetter, foundIndex, events, wordSlots, meaningSlots, matchedCount,
+        wagerPick, wagerHistory, foundLetter, foundIndex, events, wordSlots, meaningSlots, matchedCount,
     )
 
     override fun equals(other: Any?): Boolean = other is DailyChallengeRun && state() == other.state()

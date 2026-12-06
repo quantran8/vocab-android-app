@@ -52,8 +52,6 @@ import com.syll.designsystem.components.StatusScreen
 import com.syll.designsystem.motion.LocalMotion
 import com.syll.designsystem.tokens.SyllColors
 import com.syll.designsystem.tokens.Typography
-import com.syll.domain.CefrLevel
-import com.syll.domain.LearningPreferences
 import com.syll.features.home.HomeActions
 import com.syll.features.home.HomeView
 import com.syll.features.practice.PracticeSessionStore
@@ -64,8 +62,6 @@ import com.syll.features.profile.ProfileView
 import com.syll.features.settings.AppSettingsView
 import com.syll.features.words.MyWordsView
 import com.syll.features.words.RandomPracticeView
-import com.syll.network.asApiError
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 /** iOS `MainTab`. */
@@ -178,6 +174,7 @@ fun MainShellView(
         HomeActions(
             onStartDaily = homeActions.onStartDaily,
             onStartReviewOnly = homeActions.onStartReviewOnly,
+            onStartWeakWords = homeActions.onStartWeakWords,
             onOpenRandomPractice = ::openRandomPractice,
             onChooseTopics = ::openFocus,
             isPracticeActive = homeActions.isPracticeActive,
@@ -255,32 +252,10 @@ fun MainShellView(
         }
     }
 
-    fun savePreferences(preferences: LearningPreferences, success: UserMessage) {
+    /** A plan sheet saved: it closes and the snackbar confirms. A failed save never gets here; the sheet shows it. */
+    fun saved(message: UserMessage) {
         planSheet = null
-        appScope.launch {
-            try {
-                learner.savePlan(preferences)
-                showToast(success)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                showToast(UserMessage.Api(e.asApiError))
-            }
-        }
-    }
-
-    fun saveLevel(level: CefrLevel, success: UserMessage) {
-        planSheet = null
-        appScope.launch {
-            try {
-                learner.updateLevel(level)
-                showToast(success)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                showToast(UserMessage.Api(e.asApiError))
-            }
-        }
+        showToast(message)
     }
 
     paywallReason?.let { PaywallView(it, onDismiss = { paywallReason = null }) }
@@ -291,15 +266,21 @@ fun MainShellView(
     when (planSheet) {
         PlanSheet.LEVEL -> EditLevelSheet(
             initial = learner.profile?.proficiencyLevel,
-            onSave = { saveLevel(it, levelUpdated) },
-            onPlaced = {
-                planSheet = null
-                showToast(levelUpdated)
+            onSave = {
+                learner.updateLevel(it)
+                saved(levelUpdated)
             },
+            onPlaced = { saved(levelUpdated) },
             onDismiss = { planSheet = null },
         )
-        PlanSheet.FOCUS -> EditFocusSheet(plan.current, onSave = { savePreferences(it, focusUpdated) }, onDismiss = { planSheet = null })
-        PlanSheet.ROUTINE -> EditRoutineSheet(plan.current, onSave = { savePreferences(it, routineUpdated) }, onDismiss = { planSheet = null })
+        PlanSheet.FOCUS -> EditFocusSheet(plan.current, onSave = {
+            learner.savePlan(it)
+            saved(focusUpdated)
+        }, onDismiss = { planSheet = null })
+        PlanSheet.ROUTINE -> EditRoutineSheet(plan.current, onSave = {
+            learner.savePlan(it)
+            saved(routineUpdated)
+        }, onDismiss = { planSheet = null })
         null -> Unit
     }
 }

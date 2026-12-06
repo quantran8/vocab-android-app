@@ -334,6 +334,7 @@
     <string name="keep_it_under_x_characters">%1$d文字以内にしてください。</string>
     <string name="keep_it_under_x_characters_2">%1$d文字以内にしてください</string>
     <string name="keep_learning">学習を続ける</string>
+    <string name="keep_learning_2">もっと学ぶ</string>
     <string name="keep_learning_as_usual">いつも通り学習する</string>
     <string name="keep_playing">プレイを続ける</string>
     <string name="keep_practicing">練習を続けよう</string>
@@ -546,6 +547,7 @@
     <string name="opens_the_word">単語を開きます。</string>
     <string name="opens_your_learning_history">学習の記録を開きます</string>
     <string name="or">または</string>
+    <string name="or_2">または</string>
     <string name="or_choose_it_yourself">または自分で選ぶ</string>
     <string name="other_meanings">ほかの意味</string>
     <string name="other_meanings_of_x">“%1$s” のほかの意味</string>
@@ -587,6 +589,7 @@
     <string name="practice_round">練習ラウンド</string>
     <string name="practicing">練習中</string>
     <string name="practise">練習する</string>
+    <string name="practise_just_the_words_you_often_miss">よく間違える単語だけを練習</string>
     <string name="practise_untimed">時間制限なしで練習</string>
     <string name="premium_includes_every_benefit_in_the_list_the_f">Premium には一覧のすべての特典が含まれます。無料プランには毎日のレッスンと復習が含まれます。</string>
     <string name="premium_isn_t_available_right_now_please_try_aga">現在 Premium はご利用いただけません。しばらくしてからお試しください。</string>
@@ -716,6 +719,7 @@
     <string name="save_image">画像を保存</string>
     <string name="save_x_x">%1$d%%お得</string>
     <string name="save_your_study_plan">学習プランを保存しよう</string>
+    <string name="saving">保存中…</string>
     <string name="saving_your_plan">プランを保存しています</string>
     <string name="saving_your_progress">進捗を保存しています</string>
     <string name="saving_your_result">結果を保存しています</string>
@@ -920,12 +924,15 @@
     <string name="type_the_word">単語を入力してください</string>
     <string name="unavailable">利用不可</string>
     <string name="unclear_recordings">聞き取れなかった録音</string>
+    <string name="undo">取り消す</string>
+    <string name="undone_letter_x_position_x">取り消しました: %2$d文字目の %1$s</string>
     <string name="unlimited_new_words">新しい単語が無制限</string>
     <string name="unlimited_new_words_every_topic_a_score_for_ever">新しい単語は無制限、すべてのトピック、音節ごとの採点、広告なし。</string>
     <string name="until_10_or_fewer_words_are_waiting">復習待ちが10語以下になるまで</string>
     <string name="until_the_end_of_sunday">日曜日の終わりまで</string>
     <string name="until_x">%1$sまで</string>
     <string name="untimed">時間制限なし</string>
+    <string name="up_next">次のレッスン</string>
     <string name="upgrade_to_get_a_pronunciation_score_and_see_how">アップグレードすると発音スコアがもらえ、各音節の発音も確認できます。</string>
     <string name="upgrade_to_premium">Premium にアップグレード</string>
     <string name="upgrade_to_premium_to_keep_learning_new_words_yo">新しい単語を学び続けるには Premium にアップグレードしてください。学んだ単語の練習はこれからもできます。</string>
@@ -1087,6 +1094,9 @@
         <item quantity="other">+%1$d語</item>
     </plurals>
     <string name="x_words_learned">学習済み %1$d語</string>
+    <plurals name="x_words_need_practice">
+        <item quantity="other">練習が必要な単語が%1$d語</item>
+    </plurals>
     <string name="x_words_waiting_for_review">復習待ちの単語 %1$d語</string>
     <plurals name="x_words_you_haven_t_learned_yet">
         <item quantity="other">まだ学習していない単語が%1$d語あります。</item>

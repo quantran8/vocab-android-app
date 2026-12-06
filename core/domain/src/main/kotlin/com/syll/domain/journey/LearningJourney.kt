@@ -28,6 +28,16 @@ data class LearningJourney(
 ) {
     val hasHistory: Boolean get() = historyAvailableFrom != null
 
+    /**
+     * Whether the learner has a study day on [instant]'s local day (in the server's [timezone]). Looked up by date, not
+     * `week.today`, so a summary loaded yesterday never says today is done.
+     */
+    fun hasStudied(instant: Instant): Boolean {
+        val zone = runCatching { java.time.ZoneId.of(timezone) }.getOrDefault(java.time.ZoneId.systemDefault())
+        val day = instant.atZone(zone).toLocalDate().toString()
+        return week.days.any { it.date == day && it.completed == true }
+    }
+
     @Serializable
     data class Day(
         val date: String,

@@ -334,6 +334,7 @@
     <string name="keep_it_under_x_characters">請保持在 %1$d 個字元以內。</string>
     <string name="keep_it_under_x_characters_2">請在 %1$d 個字元以內</string>
     <string name="keep_learning">繼續學習</string>
+    <string name="keep_learning_2">再學一堂</string>
     <string name="keep_learning_as_usual">照常繼續學習</string>
     <string name="keep_playing">繼續玩</string>
     <string name="keep_practicing">繼續練習</string>
@@ -546,6 +547,7 @@
     <string name="opens_the_word">開啟這個單字。</string>
     <string name="opens_your_learning_history">開啟你的學習紀錄</string>
     <string name="or">或</string>
+    <string name="or_2">或</string>
     <string name="or_choose_it_yourself">或自己選擇</string>
     <string name="other_meanings">其他詞義</string>
     <string name="other_meanings_of_x">“%1$s”的其他詞義</string>
@@ -587,6 +589,7 @@
     <string name="practice_round">練習回合</string>
     <string name="practicing">練習中</string>
     <string name="practise">練習</string>
+    <string name="practise_just_the_words_you_often_miss">只練習你常答錯的單字</string>
     <string name="practise_untimed">不計時練習</string>
     <string name="premium_includes_every_benefit_in_the_list_the_f">Premium 包含清單中的所有權益。免費方案包含每日課程與複習。</string>
     <string name="premium_isn_t_available_right_now_please_try_aga">目前無法使用 Premium。請稍後再試。</string>
@@ -716,6 +719,7 @@
     <string name="save_image">儲存圖片</string>
     <string name="save_x_x">省 %1$d%%</string>
     <string name="save_your_study_plan">儲存你的學習計畫</string>
+    <string name="saving">儲存中…</string>
     <string name="saving_your_plan">正在儲存你的計畫</string>
     <string name="saving_your_progress">正在儲存你的進度</string>
     <string name="saving_your_result">正在儲存你的結果</string>
@@ -920,12 +924,15 @@
     <string name="type_the_word">輸入單字</string>
     <string name="unavailable">無法使用</string>
     <string name="unclear_recordings">錄音不清楚</string>
+    <string name="undo">復原</string>
+    <string name="undone_letter_x_position_x">已復原：第 %2$d 個字母 %1$s</string>
     <string name="unlimited_new_words">新單字無限制</string>
     <string name="unlimited_new_words_every_topic_a_score_for_ever">無限新單字、所有主題、逐音節評分、無廣告。</string>
     <string name="until_10_or_fewer_words_are_waiting">直到等待的單字剩 10 個以下</string>
     <string name="until_the_end_of_sunday">到週日結束為止</string>
     <string name="until_x">到 %1$s 為止</string>
     <string name="untimed">不計時</string>
+    <string name="up_next">下一堂課</string>
     <string name="upgrade_to_get_a_pronunciation_score_and_see_how">升級即可取得發音分數，並查看每個音節的發音情況。</string>
     <string name="upgrade_to_premium">升級 Premium</string>
     <string name="upgrade_to_premium_to_keep_learning_new_words_yo">升級 Premium 即可繼續學習新單字。你仍可練習已學的單字。</string>
@@ -1087,6 +1094,9 @@
         <item quantity="other">+%1$d 個單字</item>
     </plurals>
     <string name="x_words_learned">已學會 %1$d 個單字</string>
+    <plurals name="x_words_need_practice">
+        <item quantity="other">%1$d 個單字需要練習</item>
+    </plurals>
     <string name="x_words_waiting_for_review">%1$d 個單字等待複習</string>
     <plurals name="x_words_you_haven_t_learned_yet">
         <item quantity="other">%1$d 個你還沒學過的單字。</item>

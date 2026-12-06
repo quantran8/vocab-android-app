@@ -334,6 +334,7 @@
     <string name="keep_it_under_x_characters">Gunakan kurang dari %1$d karakter.</string>
     <string name="keep_it_under_x_characters_2">Maksimal %1$d karakter</string>
     <string name="keep_learning">Terus Belajar</string>
+    <string name="keep_learning_2">Belajar lagi</string>
     <string name="keep_learning_as_usual">Belajar seperti biasa</string>
     <string name="keep_playing">Lanjut bermain</string>
     <string name="keep_practicing">Terus berlatih</string>
@@ -546,6 +547,7 @@
     <string name="opens_the_word">Membuka kata.</string>
     <string name="opens_your_learning_history">Membuka riwayat belajarmu</string>
     <string name="or">atau</string>
+    <string name="or_2">Atau</string>
     <string name="or_choose_it_yourself">Atau pilih sendiri</string>
     <string name="other_meanings">Arti lain</string>
     <string name="other_meanings_of_x">Arti lain dari “%1$s”</string>
@@ -587,6 +589,7 @@
     <string name="practice_round">Ronde latihan</string>
     <string name="practicing">Sedang berlatih</string>
     <string name="practise">Berlatih</string>
+    <string name="practise_just_the_words_you_often_miss">Latih hanya kata yang sering kamu salah</string>
     <string name="practise_untimed">Berlatih tanpa batas waktu</string>
     <string name="premium_includes_every_benefit_in_the_list_the_f">Premium mencakup semua manfaat di daftar. Paket gratis mencakup pelajaran dan ulasan harian.</string>
     <string name="premium_isn_t_available_right_now_please_try_aga">Premium belum tersedia saat ini. Coba lagi nanti.</string>
@@ -716,6 +719,7 @@
     <string name="save_image">Simpan gambar</string>
     <string name="save_x_x">Hemat %1$d%%</string>
     <string name="save_your_study_plan">Simpan rencana belajarmu</string>
+    <string name="saving">Menyimpan…</string>
     <string name="saving_your_plan">Menyimpan rencanamu</string>
     <string name="saving_your_progress">Menyimpan kemajuanmu</string>
     <string name="saving_your_result">Menyimpan hasilmu</string>
@@ -920,12 +924,15 @@
     <string name="type_the_word">Ketik katanya</string>
     <string name="unavailable">Tidak tersedia</string>
     <string name="unclear_recordings">rekaman tidak jelas</string>
+    <string name="undo">Urungkan</string>
+    <string name="undone_letter_x_position_x">Diurungkan: huruf %1$s, posisi %2$d</string>
     <string name="unlimited_new_words">Kata baru tanpa batas</string>
     <string name="unlimited_new_words_every_topic_a_score_for_ever">Kata baru tanpa batas, semua topik, skor untuk setiap suku kata, tanpa iklan.</string>
     <string name="until_10_or_fewer_words_are_waiting">Sampai tersisa 10 kata atau kurang yang menunggu</string>
     <string name="until_the_end_of_sunday">Sampai akhir hari Minggu</string>
     <string name="until_x">Sampai %1$s</string>
     <string name="untimed">Tanpa batas waktu</string>
+    <string name="up_next">Sesi berikutnya</string>
     <string name="upgrade_to_get_a_pronunciation_score_and_see_how">Upgrade untuk mendapat skor pengucapan dan melihat cara kamu mengucapkan setiap suku kata.</string>
     <string name="upgrade_to_premium">Upgrade ke Premium</string>
     <string name="upgrade_to_premium_to_keep_learning_new_words_yo">Upgrade ke Premium untuk terus belajar kata baru. Kamu tetap bisa berlatih kata yang sudah dipelajari.</string>
@@ -1087,6 +1094,9 @@
         <item quantity="other">+%1$d kata</item>
     </plurals>
     <string name="x_words_learned">%1$d kata dipelajari</string>
+    <plurals name="x_words_need_practice">
+        <item quantity="other">%1$d kata perlu latihan</item>
+    </plurals>
     <string name="x_words_waiting_for_review">%1$d kata menunggu diulas</string>
     <plurals name="x_words_you_haven_t_learned_yet">
         <item quantity="other">%1$d kata yang belum kamu pelajari.</item>

@@ -334,6 +334,7 @@
     <string name="keep_it_under_x_characters">%1$d자 이내로 입력해 주세요.</string>
     <string name="keep_it_under_x_characters_2">%1$d자 이내로 입력하세요</string>
     <string name="keep_learning">계속 학습하기</string>
+    <string name="keep_learning_2">더 학습하기</string>
     <string name="keep_learning_as_usual">평소처럼 계속 학습하기</string>
     <string name="keep_playing">계속 플레이</string>
     <string name="keep_practicing">계속 연습해요</string>
@@ -546,6 +547,7 @@
     <string name="opens_the_word">단어를 열어요.</string>
     <string name="opens_your_learning_history">학습 기록을 엽니다</string>
     <string name="or">또는</string>
+    <string name="or_2">또는</string>
     <string name="or_choose_it_yourself">또는 직접 선택하기</string>
     <string name="other_meanings">다른 뜻</string>
     <string name="other_meanings_of_x">“%1$s”의 다른 뜻</string>
@@ -587,6 +589,7 @@
     <string name="practice_round">연습 라운드</string>
     <string name="practicing">연습 중</string>
     <string name="practise">연습</string>
+    <string name="practise_just_the_words_you_often_miss">자주 틀리는 단어만 연습하기</string>
     <string name="practise_untimed">시간 제한 없이 연습</string>
     <string name="premium_includes_every_benefit_in_the_list_the_f">Premium에는 목록의 모든 혜택이 포함돼요. 무료 플랜에는 매일 레슨과 복습이 포함돼요.</string>
     <string name="premium_isn_t_available_right_now_please_try_aga">지금은 Premium을 이용할 수 없어요. 나중에 다시 시도하세요.</string>
@@ -716,6 +719,7 @@
     <string name="save_image">이미지 저장</string>
     <string name="save_x_x">%1$d%% 절약</string>
     <string name="save_your_study_plan">학습 계획을 저장하세요</string>
+    <string name="saving">저장하는 중…</string>
     <string name="saving_your_plan">학습 계획을 저장하는 중</string>
     <string name="saving_your_progress">진행 상황을 저장하고 있어요</string>
     <string name="saving_your_result">결과를 저장하고 있어요</string>
@@ -920,12 +924,15 @@
     <string name="type_the_word">단어를 입력하세요</string>
     <string name="unavailable">사용할 수 없음</string>
     <string name="unclear_recordings">불분명한 녹음</string>
+    <string name="undo">되돌리기</string>
+    <string name="undone_letter_x_position_x">되돌림: %2$d번째 글자 %1$s</string>
     <string name="unlimited_new_words">새 단어 무제한</string>
     <string name="unlimited_new_words_every_topic_a_score_for_ever">새 단어 무제한, 모든 주제, 음절별 점수, 광고 없음.</string>
     <string name="until_10_or_fewer_words_are_waiting">대기 단어가 10개 이하가 될 때까지</string>
     <string name="until_the_end_of_sunday">일요일이 끝날 때까지</string>
     <string name="until_x">%1$s까지</string>
     <string name="untimed">시간 제한 없음</string>
+    <string name="up_next">다음 학습</string>
     <string name="upgrade_to_get_a_pronunciation_score_and_see_how">업그레이드하면 발음 점수를 받고 음절마다 어떻게 말했는지 볼 수 있어요.</string>
     <string name="upgrade_to_premium">Premium으로 업그레이드</string>
     <string name="upgrade_to_premium_to_keep_learning_new_words_yo">새 단어를 계속 배우려면 Premium으로 업그레이드하세요. 배운 단어는 계속 연습할 수 있어요.</string>
@@ -1087,6 +1094,9 @@
         <item quantity="other">+%1$d개</item>
     </plurals>
     <string name="x_words_learned">학습한 단어 %1$d개</string>
+    <plurals name="x_words_need_practice">
+        <item quantity="other">연습이 필요한 단어 %1$d개</item>
+    </plurals>
     <string name="x_words_waiting_for_review">복습 대기 중인 단어 %1$d개</string>
     <plurals name="x_words_you_haven_t_learned_yet">
         <item quantity="other">아직 학습하지 않은 단어 %1$d개예요.</item>

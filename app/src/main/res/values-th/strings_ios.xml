@@ -334,6 +334,7 @@
     <string name="keep_it_under_x_characters">ใช้ไม่เกิน %1$d ตัวอักษร</string>
     <string name="keep_it_under_x_characters_2">ไม่เกิน %1$d ตัวอักษร</string>
     <string name="keep_learning">เรียนต่อ</string>
+    <string name="keep_learning_2">เรียนเพิ่ม</string>
     <string name="keep_learning_as_usual">เรียนต่อตามปกติ</string>
     <string name="keep_playing">เล่นต่อ</string>
     <string name="keep_practicing">ฝึกต่อไปนะ</string>
@@ -546,6 +547,7 @@
     <string name="opens_the_word">เปิดหน้าคำศัพท์</string>
     <string name="opens_your_learning_history">เปิดประวัติการเรียนของคุณ</string>
     <string name="or">หรือ</string>
+    <string name="or_2">หรือ</string>
     <string name="or_choose_it_yourself">หรือเลือกเอง</string>
     <string name="other_meanings">ความหมายอื่น</string>
     <string name="other_meanings_of_x">ความหมายอื่นของ “%1$s”</string>
@@ -587,6 +589,7 @@
     <string name="practice_round">รอบฝึก</string>
     <string name="practicing">กำลังฝึก</string>
     <string name="practise">ฝึก</string>
+    <string name="practise_just_the_words_you_often_miss">ฝึกเฉพาะคำที่คุณตอบผิดบ่อย</string>
     <string name="practise_untimed">ฝึกแบบไม่จับเวลา</string>
     <string name="premium_includes_every_benefit_in_the_list_the_f">Premium มีสิทธิประโยชน์ทั้งหมดในรายการ แพ็กเกจฟรีมีบทเรียนและการทบทวนรายวัน</string>
     <string name="premium_isn_t_available_right_now_please_try_aga">ขณะนี้ยังใช้ Premium ไม่ได้ โปรดลองใหม่ภายหลัง</string>
@@ -716,6 +719,7 @@
     <string name="save_image">บันทึกภาพ</string>
     <string name="save_x_x">ประหยัด %1$d%%</string>
     <string name="save_your_study_plan">บันทึกแผนการเรียนของคุณ</string>
+    <string name="saving">กำลังบันทึก…</string>
     <string name="saving_your_plan">กำลังบันทึกแผนของคุณ</string>
     <string name="saving_your_progress">กำลังบันทึกความคืบหน้าของคุณ</string>
     <string name="saving_your_result">กำลังบันทึกผลลัพธ์ของคุณ</string>
@@ -920,12 +924,15 @@
     <string name="type_the_word">พิมพ์คำ</string>
     <string name="unavailable">ไม่พร้อมใช้งาน</string>
     <string name="unclear_recordings">เสียงที่บันทึกไม่ชัด</string>
+    <string name="undo">เลิกทำ</string>
+    <string name="undone_letter_x_position_x">เลิกทำแล้ว: ตัวอักษร %1$s ตำแหน่งที่ %2$d</string>
     <string name="unlimited_new_words">คำใหม่ไม่จำกัด</string>
     <string name="unlimited_new_words_every_topic_a_score_for_ever">คำศัพท์ใหม่ไม่จำกัด ทุกหัวข้อ ให้คะแนนทุกพยางค์ และไม่มีโฆษณา</string>
     <string name="until_10_or_fewer_words_are_waiting">จนกว่าจะเหลือคำรอทบทวนไม่เกิน 10 คำ</string>
     <string name="until_the_end_of_sunday">จนถึงสิ้นวันอาทิตย์</string>
     <string name="until_x">จนถึง %1$s</string>
     <string name="untimed">ไม่จับเวลา</string>
+    <string name="up_next">รอบถัดไป</string>
     <string name="upgrade_to_get_a_pronunciation_score_and_see_how">อัปเกรดเพื่อรับคะแนนการออกเสียงและดูว่าคุณออกเสียงแต่ละพยางค์อย่างไร</string>
     <string name="upgrade_to_premium">อัปเกรดเป็น Premium</string>
     <string name="upgrade_to_premium_to_keep_learning_new_words_yo">อัปเกรดเป็น Premium เพื่อเรียนคำใหม่ต่อ คุณยังฝึกคำที่เรียนแล้วได้</string>
@@ -1087,6 +1094,9 @@
         <item quantity="other">+%1$d คำ</item>
     </plurals>
     <string name="x_words_learned">เรียนแล้ว %1$d คำ</string>
+    <plurals name="x_words_need_practice">
+        <item quantity="other">%1$d คำที่ต้องฝึกเพิ่ม</item>
+    </plurals>
     <string name="x_words_waiting_for_review">%1$d คำรอทบทวน</string>
     <plurals name="x_words_you_haven_t_learned_yet">
         <item quantity="other">คำที่คุณยังไม่ได้เรียน %1$d คำ</item>
