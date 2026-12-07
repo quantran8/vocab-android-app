@@ -51,6 +51,7 @@
     <string name="app">التطبيق</string>
     <string name="around_me">من حولي</string>
     <string name="art_music">الفن والموسيقى</string>
+    <string name="as_of_today">حتى اليوم</string>
     <string name="at_least_8_characters">8 أحرف على الأقل</string>
     <string name="at_least_one_letter">حرف واحد على الأقل</string>
     <string name="at_least_one_number">رقم واحد على الأقل</string>
@@ -74,6 +75,8 @@
     <string name="benefits">المزايا</string>
     <string name="best">الأفضل</string>
     <string name="best_score">أعلى نتيجة</string>
+    <string name="best_week_x_x_lp">أفضل أسبوع: %1$s · %2$d LP</string>
+    <string name="best_weekly_rank_x">أفضل ترتيب أسبوعي · %1$s</string>
     <string name="best_x_x_stars">الأفضل: %1$d → %2$d نجوم</string>
     <string name="billed_monthly">يُدفع شهريًا</string>
     <string name="blank">فراغ</string>
@@ -81,9 +84,11 @@
     <string name="build_completed">اكتمل التركيب</string>
     <string name="build_the_picture">ركّب الصورة</string>
     <string name="building_up">بناء تدريجي</string>
+    <string name="busiest_day">أكثر يوم دراسة</string>
     <plurals name="busiest_day_x_sessions">
         <item quantity="other">أكثر يوم نشاطًا: %1$d جلسات</item>
     </plurals>
+    <string name="busiest_month_x">أكثر شهر تعلّمًا: %1$s</string>
     <string name="business">الأعمال</string>
     <string name="business_travel">السفر للعمل</string>
     <string name="by_time">حسب الوقت</string>
@@ -145,6 +150,7 @@
     <string name="collection">المجموعة</string>
     <string name="collections_you_learn_from_will_show_up_here">ستظهر هنا المجموعات التي تتعلّم منها.</string>
     <string name="combo_x">كومبو ×%1$d</string>
+    <string name="comeback_word">كلمة العودة</string>
     <string name="coming_back_for_review">ستعود للمراجعة</string>
     <string name="committed">ملتزم</string>
     <string name="communication">التواصل</string>
@@ -173,6 +179,7 @@
     <string name="couldn_t_load_this_word">تعذّر تحميل هذه الكلمة</string>
     <string name="couldn_t_load_your_account">تعذّر تحميل حسابك</string>
     <string name="couldn_t_load_your_journey">تعذّر تحميل رحلتك</string>
+    <string name="couldn_t_load_your_year">تعذّر تحميل عامك</string>
     <string name="couldn_t_reach_the_app_store_please_try_again">تعذّر الوصول إلى App Store. حاول مرة أخرى.</string>
     <string name="couldn_t_record">تعذّر التسجيل</string>
     <string name="couldn_t_save_your_plan">تعذّر حفظ خطتك</string>
@@ -188,6 +195,7 @@
     <string name="current_password">كلمة المرور الحالية</string>
     <string name="current_tier">الفئة الحالية</string>
     <string name="daily_lessons_and_reviews">دروس ومراجعات يومية</string>
+    <string name="days_you_studied">الأيام التي درست فيها</string>
     <string name="decrease_new_words_per_day">تقليل الكلمات الجديدة يوميًا</string>
     <string name="decrease_new_words_per_session">تقليل الكلمات الجديدة لكل جلسة</string>
     <string name="decrease_reviews_per_session">تقليل المراجعات في كل جلسة</string>
@@ -203,11 +211,14 @@
     <string name="details_optional">التفاصيل (اختياري)</string>
     <string name="didn_t_come_back_on_your_own">لم تتذكّرها بنفسك</string>
     <string name="dining_out">تناول الطعام خارج المنزل</string>
+    <string name="distance">المسافة</string>
     <string name="done">تم</string>
     <string name="double_tap_to_wake_him_up">انقر مرتين لإيقاظه</string>
+    <string name="duration">المدة</string>
     <string name="each_session">كل جلسة</string>
     <string name="each_session_adds_up_to_3_more_meanings_of_words">تضيف كل جلسة حتى 3 معانٍ أخرى لكلمات تعرفها جيدًا.</string>
     <string name="each_session_reviews_x_words_so_some_words_will">كل جلسة تراجع %1$d كلمة، لذا ستعود بعض الكلمات متأخرة عن الموعد المخطط وتصبح أسهل نسيانًا.</string>
+    <string name="each_stamp_is_a_week_you_studied">كل طابع أسبوع درست فيه</string>
     <string name="each_word_earns_lp_a_limited_number_of_times_a_d">تكسب كل كلمة LP عددًا محدودًا من المرات يوميًا، لذا لم تضف هذه الجلسة أي LP.</string>
     <string name="earn_lp_this_week_to_appear_on_the_board">اكسب LP هذا الأسبوع لتظهر في اللوحة.</string>
     <string name="easier_exercise_types">أنواع تمارين أسهل</string>
@@ -221,6 +232,7 @@
     <string name="edit_word">تعديل الكلمة</string>
     <string name="edited">معدّلة</string>
     <string name="education">التعليم</string>
+    <string name="effort">الجهد</string>
     <string name="elementary">ابتدائي</string>
     <string name="email">البريد الإلكتروني</string>
     <string name="empty">فارغ</string>
@@ -257,6 +269,15 @@
     <string name="finish_today_s_flow_and_your_words_will_collect">أكمل جلسة اليوم وستتجمع كلماتك هنا.</string>
     <string name="finish_your_first_session_to_begin">أكمل جلستك الأولى للبدء.</string>
     <string name="finished">منتهٍ</string>
+    <plurals name="finished_x_topics">
+        <item quantity="zero">أنهيت %1$d موضوعًا</item>
+        <item quantity="one">أنهيت موضوعًا واحدًا</item>
+        <item quantity="two">أنهيت موضوعين</item>
+        <item quantity="few">أنهيت %1$d مواضيع</item>
+        <item quantity="many">أنهيت %1$d موضوعًا</item>
+        <item quantity="other">أنهيت %1$d موضوعًا</item>
+    </plurals>
+    <string name="first_and_latest_word">الكلمة الأولى والأحدث</string>
     <string name="first_steps">الخطوات الأولى</string>
     <string name="fix_the_spelling">صحّح الإملاء</string>
     <string name="flip_letters">قلب الحروف</string>
@@ -270,9 +291,21 @@
     <string name="for_reference_only_not_part_of_this_lesson">للاطلاع فقط · ليست جزءًا من هذا الدرس</string>
     <string name="for_reference_only_not_part_of_this_lesson_2">للاطلاع فقط. ليست جزءًا من هذا الدرس.</string>
     <string name="forgot_password">هل نسيت كلمة المرور؟</string>
+    <plurals name="forgotten_x_times">
+        <item quantity="zero">نُسيت %1$d مرة.</item>
+        <item quantity="one">نُسيت مرة واحدة.</item>
+        <item quantity="two">نُسيت مرتين.</item>
+        <item quantity="few">نُسيت %1$d مرات.</item>
+        <item quantity="many">نُسيت %1$d مرة.</item>
+        <item quantity="other">نُسيت %1$d مرة.</item>
+    </plurals>
     <string name="free">مجاني</string>
     <string name="free_1_collection_x_topics">مجانًا: مجموعة واحدة، %1$d مواضيع</string>
     <string name="free_x_words">مجانًا: %1$d كلمة</string>
+    <string name="from_the_server">من الخادم</string>
+    <string name="from_x">المغادرة · %1$s</string>
+    <string name="from_x_the_day_of_your_first_session_to_today">من %1$s، يوم جلستك الأولى، حتى اليوم.</string>
+    <string name="from_x_x_to_x_x">من %1$s، %2$s، إلى %3$s، %4$s</string>
     <string name="general_business">الأعمال العامة</string>
     <string name="gentle">خفيف</string>
     <string name="get_a_pronunciation_score_with_premium">احصل على تقييم للنطق مع Premium</string>
@@ -306,6 +339,14 @@
     <string name="in_motion">في حركة</string>
     <string name="in_progress">قيد التقدم</string>
     <string name="in_the_answer_slot">في خانة الإجابة</string>
+    <plurals name="in_x_reviews">
+        <item quantity="zero">في %1$d مراجعة</item>
+        <item quantity="one">في مراجعة واحدة</item>
+        <item quantity="two">في مراجعتين</item>
+        <item quantity="few">في %1$d مراجعات</item>
+        <item quantity="many">في %1$d مراجعة</item>
+        <item quantity="other">في %1$d مراجعة</item>
+    </plurals>
     <plurals name="in_x_sessions">
         <item quantity="other">عدد الجلسات: %1$d</item>
     </plurals>
@@ -328,6 +369,7 @@
     <string name="join_the_leaderboard">انضم إلى لوحة الصدارة</string>
     <string name="join_the_leaderboard_to_see_who_s_around_you">انضم إلى لوحة الصدارة لترى من حولك.</string>
     <string name="journey">الرحلة</string>
+    <string name="journey_ticket">تذكرة الرحلة</string>
     <string name="keep_going">واصل</string>
     <string name="keep_going_at_your_own_pace">واصل بالوتيرة التي تناسبك.</string>
     <string name="keep_it_or_try_for_two">هل تحتفظ بها أم تحاول الفوز بقطعتين؟</string>
@@ -401,10 +443,13 @@
     <string name="log_in_again_to_delete_your_account">سجّل الدخول مرة أخرى لحذف حسابك.</string>
     <string name="log_out">تسجيل الخروج</string>
     <string name="longest_combo">أطول كومبو</string>
+    <string name="look_back_at_x">استعرض عام %1$s من جديد</string>
+    <string name="look_back_at_your_year">استعرض عامك</string>
     <string name="look_up">بحث</string>
     <string name="looking_up_your_word">جارٍ البحث عن كلمتك…</string>
     <string name="lower_new_words">تقليل الكلمات الجديدة</string>
     <string name="lowered_to_x_new_words">تم تخفيضها إلى %1$d كلمة جديدة</string>
+    <string name="lp_earned_this_year">نقاط LP المكتسبة هذا العام</string>
     <string name="lp_this_week">LP هذا الأسبوع</string>
     <string name="manage_added">إدارة المضافة</string>
     <string name="manage_subscription">إدارة الاشتراك</string>
@@ -433,6 +478,7 @@
     <string name="monthly">شهري</string>
     <string name="moods">الحالات المزاجية</string>
     <string name="more_actions">المزيد من الإجراءات</string>
+    <string name="most_sessions_start_at_x">معظم جلساتك تبدأ عند %1$s</string>
     <string name="my_answer_should_be_accepted">يجب قبول إجابتي</string>
     <string name="my_pronunciation_was_marked_wrong">تم تقييم نطقي كخطأ</string>
     <string name="my_words">كلماتي</string>
@@ -452,6 +498,7 @@
     <string name="new_meanings_2">معانٍ جديدة</string>
     <string name="new_milestone">إنجاز جديد</string>
     <string name="new_password">كلمة المرور الجديدة</string>
+    <string name="new_tier_this_year">Tier جديد هذا العام</string>
     <string name="new_turn_ready">جولة جديدة جاهزة</string>
     <string name="new_word">كلمة جديدة</string>
     <string name="new_words">كلمات جديدة</string>
@@ -460,14 +507,17 @@
     <string name="new_words_come_from_the_topics_you_choose">تأتي الكلمات الجديدة من المواضيع التي تختارها.</string>
     <string name="new_words_complete">اكتملت الكلمات الجديدة</string>
     <string name="new_words_per_day">الكلمات الجديدة يوميًا</string>
+    <string name="new_words_per_month">الكلمات الجديدة كل شهر</string>
     <string name="new_words_per_period">الكلمات الجديدة لكل فترة</string>
     <string name="new_words_per_session">الكلمات الجديدة في كل جلسة</string>
     <string name="new_words_since_you_started">كلمات جديدة منذ أن بدأت</string>
     <string name="new_words_this_month">كلمات جديدة هذا الشهر</string>
     <string name="new_words_this_week">كلمات جديدة هذا الأسبوع</string>
+    <string name="new_words_this_year">كلمات جديدة هذا العام</string>
     <string name="new_words_x">كلمات جديدة +%1$d</string>
     <string name="next">التالي</string>
     <string name="next_level">المستوى التالي</string>
+    <string name="next_page">الصفحة التالية</string>
     <string name="next_review_x">المراجعة التالية %1$s</string>
     <string name="next_session">الجلسة القادمة</string>
     <string name="next_turn">الجولة التالية</string>
@@ -499,6 +549,7 @@
     <string name="no_words_match_x">لا كلمات مطابقة لـ “%1$s”</string>
     <string name="no_words_need_practice">لا توجد كلمات تحتاج إلى تدريب</string>
     <string name="no_words_yet">لا كلمات بعد</string>
+    <string name="no_year_to_look_back_on_yet">لا يوجد عام لاستعراضه بعد</string>
     <string name="nobody_is_on_the_board_yet_this_week">لا أحد في اللوحة هذا الأسبوع حتى الآن.</string>
     <string name="none">لا شيء</string>
     <string name="not_a_match">غير متطابقتين</string>
@@ -531,9 +582,11 @@
     <string name="nothing_to_review">لا شيء للمراجعة</string>
     <string name="noun">اسم</string>
     <string name="now_fluent_x">أصبحت بطلاقة (%1$d)</string>
+    <string name="now_you_remember_it">والآن تتذكرها.</string>
     <string name="off">متوقف</string>
     <string name="offensive_name">اسم مسيء</string>
     <string name="office">المكتب</string>
+    <string name="on_x_you_remembered_it">في %1$s تذكرتها.</string>
     <string name="on_your_path">في مسارك</string>
     <string name="one_long_word_of_x_letters_fix_the_spelling_then">كلمة طويلة (عدد الحروف: %1$d): صحّح الإملاء ثم حدّد النبر.</string>
     <string name="one_mistake">خطأ واحد</string>
@@ -541,6 +594,7 @@
     <string name="one_more_try_left">بقيت لك محاولة أخرى</string>
     <string name="one_more_try_left_with_3_new_hearts">بقيت لك محاولة أخرى مع 3 قلوب جديدة</string>
     <string name="one_session_isn_t_mastery_come_back_to_the_words">جلسة واحدة لا تعني الإتقان — عُد إلى الكلمات أدناه بعد يوم أو يومين.</string>
+    <string name="one_stamp_set_a_year_since_the_year_you_started">مجموعة طوابع لكل عام، منذ العام الذي بدأت فيه التعلّم.</string>
     <string name="only_shown_on_the_leaderboard_if_you_join_it_you">يظهر في لوحة الصدارة فقط إذا انضممت إليها. لا يظهر بريدك الإلكتروني أبدًا.</string>
     <string name="only_x_new_words_left_today_in_x">الكلمات الجديدة المتبقية اليوم في %2$s: %1$d فقط</string>
     <string name="opens_the_exercise">يفتح التمرين.</string>
@@ -552,6 +606,7 @@
     <string name="other_meanings">معانٍ أخرى</string>
     <string name="other_meanings_of_x">معانٍ أخرى لـ “%1$s”</string>
     <string name="other_meanings_x">معانٍ أخرى، %1$d</string>
+    <string name="page_x_of_x">الصفحة %1$d من %2$d</string>
     <string name="part_of_speech">نوع الكلمة</string>
     <string name="passed_on_the_first_try">نجحت من المحاولة الأولى</string>
     <string name="password">كلمة المرور</string>
@@ -568,6 +623,9 @@
     <string name="picture_in_progress">صورة قيد التركيب</string>
     <string name="picture_x_of_x">الصورة %1$d من %2$d</string>
     <string name="picture_x_x">الصورة %1$d/%2$d</string>
+    <string name="pictures">لوحات</string>
+    <string name="pictures_completed_this_year">اللوحات المكتملة هذا العام</string>
+    <string name="pieces_placed_this_year">القطع الموضوعة هذا العام</string>
     <string name="pieces_x_of_x">القطع: %1$d من %2$d</string>
     <string name="pinch_to_zoom">باعد بإصبعين للتكبير</string>
     <string name="place_it">ركّبها</string>
@@ -598,6 +656,7 @@
     <string name="preparing_your_test">جارٍ تجهيز اختبارك</string>
     <string name="preposition">حرف جر</string>
     <string name="pretending_to_be_someone_else">انتحال شخصية شخص آخر</string>
+    <string name="previous_page">الصفحة السابقة</string>
     <string name="price">السعر</string>
     <string name="privacy_policy">سياسة الخصوصية</string>
     <string name="private_to_you">خاص بك</string>
@@ -617,6 +676,7 @@
     <string name="pronunciation_scoring_is_used_up_until_x_this_ta">نفدت دقائق تقييم النطق حتى %1$s. تم التحقق من هذه المحاولة على جهازك.</string>
     <string name="purchasing">المشتريات</string>
     <string name="puts_it_in_its_place">يضعها في مكانها.</string>
+    <string name="puzzle">الأحجية</string>
     <string name="puzzle_challenge">تحدي تركيب الصورة</string>
     <string name="question_x_of_x">السؤال %1$d من %2$d</string>
     <string name="questions_come_from_words_you_ve_learned">الأسئلة من الكلمات التي تعلّمتها.</string>
@@ -624,6 +684,7 @@
     <string name="questions_come_from_words_you_ve_learned_some_wo_2">الأسئلة من الكلمات التي تعلّمتها. تتكرر بعض الكلمات لأن القليل من كلماتك يناسب بعد: تعلّم كلمات جديدة يجلب غيرها.هذه الجولة أقصر لأن كلماتك لا تكفي بعد لكل الجولات.</string>
     <string name="questions_come_from_words_you_ve_learned_this_tu">الأسئلة من الكلمات التي تعلّمتها. هذه الجولة أقصر لأن كلماتك لا تكفي بعد لكل الجولات.</string>
     <string name="random_practice">تدريب عشوائي</string>
+    <string name="rank_x_of_x">المركز %1$d من %2$d</string>
     <string name="ranking">الترتيب</string>
     <string name="reached">تحقق</string>
     <string name="read_words_aloud_in_your_lessons_right_or_wrong">اقرأ الكلمات بصوت عالٍ في دروسك. سواء أصبت أم أخطأت، لن يتغيّر تقدّمك أبدًا.</string>
@@ -688,6 +749,7 @@
     <string name="reviews_per_session">المراجعات في كل جلسة</string>
     <string name="reviews_session">المراجعات / جلسة</string>
     <string name="reviews_x">المراجعات +%1$d</string>
+    <string name="rhythm">الإيقاع</string>
     <string name="right_after_a_hint_or_another_try">صحيحة بعد تلميح أو محاولة أخرى</string>
     <string name="right_after_another_try">صحيحة بعد محاولة أخرى</string>
     <string name="right_but_not_fully_on_your_own">صحيحة، لكن ليس بمفردك تمامًا</string>
@@ -703,10 +765,15 @@
     <string name="s_12_months_x">12 شهرًا · %1$s</string>
     <string name="s_1_of_1_meaning_learned">تم تعلّم معنى واحد من أصل معنى واحد</string>
     <string name="s_1_wager">رهان واحد</string>
+    <string name="s_2027_full_year">2027 · عام كامل</string>
+    <string name="s_2027_little_data">2027 · بيانات قليلة</string>
+    <string name="s_2027_lots_of_data">2027 · بيانات كثيرة</string>
+    <string name="s_2028_sample_issue">2028 · إصدار تجريبي</string>
     <string name="s_3_20_letters_numbers_or_starting_with_a_letter">من 3 إلى 20 حرفًا أو رقمًا أو “_” أو “.”، وتبدأ بحرف.</string>
     <string name="s_3_hearts_each_mistake_costs_one">3 قلوب، وكل خطأ يكلّفك قلبًا.</string>
     <string name="s_6_digit_code">رمز من 6 أرقام</string>
     <string name="s_continue">متابعة</string>
+    <string name="s_new">جديد</string>
     <string name="said_fluently">تنطقها بطلاقة</string>
     <string name="said_right">نُطقت صحيحة</string>
     <string name="said_right_again_and_again">نطقتها صحيحة مرة بعد مرة</string>
@@ -714,6 +781,7 @@
     <string name="said_right_x_of_x_words">نُطقت صحيحة: %1$d من %2$d كلمة</string>
     <string name="same_words_3_new_hearts_clear_all_three_rounds_t">الكلمات نفسها و3 قلوب جديدة. اجتز الجولات الثلاث لتركّب قطعة واحدة.</string>
     <string name="sample_ad">إعلان تجريبي</string>
+    <string name="samples">عينات</string>
     <string name="save">حفظ</string>
     <string name="save_changes">حفظ التغييرات</string>
     <string name="save_image">احفظ الصورة</string>
@@ -804,6 +872,8 @@
     <string name="speech_checking_isn_t_available_on_this_device_t">التحقق من الكلام غير متاح على هذا الجهاز. فعّل التعرّف على الكلام لـ Syll من الإعدادات.</string>
     <string name="spelling">الإملاء</string>
     <string name="sports">الرياضة</string>
+    <string name="square">مربع</string>
+    <string name="stamp_album">ألبوم الطوابع</string>
     <string name="start">ابدأ</string>
     <string name="start_flow">ابدأ الجلسة</string>
     <string name="start_free_trial">ابدأ التجربة المجانية</string>
@@ -819,8 +889,11 @@
     <string name="still_to_practise">لا تزال للتدريب</string>
     <string name="stop_and_place_1_piece">توقّف وركّب قطعة واحدة</string>
     <string name="stop_recording">إيقاف التسجيل</string>
+    <string name="story">قصة</string>
+    <string name="study_days">أيام الدراسة</string>
     <string name="study_days_this_week">أيام الدراسة هذا الأسبوع</string>
     <string name="study_now">تعلّم الآن</string>
+    <string name="study_time">وقت الدراسة</string>
     <string name="study_today_to_play_again">تعلّم اليوم لتلعب مجددًا</string>
     <plurals name="study_x_more_days_to_play_again">
         <item quantity="other">أيام التعلّم المتبقية للعب مجددًا: %1$d</item>
@@ -832,6 +905,7 @@
     <string name="syll">Syll</string>
     <string name="syll_scores_it_and_picks_your_level">يقيّمه Syll ويحدد مستواك</string>
     <string name="syll_splits_the_time_between_reviews_and_new_wor">يوزّع Syll الوقت بين المراجعة والكلمات الجديدة.</string>
+    <string name="syll_x_stamp_set">Syll · مجموعة طوابع %1$s</string>
     <string name="syllie_animations">رسوم Syllie المتحركة</string>
     <string name="syllie_is_asleep">Syllie نائم</string>
     <string name="takes_are_checked_on_your_device_until_x">يتم التحقق من تسجيلاتك على جهازك حتى %1$s.</string>
@@ -842,6 +916,7 @@
     <string name="tap_the_microphone_and_read_aloud">اضغط على الميكروفون واقرأ بصوت عالٍ.</string>
     <string name="tap_the_stressed_syllable">اضغط على المقطع المنبور</string>
     <string name="tap_the_wrong_letter">اضغط على الحرف الخاطئ</string>
+    <string name="tap_to_continue">انقر للمتابعة</string>
     <string name="technology">التقنية</string>
     <string name="tell_us_what_s_wrong">أخبرنا بالمشكلة</string>
     <string name="telling_stories_talking_about_work">سرد القصص والحديث عن العمل</string>
@@ -902,10 +977,13 @@
     <string name="time_s">الوقت (ث)</string>
     <string name="time_s_up">انتهى الوقت.</string>
     <string name="to_review">للمراجعة</string>
+    <string name="to_x">الوصول · %1$s</string>
     <string name="today_s_lesson">درس اليوم</string>
     <string name="toeic">TOEIC</string>
     <string name="too_bad_you_re_out_of_hearts">يا للأسف، نفدت القلوب</string>
     <string name="too_many_tries_please_wait_a_minute_and_try_agai">محاولات كثيرة جدًا. انتظر دقيقة ثم حاول مرة أخرى.</string>
+    <string name="top_topic">الموضوع الأول</string>
+    <string name="topics">المواضيع</string>
     <string name="topics_x_x">المواضيع · %1$d/%2$d</string>
     <string name="total_attempts">إجمالي المحاولات</string>
     <string name="tracking_since_x">يتم التتبّع منذ %1$s</string>
@@ -944,6 +1022,7 @@
     <string name="used_a_hint">استخدمت تلميحًا</string>
     <string name="verb">فعل</string>
     <string name="vietnamese_meaning_x">المعنى بالفيتنامية: %1$s</string>
+    <string name="vocabulary">المفردات</string>
     <string name="watch_an_ad_to_play_again">شاهد إعلانًا لتلعب مجددًا</string>
     <string name="we_couldn_t_check_this_run">تعذّر فحص هذه الجولة</string>
     <string name="we_couldn_t_confirm_this_purchase_please_try_aga">تعذّر تأكيد عملية الشراء. حاول مرة أخرى.</string>
@@ -960,8 +1039,11 @@
     <string name="weekly_leaderboard">لوحة الصدارة الأسبوعية</string>
     <string name="weekly_rank">الترتيب الأسبوعي</string>
     <string name="weekly_ranking">الترتيب الأسبوعي</string>
+    <string name="weeks_on_goal_x_x">أسابيع تحقيق الهدف: %1$d/%2$d</string>
     <string name="what_s_wrong">ما المشكلة؟</string>
     <string name="what_s_your_english_level">ما مستوى إنجليزيتك؟</string>
+    <string name="where_you_started">من أين بدأت</string>
+    <string name="where_you_started_and_where_you_are">من أين بدأت وأين وصلت</string>
     <string name="which_collection_do_you_want_to_learn">أي مجموعة تريد أن تتعلّم؟</string>
     <string name="which_topics_interest_you">ما المواضيع التي تهمّك؟</string>
     <string name="which_word_do_you_want_to_learn">أي كلمة تريد أن تتعلّم؟</string>
@@ -979,7 +1061,9 @@
     <string name="words_due_for_review_wait_for_the_next_session">الكلمات المستحقة للمراجعة تنتظر الجلسة التالية.</string>
     <string name="words_for_daily_conversations_and_life">كلمات للمحادثات والحياة اليومية</string>
     <string name="words_learned">الكلمات المتعلَّمة</string>
+    <string name="words_mastered">كلمات أتقنتها</string>
     <string name="words_reviewed">الكلمات التي روجعت</string>
+    <string name="words_spoken">كلمات نطقتها</string>
     <string name="words_to_look_at_again">كلمات تستحق المراجعة</string>
     <string name="words_to_practise">كلمات للتدريب</string>
     <string name="words_to_review">كلمات للمراجعة</string>
@@ -990,6 +1074,8 @@
     <string name="words_you_keep_missing_will_show_up_here">ستظهر هنا الكلمات التي تخطئ فيها كثيرًا.</string>
     <string name="words_you_learned_in_the_topics_you_removed_will">ستعود الكلمات التي تعلّمتها في المواضيع التي أزلتها للمراجعة كي لا تنساها. وستظهر بوتيرة أقل كلما تذكّرتها بشكل أفضل.</string>
     <string name="words_you_learned_in_x_will_still_come_back_for">ستعود الكلمات التي تعلّمتها في %1$s للمراجعة كي لا تنساها. وستظهر بوتيرة أقل كلما تذكّرتها بشكل أفضل.</string>
+    <string name="words_you_practised_aloud">كلمات تدرّبت على نطقها</string>
+    <string name="words_you_reviewed">كلمات راجعتها</string>
     <string name="working_out_your_level">جارٍ تحديد مستواك</string>
     <string name="workplace">بيئة العمل</string>
     <string name="workplace_english_that_shows_up_on_the_test">الإنجليزية المهنية التي تظهر في الاختبار</string>
@@ -998,6 +1084,14 @@
     <string name="x_already_knew">+%1$d كنت تعرفها</string>
     <string name="x_and_x_more">%1$s و%2$d أخرى</string>
     <string name="x_answers_weren_t_scored_x">لم تُقيَّم %1$d إجابات: %2$s</string>
+    <plurals name="x_days">
+        <item quantity="zero">%1$d يوم</item>
+        <item quantity="one">يوم واحد</item>
+        <item quantity="two">يومان</item>
+        <item quantity="few">%1$d أيام</item>
+        <item quantity="many">%1$d يومًا</item>
+        <item quantity="other">%1$d يوم</item>
+    </plurals>
     <string name="x_days_a_week">%1$d أيام في الأسبوع</string>
     <plurals name="x_days_learned">
         <item quantity="other">أيام التعلّم: %1$d</item>
@@ -1031,8 +1125,24 @@
     <string name="x_new_meaning">%1$s · معنى جديد</string>
     <string name="x_new_meanings">+%1$d معانٍ جديدة</string>
     <string name="x_new_meanings_2">%1$d معانٍ جديدة</string>
+    <plurals name="x_new_meanings_of_words_you_already_knew">
+        <item quantity="zero">+%1$d معنى جديد لكلمات كنت تعرفها</item>
+        <item quantity="one">+%1$d معنى جديد لكلمات كنت تعرفها</item>
+        <item quantity="two">+%1$d معنيان جديدان لكلمات كنت تعرفها</item>
+        <item quantity="few">+%1$d معانٍ جديدة لكلمات كنت تعرفها</item>
+        <item quantity="many">+%1$d معنى جديدًا لكلمات كنت تعرفها</item>
+        <item quantity="other">+%1$d معنى جديد لكلمات كنت تعرفها</item>
+    </plurals>
     <string name="x_new_meanings_of_words_you_know">%1$d معانٍ جديدة لكلمات تعرفها</string>
     <string name="x_new_words">الكلمات الجديدة: %1$d</string>
+    <plurals name="x_new_words_2">
+        <item quantity="zero">**%1$d** كلمة جديدة</item>
+        <item quantity="one">**%1$d** كلمة جديدة</item>
+        <item quantity="two">**%1$d** كلمتان جديدتان</item>
+        <item quantity="few">**%1$d** كلمات جديدة</item>
+        <item quantity="many">**%1$d** كلمة جديدة</item>
+        <item quantity="other">**%1$d** كلمة جديدة</item>
+    </plurals>
     <string name="x_new_words_are_waiting">الكلمات الجديدة بانتظارك: %1$d</string>
     <string name="x_new_words_left_about_x_sessions">الكلمات الجديدة المتبقية: %1$d، نحو %2$d جلسة</string>
     <plurals name="x_new_words_since_you_started">
@@ -1078,11 +1188,27 @@
     <string name="x_of_x_words_learned">الكلمات المتعلَّمة: %1$d من %2$d</string>
     <string name="x_of_your_x_free_new_words_left">تبقّى %1$d من كلماتك الجديدة المجانية الـ %2$d</string>
     <string name="x_option">%1$s، خيار</string>
+    <plurals name="x_other_topics">
+        <item quantity="zero">%1$d موضوعًا آخر</item>
+        <item quantity="one">موضوع آخر</item>
+        <item quantity="two">موضوعان آخران</item>
+        <item quantity="few">%1$d مواضيع أخرى</item>
+        <item quantity="many">%1$d موضوعًا آخر</item>
+        <item quantity="other">%1$d موضوع آخر</item>
+    </plurals>
     <string name="x_pairs_matched">الأزواج المطابقة: %1$d</string>
     <string name="x_pairs_visible_at_once">الأزواج الظاهرة معًا: %1$d</string>
     <string name="x_pictures_x_pieces_all_placed_by_you">الصور: %1$d، القطع: %2$d، وكلها من تركيبك</string>
     <plurals name="x_pieces">
         <item quantity="other">القطع: %1$d</item>
+    </plurals>
+    <plurals name="x_pieces_placed">
+        <item quantity="zero">%1$d قطعة موضوعة</item>
+        <item quantity="one">قطعة واحدة موضوعة</item>
+        <item quantity="two">قطعتان موضوعتان</item>
+        <item quantity="few">%1$d قطع موضوعة</item>
+        <item quantity="many">%1$d قطعة موضوعة</item>
+        <item quantity="other">%1$d قطعة موضوعة</item>
     </plurals>
     <plurals name="x_pieces_to_place">
         <item quantity="other">قطع للتركيب: %1$d</item>
@@ -1092,26 +1218,90 @@
     <string name="x_saw_the_answer">شاهدت الإجابة: %1$d</string>
     <string name="x_seconds">%1$d ثانية</string>
     <string name="x_seconds_left">المتبقي: %1$d ثانية</string>
+    <plurals name="x_sessions">
+        <item quantity="zero">%1$d جلسة</item>
+        <item quantity="one">جلسة واحدة</item>
+        <item quantity="two">جلستان</item>
+        <item quantity="few">%1$d جلسات</item>
+        <item quantity="many">%1$d جلسة</item>
+        <item quantity="other">%1$d جلسة</item>
+    </plurals>
+    <plurals name="x_sets">
+        <item quantity="zero">%1$d مجموعة</item>
+        <item quantity="one">مجموعة واحدة</item>
+        <item quantity="two">مجموعتان</item>
+        <item quantity="few">%1$d مجموعات</item>
+        <item quantity="many">%1$d مجموعة</item>
+        <item quantity="other">%1$d مجموعة</item>
+    </plurals>
     <plurals name="x_spelling_questions">
         <item quantity="other">أسئلة الإملاء: %1$d</item>
+    </plurals>
+    <plurals name="x_spoken_fluently">
+        <item quantity="zero">%1$d كلمة تنطقها بطلاقة</item>
+        <item quantity="one">كلمة واحدة تنطقها بطلاقة</item>
+        <item quantity="two">كلمتان تنطقهما بطلاقة</item>
+        <item quantity="few">%1$d كلمات تنطقها بطلاقة</item>
+        <item quantity="many">%1$d كلمة تنطقها بطلاقة</item>
+        <item quantity="other">%1$d كلمة تنطقها بطلاقة</item>
     </plurals>
     <string name="x_stars_in_total">مجموع النجوم: %1$d</string>
     <plurals name="x_stress_questions">
         <item quantity="other">أسئلة النبر: %1$d</item>
     </plurals>
     <string name="x_studied_on_x">%1$s، تمت الدراسة يوم %2$s</string>
+    <plurals name="x_study_days">
+        <item quantity="zero">%1$d يومًا من الدراسة</item>
+        <item quantity="one">يوم دراسة واحد</item>
+        <item quantity="two">يوما دراسة</item>
+        <item quantity="few">%1$d أيام دراسة</item>
+        <item quantity="many">%1$d يومًا من الدراسة</item>
+        <item quantity="other">%1$d يوم دراسة</item>
+    </plurals>
+    <plurals name="x_study_days_2">
+        <item quantity="zero">**%1$d** يومًا من الدراسة</item>
+        <item quantity="one">**%1$d** يوم دراسة</item>
+        <item quantity="two">**%1$d** يوما دراسة</item>
+        <item quantity="few">**%1$d** أيام دراسة</item>
+        <item quantity="many">**%1$d** يومًا من الدراسة</item>
+        <item quantity="other">**%1$d** يوم دراسة</item>
+    </plurals>
     <string name="x_study_days_this_week">أيام الدراسة هذا الأسبوع: %1$d</string>
     <string name="x_to_practise_again">للتدرّب مجددًا: %1$d</string>
     <string name="x_to_relearn">لإعادة التعلّم: %1$d</string>
     <string name="x_to_review">للمراجعة: %1$d</string>
     <string name="x_topics">المواضيع: %1$d</string>
     <string name="x_topics_selected">المواضيع المختارة: %1$d</string>
+    <plurals name="x_weeks">
+        <item quantity="zero">%1$d أسبوعًا</item>
+        <item quantity="one">أسبوع واحد</item>
+        <item quantity="two">أسبوعان</item>
+        <item quantity="few">%1$d أسابيع</item>
+        <item quantity="many">%1$d أسبوعًا</item>
+        <item quantity="other">%1$d أسبوع</item>
+    </plurals>
+    <plurals name="x_weeks_with_study">
+        <item quantity="zero">%1$d أسبوعًا فيها دراسة</item>
+        <item quantity="one">أسبوع واحد فيه دراسة</item>
+        <item quantity="two">أسبوعان فيهما دراسة</item>
+        <item quantity="few">%1$d أسابيع فيها دراسة</item>
+        <item quantity="many">%1$d أسبوعًا فيها دراسة</item>
+        <item quantity="other">%1$d أسبوع فيه دراسة</item>
+    </plurals>
     <plurals name="x_word_pairs">
         <item quantity="other">أزواج الكلمات: %1$d</item>
     </plurals>
     <string name="x_words">الكلمات: %1$d</string>
     <plurals name="x_words_2">
         <item quantity="other">الكلمات: +%1$d</item>
+    </plurals>
+    <plurals name="x_words_3">
+        <item quantity="zero">= %1$d كلمة</item>
+        <item quantity="one">= %1$d كلمة</item>
+        <item quantity="two">= %1$d كلمتان</item>
+        <item quantity="few">= %1$d كلمات</item>
+        <item quantity="many">= %1$d كلمة</item>
+        <item quantity="other">= %1$d كلمة</item>
     </plurals>
     <string name="x_words_learned">الكلمات المتعلَّمة: %1$d</string>
     <plurals name="x_words_need_practice">
@@ -1156,6 +1346,7 @@
     <string name="x_x_x_free_topics">%1$s · %2$d/%3$d مواضيع مجانية</string>
     <string name="x_x_x_topics">%1$s · المواضيع: %2$d/%3$d</string>
     <string name="x_year">%1$s / سنة</string>
+    <string name="year_in_review">حصاد العام</string>
     <string name="yearly">سنوي</string>
     <string name="you">أنت</string>
     <string name="you_already_knew_these">كنت تعرف هذه الكلمات مسبقًا</string>
@@ -1177,6 +1368,14 @@
     <string name="you_changed_your_name_recently_you_can_change_it">غيّرت اسمك مؤخرًا. يمكنك تغييره مرة أخرى لاحقًا.</string>
     <string name="you_earn_lp_by_learning_new_words_reviewing_word">تكسب LP بتعلّم كلمات جديدة ومراجعة الكلمات عند استحقاقها والتدرّب الإضافي. الإجابات الصحيحة والخاطئة تمنح النقاط نفسها. يبدأ LP الأسبوعي من جديد كل يوم اثنين.</string>
     <string name="you_example_com">you@example.com</string>
+    <plurals name="you_explored_x_topics">
+        <item quantity="zero">استكشفت %1$d موضوعًا</item>
+        <item quantity="one">استكشفت موضوعًا واحدًا</item>
+        <item quantity="two">استكشفت موضوعين</item>
+        <item quantity="few">استكشفت %1$d مواضيع</item>
+        <item quantity="many">استكشفت %1$d موضوعًا</item>
+        <item quantity="other">استكشفت %1$d موضوعًا</item>
+    </plurals>
     <string name="you_get_2_pieces">تحصل على قطعتين</string>
     <string name="you_get_to_place_2_pieces">يمكنك تركيب قطعتين!</string>
     <string name="you_have_1_puzzle_piece">لديك قطعة واحدة</string>
@@ -1188,6 +1387,10 @@
     <string name="you_learned_x_new_words_x_new_meanings_and_revie">تعلّمت %1$d كلمات جديدة و%2$d معانٍ جديدة وراجعت %3$d كلمات.</string>
     <string name="you_ll_learn_this_meaning_in_your_next_session">ستتعلّم هذا المعنى في جلستك القادمة.</string>
     <string name="you_lose_this_piece">تخسر هذه القطعة</string>
+    <string name="you_mostly_study_in_the_afternoon">تدرس غالبًا بعد الظهر</string>
+    <string name="you_mostly_study_in_the_evening">تدرس غالبًا في المساء</string>
+    <string name="you_mostly_study_in_the_morning">تدرس غالبًا في الصباح</string>
+    <string name="you_mostly_study_late_at_night">تدرس غالبًا في وقت متأخر من الليل</string>
     <plurals name="you_placed_x_pieces">
         <item quantity="other">القطع التي ركّبتها: %1$d</item>
     </plurals>
@@ -1217,6 +1420,7 @@
     <string name="your_account_has_been_deleted">تم حذف حسابك.</string>
     <string name="your_answer">إجابتك</string>
     <string name="your_answers_won_t_be_saved">لن تُحفظ إجاباتك.</string>
+    <string name="your_best_score">أفضل نتيجة لك</string>
     <string name="your_best_stays_at_x_stars">يبقى أفضل إنجاز لك عند %1$d نجوم.</string>
     <string name="your_changes_apply_only_to_you_other_learners_ke">تغييراتك تنطبق عليك وحدك. يحتفظ المتعلّمون الآخرون بالنسخة الأصلية.</string>
     <string name="your_current_password_is_wrong">كلمة المرور الحالية غير صحيحة.</string>
@@ -1247,4 +1451,6 @@
     <string name="your_stars_are_safe">نجومك في أمان.</string>
     <string name="your_turn_is_saved_on_this_phone_it_will_be_sent">حُفظت جولتك على هذا الهاتف، وستُرسل عند عودة الاتصال.</string>
     <string name="your_vocabulary">مفرداتك</string>
+    <string name="your_x_stamp_set">مجموعة طوابعك لعام %1$s</string>
+    <string name="your_year_of_learning">عامك في التعلّم</string>
 </resources>

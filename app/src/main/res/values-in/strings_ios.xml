@@ -51,6 +51,7 @@
     <string name="app">Aplikasi</string>
     <string name="around_me">Di sekitarku</string>
     <string name="art_music">Seni &amp; Musik</string>
+    <string name="as_of_today">Per hari ini</string>
     <string name="at_least_8_characters">Minimal 8 karakter</string>
     <string name="at_least_one_letter">Minimal satu huruf</string>
     <string name="at_least_one_number">Minimal satu angka</string>
@@ -74,6 +75,8 @@
     <string name="benefits">Manfaat</string>
     <string name="best">Terbaik</string>
     <string name="best_score">Skor terbaik</string>
+    <string name="best_week_x_x_lp">Minggu terbaik: %1$s · %2$d LP</string>
+    <string name="best_weekly_rank_x">Peringkat mingguan terbaik · %1$s</string>
     <string name="best_x_x_stars">Terbaik: %1$d → %2$d bintang</string>
     <string name="billed_monthly">Ditagih bulanan</string>
     <string name="blank">kosong</string>
@@ -81,9 +84,11 @@
     <string name="build_completed">Susunan selesai</string>
     <string name="build_the_picture">Susun gambarnya</string>
     <string name="building_up">Membangun</string>
+    <string name="busiest_day">Hari paling banyak belajar</string>
     <plurals name="busiest_day_x_sessions">
         <item quantity="other">Hari tersibuk: %1$d sesi</item>
     </plurals>
+    <string name="busiest_month_x">Bulan paling banyak belajar: %1$s</string>
     <string name="business">Bisnis</string>
     <string name="business_travel">Perjalanan bisnis</string>
     <string name="by_time">Berdasarkan waktu</string>
@@ -145,6 +150,7 @@
     <string name="collection">Koleksi</string>
     <string name="collections_you_learn_from_will_show_up_here">Koleksi yang kamu pelajari akan muncul di sini.</string>
     <string name="combo_x">Combo ×%1$d</string>
+    <string name="comeback_word">Kata yang bangkit</string>
     <string name="coming_back_for_review">Akan muncul lagi untuk diulas</string>
     <string name="committed">Konsisten</string>
     <string name="communication">Komunikasi</string>
@@ -173,6 +179,7 @@
     <string name="couldn_t_load_this_word">Tidak dapat memuat kata ini</string>
     <string name="couldn_t_load_your_account">Tidak dapat memuat akunmu</string>
     <string name="couldn_t_load_your_journey">Tidak dapat memuat perjalananmu</string>
+    <string name="couldn_t_load_your_year">Tahunmu tidak dapat dimuat</string>
     <string name="couldn_t_reach_the_app_store_please_try_again">Tidak bisa terhubung ke App Store. Coba lagi.</string>
     <string name="couldn_t_record">tidak dapat merekam</string>
     <string name="couldn_t_save_your_plan">Gagal menyimpan rencanamu</string>
@@ -188,6 +195,7 @@
     <string name="current_password">Kata sandi saat ini</string>
     <string name="current_tier">Tier saat ini</string>
     <string name="daily_lessons_and_reviews">Pelajaran dan ulasan harian</string>
+    <string name="days_you_studied">Hari kamu belajar</string>
     <string name="decrease_new_words_per_day">Kurangi kata baru per hari</string>
     <string name="decrease_new_words_per_session">Kurangi kata baru per sesi</string>
     <string name="decrease_reviews_per_session">Kurangi ulasan per sesi</string>
@@ -203,11 +211,14 @@
     <string name="details_optional">Detail (opsional)</string>
     <string name="didn_t_come_back_on_your_own">Belum teringat sendiri</string>
     <string name="dining_out">Makan di luar</string>
+    <string name="distance">Jarak</string>
     <string name="done">Selesai</string>
     <string name="double_tap_to_wake_him_up">Ketuk dua kali untuk membangunkannya</string>
+    <string name="duration">Durasi</string>
     <string name="each_session">Setiap sesi</string>
     <string name="each_session_adds_up_to_3_more_meanings_of_words">Setiap sesi menambah hingga 3 arti lain dari kata yang sudah kamu kuasai.</string>
     <string name="each_session_reviews_x_words_so_some_words_will">Setiap sesi mengulas %1$d kata, jadi beberapa kata akan muncul lebih lambat dari jadwal dan lebih mudah terlupa.</string>
+    <string name="each_stamp_is_a_week_you_studied">Setiap prangko adalah satu minggu kamu belajar</string>
     <string name="each_word_earns_lp_a_limited_number_of_times_a_d">Setiap kata hanya memberi LP beberapa kali per hari, jadi sesi ini tidak menambah LP.</string>
     <string name="earn_lp_this_week_to_appear_on_the_board">Kumpulkan LP minggu ini agar tampil di papan peringkat.</string>
     <string name="easier_exercise_types">jenis latihan yang lebih mudah</string>
@@ -221,6 +232,7 @@
     <string name="edit_word">Ubah kata</string>
     <string name="edited">Diubah</string>
     <string name="education">Pendidikan</string>
+    <string name="effort">Usaha</string>
     <string name="elementary">Dasar</string>
     <string name="email">Email</string>
     <string name="empty">Kosong</string>
@@ -257,6 +269,10 @@
     <string name="finish_today_s_flow_and_your_words_will_collect">Selesaikan alur belajar hari ini dan kata-katamu akan terkumpul di sini.</string>
     <string name="finish_your_first_session_to_begin">Selesaikan sesi pertamamu untuk memulai.</string>
     <string name="finished">Selesai dipelajari</string>
+    <plurals name="finished_x_topics">
+        <item quantity="other">Menyelesaikan %1$d topik</item>
+    </plurals>
+    <string name="first_and_latest_word">Kata pertama dan terbaru</string>
     <string name="first_steps">Langkah Awal</string>
     <string name="fix_the_spelling">Perbaiki ejaan</string>
     <string name="flip_letters">Balik Huruf</string>
@@ -270,9 +286,16 @@
     <string name="for_reference_only_not_part_of_this_lesson">Hanya sebagai referensi · Bukan bagian dari pelajaran ini</string>
     <string name="for_reference_only_not_part_of_this_lesson_2">Hanya sebagai referensi. Bukan bagian dari pelajaran ini.</string>
     <string name="forgot_password">Lupa kata sandi?</string>
+    <plurals name="forgotten_x_times">
+        <item quantity="other">Terlupa %1$d kali.</item>
+    </plurals>
     <string name="free">Gratis</string>
     <string name="free_1_collection_x_topics">Gratis: 1 koleksi, %1$d topik</string>
     <string name="free_x_words">Gratis: %1$d kata</string>
+    <string name="from_the_server">Dari server</string>
+    <string name="from_x">Berangkat · %1$s</string>
+    <string name="from_x_the_day_of_your_first_session_to_today">Dari %1$s, hari sesi pertamamu, sampai hari ini.</string>
+    <string name="from_x_x_to_x_x">Dari %1$s, %2$s, ke %3$s, %4$s</string>
     <string name="general_business">Bisnis umum</string>
     <string name="gentle">Santai</string>
     <string name="get_a_pronunciation_score_with_premium">Dapatkan skor pengucapan dengan Premium</string>
@@ -306,6 +329,9 @@
     <string name="in_motion">Bergerak</string>
     <string name="in_progress">Sedang berlangsung</string>
     <string name="in_the_answer_slot">Di kolom jawaban</string>
+    <plurals name="in_x_reviews">
+        <item quantity="other">dalam %1$d ulasan</item>
+    </plurals>
     <plurals name="in_x_sessions">
         <item quantity="other">dalam %1$d sesi</item>
     </plurals>
@@ -328,6 +354,7 @@
     <string name="join_the_leaderboard">Gabung ke papan peringkat</string>
     <string name="join_the_leaderboard_to_see_who_s_around_you">Gabung ke papan peringkat untuk melihat siapa saja di sekitarmu.</string>
     <string name="journey">Perjalanan</string>
+    <string name="journey_ticket">Tiket perjalanan</string>
     <string name="keep_going">Lanjutkan</string>
     <string name="keep_going_at_your_own_pace">Lanjutkan sesuai kecepatanmu sendiri.</string>
     <string name="keep_it_or_try_for_two">Simpan, atau coba dapat dua?</string>
@@ -401,10 +428,13 @@
     <string name="log_in_again_to_delete_your_account">Masuk lagi untuk menghapus akunmu.</string>
     <string name="log_out">Keluar</string>
     <string name="longest_combo">Combo terpanjang</string>
+    <string name="look_back_at_x">Lihat lagi %1$s</string>
+    <string name="look_back_at_your_year">Lihat kembali tahunmu</string>
     <string name="look_up">Cari</string>
     <string name="looking_up_your_word">Mencari katamu…</string>
     <string name="lower_new_words">Kurangi kata baru</string>
     <string name="lowered_to_x_new_words">Dikurangi menjadi %1$d kata baru</string>
+    <string name="lp_earned_this_year">LP yang didapat tahun ini</string>
     <string name="lp_this_week">LP minggu ini</string>
     <string name="manage_added">Kelola kata tambahan</string>
     <string name="manage_subscription">Kelola langganan</string>
@@ -433,6 +463,7 @@
     <string name="monthly">Bulanan</string>
     <string name="moods">Suasana hati</string>
     <string name="more_actions">Tindakan lainnya</string>
+    <string name="most_sessions_start_at_x">Sesi paling sering dimulai pukul %1$s</string>
     <string name="my_answer_should_be_accepted">Jawabanku seharusnya diterima</string>
     <string name="my_pronunciation_was_marked_wrong">Pelafalanku dinilai salah</string>
     <string name="my_words">Kata Saya</string>
@@ -452,6 +483,7 @@
     <string name="new_meanings_2">arti baru</string>
     <string name="new_milestone">Tonggak baru</string>
     <string name="new_password">Kata sandi baru</string>
+    <string name="new_tier_this_year">Tier baru tahun ini</string>
     <string name="new_turn_ready">Giliran baru siap</string>
     <string name="new_word">Kata baru</string>
     <string name="new_words">Kata baru</string>
@@ -460,14 +492,17 @@
     <string name="new_words_come_from_the_topics_you_choose">Kata baru berasal dari topik yang kamu pilih.</string>
     <string name="new_words_complete">Kata baru selesai</string>
     <string name="new_words_per_day">Kata baru per hari</string>
+    <string name="new_words_per_month">Kata baru per bulan</string>
     <string name="new_words_per_period">Kata baru per periode</string>
     <string name="new_words_per_session">Kata baru per sesi</string>
     <string name="new_words_since_you_started">Kata baru sejak kamu mulai</string>
     <string name="new_words_this_month">Kata baru bulan ini</string>
     <string name="new_words_this_week">Kata baru minggu ini</string>
+    <string name="new_words_this_year">Kata baru tahun ini</string>
     <string name="new_words_x">Kata baru +%1$d</string>
     <string name="next">Berikutnya</string>
     <string name="next_level">Level berikutnya</string>
+    <string name="next_page">Halaman berikutnya</string>
     <string name="next_review_x">Ulasan berikutnya %1$s</string>
     <string name="next_session">Sesi berikutnya</string>
     <string name="next_turn">Giliran berikutnya</string>
@@ -499,6 +534,7 @@
     <string name="no_words_match_x">Tidak ada kata yang cocok dengan “%1$s”</string>
     <string name="no_words_need_practice">Tidak ada kata yang perlu dilatih</string>
     <string name="no_words_yet">Belum ada kata</string>
+    <string name="no_year_to_look_back_on_yet">Belum ada tahun untuk dilihat kembali</string>
     <string name="nobody_is_on_the_board_yet_this_week">Belum ada siapa pun di papan peringkat minggu ini.</string>
     <string name="none">Tidak ada</string>
     <string name="not_a_match">Tidak cocok</string>
@@ -531,9 +567,11 @@
     <string name="nothing_to_review">Tidak ada yang perlu diulas</string>
     <string name="noun">kata benda</string>
     <string name="now_fluent_x">Sekarang lancar (%1$d)</string>
+    <string name="now_you_remember_it">Sekarang kamu ingat.</string>
     <string name="off">Mati</string>
     <string name="offensive_name">Nama yang menyinggung</string>
     <string name="office">Kantor</string>
+    <string name="on_x_you_remembered_it">Pada %1$s kamu berhasil ingat.</string>
     <string name="on_your_path">Ada di jalur belajarmu</string>
     <string name="one_long_word_of_x_letters_fix_the_spelling_then">Satu kata panjang %1$d huruf: perbaiki ejaannya, lalu temukan tekanannya.</string>
     <string name="one_mistake">Satu kesalahan</string>
@@ -541,6 +579,7 @@
     <string name="one_more_try_left">Sisa satu kesempatan lagi</string>
     <string name="one_more_try_left_with_3_new_hearts">Sisa satu kesempatan lagi, dengan 3 nyawa baru</string>
     <string name="one_session_isn_t_mastery_come_back_to_the_words">Satu sesi belum cukup untuk menguasai — kembali ke kata-kata di bawah ini dalam satu atau dua hari.</string>
+    <string name="one_stamp_set_a_year_since_the_year_you_started">Satu set prangko setiap tahun, sejak tahun kamu mulai belajar.</string>
     <string name="only_shown_on_the_leaderboard_if_you_join_it_you">Hanya ditampilkan di papan peringkat jika kamu bergabung. Emailmu tidak pernah ditampilkan.</string>
     <string name="only_x_new_words_left_today_in_x">Hari ini hanya tersisa %1$d kata baru di %2$s</string>
     <string name="opens_the_exercise">Membuka latihan.</string>
@@ -552,6 +591,7 @@
     <string name="other_meanings">Arti lain</string>
     <string name="other_meanings_of_x">Arti lain dari “%1$s”</string>
     <string name="other_meanings_x">Arti lain, %1$d</string>
+    <string name="page_x_of_x">Halaman %1$d dari %2$d</string>
     <string name="part_of_speech">Jenis kata</string>
     <string name="passed_on_the_first_try">Lulus di percobaan pertama</string>
     <string name="password">Kata sandi</string>
@@ -568,6 +608,9 @@
     <string name="picture_in_progress">Gambar yang sedang disusun</string>
     <string name="picture_x_of_x">Gambar %1$d dari %2$d</string>
     <string name="picture_x_x">Gambar %1$d/%2$d</string>
+    <string name="pictures">Lukisan</string>
+    <string name="pictures_completed_this_year">Lukisan selesai tahun ini</string>
+    <string name="pieces_placed_this_year">Keping yang dipasang tahun ini</string>
     <string name="pieces_x_of_x">Kepingan: %1$d dari %2$d</string>
     <string name="pinch_to_zoom">Cubit untuk memperbesar</string>
     <string name="place_it">Pasang</string>
@@ -598,6 +641,7 @@
     <string name="preparing_your_test">Menyiapkan tesmu</string>
     <string name="preposition">kata depan</string>
     <string name="pretending_to_be_someone_else">Berpura-pura menjadi orang lain</string>
+    <string name="previous_page">Halaman sebelumnya</string>
     <string name="price">Harga</string>
     <string name="privacy_policy">Kebijakan Privasi</string>
     <string name="private_to_you">Hanya kamu yang bisa melihat</string>
@@ -617,6 +661,7 @@
     <string name="pronunciation_scoring_is_used_up_until_x_this_ta">Penilaian pengucapan habis sampai %1$s. Rekaman ini diperiksa di perangkatmu.</string>
     <string name="purchasing">Pembelian</string>
     <string name="puts_it_in_its_place">Menaruhnya di tempatnya.</string>
+    <string name="puzzle">Puzzle</string>
     <string name="puzzle_challenge">Tantangan Puzzle</string>
     <string name="question_x_of_x">Pertanyaan %1$d dari %2$d</string>
     <string name="questions_come_from_words_you_ve_learned">Soal diambil dari kata yang sudah kamu pelajari.</string>
@@ -624,6 +669,7 @@
     <string name="questions_come_from_words_you_ve_learned_some_wo_2">Soal diambil dari kata yang sudah kamu pelajari. Beberapa kata muncul lagi karena kata yang cocok masih sedikit: belajar kata baru akan memunculkan kata lain.Giliran ini lebih pendek karena kata yang cocok untuk setiap babak belum cukup.</string>
     <string name="questions_come_from_words_you_ve_learned_this_tu">Soal diambil dari kata yang sudah kamu pelajari. Giliran ini lebih pendek karena kata yang cocok untuk setiap babak belum cukup.</string>
     <string name="random_practice">Latihan Acak</string>
+    <string name="rank_x_of_x">Peringkat %1$d dari %2$d</string>
     <string name="ranking">Peringkat</string>
     <string name="reached">Tercapai</string>
     <string name="read_words_aloud_in_your_lessons_right_or_wrong">Baca kata dengan lantang di pelajaranmu. Benar atau salah, progresmu tidak pernah berubah.</string>
@@ -688,6 +734,7 @@
     <string name="reviews_per_session">Ulasan per sesi</string>
     <string name="reviews_session">Ulasan / sesi</string>
     <string name="reviews_x">Ulasan +%1$d</string>
+    <string name="rhythm">Ritme</string>
     <string name="right_after_a_hint_or_another_try">Benar setelah petunjuk atau percobaan lain</string>
     <string name="right_after_another_try">Benar setelah mencoba lagi</string>
     <string name="right_but_not_fully_on_your_own">Benar, tetapi belum sepenuhnya tanpa bantuan</string>
@@ -703,10 +750,15 @@
     <string name="s_12_months_x">12 bulan · %1$s</string>
     <string name="s_1_of_1_meaning_learned">1 dari 1 arti dipelajari</string>
     <string name="s_1_wager">1 taruhan</string>
+    <string name="s_2027_full_year">2027 · Setahun penuh</string>
+    <string name="s_2027_little_data">2027 · Sedikit data</string>
+    <string name="s_2027_lots_of_data">2027 · Banyak data</string>
+    <string name="s_2028_sample_issue">2028 · Edisi contoh</string>
     <string name="s_3_20_letters_numbers_or_starting_with_a_letter">3–20 huruf, angka, “_” atau “.”, diawali huruf.</string>
     <string name="s_3_hearts_each_mistake_costs_one">3 nyawa. Setiap salah berkurang satu.</string>
     <string name="s_6_digit_code">Kode 6 digit</string>
     <string name="s_continue">Lanjut</string>
+    <string name="s_new">Baru</string>
     <string name="said_fluently">Diucapkan lancar</string>
     <string name="said_right">diucapkan benar</string>
     <string name="said_right_again_and_again">Diucapkan benar berkali-kali</string>
@@ -714,6 +766,7 @@
     <string name="said_right_x_of_x_words">Diucapkan benar: %1$d dari %2$d kata</string>
     <string name="same_words_3_new_hearts_clear_all_three_rounds_t">Kata yang sama, 3 nyawa baru. Lewati tiga babak untuk memasang 1 keping.</string>
     <string name="sample_ad">Contoh iklan</string>
+    <string name="samples">Contoh</string>
     <string name="save">Simpan</string>
     <string name="save_changes">Simpan perubahan</string>
     <string name="save_image">Simpan gambar</string>
@@ -804,6 +857,8 @@
     <string name="speech_checking_isn_t_available_on_this_device_t">Pemeriksaan ucapan tidak tersedia di perangkat ini. Aktifkan Pengenalan Ucapan untuk Syll di Pengaturan.</string>
     <string name="spelling">Ejaan</string>
     <string name="sports">Olahraga</string>
+    <string name="square">Persegi</string>
+    <string name="stamp_album">Album prangko</string>
     <string name="start">Mulai</string>
     <string name="start_flow">Mulai alur</string>
     <string name="start_free_trial">Mulai uji coba gratis</string>
@@ -819,8 +874,11 @@
     <string name="still_to_practise">Masih perlu dilatih</string>
     <string name="stop_and_place_1_piece">Berhenti dan pasang 1 keping</string>
     <string name="stop_recording">Hentikan perekaman</string>
+    <string name="story">Story</string>
+    <string name="study_days">Hari belajar</string>
     <string name="study_days_this_week">Hari belajar minggu ini</string>
     <string name="study_now">Belajar sekarang</string>
+    <string name="study_time">Waktu belajar</string>
     <string name="study_today_to_play_again">Belajar hari ini untuk main lagi</string>
     <plurals name="study_x_more_days_to_play_again">
         <item quantity="other">Belajar %1$d hari lagi untuk main lagi</item>
@@ -832,6 +890,7 @@
     <string name="syll">Syll</string>
     <string name="syll_scores_it_and_picks_your_level">Syll menilainya dan memilihkan levelmu</string>
     <string name="syll_splits_the_time_between_reviews_and_new_wor">Syll membagi waktu untuk ulasan dan kata baru.</string>
+    <string name="syll_x_stamp_set">Syll · Set prangko %1$s</string>
     <string name="syllie_animations">Animasi Syllie</string>
     <string name="syllie_is_asleep">Syllie sedang tidur</string>
     <string name="takes_are_checked_on_your_device_until_x">Sampai %1$s, rekamanmu diperiksa di perangkatmu.</string>
@@ -842,6 +901,7 @@
     <string name="tap_the_microphone_and_read_aloud">Ketuk mikrofon dan bacalah dengan suara keras.</string>
     <string name="tap_the_stressed_syllable">Ketuk suku kata yang ditekan</string>
     <string name="tap_the_wrong_letter">Ketuk huruf yang salah</string>
+    <string name="tap_to_continue">Ketuk untuk lanjut</string>
     <string name="technology">Teknologi</string>
     <string name="tell_us_what_s_wrong">Jelaskan apa yang salah</string>
     <string name="telling_stories_talking_about_work">Bercerita, membicarakan pekerjaan</string>
@@ -902,10 +962,13 @@
     <string name="time_s">Waktu (dtk)</string>
     <string name="time_s_up">Waktu habis.</string>
     <string name="to_review">untuk diulas</string>
+    <string name="to_x">Tiba · %1$s</string>
     <string name="today_s_lesson">Pelajaran hari ini</string>
     <string name="toeic">TOEIC</string>
     <string name="too_bad_you_re_out_of_hearts">Sayang sekali, nyawa habis</string>
     <string name="too_many_tries_please_wait_a_minute_and_try_agai">Terlalu banyak percobaan. Tunggu satu menit lalu coba lagi.</string>
+    <string name="top_topic">Topik teratas</string>
+    <string name="topics">Topik</string>
     <string name="topics_x_x">Topik · %1$d/%2$d</string>
     <string name="total_attempts">Total percobaan</string>
     <string name="tracking_since_x">Dicatat sejak %1$s</string>
@@ -944,6 +1007,7 @@
     <string name="used_a_hint">Memakai petunjuk</string>
     <string name="verb">kata kerja</string>
     <string name="vietnamese_meaning_x">Arti dalam bahasa Vietnam: %1$s</string>
+    <string name="vocabulary">Kosakata</string>
     <string name="watch_an_ad_to_play_again">Tonton iklan untuk main lagi</string>
     <string name="we_couldn_t_check_this_run">Kami tidak dapat memeriksa ronde ini</string>
     <string name="we_couldn_t_confirm_this_purchase_please_try_aga">Pembelian ini belum bisa dikonfirmasi. Coba lagi.</string>
@@ -960,8 +1024,11 @@
     <string name="weekly_leaderboard">Papan peringkat mingguan</string>
     <string name="weekly_rank">Peringkat mingguan</string>
     <string name="weekly_ranking">Peringkat mingguan</string>
+    <string name="weeks_on_goal_x_x">Minggu capai target: %1$d/%2$d</string>
     <string name="what_s_wrong">Apa yang salah?</string>
     <string name="what_s_your_english_level">Apa level bahasa Inggrismu?</string>
+    <string name="where_you_started">Titik awalmu</string>
+    <string name="where_you_started_and_where_you_are">Titik awal dan titik akhirmu</string>
     <string name="which_collection_do_you_want_to_learn">Koleksi mana yang ingin kamu pelajari?</string>
     <string name="which_topics_interest_you">Topik apa yang kamu minati?</string>
     <string name="which_word_do_you_want_to_learn">Kata apa yang ingin kamu pelajari?</string>
@@ -979,7 +1046,9 @@
     <string name="words_due_for_review_wait_for_the_next_session">Kata yang jatuh tempo diulas menunggu sesi berikutnya.</string>
     <string name="words_for_daily_conversations_and_life">Kata untuk percakapan dan kehidupan sehari-hari</string>
     <string name="words_learned">Kata dipelajari</string>
+    <string name="words_mastered">Kata yang dikuasai</string>
     <string name="words_reviewed">Kata diulas</string>
+    <string name="words_spoken">Kata diucapkan</string>
     <string name="words_to_look_at_again">Kata untuk dilihat lagi</string>
     <string name="words_to_practise">kata untuk dilatih</string>
     <string name="words_to_review">Kata untuk diulas</string>
@@ -990,6 +1059,8 @@
     <string name="words_you_keep_missing_will_show_up_here">Kata yang sering kamu salah akan muncul di sini.</string>
     <string name="words_you_learned_in_the_topics_you_removed_will">Kata yang kamu pelajari di topik yang kamu hapus akan tetap muncul untuk diulas agar tidak terlupa. Kata-kata itu akan muncul lebih jarang saat kamu semakin mengingatnya.</string>
     <string name="words_you_learned_in_x_will_still_come_back_for">Kata yang kamu pelajari di %1$s akan tetap muncul untuk diulas agar tidak terlupa. Kata-kata itu akan muncul lebih jarang saat kamu semakin mengingatnya.</string>
+    <string name="words_you_practised_aloud">Kata yang kamu latih ucapkan</string>
+    <string name="words_you_reviewed">Kata yang kamu ulas</string>
     <string name="working_out_your_level">Menentukan levelmu</string>
     <string name="workplace">Tempat kerja</string>
     <string name="workplace_english_that_shows_up_on_the_test">Bahasa Inggris tempat kerja yang muncul dalam tes</string>
@@ -998,6 +1069,9 @@
     <string name="x_already_knew">+%1$d sudah tahu</string>
     <string name="x_and_x_more">%1$s dan %2$d lainnya</string>
     <string name="x_answers_weren_t_scored_x">%1$d jawaban tidak dinilai: %2$s</string>
+    <plurals name="x_days">
+        <item quantity="other">%1$d hari</item>
+    </plurals>
     <string name="x_days_a_week">%1$d hari seminggu</string>
     <plurals name="x_days_learned">
         <item quantity="other">%1$d hari belajar</item>
@@ -1026,8 +1100,14 @@
     <string name="x_new_meaning">%1$s · arti baru</string>
     <string name="x_new_meanings">+%1$d arti baru</string>
     <string name="x_new_meanings_2">%1$d arti baru</string>
+    <plurals name="x_new_meanings_of_words_you_already_knew">
+        <item quantity="other">+%1$d arti baru dari kata yang sudah kamu kenal</item>
+    </plurals>
     <string name="x_new_meanings_of_words_you_know">%1$d arti baru dari kata yang kamu tahu</string>
     <string name="x_new_words">%1$d kata baru</string>
+    <plurals name="x_new_words_2">
+        <item quantity="other">**%1$d** kata baru</item>
+    </plurals>
     <string name="x_new_words_are_waiting">%1$d kata baru menunggumu.</string>
     <string name="x_new_words_left_about_x_sessions">Sisa %1$d kata baru, sekitar %2$d sesi</string>
     <plurals name="x_new_words_since_you_started">
@@ -1058,11 +1138,17 @@
     <string name="x_of_x_words_learned">%1$d dari %2$d kata dipelajari</string>
     <string name="x_of_your_x_free_new_words_left">Tersisa %1$d dari %2$d kata baru gratis</string>
     <string name="x_option">%1$s, pilihan</string>
+    <plurals name="x_other_topics">
+        <item quantity="other">%1$d topik lainnya</item>
+    </plurals>
     <string name="x_pairs_matched">%1$d pasang cocok</string>
     <string name="x_pairs_visible_at_once">%1$d pasang terlihat sekaligus</string>
     <string name="x_pictures_x_pieces_all_placed_by_you">%1$d gambar, %2$d keping, semuanya kamu pasang sendiri</string>
     <plurals name="x_pieces">
         <item quantity="other">%1$d keping</item>
+    </plurals>
+    <plurals name="x_pieces_placed">
+        <item quantity="other">%1$d keping terpasang</item>
     </plurals>
     <plurals name="x_pieces_to_place">
         <item quantity="other">%1$d keping untuk dipasang</item>
@@ -1072,26 +1158,50 @@
     <string name="x_saw_the_answer">%1$d melihat jawaban</string>
     <string name="x_seconds">%1$d detik</string>
     <string name="x_seconds_left">Sisa %1$d detik</string>
+    <plurals name="x_sessions">
+        <item quantity="other">%1$d sesi</item>
+    </plurals>
+    <plurals name="x_sets">
+        <item quantity="other">%1$d set</item>
+    </plurals>
     <plurals name="x_spelling_questions">
         <item quantity="other">%1$d soal ejaan</item>
+    </plurals>
+    <plurals name="x_spoken_fluently">
+        <item quantity="other">%1$d diucapkan dengan lancar</item>
     </plurals>
     <string name="x_stars_in_total">Total %1$d bintang</string>
     <plurals name="x_stress_questions">
         <item quantity="other">%1$d soal tekanan kata</item>
     </plurals>
     <string name="x_studied_on_x">%1$s, belajar pada %2$s</string>
+    <plurals name="x_study_days">
+        <item quantity="other">%1$d hari belajar</item>
+    </plurals>
+    <plurals name="x_study_days_2">
+        <item quantity="other">**%1$d** hari belajar</item>
+    </plurals>
     <string name="x_study_days_this_week">%1$d hari belajar minggu ini</string>
     <string name="x_to_practise_again">%1$d perlu dilatih lagi</string>
     <string name="x_to_relearn">%1$d perlu dipelajari lagi</string>
     <string name="x_to_review">%1$d untuk diulas</string>
     <string name="x_topics">%1$d topik</string>
     <string name="x_topics_selected">%1$d topik dipilih</string>
+    <plurals name="x_weeks">
+        <item quantity="other">%1$d minggu</item>
+    </plurals>
+    <plurals name="x_weeks_with_study">
+        <item quantity="other">%1$d minggu dengan belajar</item>
+    </plurals>
     <plurals name="x_word_pairs">
         <item quantity="other">%1$d pasang kata</item>
     </plurals>
     <string name="x_words">%1$d kata</string>
     <plurals name="x_words_2">
         <item quantity="other">+%1$d kata</item>
+    </plurals>
+    <plurals name="x_words_3">
+        <item quantity="other">= %1$d kata</item>
     </plurals>
     <string name="x_words_learned">%1$d kata dipelajari</string>
     <plurals name="x_words_need_practice">
@@ -1121,6 +1231,7 @@
     <string name="x_x_x_free_topics">%1$s · %2$d/%3$d topik gratis</string>
     <string name="x_x_x_topics">%1$s · %2$d/%3$d topik</string>
     <string name="x_year">%1$s / tahun</string>
+    <string name="year_in_review">Kilas balik tahun</string>
     <string name="yearly">Tahunan</string>
     <string name="you">Kamu</string>
     <string name="you_already_knew_these">Kamu sudah tahu kata-kata ini</string>
@@ -1137,6 +1248,9 @@
     <string name="you_changed_your_name_recently_you_can_change_it">Kamu baru saja mengubah namamu. Kamu bisa mengubahnya lagi nanti.</string>
     <string name="you_earn_lp_by_learning_new_words_reviewing_word">Kamu mendapat LP dengan mempelajari kata baru, mengulas kata saat jatuh tempo, dan berlatih tambahan. Jawaban benar dan salah mendapat LP yang sama. LP mingguan dimulai lagi setiap hari Senin.</string>
     <string name="you_example_com">you@example.com</string>
+    <plurals name="you_explored_x_topics">
+        <item quantity="other">Kamu menjelajahi %1$d topik</item>
+    </plurals>
     <string name="you_get_2_pieces">Dapat 2 keping</string>
     <string name="you_get_to_place_2_pieces">Kamu bisa memasang 2 keping!</string>
     <string name="you_have_1_puzzle_piece">Kamu punya 1 keping puzzle</string>
@@ -1148,6 +1262,10 @@
     <string name="you_learned_x_new_words_x_new_meanings_and_revie">Kamu mempelajari %1$d kata baru, %2$d arti baru, dan mengulas %3$d kata.</string>
     <string name="you_ll_learn_this_meaning_in_your_next_session">Kamu akan mempelajari arti ini di sesi berikutnya.</string>
     <string name="you_lose_this_piece">Keping ini hilang</string>
+    <string name="you_mostly_study_in_the_afternoon">Kamu paling sering belajar siang hari</string>
+    <string name="you_mostly_study_in_the_evening">Kamu paling sering belajar malam hari</string>
+    <string name="you_mostly_study_in_the_morning">Kamu paling sering belajar pagi hari</string>
+    <string name="you_mostly_study_late_at_night">Kamu paling sering belajar larut malam</string>
     <plurals name="you_placed_x_pieces">
         <item quantity="other">Kamu memasang %1$d keping</item>
     </plurals>
@@ -1177,6 +1295,7 @@
     <string name="your_account_has_been_deleted">Akunmu telah dihapus.</string>
     <string name="your_answer">Jawabanmu</string>
     <string name="your_answers_won_t_be_saved">Jawabanmu tidak akan disimpan.</string>
+    <string name="your_best_score">Skor terbaikmu</string>
     <string name="your_best_stays_at_x_stars">Rekor terbaikmu tetap %1$d bintang.</string>
     <string name="your_changes_apply_only_to_you_other_learners_ke">Perubahanmu hanya berlaku untukmu. Pelajar lain tetap melihat versi aslinya.</string>
     <string name="your_current_password_is_wrong">Kata sandi saat ini salah.</string>
@@ -1207,4 +1326,6 @@
     <string name="your_stars_are_safe">Bintangmu aman.</string>
     <string name="your_turn_is_saved_on_this_phone_it_will_be_sent">Giliranmu tersimpan di ponsel ini. Akan dikirim saat kamu kembali online.</string>
     <string name="your_vocabulary">Kosakatamu</string>
+    <string name="your_x_stamp_set">Set prangko %1$s milikmu</string>
+    <string name="your_year_of_learning">Tahun belajarmu</string>
 </resources>

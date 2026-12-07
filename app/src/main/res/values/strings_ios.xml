@@ -51,6 +51,7 @@
     <string name="app">App</string>
     <string name="around_me">Around me</string>
     <string name="art_music">Art &amp; Music</string>
+    <string name="as_of_today">As of today</string>
     <string name="at_least_8_characters">At least 8 characters</string>
     <string name="at_least_one_letter">At least one letter</string>
     <string name="at_least_one_number">At least one number</string>
@@ -74,6 +75,8 @@
     <string name="benefits">Benefits</string>
     <string name="best">Best</string>
     <string name="best_score">Best score</string>
+    <string name="best_week_x_x_lp">Best week: %1$s · %2$d LP</string>
+    <string name="best_weekly_rank_x">Best weekly rank · %1$s</string>
     <string name="best_x_x_stars">Best: %1$d → %2$d stars</string>
     <string name="billed_monthly">Billed monthly</string>
     <string name="blank">blank</string>
@@ -81,10 +84,12 @@
     <string name="build_completed">Build completed</string>
     <string name="build_the_picture">Build the picture</string>
     <string name="building_up">Building Up</string>
+    <string name="busiest_day">Busiest day</string>
     <plurals name="busiest_day_x_sessions">
         <item quantity="one">Busiest day: %1$d session</item>
         <item quantity="other">Busiest day: %1$d sessions</item>
     </plurals>
+    <string name="busiest_month_x">Busiest month: %1$s</string>
     <string name="business">Business</string>
     <string name="business_travel">Business travel</string>
     <string name="by_time">By time</string>
@@ -147,6 +152,7 @@
     <string name="collection_finished">Collection finished</string>
     <string name="collections_you_learn_from_will_show_up_here">Collections you learn from will show up here.</string>
     <string name="combo_x">Combo ×%1$d</string>
+    <string name="comeback_word">Comeback word</string>
     <string name="coming_back_for_review">Coming back for review</string>
     <string name="committed">Committed</string>
     <string name="communication">Communication</string>
@@ -175,6 +181,7 @@
     <string name="couldn_t_load_this_word">Couldn’t load this word</string>
     <string name="couldn_t_load_your_account">Couldn’t load your account</string>
     <string name="couldn_t_load_your_journey">Couldn’t load your journey</string>
+    <string name="couldn_t_load_your_year">Couldn’t load your year</string>
     <string name="couldn_t_reach_the_app_store_please_try_again">Couldn’t reach the App Store. Please try again.</string>
     <string name="couldn_t_record">couldn’t record</string>
     <string name="couldn_t_save_your_plan">Couldn’t save your plan</string>
@@ -190,6 +197,7 @@
     <string name="current_password">Current password</string>
     <string name="current_tier">Current Tier</string>
     <string name="daily_lessons_and_reviews">Daily lessons and reviews</string>
+    <string name="days_you_studied">Days you studied</string>
     <string name="decrease_new_words_per_day">Decrease new words per day</string>
     <string name="decrease_new_words_per_session">Decrease new words per session</string>
     <string name="decrease_reviews_per_session">Decrease reviews per session</string>
@@ -205,11 +213,14 @@
     <string name="details_optional">Details (optional)</string>
     <string name="didn_t_come_back_on_your_own">Didn’t come back on your own</string>
     <string name="dining_out">Dining out</string>
+    <string name="distance">Distance</string>
     <string name="done">Done</string>
     <string name="double_tap_to_wake_him_up">Double-tap to wake him up</string>
+    <string name="duration">Duration</string>
     <string name="each_session">Each session</string>
     <string name="each_session_adds_up_to_3_more_meanings_of_words">Each session adds up to 3 more meanings of words you know well.</string>
     <string name="each_session_reviews_x_words_so_some_words_will">Each session reviews %1$d words, so some words will come back later than planned and are easier to forget.</string>
+    <string name="each_stamp_is_a_week_you_studied">Each stamp is a week you studied</string>
     <string name="each_word_earns_lp_a_limited_number_of_times_a_d">Each word earns LP a limited number of times a day, so this session added none.</string>
     <string name="earn_lp_this_week_to_appear_on_the_board">Earn LP this week to appear on the board.</string>
     <string name="easier_exercise_types">easier exercise types</string>
@@ -223,6 +234,7 @@
     <string name="edit_word">Edit word</string>
     <string name="edited">Edited</string>
     <string name="education">Education</string>
+    <string name="effort">Effort</string>
     <string name="elementary">Elementary</string>
     <string name="email">Email</string>
     <string name="empty">Empty</string>
@@ -259,6 +271,11 @@
     <string name="finish_today_s_flow_and_your_words_will_collect">Finish today’s flow and your words will collect here.</string>
     <string name="finish_your_first_session_to_begin">Finish your first session to begin.</string>
     <string name="finished">Finished</string>
+    <plurals name="finished_x_topics">
+        <item quantity="one">Finished %1$d topic</item>
+        <item quantity="other">Finished %1$d topics</item>
+    </plurals>
+    <string name="first_and_latest_word">First and latest word</string>
     <string name="first_steps">First Steps</string>
     <string name="fix_the_spelling">Fix the spelling</string>
     <string name="flip_letters">Flip Letters</string>
@@ -272,9 +289,17 @@
     <string name="for_reference_only_not_part_of_this_lesson">For reference only · Not part of this lesson</string>
     <string name="for_reference_only_not_part_of_this_lesson_2">For reference only. Not part of this lesson.</string>
     <string name="forgot_password">Forgot password?</string>
+    <plurals name="forgotten_x_times">
+        <item quantity="one">Forgotten %1$d time.</item>
+        <item quantity="other">Forgotten %1$d times.</item>
+    </plurals>
     <string name="free">Free</string>
     <string name="free_1_collection_x_topics">Free: 1 collection, %1$d topics</string>
     <string name="free_x_words">Free: %1$d words</string>
+    <string name="from_the_server">From the server</string>
+    <string name="from_x">From · %1$s</string>
+    <string name="from_x_the_day_of_your_first_session_to_today">From %1$s, the day of your first session, to today.</string>
+    <string name="from_x_x_to_x_x">From %1$s, %2$s, to %3$s, %4$s</string>
     <string name="general_business">General business</string>
     <string name="gentle">Gentle</string>
     <string name="get_a_pronunciation_score_with_premium">Get a pronunciation score with Premium</string>
@@ -308,6 +333,10 @@
     <string name="in_motion">In Motion</string>
     <string name="in_progress">In progress</string>
     <string name="in_the_answer_slot">In the answer slot</string>
+    <plurals name="in_x_reviews">
+        <item quantity="one">in %1$d review</item>
+        <item quantity="other">in %1$d reviews</item>
+    </plurals>
     <plurals name="in_x_sessions">
         <item quantity="one">in %1$d session</item>
         <item quantity="other">in %1$d sessions</item>
@@ -331,6 +360,7 @@
     <string name="join_the_leaderboard">Join the leaderboard</string>
     <string name="join_the_leaderboard_to_see_who_s_around_you">Join the leaderboard to see who’s around you.</string>
     <string name="journey">Journey</string>
+    <string name="journey_ticket">Journey ticket</string>
     <string name="keep_going">Keep going</string>
     <string name="keep_going_at_your_own_pace">Keep going at your own pace.</string>
     <string name="keep_it_or_try_for_two">Keep it, or try for two?</string>
@@ -405,10 +435,13 @@
     <string name="log_in_again_to_delete_your_account">Log in again to delete your account.</string>
     <string name="log_out">Log out</string>
     <string name="longest_combo">Longest combo</string>
+    <string name="look_back_at_x">Look back at %1$s</string>
+    <string name="look_back_at_your_year">Look back at your year</string>
     <string name="look_up">Look up</string>
     <string name="looking_up_your_word">Looking up your word…</string>
     <string name="lower_new_words">Lower new words</string>
     <string name="lowered_to_x_new_words">Lowered to %1$d new words</string>
+    <string name="lp_earned_this_year">LP earned this year</string>
     <string name="lp_this_week">LP this week</string>
     <string name="manage_added">Manage added</string>
     <string name="manage_subscription">Manage subscription</string>
@@ -437,6 +470,7 @@
     <string name="monthly">Monthly</string>
     <string name="moods">Moods</string>
     <string name="more_actions">More actions</string>
+    <string name="most_sessions_start_at_x">Most sessions start at %1$s</string>
     <string name="my_answer_should_be_accepted">My answer should be accepted</string>
     <string name="my_pronunciation_was_marked_wrong">My pronunciation was marked wrong</string>
     <string name="my_words">My Words</string>
@@ -456,6 +490,7 @@
     <string name="new_meanings_2">new meanings</string>
     <string name="new_milestone">New milestone</string>
     <string name="new_password">New password</string>
+    <string name="new_tier_this_year">New Tier this year</string>
     <string name="new_turn_ready">New turn ready</string>
     <string name="new_word">New word</string>
     <string name="new_words">New words</string>
@@ -464,14 +499,17 @@
     <string name="new_words_come_from_the_topics_you_choose">New words come from the topics you choose.</string>
     <string name="new_words_complete">New words complete</string>
     <string name="new_words_per_day">New words per day</string>
+    <string name="new_words_per_month">New words per month</string>
     <string name="new_words_per_period">New words per period</string>
     <string name="new_words_per_session">New words per session</string>
     <string name="new_words_since_you_started">New words since you started</string>
     <string name="new_words_this_month">New words this month</string>
     <string name="new_words_this_week">New words this week</string>
+    <string name="new_words_this_year">New words this year</string>
     <string name="new_words_x">New words +%1$d</string>
     <string name="next">Next</string>
     <string name="next_level">Next Level</string>
+    <string name="next_page">Next page</string>
     <string name="next_review_x">Next review %1$s</string>
     <string name="next_session">Next session</string>
     <string name="next_turn">Next turn</string>
@@ -503,6 +541,7 @@
     <string name="no_words_match_x">No words match “%1$s”</string>
     <string name="no_words_need_practice">No words need practice</string>
     <string name="no_words_yet">No words yet</string>
+    <string name="no_year_to_look_back_on_yet">No year to look back on yet</string>
     <string name="nobody_is_on_the_board_yet_this_week">Nobody is on the board yet this week.</string>
     <string name="none">None</string>
     <string name="not_a_match">Not a match</string>
@@ -535,9 +574,11 @@
     <string name="nothing_to_review">Nothing to review</string>
     <string name="noun">noun</string>
     <string name="now_fluent_x">Now fluent (%1$d)</string>
+    <string name="now_you_remember_it">Now you remember it.</string>
     <string name="off">Off</string>
     <string name="offensive_name">Offensive name</string>
     <string name="office">Office</string>
+    <string name="on_x_you_remembered_it">On %1$s you remembered it.</string>
     <string name="on_your_path">On your path</string>
     <string name="one_long_word_of_x_letters_fix_the_spelling_then">One long word of %1$d letters: fix the spelling, then find the stress.</string>
     <string name="one_mistake">One mistake</string>
@@ -545,6 +586,7 @@
     <string name="one_more_try_left">One more try left</string>
     <string name="one_more_try_left_with_3_new_hearts">One more try left, with 3 new hearts</string>
     <string name="one_session_isn_t_mastery_come_back_to_the_words">One session isn’t mastery — come back to the words below in a day or two.</string>
+    <string name="one_stamp_set_a_year_since_the_year_you_started">One stamp set a year, since the year you started learning.</string>
     <string name="only_shown_on_the_leaderboard_if_you_join_it_you">Only shown on the leaderboard if you join it. Your email is never shown.</string>
     <string name="only_x_new_words_left_today_in_x">Only %1$d new words left today in %2$s</string>
     <string name="opens_the_exercise">Opens the exercise.</string>
@@ -556,6 +598,7 @@
     <string name="other_meanings">Other meanings</string>
     <string name="other_meanings_of_x">Other meanings of “%1$s”</string>
     <string name="other_meanings_x">Other meanings, %1$d</string>
+    <string name="page_x_of_x">Page %1$d of %2$d</string>
     <string name="part_of_speech">Part of speech</string>
     <string name="passed_on_the_first_try">Passed on the first try</string>
     <string name="password">Password</string>
@@ -573,6 +616,9 @@
     <string name="picture_in_progress">Picture in progress</string>
     <string name="picture_x_of_x">Picture %1$d of %2$d</string>
     <string name="picture_x_x">Picture %1$d/%2$d</string>
+    <string name="pictures">Pictures</string>
+    <string name="pictures_completed_this_year">Pictures completed this year</string>
+    <string name="pieces_placed_this_year">Pieces placed this year</string>
     <string name="pieces_x_of_x">Pieces: %1$d of %2$d</string>
     <string name="pinch_to_zoom">Pinch to zoom</string>
     <string name="place_it">Place it</string>
@@ -603,6 +649,7 @@
     <string name="preparing_your_test">Preparing your test</string>
     <string name="preposition">preposition</string>
     <string name="pretending_to_be_someone_else">Pretending to be someone else</string>
+    <string name="previous_page">Previous page</string>
     <string name="price">Price</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="private_to_you">Private to you</string>
@@ -622,6 +669,7 @@
     <string name="pronunciation_scoring_is_used_up_until_x_this_ta">Pronunciation scoring is used up until %1$s. This take was checked on your device.</string>
     <string name="purchasing">Purchasing</string>
     <string name="puts_it_in_its_place">Puts it in its place.</string>
+    <string name="puzzle">Puzzle</string>
     <string name="puzzle_challenge">Puzzle Challenge</string>
     <string name="question_x_of_x">Question %1$d of %2$d</string>
     <string name="questions_come_from_words_you_ve_learned">Questions come from words you’ve learned.</string>
@@ -629,6 +677,7 @@
     <string name="questions_come_from_words_you_ve_learned_some_wo_2">Questions come from words you’ve learned. Some words come back because few of your words fit yet: learning new ones brings others. This turn is shorter because not enough of your words fit every round yet.</string>
     <string name="questions_come_from_words_you_ve_learned_this_tu">Questions come from words you’ve learned. This turn is shorter because not enough of your words fit every round yet.</string>
     <string name="random_practice">Random Practice</string>
+    <string name="rank_x_of_x">Rank %1$d of %2$d</string>
     <string name="ranking">Ranking</string>
     <string name="reached">Reached</string>
     <string name="read_words_aloud_in_your_lessons_right_or_wrong">Read words aloud in your lessons. Right or wrong, it never changes your progress.</string>
@@ -695,6 +744,7 @@
     <string name="reviews_per_session">Reviews per session</string>
     <string name="reviews_session">Reviews / session</string>
     <string name="reviews_x">Reviews +%1$d</string>
+    <string name="rhythm">Rhythm</string>
     <string name="right_after_a_hint_or_another_try">Right after a hint or another try</string>
     <string name="right_after_another_try">Right after another try</string>
     <string name="right_but_not_fully_on_your_own">Right, but not fully on your own</string>
@@ -710,10 +760,15 @@
     <string name="s_12_months_x">12 months · %1$s</string>
     <string name="s_1_of_1_meaning_learned">1 of 1 meaning learned</string>
     <string name="s_1_wager">1 wager</string>
+    <string name="s_2027_full_year">2027 · Full year</string>
+    <string name="s_2027_little_data">2027 · Little data</string>
+    <string name="s_2027_lots_of_data">2027 · Lots of data</string>
+    <string name="s_2028_sample_issue">2028 · Sample issue</string>
     <string name="s_3_20_letters_numbers_or_starting_with_a_letter">3–20 letters, numbers, “_” or “.”, starting with a letter.</string>
     <string name="s_3_hearts_each_mistake_costs_one">3 hearts. Each mistake costs one.</string>
     <string name="s_6_digit_code">6-digit code</string>
     <string name="s_continue">Continue</string>
+    <string name="s_new">New</string>
     <string name="said_fluently">Said fluently</string>
     <string name="said_right">said right</string>
     <string name="said_right_again_and_again">Said right again and again</string>
@@ -721,6 +776,7 @@
     <string name="said_right_x_of_x_words">Said right: %1$d of %2$d words</string>
     <string name="same_words_3_new_hearts_clear_all_three_rounds_t">Same words, 3 new hearts. Clear all three rounds to place 1 piece.</string>
     <string name="sample_ad">Sample ad</string>
+    <string name="samples">Samples</string>
     <string name="save">Save</string>
     <string name="save_changes">Save changes</string>
     <string name="save_image">Save image</string>
@@ -812,6 +868,8 @@
     <string name="speech_checking_isn_t_available_on_this_device_t">Speech checking isn’t available on this device. Turn on Speech Recognition for Syll in Settings.</string>
     <string name="spelling">Spelling</string>
     <string name="sports">Sports</string>
+    <string name="square">Square</string>
+    <string name="stamp_album">Stamp album</string>
     <string name="start">Start</string>
     <string name="start_flow">Start Flow</string>
     <string name="start_free_trial">Start free trial</string>
@@ -827,8 +885,11 @@
     <string name="still_to_practise">Still to practise</string>
     <string name="stop_and_place_1_piece">Stop and place 1 piece</string>
     <string name="stop_recording">Stop recording</string>
+    <string name="story">Story</string>
+    <string name="study_days">Study days</string>
     <string name="study_days_this_week">Study days this week</string>
     <string name="study_now">Study now</string>
+    <string name="study_time">Study time</string>
     <string name="study_today_to_play_again">Study today to play again</string>
     <plurals name="study_x_more_days_to_play_again">
         <item quantity="one">Study %1$d more day to play again</item>
@@ -842,6 +903,7 @@
     <string name="syll">Syll</string>
     <string name="syll_scores_it_and_picks_your_level">Syll scores it and picks your level</string>
     <string name="syll_splits_the_time_between_reviews_and_new_wor">Syll splits the time between reviews and new words.</string>
+    <string name="syll_x_stamp_set">Syll · %1$s stamp set</string>
     <string name="syllie_animations">Syllie animations</string>
     <string name="syllie_is_asleep">Syllie is asleep</string>
     <string name="takes_are_checked_on_your_device_until_x">Takes are checked on your device until %1$s.</string>
@@ -853,6 +915,7 @@
     <string name="tap_the_microphone_and_read_aloud">Tap the microphone and read aloud.</string>
     <string name="tap_the_stressed_syllable">Tap the stressed syllable</string>
     <string name="tap_the_wrong_letter">Tap the wrong letter</string>
+    <string name="tap_to_continue">Tap to continue</string>
     <string name="technology">Technology</string>
     <string name="tell_us_what_s_wrong">Tell us what’s wrong</string>
     <string name="telling_stories_talking_about_work">Telling stories, talking about work</string>
@@ -913,10 +976,13 @@
     <string name="time_s">Time (s)</string>
     <string name="time_s_up">Time’s up.</string>
     <string name="to_review">to review</string>
+    <string name="to_x">To · %1$s</string>
     <string name="today_s_lesson">Today’s lesson</string>
     <string name="toeic">TOEIC</string>
     <string name="too_bad_you_re_out_of_hearts">Too bad, you’re out of hearts</string>
     <string name="too_many_tries_please_wait_a_minute_and_try_agai">Too many tries. Please wait a minute and try again.</string>
+    <string name="top_topic">Top topic</string>
+    <string name="topics">Topics</string>
     <string name="topics_x_x">Topics · %1$d/%2$d</string>
     <string name="total_attempts">Total attempts</string>
     <string name="tracking_since_x">Tracking since %1$s</string>
@@ -955,6 +1021,7 @@
     <string name="used_a_hint">Used a hint</string>
     <string name="verb">verb</string>
     <string name="vietnamese_meaning_x">Vietnamese meaning: %1$s</string>
+    <string name="vocabulary">Vocabulary</string>
     <string name="watch_an_ad_to_play_again">Watch an ad to play again</string>
     <string name="we_couldn_t_check_this_run">We couldn’t check this run</string>
     <string name="we_couldn_t_confirm_this_purchase_please_try_aga">We couldn’t confirm this purchase. Please try again.</string>
@@ -971,8 +1038,11 @@
     <string name="weekly_leaderboard">Weekly leaderboard</string>
     <string name="weekly_rank">Weekly rank</string>
     <string name="weekly_ranking">Weekly ranking</string>
+    <string name="weeks_on_goal_x_x">Weeks on goal: %1$d/%2$d</string>
     <string name="what_s_wrong">What’s wrong?</string>
     <string name="what_s_your_english_level">What’s your English level?</string>
+    <string name="where_you_started">Where you started</string>
+    <string name="where_you_started_and_where_you_are">Where you started and where you are</string>
     <string name="which_collection_do_you_want_to_learn">Which collection do you want to learn?</string>
     <string name="which_topics_interest_you">Which topics interest you?</string>
     <string name="which_word_do_you_want_to_learn">Which word do you want to learn?</string>
@@ -990,7 +1060,9 @@
     <string name="words_due_for_review_wait_for_the_next_session">Words due for review wait for the next session.</string>
     <string name="words_for_daily_conversations_and_life">Words for daily conversations and life</string>
     <string name="words_learned">Words learned</string>
+    <string name="words_mastered">Words mastered</string>
     <string name="words_reviewed">Words reviewed</string>
+    <string name="words_spoken">Words spoken</string>
     <string name="words_to_look_at_again">Words to look at again</string>
     <string name="words_to_practise">words to practise</string>
     <string name="words_to_review">Words to review</string>
@@ -1001,6 +1073,8 @@
     <string name="words_you_keep_missing_will_show_up_here">Words you keep missing will show up here.</string>
     <string name="words_you_learned_in_the_topics_you_removed_will">Words you learned in the topics you removed will still come back for review so you don’t forget them. They’ll show up less often as you remember them better.</string>
     <string name="words_you_learned_in_x_will_still_come_back_for">Words you learned in %1$s will still come back for review so you don’t forget them. They’ll show up less often as you remember them better.</string>
+    <string name="words_you_practised_aloud">Words you practised aloud</string>
+    <string name="words_you_reviewed">Words you reviewed</string>
     <string name="working_out_your_level">Working out your level</string>
     <string name="workplace">Workplace</string>
     <string name="workplace_english_that_shows_up_on_the_test">Workplace English that shows up on the test</string>
@@ -1009,6 +1083,10 @@
     <string name="x_already_knew">+%1$d already knew</string>
     <string name="x_and_x_more">%1$s and %2$d more</string>
     <string name="x_answers_weren_t_scored_x">%1$d answers weren’t scored: %2$s</string>
+    <plurals name="x_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
     <string name="x_days_a_week">%1$d days a week</string>
     <plurals name="x_days_learned">
         <item quantity="one">%1$d day learned</item>
@@ -1040,8 +1118,16 @@
     <string name="x_new_meaning">%1$s · new meaning</string>
     <string name="x_new_meanings">+%1$d new meanings</string>
     <string name="x_new_meanings_2">%1$d new meanings</string>
+    <plurals name="x_new_meanings_of_words_you_already_knew">
+        <item quantity="one">+%1$d new meaning of words you already knew</item>
+        <item quantity="other">+%1$d new meanings of words you already knew</item>
+    </plurals>
     <string name="x_new_meanings_of_words_you_know">%1$d new meanings of words you know</string>
     <string name="x_new_words">%1$d new words</string>
+    <plurals name="x_new_words_2">
+        <item quantity="one">**%1$d** new word</item>
+        <item quantity="other">**%1$d** new words</item>
+    </plurals>
     <string name="x_new_words_are_waiting">%1$d new words are waiting.</string>
     <string name="x_new_words_left_about_x_sessions">%1$d new words left, about %2$d sessions</string>
     <plurals name="x_new_words_since_you_started">
@@ -1075,12 +1161,20 @@
     <string name="x_of_x_words_learned">%1$d of %2$d words learned</string>
     <string name="x_of_your_x_free_new_words_left">%1$d of your %2$d free new words left</string>
     <string name="x_option">%1$s, option</string>
+    <plurals name="x_other_topics">
+        <item quantity="one">%1$d other topic</item>
+        <item quantity="other">%1$d other topics</item>
+    </plurals>
     <string name="x_pairs_matched">%1$d pairs matched</string>
     <string name="x_pairs_visible_at_once">%1$d pairs visible at once</string>
     <string name="x_pictures_x_pieces_all_placed_by_you">%1$d pictures, %2$d pieces, all placed by you</string>
     <plurals name="x_pieces">
         <item quantity="one">%1$d piece</item>
         <item quantity="other">%1$d pieces</item>
+    </plurals>
+    <plurals name="x_pieces_placed">
+        <item quantity="one">%1$d piece placed</item>
+        <item quantity="other">%1$d pieces placed</item>
     </plurals>
     <plurals name="x_pieces_to_place">
         <item quantity="one">%1$d piece to place</item>
@@ -1091,9 +1185,21 @@
     <string name="x_saw_the_answer">%1$d saw the answer</string>
     <string name="x_seconds">%1$d seconds</string>
     <string name="x_seconds_left">%1$d seconds left</string>
+    <plurals name="x_sessions">
+        <item quantity="one">%1$d session</item>
+        <item quantity="other">%1$d sessions</item>
+    </plurals>
+    <plurals name="x_sets">
+        <item quantity="one">%1$d set</item>
+        <item quantity="other">%1$d sets</item>
+    </plurals>
     <plurals name="x_spelling_questions">
         <item quantity="one">%1$d spelling question</item>
         <item quantity="other">%1$d spelling questions</item>
+    </plurals>
+    <plurals name="x_spoken_fluently">
+        <item quantity="one">%1$d spoken fluently</item>
+        <item quantity="other">%1$d spoken fluently</item>
     </plurals>
     <string name="x_stars_in_total">%1$d stars in total</string>
     <plurals name="x_stress_questions">
@@ -1101,12 +1207,28 @@
         <item quantity="other">%1$d stress questions</item>
     </plurals>
     <string name="x_studied_on_x">%1$s, studied on %2$s</string>
+    <plurals name="x_study_days">
+        <item quantity="one">%1$d study day</item>
+        <item quantity="other">%1$d study days</item>
+    </plurals>
+    <plurals name="x_study_days_2">
+        <item quantity="one">**%1$d** study day</item>
+        <item quantity="other">**%1$d** study days</item>
+    </plurals>
     <string name="x_study_days_this_week">%1$d study days this week</string>
     <string name="x_to_practise_again">%1$d to practise again</string>
     <string name="x_to_relearn">%1$d to relearn</string>
     <string name="x_to_review">%1$d to review</string>
     <string name="x_topics">%1$d topics</string>
     <string name="x_topics_selected">%1$d topics selected</string>
+    <plurals name="x_weeks">
+        <item quantity="one">%1$d week</item>
+        <item quantity="other">%1$d weeks</item>
+    </plurals>
+    <plurals name="x_weeks_with_study">
+        <item quantity="one">%1$d week with study</item>
+        <item quantity="other">%1$d weeks with study</item>
+    </plurals>
     <plurals name="x_word_pairs">
         <item quantity="one">%1$d word pair</item>
         <item quantity="other">%1$d word pairs</item>
@@ -1115,6 +1237,10 @@
     <plurals name="x_words_2">
         <item quantity="one">+%1$d word</item>
         <item quantity="other">+%1$d words</item>
+    </plurals>
+    <plurals name="x_words_3">
+        <item quantity="one">= %1$d word</item>
+        <item quantity="other">= %1$d words</item>
     </plurals>
     <string name="x_words_learned">%1$d words learned</string>
     <plurals name="x_words_need_practice">
@@ -1147,6 +1273,7 @@
     <string name="x_x_x_free_topics">%1$s · %2$d/%3$d free topics</string>
     <string name="x_x_x_topics">%1$s · %2$d/%3$d topics</string>
     <string name="x_year">%1$s / year</string>
+    <string name="year_in_review">Year in Review</string>
     <string name="yearly">Yearly</string>
     <string name="you">You</string>
     <string name="you_already_knew_these">You already knew these</string>
@@ -1163,6 +1290,10 @@
     <string name="you_changed_your_name_recently_you_can_change_it">You changed your name recently. You can change it again later.</string>
     <string name="you_earn_lp_by_learning_new_words_reviewing_word">You earn LP by learning new words, reviewing words when they’re due and practising extra. Right and wrong answers earn the same. Weekly LP starts again every Monday.</string>
     <string name="you_example_com">you@example.com</string>
+    <plurals name="you_explored_x_topics">
+        <item quantity="one">You explored %1$d topic</item>
+        <item quantity="other">You explored %1$d topics</item>
+    </plurals>
     <string name="you_get_2_pieces">You get 2 pieces</string>
     <string name="you_get_to_place_2_pieces">You get to place 2 pieces!</string>
     <string name="you_have_1_puzzle_piece">You have 1 puzzle piece</string>
@@ -1176,6 +1307,10 @@
     <string name="you_learned_x_new_words_x_new_meanings_and_revie">You learned %1$d new words, %2$d new meanings and reviewed %3$d words.</string>
     <string name="you_ll_learn_this_meaning_in_your_next_session">You’ll learn this meaning in your next session.</string>
     <string name="you_lose_this_piece">You lose this piece</string>
+    <string name="you_mostly_study_in_the_afternoon">You mostly study in the afternoon</string>
+    <string name="you_mostly_study_in_the_evening">You mostly study in the evening</string>
+    <string name="you_mostly_study_in_the_morning">You mostly study in the morning</string>
+    <string name="you_mostly_study_late_at_night">You mostly study late at night</string>
     <plurals name="you_placed_x_pieces">
         <item quantity="one">You placed %1$d piece</item>
         <item quantity="other">You placed %1$d pieces</item>
@@ -1207,6 +1342,7 @@
     <string name="your_account_has_been_deleted">Your account has been deleted.</string>
     <string name="your_answer">Your answer</string>
     <string name="your_answers_won_t_be_saved">Your answers won’t be saved.</string>
+    <string name="your_best_score">Your best score</string>
     <string name="your_best_stays_at_x_stars">Your best stays at %1$d stars.</string>
     <string name="your_changes_apply_only_to_you_other_learners_ke">Your changes apply only to you. Other learners keep the original.</string>
     <string name="your_current_password_is_wrong">Your current password is wrong.</string>
@@ -1237,4 +1373,6 @@
     <string name="your_stars_are_safe">Your stars are safe.</string>
     <string name="your_turn_is_saved_on_this_phone_it_will_be_sent">Your turn is saved on this phone. It will be sent once you’re back online.</string>
     <string name="your_vocabulary">Your vocabulary</string>
+    <string name="your_x_stamp_set">Your %1$s stamp set</string>
+    <string name="your_year_of_learning">Your year of learning</string>
 </resources>

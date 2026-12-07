@@ -142,6 +142,8 @@ fun HomeView(actions: HomeActions, modifier: Modifier = Modifier) {
     val plan = LocalLearningPlanStore.current
     val journey = com.syll.app.LocalLearningJourneyStore.current
     val puzzle = com.syll.app.LocalDailyChallengeStore.current
+    val yearReview = com.syll.app.LocalYearReviewStore.current
+    var isShowingYearReview by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     var isRefreshing by remember { mutableStateOf(false) }
     var isChoosingReviewLoad by remember { mutableStateOf(false) }
@@ -179,6 +181,10 @@ fun HomeView(actions: HomeActions, modifier: Modifier = Modifier) {
         ) {
             Header()
             DailyLessonCard(status, due, actions, Modifier.padding(top = LessonMascot.BOTTOM_MARGIN))
+            // In season only (1/12–31/1), and only when the year has a set; a failed load shows nothing.
+            yearReview.seasonEntry?.let { entry ->
+                com.syll.features.yearreview.YearReviewHomeCard(entry, yearReview.seasonReview, { isShowingYearReview = true }, Modifier.padding(top = Spacing.m))
+            }
             // Learn first, play after. Hidden until the first session is saved, and whenever loading failed.
             if (puzzle.snapshot != null && puzzle.status != com.syll.features.dailychallenge.DailyChallengeStore.Status.Hidden) {
                 com.syll.features.dailychallenge.PuzzleEntryCard(actions.onOpenPuzzle, Modifier.padding(top = Spacing.m))
@@ -188,6 +194,12 @@ fun HomeView(actions: HomeActions, modifier: Modifier = Modifier) {
             }
             // History comes after what to learn today; a failure here never blocks the lesson above.
             com.syll.features.journey.LearningJourneyCard(actions.onOpenJourney, Modifier.padding(top = Spacing.xl))
+        }
+    }
+
+    if (isShowingYearReview) {
+        com.syll.features.yearreview.YearReviewDialog(onDismiss = { isShowingYearReview = false }) {
+            com.syll.features.yearreview.YearReviewLiveView(yearReview.season) { isShowingYearReview = false }
         }
     }
 

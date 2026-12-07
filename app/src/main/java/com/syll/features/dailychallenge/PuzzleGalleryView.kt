@@ -527,7 +527,7 @@ private fun crop(source: PuzzlePaintingSource): Bitmap {
 }
 
 /** Into the photos (Pictures/Syll). From Android 10 no permission is needed; before it, the caller asked for it. */
-private fun saveToPhotos(context: Context, image: Bitmap, name: String): Boolean = runCatching {
+internal fun saveToPhotos(context: Context, image: Bitmap, name: String): Boolean = runCatching {
     val values = ContentValues().apply {
         put(MediaStore.Images.Media.DISPLAY_NAME, "$name.jpg")
         put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")

@@ -156,6 +156,9 @@ interface VocabApi {
     suspend fun commitPuzzleAttempt(attemptId: String, body: ByteArray): PuzzleCommitResponse = throw ApiError.Transport
     /** [picture] from 1. */
     suspend fun placePuzzlePiece(setId: String, picture: Int, piece: Int): PuzzlePlacementResponse = throw ApiError.Transport
+
+    // Year in Review (FRONTEND_FLOW §20). History only. Null [year]: the season's year (no review out of season).
+    suspend fun yearReview(year: Int?): com.syll.domain.yearreview.YearReviewResponse = throw ApiError.Transport
 }
 
 /** iOS `ContentReportReceipt`. */
@@ -428,6 +431,11 @@ class LiveVocabApi(private val client: ApiClient) : VocabApi {
 
     override suspend fun submitContentReport(report: ContentReportRequest): ContentReportReceipt =
         client.send(postJson("me/content-reports", report.toJson()).copy(retries = READ_RETRIES), ContentReportReceipt.serializer())
+
+    override suspend fun yearReview(year: Int?): com.syll.domain.yearreview.YearReviewResponse = client.send(
+        get("me/year-review").copy(query = listOfNotNull(year?.let { "year" to "$it" })),
+        com.syll.domain.yearreview.YearReviewResponse.serializer(),
+    )
 
     override suspend fun puzzleOverview(): PuzzleOverview = client.send(get("me/puzzle"), PuzzleOverview.serializer())
 

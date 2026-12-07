@@ -66,6 +66,13 @@ Deviations in Phase 2:
 - Tests: `ContentReportTest`, `LearningJourneyDecodingTest`, `LearningJourneyStoreTest`, `ContentReportStoreTest` port iOS `LearningJourneyTests`/`ContentReportTests`.
 - Open: check on a device (TalkBack on the day strip and chart, large font, RTL), and the sheet over a recording task.
 
+### Year in Review (done; device checks open)
+- [x] iOS `e0a5fed`; content and rules `ios_app/docs/year-in-review.md`, screens flow 11 of `ios_app/docs/ui-mockup.html`, contract backend `FRONTEND_FLOW.md` §20. `YearReviewResponse`/`YearReviewWire`, `YearReview.from` (pages: "no data, no page"), `YearEdition`, `YearPile` in `core/domain/yearreview`; `yearReview(year)` on `VocabApi`.
+- [x] `YearReviewStore` (season, album years, one review per year; refreshed when the shell appears, reset on sign-out). Home's `YearReviewHomeCard` under the Daily card in season (art `drawable-nodpi/year_review_home_<issue>.jpg`, copies of the iOS @3x images); `YearReviewView` in a full-screen dialog: pages play on by themselves, hold pauses, start third back, the rest on, no autoplay with TalkBack, in the background or on the share page; the twelve pages; `YearStampSetCard` exported at 3× from an off-screen copy (`rememberGraphicsLayer`), shared through the FileProvider or saved to Pictures/Syll. Settings → Year in Review: from the server, or the four sample years.
+- Tests: `YearReviewTest` ports iOS `YearReviewTests`, plus the route.
+- [x] Stamp album in Profile (iOS 11.A1–11.A3): shelf of the newest three big stamps then "+N", the album page (one row per year, "New" on the season's year), one year in a full-screen dialog with "Look back at …", Share and Save image.
+- Open: check on a device (TalkBack, large font, RTL, small screens).
+
 Deviation from the table below: settings use SharedPreferences behind `KeyValueStore` (synchronous like `UserDefaults`, which the ported stores assume) instead of DataStore.
 
 ## Stack

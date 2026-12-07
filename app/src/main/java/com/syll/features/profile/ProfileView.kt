@@ -103,12 +103,20 @@ private const val VISIBLE_TOPIC_LIMIT = 3
  * open as sheets from the shell. The plan card (upgrade or Premium) sits under the account block.
  */
 @Composable
-fun ProfileView(onEditLevel: () -> Unit, onEditFocus: () -> Unit, onEditRoutine: () -> Unit, onOpenSettings: () -> Unit) {
+fun ProfileView(
+    onEditLevel: () -> Unit,
+    onEditFocus: () -> Unit,
+    onEditRoutine: () -> Unit,
+    onOpenSettings: () -> Unit,
+    onOpenYearAlbum: () -> Unit = {},
+) {
     val plan = LocalLearningPlanStore.current
     val learner = LocalLearnerStore.current
     val ranking = LocalRankingStore.current
     val puzzle = com.syll.app.LocalDailyChallengeStore.current
     var isShowingPuzzleCollection by remember { mutableStateOf(false) }
+    val yearReview = com.syll.app.LocalYearReviewStore.current
+    var albumYear by remember { mutableStateOf<Int?>(null) }
     val scope = rememberCoroutineScope()
     var saveError by remember { mutableStateOf<UserMessage?>(null) }
     var isEditingPublicProfile by remember { mutableStateOf(false) }
@@ -176,6 +184,11 @@ fun ProfileView(onEditLevel: () -> Unit, onEditFocus: () -> Unit, onEditRoutine:
             com.syll.features.dailychallenge.PuzzleShelf(board, onSeeAll = { isShowingPuzzleCollection = true }, Modifier.padding(top = Spacing.xl))
         }
 
+        // Every year's stamp set, kept after the season (11.A1); only once a year has one.
+        if (yearReview.years.isNotEmpty()) {
+            com.syll.features.yearreview.YearAlbumShelf(onOpenYearAlbum, { albumYear = it }, Modifier.padding(top = Spacing.xl))
+        }
+
         LevelSection(learner.profile?.proficiencyLevel?.name, onEditLevel, Modifier.padding(top = Spacing.xl))
         FocusSection(preferences, onEditFocus, Modifier.padding(top = Spacing.xl))
         RoutineSection(
@@ -202,6 +215,7 @@ fun ProfileView(onEditLevel: () -> Unit, onEditFocus: () -> Unit, onEditRoutine:
     if (isEditingPublicProfile) EditPublicProfileSheet(onDismiss = { isEditingPublicProfile = false })
     paywallReason?.let { PaywallView(it, onDismiss = { paywallReason = null }) }
     if (isShowingPlan) PremiumPlanSheet(onDismiss = { isShowingPlan = false })
+    albumYear?.let { year -> com.syll.features.yearreview.YearAlbumYearView(year) { albumYear = null } }
     if (isShowingPuzzleCollection) {
         com.syll.features.dailychallenge.DailyChallengeFullScreen(
             startsAt = com.syll.features.dailychallenge.DailyChallengeStore.Screen.COLLECTION,

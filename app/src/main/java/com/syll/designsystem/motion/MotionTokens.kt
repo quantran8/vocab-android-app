@@ -155,6 +155,30 @@ object MotionTokens {
     val galleryFullScreen = iosEaseInOut(0.25)
     const val galleryMaxZoom = 3f
 
+    // Year in Review (visual only; every page shows its end state at once with reduced motion)
+    val yearRise = iosSpring(0.55, 0.85)
+    val yearPop = iosSpring(0.45, 0.6)
+    val yearGrow = iosSpring(0.6, 0.85)
+    val yearFade = iosEaseOut(0.6)
+    val yearCount = iosEaseOut(1.3)
+    /** A stamp struck onto the page, and the postmark slammed over the stamps. */
+    val yearStamp = iosSpring(0.3, 0.55)
+    val yearSlam = iosSpring(0.35, 0.5)
+    /** A finished picture swinging onto its nail. */
+    val yearHang = iosSpring(0.7, 0.45)
+    /** The ticket's paper plane: slow takeoff, fast cruise, slow landing; the distance counts on the same curve. */
+    const val yearFlightDuration = 2.4
+    val yearFlight = MotionSpec.Tween(yearFlightDuration, CubicBezierEasing(0.65f, 0f, 0.35f, 1f))
+    const val yearFlightDelay = 0.9
+    /** A card dealt onto the review pile: the first few slowly, the riffle fast. */
+    val yearDeal = iosSpring(0.45, 0.72)
+    val yearRiffle = iosEaseOut(0.26)
+    const val yearFlipHalf = 0.25
+    const val yearStampStagger = 0.035
+    /** One turn of the cover's word rings, and one rise and fall of the drifting words. */
+    const val yearRingTurn = 120.0
+    const val yearDrift = 6.5
+
     // Puzzle Challenge (ios_app docs/daily-challenge.md §2)
     /** A matched pair flying into each other, after [matchCorrectHold]. */
     const val matchMergeDuration = 0.2

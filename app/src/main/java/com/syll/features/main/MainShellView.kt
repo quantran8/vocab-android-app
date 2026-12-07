@@ -73,7 +73,7 @@ enum class MainTab(val title: Int, val icon: ImageVector) {
 }
 
 /** iOS `ShellPage`: pages the tabs push. Settings belongs to Profile, Random Practice to My Words, the Challenge Map to Home. */
-enum class ShellPage { SETTINGS, RANDOM_PRACTICE, CHALLENGE_MAP, LEARNING_JOURNEY, PUZZLE }
+enum class ShellPage { SETTINGS, RANDOM_PRACTICE, CHALLENGE_MAP, LEARNING_JOURNEY, PUZZLE, YEAR_ALBUM }
 
 /** iOS `PlanSheet`: plan editors Profile presents as bottom sheets. */
 enum class PlanSheet { LEVEL, FOCUS, ROUTINE }
@@ -100,6 +100,7 @@ fun MainShellView(
     val challengeRun = LocalChallengeRunStore.current
     val journey = com.syll.app.LocalLearningJourneyStore.current
     val puzzle = com.syll.app.LocalDailyChallengeStore.current
+    val yearReview = com.syll.app.LocalYearReviewStore.current
     val ads = LocalAdStore.current
     var paywallReason by remember { mutableStateOf<PaywallReason?>(null) }
     val appScope = LocalAppScope.current
@@ -150,6 +151,8 @@ fun MainShellView(
             launch { journey.refreshSummary(force = true) }
             // Home's puzzle card shows only once the store has a snapshot; without this it waited for the Profile tab.
             launch { puzzle.refresh() }
+            // In season, Home's Year in Review card; the server caches the year until midnight.
+            launch { yearReview.refreshSeason() }
             // Settles a run the app was killed in; it refreshes the map again once done.
             launch { challengeRun.recoverPendingRun() }
         }
@@ -240,11 +243,13 @@ fun MainShellView(
                 MainTab.PROFILE -> PushedPage(profilePage) { shown ->
                     when (shown) {
                         ShellPage.SETTINGS -> AppSettingsView(onBack = { profilePage = null })
+                        ShellPage.YEAR_ALBUM -> com.syll.features.yearreview.YearAlbumView(onBack = { profilePage = null })
                         else -> ProfileView(
                             onEditLevel = { planSheet = PlanSheet.LEVEL },
                             onEditFocus = { planSheet = PlanSheet.FOCUS },
                             onEditRoutine = { planSheet = PlanSheet.ROUTINE },
                             onOpenSettings = { profilePage = ShellPage.SETTINGS },
+                            onOpenYearAlbum = { profilePage = ShellPage.YEAR_ALBUM },
                         )
                     }
                 }

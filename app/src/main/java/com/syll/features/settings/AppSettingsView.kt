@@ -27,12 +27,16 @@ import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Verified
 import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.Animation
 import androidx.compose.material.icons.outlined.TouchApp
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
@@ -113,6 +117,9 @@ fun AppSettingsView(onBack: () -> Unit) {
     var isConfirmingDeletion by remember { mutableStateOf(false) }
     val ranking = LocalRankingStore.current
     var leaderboardError by remember { mutableStateOf<UserMessage?>(null) }
+    var isChoosingYearReview by remember { mutableStateOf(false) }
+    var yearReviewSample by remember { mutableStateOf<com.syll.features.yearreview.YearReviewSample?>(null) }
+    var isShowingLiveYearReview by remember { mutableStateOf(false) }
 
     fun setLeaderboardVisible(visible: Boolean) {
         appScope.launch {
@@ -179,6 +186,33 @@ fun AppSettingsView(onBack: () -> Unit) {
                 }
             }
             CardDivider()
+            // The learner's year from the server, and sample years for every data case (ios_app docs/year-in-review.md).
+            Box {
+                SettingRow(Icons.Outlined.Verified, stringResource(R.string.year_in_review), Modifier.pressScaleClickable { isChoosingYearReview = true }) {
+                    Chevron(null)
+                }
+                DropdownMenu(isChoosingYearReview, onDismissRequest = { isChoosingYearReview = false }) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.from_the_server)) },
+                        onClick = {
+                            isChoosingYearReview = false
+                            isShowingLiveYearReview = true
+                        },
+                    )
+                    HorizontalDivider()
+                    Text(stringResource(R.string.samples), style = Typography.micro, color = SyllColors.mutedInk, modifier = Modifier.padding(horizontal = Spacing.m, vertical = Spacing.xs))
+                    com.syll.features.yearreview.YearReviewSample.entries.forEach { sample ->
+                        DropdownMenuItem(
+                            text = { Text(stringResource(sample.title)) },
+                            onClick = {
+                                isChoosingYearReview = false
+                                yearReviewSample = sample
+                            },
+                        )
+                    }
+                }
+            }
+            CardDivider()
             SettingRow(Icons.Outlined.Info, stringResource(R.string.about_syll), Modifier.semantics(mergeDescendants = true) {}) {
                 Text("v$version", style = Typography.secondary, color = SyllColors.mutedInk)
             }
@@ -233,6 +267,16 @@ fun AppSettingsView(onBack: () -> Unit) {
         )
     }
     if (isChangingPassword) ChangePasswordSheet(onDismiss = { isChangingPassword = false })
+    yearReviewSample?.let { sample ->
+        com.syll.features.yearreview.YearReviewDialog(onDismiss = { yearReviewSample = null }) {
+            com.syll.features.yearreview.YearReviewView(sample.review) { yearReviewSample = null }
+        }
+    }
+    if (isShowingLiveYearReview) {
+        com.syll.features.yearreview.YearReviewDialog(onDismiss = { isShowingLiveYearReview = false }) {
+            com.syll.features.yearreview.YearReviewLiveView(null) { isShowingLiveYearReview = false }
+        }
+    }
     if (isConfirmingDeletion) {
         ConfirmSheet(
             style = ConfirmSheetStyle.Destructive(Icons.Outlined.DeleteOutline),

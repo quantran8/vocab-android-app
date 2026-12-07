@@ -51,6 +51,7 @@
     <string name="app">App</string>
     <string name="around_me">我的周遭</string>
     <string name="art_music">藝術與音樂</string>
+    <string name="as_of_today">截至今天</string>
     <string name="at_least_8_characters">至少 8 個字元</string>
     <string name="at_least_one_letter">至少包含一個字母</string>
     <string name="at_least_one_number">至少包含一個數字</string>
@@ -74,6 +75,8 @@
     <string name="benefits">權益</string>
     <string name="best">最佳</string>
     <string name="best_score">最佳成績</string>
+    <string name="best_week_x_x_lp">最佳一週：%1$s · %2$d LP</string>
+    <string name="best_weekly_rank_x">每週最佳排名 · %1$s</string>
     <string name="best_x_x_stars">最佳：%1$d → %2$d 顆星星</string>
     <string name="billed_monthly">按月計費</string>
     <string name="blank">空格</string>
@@ -81,9 +84,11 @@
     <string name="build_completed">組合完成</string>
     <string name="build_the_picture">拼出圖畫</string>
     <string name="building_up">循序漸進</string>
+    <string name="busiest_day">學習最多的一天</string>
     <plurals name="busiest_day_x_sessions">
         <item quantity="other">最用功的一天：%1$d 次</item>
     </plurals>
+    <string name="busiest_month_x">學最多的月份：%1$s</string>
     <string name="business">商務</string>
     <string name="business_travel">商務旅行</string>
     <string name="by_time">依時間</string>
@@ -145,6 +150,7 @@
     <string name="collection">單字集</string>
     <string name="collections_you_learn_from_will_show_up_here">你學過的單字集會顯示在這裡。</string>
     <string name="combo_x">連擊 ×%1$d</string>
+    <string name="comeback_word">逆轉的單字</string>
     <string name="coming_back_for_review">回來複習</string>
     <string name="committed">已提交</string>
     <string name="communication">溝通</string>
@@ -173,6 +179,7 @@
     <string name="couldn_t_load_this_word">無法載入這個單字</string>
     <string name="couldn_t_load_your_account">無法載入你的帳號</string>
     <string name="couldn_t_load_your_journey">無法載入你的旅程</string>
+    <string name="couldn_t_load_your_year">無法載入你的年度回顧</string>
     <string name="couldn_t_reach_the_app_store_please_try_again">無法連線到 App Store。請再試一次。</string>
     <string name="couldn_t_record">無法錄音</string>
     <string name="couldn_t_save_your_plan">無法儲存你的計畫</string>
@@ -188,6 +195,7 @@
     <string name="current_password">目前的密碼</string>
     <string name="current_tier">目前段位</string>
     <string name="daily_lessons_and_reviews">每日課程與複習</string>
+    <string name="days_you_studied">你學習的天數</string>
     <string name="decrease_new_words_per_day">減少每天的新單字數</string>
     <string name="decrease_new_words_per_session">減少每次的新單字</string>
     <string name="decrease_reviews_per_session">減少每次練習的複習數</string>
@@ -203,11 +211,14 @@
     <string name="details_optional">詳細說明（選填）</string>
     <string name="didn_t_come_back_on_your_own">沒有自己想起來</string>
     <string name="dining_out">外出用餐</string>
+    <string name="distance">里程</string>
     <string name="done">完成</string>
     <string name="double_tap_to_wake_him_up">點兩下叫醒他</string>
+    <string name="duration">時長</string>
     <string name="each_session">每次學習</string>
     <string name="each_session_adds_up_to_3_more_meanings_of_words">每次最多加入 3 個你已熟記單字的其他詞義。</string>
     <string name="each_session_reviews_x_words_so_some_words_will">每次練習會複習 %1$d 個單字，所以有些單字會比預定時間更晚才回來，也比較容易忘記。</string>
+    <string name="each_stamp_is_a_week_you_studied">每張郵票代表你有學習的一週</string>
     <string name="each_word_earns_lp_a_limited_number_of_times_a_d">每個單字每天獲得 LP 的次數有限，所以這次練習沒有增加 LP。</string>
     <string name="earn_lp_this_week_to_appear_on_the_board">本週賺到 LP 就能登上排行榜。</string>
     <string name="easier_exercise_types">較簡單的題型</string>
@@ -221,6 +232,7 @@
     <string name="edit_word">編輯單字</string>
     <string name="edited">已編輯</string>
     <string name="education">教育</string>
+    <string name="effort">努力</string>
     <string name="elementary">基礎</string>
     <string name="email">電子郵件</string>
     <string name="empty">空白</string>
@@ -257,6 +269,10 @@
     <string name="finish_today_s_flow_and_your_words_will_collect">完成今天的學習後，你的單字會收集在這裡。</string>
     <string name="finish_your_first_session_to_begin">完成第一次學習就會開始。</string>
     <string name="finished">已完成</string>
+    <plurals name="finished_x_topics">
+        <item quantity="other">完成 %1$d 個主題</item>
+    </plurals>
+    <string name="first_and_latest_word">第一個與最新的單字</string>
     <string name="first_steps">第一步</string>
     <string name="fix_the_spelling">修正拼字</string>
     <string name="flip_letters">翻轉字母</string>
@@ -270,9 +286,16 @@
     <string name="for_reference_only_not_part_of_this_lesson">僅供參考 · 不屬於這堂課</string>
     <string name="for_reference_only_not_part_of_this_lesson_2">僅供參考，不屬於這堂課。</string>
     <string name="forgot_password">忘記密碼？</string>
+    <plurals name="forgotten_x_times">
+        <item quantity="other">忘了 %1$d 次。</item>
+    </plurals>
     <string name="free">免費</string>
     <string name="free_1_collection_x_topics">免費：1 個收藏、%1$d 個主題</string>
     <string name="free_x_words">免費：%1$d 個單字</string>
+    <string name="from_the_server">從伺服器</string>
+    <string name="from_x">出發 · %1$s</string>
+    <string name="from_x_the_day_of_your_first_session_to_today">從你第一次上課的 %1$s 到今天。</string>
+    <string name="from_x_x_to_x_x">從 %1$s（%2$s）到 %3$s（%4$s）</string>
     <string name="general_business">一般商務</string>
     <string name="gentle">輕鬆</string>
     <string name="get_a_pronunciation_score_with_premium">使用 Premium 取得發音分數</string>
@@ -306,6 +329,9 @@
     <string name="in_motion">動態進行中</string>
     <string name="in_progress">進行中</string>
     <string name="in_the_answer_slot">在答案欄位中</string>
+    <plurals name="in_x_reviews">
+        <item quantity="other">共複習 %1$d 次</item>
+    </plurals>
     <plurals name="in_x_sessions">
         <item quantity="other">共 %1$d 次學習</item>
     </plurals>
@@ -328,6 +354,7 @@
     <string name="join_the_leaderboard">加入排行榜</string>
     <string name="join_the_leaderboard_to_see_who_s_around_you">加入排行榜，看看你身邊有誰。</string>
     <string name="journey">旅程</string>
+    <string name="journey_ticket">旅程票</string>
     <string name="keep_going">繼續加油</string>
     <string name="keep_going_at_your_own_pace">依照自己的步調繼續前進。</string>
     <string name="keep_it_or_try_for_two">留著，還是挑戰拿兩片？</string>
@@ -401,10 +428,13 @@
     <string name="log_in_again_to_delete_your_account">請重新登入才能刪除你的帳號。</string>
     <string name="log_out">登出</string>
     <string name="longest_combo">最長連擊</string>
+    <string name="look_back_at_x">回顧 %1$s 年</string>
+    <string name="look_back_at_your_year">回顧你的這一年</string>
     <string name="look_up">查詢</string>
     <string name="looking_up_your_word">正在查詢你的單字…</string>
     <string name="lower_new_words">調降新單字</string>
     <string name="lowered_to_x_new_words">已調降為 %1$d 個新單字</string>
+    <string name="lp_earned_this_year">今年獲得的 LP</string>
     <string name="lp_this_week">本週 LP</string>
     <string name="manage_added">管理新增的單字</string>
     <string name="manage_subscription">管理訂閱</string>
@@ -433,6 +463,7 @@
     <string name="monthly">每月</string>
     <string name="moods">心情</string>
     <string name="more_actions">更多操作</string>
+    <string name="most_sessions_start_at_x">最常開始的時間：%1$s</string>
     <string name="my_answer_should_be_accepted">我的答案應該算對</string>
     <string name="my_pronunciation_was_marked_wrong">我的發音被誤判為錯誤</string>
     <string name="my_words">我的單字</string>
@@ -452,6 +483,7 @@
     <string name="new_meanings_2">新詞義</string>
     <string name="new_milestone">新里程碑</string>
     <string name="new_password">新密碼</string>
+    <string name="new_tier_this_year">今年的新 Tier</string>
     <string name="new_turn_ready">有新的回合</string>
     <string name="new_word">新單字</string>
     <string name="new_words">新單字</string>
@@ -460,14 +492,17 @@
     <string name="new_words_come_from_the_topics_you_choose">新單字來自你選擇的主題。</string>
     <string name="new_words_complete">新單字完成</string>
     <string name="new_words_per_day">每天的新單字數</string>
+    <string name="new_words_per_month">每月新單字</string>
     <string name="new_words_per_period">各時段的新單字</string>
     <string name="new_words_per_session">每次練習的新單字數</string>
     <string name="new_words_since_you_started">開始至今的新單字</string>
     <string name="new_words_this_month">本月新單字</string>
     <string name="new_words_this_week">本週新單字</string>
+    <string name="new_words_this_year">今年的新單字</string>
     <string name="new_words_x">新單字 +%1$d</string>
     <string name="next">下一步</string>
     <string name="next_level">下一關</string>
+    <string name="next_page">下一頁</string>
     <string name="next_review_x">下次複習：%1$s</string>
     <string name="next_session">下次學習</string>
     <string name="next_turn">下一回合</string>
@@ -499,6 +534,7 @@
     <string name="no_words_match_x">沒有符合“%1$s”的單字</string>
     <string name="no_words_need_practice">沒有需要練習的單字</string>
     <string name="no_words_yet">還沒有單字</string>
+    <string name="no_year_to_look_back_on_yet">目前還沒有可以回顧的年度</string>
     <string name="nobody_is_on_the_board_yet_this_week">本週排行榜上還沒有人。</string>
     <string name="none">無</string>
     <string name="not_a_match">不是一組</string>
@@ -531,9 +567,11 @@
     <string name="nothing_to_review">沒有需要複習的內容</string>
     <string name="noun">名詞</string>
     <string name="now_fluent_x">已經說得流利 (%1$d)</string>
+    <string name="now_you_remember_it">現在你記住了。</string>
     <string name="off">關閉</string>
     <string name="offensive_name">不當名稱</string>
     <string name="office">辦公室</string>
+    <string name="on_x_you_remembered_it">%1$s 那天，你想起來了。</string>
     <string name="on_your_path">在你的學習路徑中</string>
     <string name="one_long_word_of_x_letters_fix_the_spelling_then">一個 %1$d 個字母的長單字：先修正拼字，再找出重音。</string>
     <string name="one_mistake">錯一處</string>
@@ -541,6 +579,7 @@
     <string name="one_more_try_left">還能再試一次</string>
     <string name="one_more_try_left_with_3_new_hearts">還能再試一次，重新獲得 3 顆愛心</string>
     <string name="one_session_isn_t_mastery_come_back_to_the_words">一次練習還稱不上精通，過一兩天再回來複習下面的單字吧。</string>
+    <string name="one_stamp_set_a_year_since_the_year_you_started">從你開始學習的那年起，每年一組郵票。</string>
     <string name="only_shown_on_the_leaderboard_if_you_join_it_you">只有在你加入排行榜時才會顯示，你的電子郵件絕不會公開。</string>
     <string name="only_x_new_words_left_today_in_x">今天在 %2$s 只剩 %1$d 個新單字</string>
     <string name="opens_the_exercise">開啟這道題目。</string>
@@ -552,6 +591,7 @@
     <string name="other_meanings">其他詞義</string>
     <string name="other_meanings_of_x">“%1$s”的其他詞義</string>
     <string name="other_meanings_x">其他詞義，%1$d 個</string>
+    <string name="page_x_of_x">第 %1$d 頁，共 %2$d 頁</string>
     <string name="part_of_speech">詞性</string>
     <string name="passed_on_the_first_try">第一次就通過</string>
     <string name="password">密碼</string>
@@ -568,6 +608,9 @@
     <string name="picture_in_progress">拼製中的畫</string>
     <string name="picture_x_of_x">第 %1$d 幅，共 %2$d 幅</string>
     <string name="picture_x_x">畫作 %1$d/%2$d</string>
+    <string name="pictures">畫作</string>
+    <string name="pictures_completed_this_year">今年完成的畫作</string>
+    <string name="pieces_placed_this_year">今年放好的拼圖塊</string>
     <string name="pieces_x_of_x">拼圖：%1$d/%2$d</string>
     <string name="pinch_to_zoom">用兩指縮放</string>
     <string name="place_it">拼上去</string>
@@ -598,6 +641,7 @@
     <string name="preparing_your_test">正在準備你的測驗</string>
     <string name="preposition">介系詞</string>
     <string name="pretending_to_be_someone_else">假裝成別人</string>
+    <string name="previous_page">上一頁</string>
     <string name="price">價格</string>
     <string name="privacy_policy">隱私權政策</string>
     <string name="private_to_you">僅你可見</string>
@@ -617,6 +661,7 @@
     <string name="pronunciation_scoring_is_used_up_until_x_this_ta">發音評分時數已用完，%1$s 恢復。這次錄音已在你的裝置上檢查。</string>
     <string name="purchasing">採購</string>
     <string name="puts_it_in_its_place">把它放到正確位置。</string>
+    <string name="puzzle">拼圖</string>
     <string name="puzzle_challenge">拼圖挑戰</string>
     <string name="question_x_of_x">第 %1$d 題，共 %2$d 題</string>
     <string name="questions_come_from_words_you_ve_learned">題目來自你學過的單字。</string>
@@ -624,6 +669,7 @@
     <string name="questions_come_from_words_you_ve_learned_some_wo_2">題目來自你學過的單字。因為適合的單字還不多，有些字會再出現；學更多新字就會遇到其他字。適合每一關的單字還不夠，所以這回合題目較少。</string>
     <string name="questions_come_from_words_you_ve_learned_this_tu">題目來自你學過的單字。適合每一關的單字還不夠，所以這回合題目較少。</string>
     <string name="random_practice">隨機練習</string>
+    <string name="rank_x_of_x">%2$d 人中第 %1$d 名</string>
     <string name="ranking">排名</string>
     <string name="reached">達成</string>
     <string name="read_words_aloud_in_your_lessons_right_or_wrong">在課程中大聲唸出單字。無論對錯，都不會改變你的進度。</string>
@@ -688,6 +734,7 @@
     <string name="reviews_per_session">每次練習的複習數</string>
     <string name="reviews_session">複習／次</string>
     <string name="reviews_x">複習 +%1$d</string>
+    <string name="rhythm">學習節奏</string>
     <string name="right_after_a_hint_or_another_try">用了提示或再試一次後答對</string>
     <string name="right_after_another_try">再試一次後答對</string>
     <string name="right_but_not_fully_on_your_own">答對了，但不是完全靠自己</string>
@@ -703,10 +750,15 @@
     <string name="s_12_months_x">12 個月 · %1$s</string>
     <string name="s_1_of_1_meaning_learned">已學會 1／1 個詞義</string>
     <string name="s_1_wager">1 題加碼</string>
+    <string name="s_2027_full_year">2027 · 完整一年</string>
+    <string name="s_2027_little_data">2027 · 資料很少</string>
+    <string name="s_2027_lots_of_data">2027 · 大量資料</string>
+    <string name="s_2028_sample_issue">2028 · 範例版本</string>
     <string name="s_3_20_letters_numbers_or_starting_with_a_letter">3–20 個字元，可使用字母、數字、“_”或“.”，且必須以字母開頭。</string>
     <string name="s_3_hearts_each_mistake_costs_one">3 顆愛心，每錯一次少一顆。</string>
     <string name="s_6_digit_code">6 位數驗證碼</string>
     <string name="s_continue">繼續</string>
+    <string name="s_new">新</string>
     <string name="said_fluently">說得流利</string>
     <string name="said_right">說對了</string>
     <string name="said_right_again_and_again">一次又一次都說對了</string>
@@ -714,6 +766,7 @@
     <string name="said_right_x_of_x_words">說對了:%2$d 個中的 %1$d 個</string>
     <string name="same_words_3_new_hearts_clear_all_three_rounds_t">同樣的單字，3 顆新愛心。通過三關就能拼 1 片。</string>
     <string name="sample_ad">範例廣告</string>
+    <string name="samples">範例</string>
     <string name="save">儲存</string>
     <string name="save_changes">儲存變更</string>
     <string name="save_image">儲存圖片</string>
@@ -804,6 +857,8 @@
     <string name="speech_checking_isn_t_available_on_this_device_t">此裝置無法使用語音檢查。請在「設定」中為 Syll 開啟語音辨識。</string>
     <string name="spelling">拼字</string>
     <string name="sports">運動</string>
+    <string name="square">方形</string>
+    <string name="stamp_album">郵票冊</string>
     <string name="start">開始</string>
     <string name="start_flow">開始學習流程</string>
     <string name="start_free_trial">開始免費試用</string>
@@ -819,8 +874,11 @@
     <string name="still_to_practise">還需要練習</string>
     <string name="stop_and_place_1_piece">停下來，拼 1 片</string>
     <string name="stop_recording">停止錄音</string>
+    <string name="story">限時動態</string>
+    <string name="study_days">學習天數</string>
     <string name="study_days_this_week">本週學習天數</string>
     <string name="study_now">立即學習</string>
+    <string name="study_time">學習時段</string>
     <string name="study_today_to_play_again">今天學習就能再玩</string>
     <plurals name="study_x_more_days_to_play_again">
         <item quantity="other">再學習 %1$d 天就能再玩</item>
@@ -832,6 +890,7 @@
     <string name="syll">Syll</string>
     <string name="syll_scores_it_and_picks_your_level">Syll 會評分並選出你的程度</string>
     <string name="syll_splits_the_time_between_reviews_and_new_wor">Syll 會把時間分配給複習和新單字。</string>
+    <string name="syll_x_stamp_set">Syll · %1$s 年郵票組</string>
     <string name="syllie_animations">Syllie 動畫</string>
     <string name="syllie_is_asleep">Syllie 睡著了</string>
     <string name="takes_are_checked_on_your_device_until_x">%1$s 前，錄音會在你的裝置上檢查。</string>
@@ -842,6 +901,7 @@
     <string name="tap_the_microphone_and_read_aloud">點一下麥克風並大聲朗讀。</string>
     <string name="tap_the_stressed_syllable">點選重音音節</string>
     <string name="tap_the_wrong_letter">點選錯誤的字母</string>
+    <string name="tap_to_continue">點一下繼續</string>
     <string name="technology">科技</string>
     <string name="tell_us_what_s_wrong">請說明問題</string>
     <string name="telling_stories_talking_about_work">說故事、聊工作</string>
@@ -902,10 +962,13 @@
     <string name="time_s">時間（秒）</string>
     <string name="time_s_up">時間到。</string>
     <string name="to_review">複習</string>
+    <string name="to_x">抵達 · %1$s</string>
     <string name="today_s_lesson">今日課程</string>
     <string name="toeic">TOEIC</string>
     <string name="too_bad_you_re_out_of_hearts">好可惜，愛心用完了</string>
     <string name="too_many_tries_please_wait_a_minute_and_try_agai">嘗試次數過多，請稍候一分鐘再試。</string>
+    <string name="top_topic">第一名主題</string>
+    <string name="topics">主題</string>
     <string name="topics_x_x">主題 · %1$d/%2$d</string>
     <string name="total_attempts">總嘗試次數</string>
     <string name="tracking_since_x">自 %1$s 起記錄</string>
@@ -944,6 +1007,7 @@
     <string name="used_a_hint">用了提示</string>
     <string name="verb">動詞</string>
     <string name="vietnamese_meaning_x">越南語詞義：%1$s</string>
+    <string name="vocabulary">詞彙</string>
     <string name="watch_an_ad_to_play_again">看廣告再玩一次</string>
     <string name="we_couldn_t_check_this_run">我們無法檢查這一局</string>
     <string name="we_couldn_t_confirm_this_purchase_please_try_aga">無法確認此筆購買。請再試一次。</string>
@@ -960,8 +1024,11 @@
     <string name="weekly_leaderboard">每週排行榜</string>
     <string name="weekly_rank">每週排名</string>
     <string name="weekly_ranking">每週排名</string>
+    <string name="weeks_on_goal_x_x">達成目標的週數：%1$d/%2$d</string>
     <string name="what_s_wrong">哪裡有問題？</string>
     <string name="what_s_your_english_level">你的英文程度如何？</string>
+    <string name="where_you_started">你的起點</string>
+    <string name="where_you_started_and_where_you_are">起點與終點</string>
     <string name="which_collection_do_you_want_to_learn">你想學哪個單字集？</string>
     <string name="which_topics_interest_you">你對哪些主題有興趣？</string>
     <string name="which_word_do_you_want_to_learn">你想學哪個單字？</string>
@@ -979,7 +1046,9 @@
     <string name="words_due_for_review_wait_for_the_next_session">到期要複習的單字會等到下次練習。</string>
     <string name="words_for_daily_conversations_and_life">日常對話與生活用語</string>
     <string name="words_learned">已學會的單字</string>
+    <string name="words_mastered">已熟練的單字</string>
     <string name="words_reviewed">已複習的單字</string>
+    <string name="words_spoken">說過的單字</string>
     <string name="words_to_look_at_again">值得再看的單字</string>
     <string name="words_to_practise">個單字需要練習</string>
     <string name="words_to_review">待複習的單字</string>
@@ -990,6 +1059,8 @@
     <string name="words_you_keep_missing_will_show_up_here">你常答錯的單字會顯示在這裡。</string>
     <string name="words_you_learned_in_the_topics_you_removed_will">你在已移除的主題中學過的單字仍會回來複習，以免遺忘。你記得越熟，出現的頻率就越低。</string>
     <string name="words_you_learned_in_x_will_still_come_back_for">你在%1$s學過的單字仍會回來複習，以免遺忘。你記得越熟，出現的頻率就越低。</string>
+    <string name="words_you_practised_aloud">你開口練習過的單字</string>
+    <string name="words_you_reviewed">你複習過的單字</string>
     <string name="working_out_your_level">正在判斷你的程度</string>
     <string name="workplace">職場</string>
     <string name="workplace_english_that_shows_up_on_the_test">考試會出現的職場英文</string>
@@ -998,6 +1069,9 @@
     <string name="x_already_knew">+%1$d 個原本就會</string>
     <string name="x_and_x_more">%1$s 等另外 %2$d 個</string>
     <string name="x_answers_weren_t_scored_x">%1$d 個作答未計分:%2$s</string>
+    <plurals name="x_days">
+        <item quantity="other">%1$d 天</item>
+    </plurals>
     <string name="x_days_a_week">每週 %1$d 天</string>
     <plurals name="x_days_learned">
         <item quantity="other">學習了 %1$d 天</item>
@@ -1026,8 +1100,14 @@
     <string name="x_new_meaning">%1$s · 新詞義</string>
     <string name="x_new_meanings">+%1$d 個新詞義</string>
     <string name="x_new_meanings_2">%1$d 個新詞義</string>
+    <plurals name="x_new_meanings_of_words_you_already_knew">
+        <item quantity="other">已認識單字的新意思 +%1$d 個</item>
+    </plurals>
     <string name="x_new_meanings_of_words_you_know">已知單字的 %1$d 個新詞義</string>
     <string name="x_new_words">%1$d 個新單字</string>
+    <plurals name="x_new_words_2">
+        <item quantity="other">**%1$d** 個新單字</item>
+    </plurals>
     <string name="x_new_words_are_waiting">有 %1$d 個新單字等你學。</string>
     <string name="x_new_words_left_about_x_sessions">還剩 %1$d 個新單字，約 %2$d 次練習</string>
     <plurals name="x_new_words_since_you_started">
@@ -1058,11 +1138,17 @@
     <string name="x_of_x_words_learned">已學會 %1$d／%2$d 個單字</string>
     <string name="x_of_your_x_free_new_words_left">免費新單字 %2$d 個中還剩 %1$d 個</string>
     <string name="x_option">%1$s，選項</string>
+    <plurals name="x_other_topics">
+        <item quantity="other">其他 %1$d 個主題</item>
+    </plurals>
     <string name="x_pairs_matched">已配對 %1$d 組</string>
     <string name="x_pairs_visible_at_once">同時顯示 %1$d 組</string>
     <string name="x_pictures_x_pieces_all_placed_by_you">%1$d 幅圖畫、%2$d 片拼圖，全由你親手完成</string>
     <plurals name="x_pieces">
         <item quantity="other">%1$d 片</item>
+    </plurals>
+    <plurals name="x_pieces_placed">
+        <item quantity="other">放好 %1$d 塊拼圖</item>
     </plurals>
     <plurals name="x_pieces_to_place">
         <item quantity="other">還有 %1$d 片要拼</item>
@@ -1072,26 +1158,50 @@
     <string name="x_saw_the_answer">%1$d 題看了答案</string>
     <string name="x_seconds">%1$d 秒</string>
     <string name="x_seconds_left">剩下 %1$d 秒</string>
+    <plurals name="x_sessions">
+        <item quantity="other">%1$d 堂課</item>
+    </plurals>
+    <plurals name="x_sets">
+        <item quantity="other">%1$d 組</item>
+    </plurals>
     <plurals name="x_spelling_questions">
         <item quantity="other">%1$d 題拼字</item>
+    </plurals>
+    <plurals name="x_spoken_fluently">
+        <item quantity="other">%1$d 個說得流利</item>
     </plurals>
     <string name="x_stars_in_total">共 %1$d 顆星星</string>
     <plurals name="x_stress_questions">
         <item quantity="other">%1$d 題重音</item>
     </plurals>
     <string name="x_studied_on_x">%1$s，於%2$s學習</string>
+    <plurals name="x_study_days">
+        <item quantity="other">學習 %1$d 天</item>
+    </plurals>
+    <plurals name="x_study_days_2">
+        <item quantity="other">學習 **%1$d** 天</item>
+    </plurals>
     <string name="x_study_days_this_week">本週學習 %1$d 天</string>
     <string name="x_to_practise_again">%1$d 個需要再練習</string>
     <string name="x_to_relearn">%1$d 個需要重學</string>
     <string name="x_to_review">%1$d 個複習</string>
     <string name="x_topics">%1$d 個主題</string>
     <string name="x_topics_selected">已選 %1$d 個主題</string>
+    <plurals name="x_weeks">
+        <item quantity="other">%1$d 週</item>
+    </plurals>
+    <plurals name="x_weeks_with_study">
+        <item quantity="other">有學習的 %1$d 週</item>
+    </plurals>
     <plurals name="x_word_pairs">
         <item quantity="other">%1$d 組配對</item>
     </plurals>
     <string name="x_words">%1$d 個單字</string>
     <plurals name="x_words_2">
         <item quantity="other">+%1$d 個單字</item>
+    </plurals>
+    <plurals name="x_words_3">
+        <item quantity="other">= %1$d 個單字</item>
     </plurals>
     <string name="x_words_learned">已學會 %1$d 個單字</string>
     <plurals name="x_words_need_practice">
@@ -1121,6 +1231,7 @@
     <string name="x_x_x_free_topics">%1$s · 免費主題 %2$d/%3$d</string>
     <string name="x_x_x_topics">%1$s · %2$d/%3$d 個主題</string>
     <string name="x_year">%1$s / 年</string>
+    <string name="year_in_review">年度回顧</string>
     <string name="yearly">每年</string>
     <string name="you">你</string>
     <string name="you_already_knew_these">這些你原本就會</string>
@@ -1137,6 +1248,9 @@
     <string name="you_changed_your_name_recently_you_can_change_it">你最近才更改過名稱，之後才能再次更改。</string>
     <string name="you_earn_lp_by_learning_new_words_reviewing_word">學習新單字、在到期時複習單字，以及額外練習，都能賺到 LP。答對與答錯賺到的一樣多。每週 LP 會在週一重新開始。</string>
     <string name="you_example_com">you@example.com</string>
+    <plurals name="you_explored_x_topics">
+        <item quantity="other">你探索了 %1$d 個主題</item>
+    </plurals>
     <string name="you_get_2_pieces">獲得 2 片</string>
     <string name="you_get_to_place_2_pieces">你可以拼 2 片！</string>
     <string name="you_have_1_puzzle_piece">你有 1 片拼圖了</string>
@@ -1148,6 +1262,10 @@
     <string name="you_learned_x_new_words_x_new_meanings_and_revie">你學了 %1$d 個新單字、%2$d 個新詞義，並複習了 %3$d 個單字。</string>
     <string name="you_ll_learn_this_meaning_in_your_next_session">你會在下次學習時學這個詞義。</string>
     <string name="you_lose_this_piece">失去這一片</string>
+    <string name="you_mostly_study_in_the_afternoon">你多半在下午學習</string>
+    <string name="you_mostly_study_in_the_evening">你多半在晚上學習</string>
+    <string name="you_mostly_study_in_the_morning">你多半在早上學習</string>
+    <string name="you_mostly_study_late_at_night">你多半在深夜學習</string>
     <plurals name="you_placed_x_pieces">
         <item quantity="other">你拼了 %1$d 片</item>
     </plurals>
@@ -1177,6 +1295,7 @@
     <string name="your_account_has_been_deleted">你的帳號已刪除。</string>
     <string name="your_answer">你的答案</string>
     <string name="your_answers_won_t_be_saved">你的答案不會儲存。</string>
+    <string name="your_best_score">你的最高分</string>
     <string name="your_best_stays_at_x_stars">你的最佳紀錄維持 %1$d 顆星星。</string>
     <string name="your_changes_apply_only_to_you_other_learners_ke">你的變更只會套用在你身上，其他學習者仍使用原版。</string>
     <string name="your_current_password_is_wrong">你目前的密碼不正確。</string>
@@ -1207,4 +1326,6 @@
     <string name="your_stars_are_safe">你的星星都安全無虞。</string>
     <string name="your_turn_is_saved_on_this_phone_it_will_be_sent">回合已存在這支手機上，恢復連線後就會送出。</string>
     <string name="your_vocabulary">你的詞彙量</string>
+    <string name="your_x_stamp_set">你的 %1$s 年郵票組</string>
+    <string name="your_year_of_learning">你的學習年度</string>
 </resources>

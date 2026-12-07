@@ -12,6 +12,7 @@ import androidx.compose.material.icons.outlined.CreditCard
 import androidx.compose.material.icons.outlined.DirectionsRun
 import androidx.compose.material.icons.outlined.Domain
 import androidx.compose.material.icons.outlined.Eco
+import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Flight
 import androidx.compose.material.icons.outlined.Forum
 import androidx.compose.material.icons.outlined.Groups
@@ -24,6 +25,7 @@ import androidx.compose.material.icons.outlined.PersonAdd
 import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.Restaurant
 import androidx.compose.material.icons.outlined.School
+import androidx.compose.material.icons.outlined.SentimentSatisfied
 import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material.icons.outlined.Sell
 import androidx.compose.material.icons.outlined.ShoppingCart
@@ -69,6 +71,8 @@ object SymbolIcons {
         "arrow.left.arrow.right" to Icons.Outlined.SwapHoriz,
         "checklist" to Icons.Outlined.Checklist,
         "bubble.left" to Icons.AutoMirrored.Outlined.Chat,
+        "heart" to Icons.Outlined.FavoriteBorder,
+        "face.smiling" to Icons.Outlined.SentimentSatisfied,
     )
 
     fun icon(symbol: String?): ImageVector = symbol?.let(map::get) ?: Icons.Outlined.Sell

@@ -334,21 +334,26 @@ private fun EmptyStampSlot(width: Dp) {
     }
 }
 
-/** The round "reached" postmark struck over the stamps. */
+/** The round "reached" postmark struck over the stamps. Year in Review strikes the same mark with its own word and ink. */
 @Composable
-private fun Postmark(modifier: Modifier = Modifier) {
-    val label = stringResource(R.string.weekly_goal_reached)
+internal fun Postmark(
+    modifier: Modifier = Modifier,
+    word: String = stringResource(R.string.reached),
+    ink: Color = SyllColors.green600,
+    textInk: Color = SyllColors.green700,
+    accessibilityText: String = stringResource(R.string.weekly_goal_reached),
+) {
     Box(
         modifier
             .size(72.dp)
             .rotate(-12f)
-            .border(2.5.dp, SyllColors.green600, CircleShape)
-            .clearAndSetSemantics { contentDescription = label },
+            .border(2.5.dp, ink, CircleShape)
+            .clearAndSetSemantics { contentDescription = accessibilityText },
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("SYLL", color = SyllColors.green700, fontSize = 9.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.5.sp)
-            Text(stringResource(R.string.reached).uppercase(appLocale()), color = SyllColors.green700, fontSize = 12.sp, fontWeight = FontWeight.Black, maxLines = 1)
+            Text("SYLL", color = textInk, fontSize = 9.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.5.sp)
+            Text(word.uppercase(appLocale()), color = textInk, fontSize = 12.sp, fontWeight = FontWeight.Black, maxLines = 1)
         }
     }
 }

@@ -51,6 +51,7 @@
     <string name="app">ऐप</string>
     <string name="around_me">मेरे आस-पास</string>
     <string name="art_music">कला और संगीत</string>
+    <string name="as_of_today">आज तक</string>
     <string name="at_least_8_characters">कम से कम 8 अक्षर</string>
     <string name="at_least_one_letter">कम से कम एक अक्षर</string>
     <string name="at_least_one_number">कम से कम एक अंक</string>
@@ -74,6 +75,8 @@
     <string name="benefits">फ़ायदे</string>
     <string name="best">सर्वश्रेष्ठ</string>
     <string name="best_score">सर्वश्रेष्ठ स्कोर</string>
+    <string name="best_week_x_x_lp">सबसे अच्छा हफ़्ता: %1$s · %2$d LP</string>
+    <string name="best_weekly_rank_x">सबसे अच्छी साप्ताहिक रैंक · %1$s</string>
     <string name="best_x_x_stars">सर्वश्रेष्ठ: %1$d → %2$d सितारे</string>
     <string name="billed_monthly">मासिक बिलिंग</string>
     <string name="blank">खाली जगह</string>
@@ -81,9 +84,11 @@
     <string name="build_completed">वाक्य बनाना पूरा हुआ</string>
     <string name="build_the_picture">चित्र जोड़ें</string>
     <string name="building_up">बढ़ते कदम</string>
+    <string name="busiest_day">सबसे ज़्यादा पढ़ाई वाला दिन</string>
     <plurals name="busiest_day_x_sessions">
         <item quantity="other">सबसे व्यस्त दिन: %1$d सत्र</item>
     </plurals>
+    <string name="busiest_month_x">सबसे ज़्यादा सीखने वाला महीना: %1$s</string>
     <string name="business">व्यापार</string>
     <string name="business_travel">व्यावसायिक यात्रा</string>
     <string name="by_time">समय से</string>
@@ -145,6 +150,7 @@
     <string name="collection">संग्रह</string>
     <string name="collections_you_learn_from_will_show_up_here">जिन संग्रहों से आप सीखते हैं, वे यहाँ दिखेंगे।</string>
     <string name="combo_x">कॉम्बो ×%1$d</string>
+    <string name="comeback_word">वापसी वाला शब्द</string>
     <string name="coming_back_for_review">दोहराव के लिए फिर आएगा</string>
     <string name="committed">समर्पित</string>
     <string name="communication">संवाद</string>
@@ -173,6 +179,7 @@
     <string name="couldn_t_load_this_word">यह शब्द लोड नहीं हो सका</string>
     <string name="couldn_t_load_your_account">आपका खाता लोड नहीं हो सका</string>
     <string name="couldn_t_load_your_journey">आपकी यात्रा लोड नहीं हो सकी</string>
+    <string name="couldn_t_load_your_year">आपका साल लोड नहीं हो सका</string>
     <string name="couldn_t_reach_the_app_store_please_try_again">App Store से कनेक्ट नहीं हो सका। कृपया फिर से कोशिश करें।</string>
     <string name="couldn_t_record">रिकॉर्ड नहीं हो सका</string>
     <string name="couldn_t_save_your_plan">आपकी योजना सहेजी नहीं जा सकी</string>
@@ -188,6 +195,7 @@
     <string name="current_password">मौजूदा पासवर्ड</string>
     <string name="current_tier">मौजूदा टियर</string>
     <string name="daily_lessons_and_reviews">रोज़ के पाठ और दोहराव</string>
+    <string name="days_you_studied">आपने कितने दिन पढ़ाई की</string>
     <string name="decrease_new_words_per_day">रोज़ के नए शब्द घटाएँ</string>
     <string name="decrease_new_words_per_session">हर सत्र के नए शब्द घटाएँ</string>
     <string name="decrease_reviews_per_session">हर सत्र के दोहराव घटाएँ</string>
@@ -203,11 +211,14 @@
     <string name="details_optional">विवरण (वैकल्पिक)</string>
     <string name="didn_t_come_back_on_your_own">अपने आप याद नहीं आया</string>
     <string name="dining_out">बाहर खाना</string>
+    <string name="distance">दूरी</string>
     <string name="done">हो गया</string>
     <string name="double_tap_to_wake_him_up">Syllie को जगाने के लिए दो बार टैप करें</string>
+    <string name="duration">अवधि</string>
     <string name="each_session">हर सत्र</string>
     <string name="each_session_adds_up_to_3_more_meanings_of_words">हर सत्र में आपके अच्छी तरह याद शब्दों के अधिकतम 3 और अर्थ जुड़ते हैं।</string>
     <string name="each_session_reviews_x_words_so_some_words_will">हर सत्र में %1$d शब्द दोहराए जाते हैं, इसलिए कुछ शब्द योजना से देर में लौटेंगे और उन्हें भूलना आसान होगा।</string>
+    <string name="each_stamp_is_a_week_you_studied">हर टिकट एक हफ़्ता है जिसमें आपने पढ़ाई की</string>
     <string name="each_word_earns_lp_a_limited_number_of_times_a_d">हर शब्द से दिन में सीमित बार ही LP मिलता है, इसलिए इस सत्र में कोई LP नहीं जुड़ा।</string>
     <string name="earn_lp_this_week_to_appear_on_the_board">बोर्ड पर दिखने के लिए इस सप्ताह LP कमाएँ।</string>
     <string name="easier_exercise_types">आसान अभ्यास के प्रकार</string>
@@ -221,6 +232,7 @@
     <string name="edit_word">शब्द बदलें</string>
     <string name="edited">बदला गया</string>
     <string name="education">शिक्षा</string>
+    <string name="effort">मेहनत</string>
     <string name="elementary">प्रारंभिक</string>
     <string name="email">ईमेल</string>
     <string name="empty">खाली</string>
@@ -257,6 +269,11 @@
     <string name="finish_today_s_flow_and_your_words_will_collect">आज का फ़्लो पूरा करें, आपके शब्द यहाँ जमा होंगे।</string>
     <string name="finish_your_first_session_to_begin">शुरू करने के लिए अपना पहला सत्र पूरा करें।</string>
     <string name="finished">सीख लिया</string>
+    <plurals name="finished_x_topics">
+        <item quantity="one">%1$d विषय पूरा किया</item>
+        <item quantity="other">%1$d विषय पूरे किए</item>
+    </plurals>
+    <string name="first_and_latest_word">पहला और सबसे नया शब्द</string>
     <string name="first_steps">पहले कदम</string>
     <string name="fix_the_spelling">वर्तनी सुधारें</string>
     <string name="flip_letters">अक्षर पलटें</string>
@@ -270,9 +287,17 @@
     <string name="for_reference_only_not_part_of_this_lesson">सिर्फ़ संदर्भ के लिए · इस पाठ का हिस्सा नहीं</string>
     <string name="for_reference_only_not_part_of_this_lesson_2">सिर्फ़ संदर्भ के लिए। इस पाठ का हिस्सा नहीं।</string>
     <string name="forgot_password">पासवर्ड भूल गए?</string>
+    <plurals name="forgotten_x_times">
+        <item quantity="one">%1$d बार भूले।</item>
+        <item quantity="other">%1$d बार भूले।</item>
+    </plurals>
     <string name="free">मुफ़्त</string>
     <string name="free_1_collection_x_topics">मुफ़्त: 1 संग्रह, %1$d विषय</string>
     <string name="free_x_words">मुफ़्त: %1$d शब्द</string>
+    <string name="from_the_server">सर्वर से</string>
+    <string name="from_x">प्रस्थान · %1$s</string>
+    <string name="from_x_the_day_of_your_first_session_to_today">%1$s से, आपके पहले सत्र के दिन से, आज तक।</string>
+    <string name="from_x_x_to_x_x">%1$s, %2$s से %3$s, %4$s तक</string>
     <string name="general_business">सामान्य व्यापार</string>
     <string name="gentle">हल्का</string>
     <string name="get_a_pronunciation_score_with_premium">Premium के साथ उच्चारण स्कोर पाएँ</string>
@@ -306,6 +331,10 @@
     <string name="in_motion">लय में</string>
     <string name="in_progress">जारी है</string>
     <string name="in_the_answer_slot">उत्तर के खाने में</string>
+    <plurals name="in_x_reviews">
+        <item quantity="one">%1$d बार दोहराकर</item>
+        <item quantity="other">%1$d बार दोहराकर</item>
+    </plurals>
     <plurals name="in_x_sessions">
         <item quantity="other">%1$d सत्रों में</item>
     </plurals>
@@ -328,6 +357,7 @@
     <string name="join_the_leaderboard">लीडरबोर्ड से जुड़ें</string>
     <string name="join_the_leaderboard_to_see_who_s_around_you">आपके आस-पास कौन है, यह देखने के लिए लीडरबोर्ड से जुड़ें।</string>
     <string name="journey">यात्रा</string>
+    <string name="journey_ticket">यात्रा टिकट</string>
     <string name="keep_going">जारी रखें</string>
     <string name="keep_going_at_your_own_pace">अपनी रफ़्तार से आगे बढ़ते रहें।</string>
     <string name="keep_it_or_try_for_two">इसे रखें, या दो के लिए कोशिश करें?</string>
@@ -401,10 +431,13 @@
     <string name="log_in_again_to_delete_your_account">अपना खाता हटाने के लिए फिर से लॉग इन करें।</string>
     <string name="log_out">लॉग आउट करें</string>
     <string name="longest_combo">सबसे लंबा कॉम्बो</string>
+    <string name="look_back_at_x">%1$s पर फिर से नज़र डालें</string>
+    <string name="look_back_at_your_year">अपने साल पर एक नज़र डालें</string>
     <string name="look_up">खोजें</string>
     <string name="looking_up_your_word">आपका शब्द खोजा जा रहा है…</string>
     <string name="lower_new_words">नए शब्द घटाएँ</string>
     <string name="lowered_to_x_new_words">घटाकर %1$d नए शब्द किए गए</string>
+    <string name="lp_earned_this_year">इस साल कमाए LP</string>
     <string name="lp_this_week">इस सप्ताह के LP</string>
     <string name="manage_added">जोड़े गए शब्द देखें</string>
     <string name="manage_subscription">सदस्यता प्रबंधित करें</string>
@@ -433,6 +466,7 @@
     <string name="monthly">मासिक</string>
     <string name="moods">मूड</string>
     <string name="more_actions">और विकल्प</string>
+    <string name="most_sessions_start_at_x">सबसे ज़्यादा सत्र %1$s पर शुरू होते हैं</string>
     <string name="my_answer_should_be_accepted">मेरा उत्तर स्वीकार होना चाहिए</string>
     <string name="my_pronunciation_was_marked_wrong">मेरा उच्चारण गलत आंका गया</string>
     <string name="my_words">My Words</string>
@@ -452,6 +486,7 @@
     <string name="new_meanings_2">नए अर्थ</string>
     <string name="new_milestone">नया पड़ाव</string>
     <string name="new_password">नया पासवर्ड</string>
+    <string name="new_tier_this_year">इस साल का नया Tier</string>
     <string name="new_turn_ready">नई बारी तैयार है</string>
     <string name="new_word">नया शब्द</string>
     <string name="new_words">नए शब्द</string>
@@ -460,14 +495,17 @@
     <string name="new_words_come_from_the_topics_you_choose">नए शब्द आपके चुने हुए विषयों से आते हैं।</string>
     <string name="new_words_complete">नए शब्द पूरे हुए</string>
     <string name="new_words_per_day">रोज़ के नए शब्द</string>
+    <string name="new_words_per_month">हर महीने नए शब्द</string>
     <string name="new_words_per_period">हर अवधि के नए शब्द</string>
     <string name="new_words_per_session">हर सत्र के नए शब्द</string>
     <string name="new_words_since_you_started">शुरुआत से अब तक के नए शब्द</string>
     <string name="new_words_this_month">इस महीने के नए शब्द</string>
     <string name="new_words_this_week">इस सप्ताह के नए शब्द</string>
+    <string name="new_words_this_year">इस साल के नए शब्द</string>
     <string name="new_words_x">नए शब्द +%1$d</string>
     <string name="next">आगे</string>
     <string name="next_level">अगला स्तर</string>
+    <string name="next_page">अगला पेज</string>
     <string name="next_review_x">अगला दोहराव %1$s</string>
     <string name="next_session">अगला सत्र</string>
     <string name="next_turn">अगली बारी</string>
@@ -499,6 +537,7 @@
     <string name="no_words_match_x">“%1$s” से कोई शब्द नहीं मिलता</string>
     <string name="no_words_need_practice">किसी शब्द को अभ्यास की ज़रूरत नहीं</string>
     <string name="no_words_yet">अभी कोई शब्द नहीं</string>
+    <string name="no_year_to_look_back_on_yet">अभी देखने के लिए कोई साल नहीं है</string>
     <string name="nobody_is_on_the_board_yet_this_week">इस सप्ताह अभी बोर्ड पर कोई नहीं है।</string>
     <string name="none">कोई नहीं</string>
     <string name="not_a_match">जोड़ी नहीं बनी</string>
@@ -531,9 +570,11 @@
     <string name="nothing_to_review">दोहराने के लिए कुछ नहीं</string>
     <string name="noun">संज्ञा</string>
     <string name="now_fluent_x">अब धाराप्रवाह (%1$d)</string>
+    <string name="now_you_remember_it">अब यह आपको याद है।</string>
     <string name="off">बंद</string>
     <string name="offensive_name">आपत्तिजनक नाम</string>
     <string name="office">दफ़्तर</string>
+    <string name="on_x_you_remembered_it">%1$s को आपने इसे याद कर लिया।</string>
     <string name="on_your_path">आपके रास्ते में</string>
     <string name="one_long_word_of_x_letters_fix_the_spelling_then">%1$d अक्षरों का एक लंबा शब्द: वर्तनी सुधारें, फिर बलाघात ढूँढें।</string>
     <string name="one_mistake">एक भी गलती</string>
@@ -541,6 +582,7 @@
     <string name="one_more_try_left">एक और मौका बाकी है</string>
     <string name="one_more_try_left_with_3_new_hearts">एक और मौका, 3 नए दिलों के साथ</string>
     <string name="one_session_isn_t_mastery_come_back_to_the_words">एक सत्र से महारत नहीं आती — नीचे दिए शब्दों पर एक-दो दिन में फिर आएँ।</string>
+    <string name="one_stamp_set_a_year_since_the_year_you_started">हर साल एक टिकट सेट, उस साल से जब आपने सीखना शुरू किया।</string>
     <string name="only_shown_on_the_leaderboard_if_you_join_it_you">सिर्फ़ तब लीडरबोर्ड पर दिखता है जब आप जुड़ते हैं। आपका ईमेल कभी नहीं दिखाया जाता।</string>
     <string name="only_x_new_words_left_today_in_x">आज %2$s में सिर्फ़ %1$d नए शब्द बचे हैं</string>
     <string name="opens_the_exercise">अभ्यास खोलता है।</string>
@@ -552,6 +594,7 @@
     <string name="other_meanings">दूसरे अर्थ</string>
     <string name="other_meanings_of_x">“%1$s” के दूसरे अर्थ</string>
     <string name="other_meanings_x">दूसरे अर्थ, %1$d</string>
+    <string name="page_x_of_x">पेज %1$d / %2$d</string>
     <string name="part_of_speech">शब्द-भेद</string>
     <string name="passed_on_the_first_try">पहली कोशिश में पास</string>
     <string name="password">पासवर्ड</string>
@@ -568,6 +611,9 @@
     <string name="picture_in_progress">बन रहा चित्र</string>
     <string name="picture_x_of_x">चित्र %1$d / %2$d</string>
     <string name="picture_x_x">चित्र %1$d/%2$d</string>
+    <string name="pictures">तस्वीरें</string>
+    <string name="pictures_completed_this_year">इस साल पूरी की गई तस्वीरें</string>
+    <string name="pieces_placed_this_year">इस साल लगाए गए टुकड़े</string>
     <string name="pieces_x_of_x">टुकड़े: %1$d / %2$d</string>
     <string name="pinch_to_zoom">ज़ूम करने के लिए पिंच करें</string>
     <string name="place_it">टुकड़ा जोड़ें</string>
@@ -598,6 +644,7 @@
     <string name="preparing_your_test">आपका टेस्ट तैयार हो रहा है</string>
     <string name="preposition">संबंधबोधक</string>
     <string name="pretending_to_be_someone_else">किसी और का रूप धरना</string>
+    <string name="previous_page">पिछला पेज</string>
     <string name="price">कीमत</string>
     <string name="privacy_policy">गोपनीयता नीति</string>
     <string name="private_to_you">सिर्फ़ आपको दिखता है</string>
@@ -617,6 +664,7 @@
     <string name="pronunciation_scoring_is_used_up_until_x_this_ta">उच्चारण स्कोरिंग %1$s तक खत्म हो गई है। यह रिकॉर्डिंग आपके डिवाइस पर जाँची गई।</string>
     <string name="purchasing">खरीद</string>
     <string name="puts_it_in_its_place">इसे सही जगह पर लगाता है।</string>
+    <string name="puzzle">पहेली</string>
     <string name="puzzle_challenge">पहेली चुनौती</string>
     <string name="question_x_of_x">प्रश्न %1$d / %2$d</string>
     <string name="questions_come_from_words_you_ve_learned">सवाल उन्हीं शब्दों से आते हैं जो आपने सीखे हैं।</string>
@@ -624,6 +672,7 @@
     <string name="questions_come_from_words_you_ve_learned_some_wo_2">सवाल उन्हीं शब्दों से आते हैं जो आपने सीखे हैं। कुछ शब्द दोबारा आते हैं क्योंकि अभी आपके कम शब्द फिट बैठते हैं: नए शब्द सीखने से दूसरे शब्द आएँगे।यह बारी छोटी है क्योंकि अभी हर राउंड के लिए पर्याप्त शब्द नहीं हैं।</string>
     <string name="questions_come_from_words_you_ve_learned_this_tu">सवाल उन्हीं शब्दों से आते हैं जो आपने सीखे हैं। यह बारी छोटी है क्योंकि अभी हर राउंड के लिए पर्याप्त शब्द नहीं हैं।</string>
     <string name="random_practice">यादृच्छिक अभ्यास</string>
+    <string name="rank_x_of_x">%2$d में से रैंक %1$d</string>
     <string name="ranking">रैंकिंग</string>
     <string name="reached">पूरा</string>
     <string name="read_words_aloud_in_your_lessons_right_or_wrong">अपने पाठों में शब्द ज़ोर से पढ़ें। सही हो या गलत, इससे आपकी प्रगति कभी नहीं बदलती।</string>
@@ -688,6 +737,7 @@
     <string name="reviews_per_session">हर सत्र के दोहराव</string>
     <string name="reviews_session">दोहराव / सत्र</string>
     <string name="reviews_x">दोहराव +%1$d</string>
+    <string name="rhythm">लय</string>
     <string name="right_after_a_hint_or_another_try">संकेत या दूसरी कोशिश के बाद सही</string>
     <string name="right_after_another_try">दूसरी कोशिश में सही</string>
     <string name="right_but_not_fully_on_your_own">सही, पर पूरी तरह खुद से नहीं</string>
@@ -703,10 +753,15 @@
     <string name="s_12_months_x">12 महीने · %1$s</string>
     <string name="s_1_of_1_meaning_learned">1 में से 1 अर्थ सीखा</string>
     <string name="s_1_wager">1 दाँव</string>
+    <string name="s_2027_full_year">2027 · पूरा साल</string>
+    <string name="s_2027_little_data">2027 · कम डेटा</string>
+    <string name="s_2027_lots_of_data">2027 · बहुत सारा डेटा</string>
+    <string name="s_2028_sample_issue">2028 · नमूना संस्करण</string>
     <string name="s_3_20_letters_numbers_or_starting_with_a_letter">3–20 अक्षर, अंक, “_” या “.”, और शुरुआत अक्षर से हो।</string>
     <string name="s_3_hearts_each_mistake_costs_one">3 दिल। हर गलती पर एक कम।</string>
     <string name="s_6_digit_code">6 अंकों का कोड</string>
     <string name="s_continue">जारी रखें</string>
+    <string name="s_new">नया</string>
     <string name="said_fluently">धाराप्रवाह बोले गए</string>
     <string name="said_right">सही बोला</string>
     <string name="said_right_again_and_again">बार-बार सही बोला</string>
@@ -714,6 +769,7 @@
     <string name="said_right_x_of_x_words">सही बोले: %2$d में से %1$d शब्द</string>
     <string name="same_words_3_new_hearts_clear_all_three_rounds_t">वही शब्द, 3 नए दिल। 1 टुकड़ा जोड़ने के लिए तीनों राउंड पूरे करें।</string>
     <string name="sample_ad">नमूना विज्ञापन</string>
+    <string name="samples">नमूने</string>
     <string name="save">सेव करें</string>
     <string name="save_changes">बदलाव सेव करें</string>
     <string name="save_image">तस्वीर सेव करें</string>
@@ -804,6 +860,8 @@
     <string name="speech_checking_isn_t_available_on_this_device_t">इस डिवाइस पर आवाज़ की जाँच उपलब्ध नहीं है। Settings में Syll के लिए Speech Recognition चालू करें।</string>
     <string name="spelling">वर्तनी</string>
     <string name="sports">खेल</string>
+    <string name="square">चौकोर</string>
+    <string name="stamp_album">टिकट एल्बम</string>
     <string name="start">शुरू करें</string>
     <string name="start_flow">फ़्लो शुरू करें</string>
     <string name="start_free_trial">मुफ़्त ट्रायल शुरू करें</string>
@@ -819,8 +877,11 @@
     <string name="still_to_practise">अभी अभ्यास बाकी</string>
     <string name="stop_and_place_1_piece">रुकें और 1 टुकड़ा जोड़ें</string>
     <string name="stop_recording">रिकॉर्डिंग रोकें</string>
+    <string name="story">स्टोरी</string>
+    <string name="study_days">पढ़ाई के दिन</string>
     <string name="study_days_this_week">इस सप्ताह के अध्ययन दिवस</string>
     <string name="study_now">अभी पढ़ें</string>
+    <string name="study_time">पढ़ाई का समय</string>
     <string name="study_today_to_play_again">फिर खेलने के लिए आज पढ़ें</string>
     <plurals name="study_x_more_days_to_play_again">
         <item quantity="other">फिर खेलने के लिए और %1$d दिन पढ़ें</item>
@@ -832,6 +893,7 @@
     <string name="syll">Syll</string>
     <string name="syll_scores_it_and_picks_your_level">Syll इसे जाँचकर आपका स्तर चुनता है</string>
     <string name="syll_splits_the_time_between_reviews_and_new_wor">Syll समय को दोहराव और नए शब्दों में बाँटता है।</string>
+    <string name="syll_x_stamp_set">Syll · %1$s का टिकट सेट</string>
     <string name="syllie_animations">Syllie के एनिमेशन</string>
     <string name="syllie_is_asleep">Syllie सो रहा है</string>
     <string name="takes_are_checked_on_your_device_until_x">%1$s तक आपकी रिकॉर्डिंग आपके डिवाइस पर जाँची जाएँगी।</string>
@@ -842,6 +904,7 @@
     <string name="tap_the_microphone_and_read_aloud">माइक्रोफ़ोन पर टैप करें और ज़ोर से पढ़ें।</string>
     <string name="tap_the_stressed_syllable">बल वाले अक्षर पर टैप करें</string>
     <string name="tap_the_wrong_letter">गलत अक्षर पर टैप करें</string>
+    <string name="tap_to_continue">आगे देखने के लिए टैप करें</string>
     <string name="technology">तकनीक</string>
     <string name="tell_us_what_s_wrong">बताएं कि क्या गलत है</string>
     <string name="telling_stories_talking_about_work">कहानियाँ सुनाना, काम के बारे में बात करना</string>
@@ -902,10 +965,13 @@
     <string name="time_s">समय (सेकंड)</string>
     <string name="time_s_up">समय खत्म।</string>
     <string name="to_review">दोहराने हैं</string>
+    <string name="to_x">आगमन · %1$s</string>
     <string name="today_s_lesson">आज का पाठ</string>
     <string name="toeic">TOEIC</string>
     <string name="too_bad_you_re_out_of_hearts">अफ़सोस, दिल खत्म हो गए</string>
     <string name="too_many_tries_please_wait_a_minute_and_try_agai">बहुत ज़्यादा कोशिशें हो गईं। एक मिनट रुककर फिर कोशिश करें।</string>
+    <string name="top_topic">शीर्ष विषय</string>
+    <string name="topics">विषय</string>
     <string name="topics_x_x">विषय · %1$d/%2$d</string>
     <string name="total_attempts">कुल कोशिशें</string>
     <string name="tracking_since_x">%1$s से ट्रैक किया जा रहा है</string>
@@ -944,6 +1010,7 @@
     <string name="used_a_hint">संकेत इस्तेमाल किया</string>
     <string name="verb">क्रिया</string>
     <string name="vietnamese_meaning_x">वियतनामी अर्थ: %1$s</string>
+    <string name="vocabulary">शब्दावली</string>
     <string name="watch_an_ad_to_play_again">फिर खेलने के लिए विज्ञापन देखें</string>
     <string name="we_couldn_t_check_this_run">हम इस राउंड को जाँच नहीं सके</string>
     <string name="we_couldn_t_confirm_this_purchase_please_try_aga">हम इस खरीद की पुष्टि नहीं कर सके। कृपया फिर से कोशिश करें।</string>
@@ -960,8 +1027,11 @@
     <string name="weekly_leaderboard">साप्ताहिक लीडरबोर्ड</string>
     <string name="weekly_rank">साप्ताहिक रैंक</string>
     <string name="weekly_ranking">साप्ताहिक रैंकिंग</string>
+    <string name="weeks_on_goal_x_x">लक्ष्य पूरे हफ़्ते: %1$d/%2$d</string>
     <string name="what_s_wrong">क्या गलत है?</string>
     <string name="what_s_your_english_level">आपका अंग्रेज़ी का स्तर क्या है?</string>
+    <string name="where_you_started">आपने कहाँ से शुरू किया</string>
+    <string name="where_you_started_and_where_you_are">आपने कहाँ से शुरू किया और अब कहाँ हैं</string>
     <string name="which_collection_do_you_want_to_learn">आप कौन सा संग्रह सीखना चाहते हैं?</string>
     <string name="which_topics_interest_you">आपको कौन से विषय पसंद हैं?</string>
     <string name="which_word_do_you_want_to_learn">आप कौन सा शब्द सीखना चाहते हैं?</string>
@@ -979,7 +1049,9 @@
     <string name="words_due_for_review_wait_for_the_next_session">दोहराव के लिए देय शब्द अगले सत्र में आएँगे।</string>
     <string name="words_for_daily_conversations_and_life">रोज़ की बातचीत और ज़िंदगी के शब्द</string>
     <string name="words_learned">सीखे हुए शब्द</string>
+    <string name="words_mastered">महारत वाले शब्द</string>
     <string name="words_reviewed">दोहराए गए शब्द</string>
+    <string name="words_spoken">बोले गए शब्द</string>
     <string name="words_to_look_at_again">दोबारा देखने लायक शब्द</string>
     <string name="words_to_practise">अभ्यास के शब्द</string>
     <string name="words_to_review">दोहराने के शब्द</string>
@@ -990,6 +1062,8 @@
     <string name="words_you_keep_missing_will_show_up_here">जो शब्द आप बार-बार भूलते हैं, वे यहाँ दिखेंगे।</string>
     <string name="words_you_learned_in_the_topics_you_removed_will">हटाए गए विषयों में सीखे गए शब्द भूल न जाएँ, इसलिए दोहराव के लिए फिर आते रहेंगे। जैसे-जैसे आपको वे बेहतर याद होंगे, वे कम बार दिखेंगे।</string>
     <string name="words_you_learned_in_x_will_still_come_back_for">%1$s में सीखे गए शब्द भूल न जाएँ, इसलिए दोहराव के लिए फिर आते रहेंगे। जैसे-जैसे आपको वे बेहतर याद होंगे, वे कम बार दिखेंगे।</string>
+    <string name="words_you_practised_aloud">जिन शब्दों को आपने बोलकर अभ्यास किया</string>
+    <string name="words_you_reviewed">जिन शब्दों को आपने दोहराया</string>
     <string name="working_out_your_level">आपका स्तर तय हो रहा है</string>
     <string name="workplace">कार्यस्थल</string>
     <string name="workplace_english_that_shows_up_on_the_test">दफ़्तर की अंग्रेज़ी जो टेस्ट में आती है</string>
@@ -998,6 +1072,10 @@
     <string name="x_already_knew">+%1$d पहले से पता थे</string>
     <string name="x_and_x_more">%1$s और %2$d अन्य</string>
     <string name="x_answers_weren_t_scored_x">%1$d उत्तर नहीं जाँचे गए: %2$s</string>
+    <plurals name="x_days">
+        <item quantity="one">%1$d दिन</item>
+        <item quantity="other">%1$d दिन</item>
+    </plurals>
     <string name="x_days_a_week">सप्ताह में %1$d दिन</string>
     <plurals name="x_days_learned">
         <item quantity="other">%1$d दिन पढ़ाई की</item>
@@ -1027,8 +1105,16 @@
     <string name="x_new_meaning">%1$s · नया अर्थ</string>
     <string name="x_new_meanings">+%1$d नए अर्थ</string>
     <string name="x_new_meanings_2">%1$d नए अर्थ</string>
+    <plurals name="x_new_meanings_of_words_you_already_knew">
+        <item quantity="one">पहले से जाने शब्दों का +%1$d नया अर्थ</item>
+        <item quantity="other">पहले से जाने शब्दों के +%1$d नए अर्थ</item>
+    </plurals>
     <string name="x_new_meanings_of_words_you_know">जाने-पहचाने शब्दों के %1$d नए अर्थ</string>
     <string name="x_new_words">%1$d नए शब्द</string>
+    <plurals name="x_new_words_2">
+        <item quantity="one">**%1$d** नया शब्द</item>
+        <item quantity="other">**%1$d** नए शब्द</item>
+    </plurals>
     <string name="x_new_words_are_waiting">%1$d नए शब्द आपका इंतज़ार कर रहे हैं।</string>
     <string name="x_new_words_left_about_x_sessions">%1$d नए शब्द बाकी, लगभग %2$d सत्र</string>
     <plurals name="x_new_words_since_you_started">
@@ -1062,11 +1148,19 @@
     <string name="x_of_x_words_learned">%1$d / %2$d शब्द सीखे</string>
     <string name="x_of_your_x_free_new_words_left">आपके %2$d मुफ़्त नए शब्दों में से %1$d बाकी हैं</string>
     <string name="x_option">%1$s, विकल्प</string>
+    <plurals name="x_other_topics">
+        <item quantity="one">%1$d अन्य विषय</item>
+        <item quantity="other">%1$d अन्य विषय</item>
+    </plurals>
     <string name="x_pairs_matched">%1$d जोड़े मिलाए</string>
     <string name="x_pairs_visible_at_once">एक साथ %1$d जोड़े दिखते हैं</string>
     <string name="x_pictures_x_pieces_all_placed_by_you">%1$d चित्र, %2$d टुकड़े, सब आपने जोड़े</string>
     <plurals name="x_pieces">
         <item quantity="other">टुकड़े: %1$d</item>
+    </plurals>
+    <plurals name="x_pieces_placed">
+        <item quantity="one">%1$d टुकड़ा लगाया</item>
+        <item quantity="other">%1$d टुकड़े लगाए</item>
     </plurals>
     <plurals name="x_pieces_to_place">
         <item quantity="other">जोड़ने के लिए टुकड़े: %1$d</item>
@@ -1076,26 +1170,58 @@
     <string name="x_saw_the_answer">%1$d में उत्तर देखा</string>
     <string name="x_seconds">%1$d सेकंड</string>
     <string name="x_seconds_left">%1$d सेकंड बाकी</string>
+    <plurals name="x_sessions">
+        <item quantity="one">%1$d सत्र</item>
+        <item quantity="other">%1$d सत्र</item>
+    </plurals>
+    <plurals name="x_sets">
+        <item quantity="one">%1$d सेट</item>
+        <item quantity="other">%1$d सेट</item>
+    </plurals>
     <plurals name="x_spelling_questions">
         <item quantity="other">वर्तनी के सवाल: %1$d</item>
+    </plurals>
+    <plurals name="x_spoken_fluently">
+        <item quantity="one">%1$d धाराप्रवाह बोला</item>
+        <item quantity="other">%1$d धाराप्रवाह बोले</item>
     </plurals>
     <string name="x_stars_in_total">कुल %1$d सितारे</string>
     <plurals name="x_stress_questions">
         <item quantity="other">बलाघात के सवाल: %1$d</item>
     </plurals>
     <string name="x_studied_on_x">%1$s, %2$s को पढ़ाई की</string>
+    <plurals name="x_study_days">
+        <item quantity="one">%1$d दिन पढ़ाई</item>
+        <item quantity="other">%1$d दिन पढ़ाई</item>
+    </plurals>
+    <plurals name="x_study_days_2">
+        <item quantity="one">**%1$d** दिन पढ़ाई</item>
+        <item quantity="other">**%1$d** दिन पढ़ाई</item>
+    </plurals>
     <string name="x_study_days_this_week">इस सप्ताह के अध्ययन दिवस: %1$d</string>
     <string name="x_to_practise_again">%1$d को फिर से अभ्यास करना है</string>
     <string name="x_to_relearn">%1$d दोबारा सीखने हैं</string>
     <string name="x_to_review">%1$d दोहराने हैं</string>
     <string name="x_topics">%1$d विषय</string>
     <string name="x_topics_selected">%1$d विषय चुने गए</string>
+    <plurals name="x_weeks">
+        <item quantity="one">%1$d हफ़्ता</item>
+        <item quantity="other">%1$d हफ़्ते</item>
+    </plurals>
+    <plurals name="x_weeks_with_study">
+        <item quantity="one">पढ़ाई वाला %1$d हफ़्ता</item>
+        <item quantity="other">पढ़ाई वाले %1$d हफ़्ते</item>
+    </plurals>
     <plurals name="x_word_pairs">
         <item quantity="other">शब्द जोड़े: %1$d</item>
     </plurals>
     <string name="x_words">%1$d शब्द</string>
     <plurals name="x_words_2">
         <item quantity="other">+%1$d शब्द</item>
+    </plurals>
+    <plurals name="x_words_3">
+        <item quantity="one">= %1$d शब्द</item>
+        <item quantity="other">= %1$d शब्द</item>
     </plurals>
     <string name="x_words_learned">%1$d शब्द सीखे</string>
     <plurals name="x_words_need_practice">
@@ -1128,6 +1254,7 @@
     <string name="x_x_x_free_topics">%1$s · %2$d/%3$d मुफ़्त विषय</string>
     <string name="x_x_x_topics">%1$s · %2$d/%3$d विषय</string>
     <string name="x_year">%1$s / वर्ष</string>
+    <string name="year_in_review">साल का सार</string>
     <string name="yearly">वार्षिक</string>
     <string name="you">आप</string>
     <string name="you_already_knew_these">ये शब्द आपको पहले से आते थे</string>
@@ -1144,6 +1271,10 @@
     <string name="you_changed_your_name_recently_you_can_change_it">आपने हाल ही में अपना नाम बदला है। आप इसे बाद में फिर बदल सकते हैं।</string>
     <string name="you_earn_lp_by_learning_new_words_reviewing_word">नए शब्द सीखने, देय शब्द दोहराने और अतिरिक्त अभ्यास करने पर आपको LP मिलता है। सही और गलत उत्तर पर बराबर LP मिलता है। साप्ताहिक LP हर सोमवार फिर शुरू होता है।</string>
     <string name="you_example_com">you@example.com</string>
+    <plurals name="you_explored_x_topics">
+        <item quantity="one">आपने %1$d विषय खोजा</item>
+        <item quantity="other">आपने %1$d विषय खोजे</item>
+    </plurals>
     <string name="you_get_2_pieces">आपको 2 टुकड़े मिलेंगे</string>
     <string name="you_get_to_place_2_pieces">आप 2 टुकड़े जोड़ सकते हैं!</string>
     <string name="you_have_1_puzzle_piece">आपके पास 1 टुकड़ा है</string>
@@ -1155,6 +1286,10 @@
     <string name="you_learned_x_new_words_x_new_meanings_and_revie">आपने %1$d नए शब्द, %2$d नए अर्थ सीखे और %3$d शब्द दोहराए।</string>
     <string name="you_ll_learn_this_meaning_in_your_next_session">आप यह अर्थ अगले सत्र में सीखेंगे।</string>
     <string name="you_lose_this_piece">यह टुकड़ा चला जाएगा</string>
+    <string name="you_mostly_study_in_the_afternoon">आप ज़्यादातर दोपहर में पढ़ते हैं</string>
+    <string name="you_mostly_study_in_the_evening">आप ज़्यादातर शाम को पढ़ते हैं</string>
+    <string name="you_mostly_study_in_the_morning">आप ज़्यादातर सुबह पढ़ते हैं</string>
+    <string name="you_mostly_study_late_at_night">आप ज़्यादातर देर रात पढ़ते हैं</string>
     <plurals name="you_placed_x_pieces">
         <item quantity="other">आपने %1$d टुकड़े जोड़े</item>
     </plurals>
@@ -1184,6 +1319,7 @@
     <string name="your_account_has_been_deleted">आपका खाता हटा दिया गया है।</string>
     <string name="your_answer">आपका उत्तर</string>
     <string name="your_answers_won_t_be_saved">आपके उत्तर सेव नहीं होंगे।</string>
+    <string name="your_best_score">आपका सबसे अच्छा स्कोर</string>
     <string name="your_best_stays_at_x_stars">आपका सर्वश्रेष्ठ %1$d सितारे ही रहेगा।</string>
     <string name="your_changes_apply_only_to_you_other_learners_ke">आपके बदलाव सिर्फ़ आप पर लागू होते हैं। दूसरे सीखने वालों को मूल रूप दिखता है।</string>
     <string name="your_current_password_is_wrong">आपका मौजूदा पासवर्ड गलत है।</string>
@@ -1214,4 +1350,6 @@
     <string name="your_stars_are_safe">आपके सितारे सुरक्षित हैं।</string>
     <string name="your_turn_is_saved_on_this_phone_it_will_be_sent">आपकी बारी इस फ़ोन पर सेव है। इंटरनेट मिलते ही भेज दी जाएगी।</string>
     <string name="your_vocabulary">आपकी शब्दावली</string>
+    <string name="your_x_stamp_set">आपका %1$s टिकट सेट</string>
+    <string name="your_year_of_learning">आपका सीखने का साल</string>
 </resources>

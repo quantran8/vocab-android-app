@@ -19,7 +19,8 @@ from pathlib import Path
 import re
 
 ART = ["ringcards-spot", "box-card-spot", "newmeaning-spot", "jar-spot",
-       "tier-0-spot", "tier-1-spot", "tier-2-spot", "tier-3-spot", "tier-4-spot", "tier-5-spot", "tier-6-spot", "tier-7-spot"]
+       "tier-0-spot", "tier-1-spot", "tier-2-spot", "tier-3-spot", "tier-4-spot", "tier-5-spot", "tier-6-spot", "tier-7-spot",
+       "mic-spot", "trophy-small", "plane-fly"]
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 SOURCE = ROOT.parent / "ios_app" / "Syll" / "Resources" / "Assets.xcassets" / "Illustrations"

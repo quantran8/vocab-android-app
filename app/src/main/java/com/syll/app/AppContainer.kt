@@ -24,6 +24,7 @@ import com.syll.features.practice.PracticeSessionStore
 import com.syll.features.challenge.ChallengeMapStore
 import com.syll.features.challenge.ChallengeRunStore
 import com.syll.features.journey.LearningJourneyStore
+import com.syll.features.yearreview.YearReviewStore
 import com.syll.features.ranking.RankingStore
 import com.syll.features.report.ContentReportStore
 import com.syll.features.customwords.CustomWordStore
@@ -96,6 +97,7 @@ class AppContainer(context: Context) {
     val challengeRun = ChallengeRunStore(api, haptics, appScope, storage = storage)
     val ranking = RankingStore(api)
     val journey = LearningJourneyStore(api)
+    val yearReview = YearReviewStore(api)
     val contentReports = ContentReportStore(api)
     val customWords = CustomWordStore(api, AudioClipPlayer(context), appScope)
     /** The Practice Lab plays bundled tasks on its own session store, on the offline API: nothing reaches the backend. */
@@ -157,6 +159,7 @@ class AppContainer(context: Context) {
         practice.onSpeechQuotaUsedUp = { learner.markSpeechQuotaUsedUp(it) }
         auth.onSignedOut = {
             journey.reset()
+            yearReview.reset()
             contentReports.reset()
             placement.cancel()
             practice.close()
@@ -195,6 +198,7 @@ val LocalCustomWordStore = staticCompositionLocalOf<CustomWordStore> { error("Cu
 val LocalTemplateSandboxStore = staticCompositionLocalOf<TemplateSandboxStore?> { null }
 val LocalRankingStore = staticCompositionLocalOf<RankingStore> { error("RankingStore not provided") }
 val LocalLearningJourneyStore = staticCompositionLocalOf<LearningJourneyStore> { error("LearningJourneyStore not provided") }
+val LocalYearReviewStore = staticCompositionLocalOf<YearReviewStore> { error("YearReviewStore not provided") }
 val LocalContentReportStore = staticCompositionLocalOf<ContentReportStore> { error("ContentReportStore not provided") }
 val LocalPurchaseStore = staticCompositionLocalOf<PurchaseStore> { error("PurchaseStore not provided") }
 val LocalAdStore = staticCompositionLocalOf<AdStore> { error("AdStore not provided") }
@@ -217,6 +221,7 @@ fun ProvideStores(container: AppContainer, content: @Composable () -> Unit) {
         LocalChallengeRunStore provides container.challengeRun,
         LocalRankingStore provides container.ranking,
         LocalLearningJourneyStore provides container.journey,
+        LocalYearReviewStore provides container.yearReview,
         LocalContentReportStore provides container.contentReports,
         LocalCustomWordStore provides container.customWords,
         LocalTemplateSandboxStore provides container.lab,
