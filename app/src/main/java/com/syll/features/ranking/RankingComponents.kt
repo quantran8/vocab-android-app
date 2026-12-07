@@ -1,5 +1,6 @@
 package com.syll.features.ranking
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,18 +17,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.DirectionsRun
-import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
 import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.filled.Air
-import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Eco
-import androidx.compose.material.icons.filled.Landscape
-import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.Lightbulb
-import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Person
@@ -35,9 +29,7 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SentimentVerySatisfied
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.Verified
 import androidx.compose.material.icons.filled.WbSunny
-import androidx.compose.material.icons.outlined.EmojiEvents
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -46,6 +38,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -57,8 +50,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.syll.R
 import com.syll.designsystem.components.CardDivider
-import com.syll.designsystem.components.IconBadge
-import com.syll.designsystem.components.IconBadgeTone
+import com.syll.designsystem.components.Illustration
 import com.syll.designsystem.components.ProgressTrack
 import com.syll.designsystem.components.SyllieMood
 import com.syll.designsystem.components.cardSurface
@@ -103,18 +95,26 @@ val TierKey.storyRes: Int
         TierKey.UNKNOWN -> R.string.keep_going_at_your_own_pace
     }
 
-/** iOS `TierKey.systemImage`: stand-in art until the Tier visuals are drawn. */
-val TierKey.icon: ImageVector
-    get() = when (this) {
-        TierKey.FIRST_STEPS -> Icons.AutoMirrored.Filled.DirectionsWalk
-        TierKey.IN_MOTION -> Icons.Filled.Air
-        TierKey.BUILDING_UP -> Icons.Filled.Layers
-        TierKey.STEADY_EFFORT -> Icons.Filled.CalendarMonth
-        TierKey.COMMITTED -> Icons.Filled.LocalFireDepartment
-        TierKey.DEDICATED -> Icons.Filled.Landscape
-        TierKey.LASTING_MARK -> Icons.Filled.Verified
-        TierKey.UNKNOWN -> Icons.Filled.AutoAwesome
+/** iOS `Illustration.tierBadge(level:key:)`. A key this build doesn't know (a Tier added on the server) falls back to its level. */
+fun Illustration.Companion.tierBadge(level: Int, key: TierKey?): Illustration {
+    if (level <= 0) return Illustration.TIER_NONE
+    return when (key) {
+        TierKey.FIRST_STEPS -> Illustration.TIER_1
+        TierKey.IN_MOTION -> Illustration.TIER_2
+        TierKey.BUILDING_UP -> Illustration.TIER_3
+        TierKey.STEADY_EFFORT -> Illustration.TIER_4
+        TierKey.COMMITTED -> Illustration.TIER_5
+        TierKey.DEDICATED -> Illustration.TIER_6
+        TierKey.LASTING_MARK -> Illustration.TIER_7
+        TierKey.UNKNOWN, null -> {
+            val byLevel = listOf(
+                Illustration.TIER_1, Illustration.TIER_2, Illustration.TIER_3, Illustration.TIER_4,
+                Illustration.TIER_5, Illustration.TIER_6, Illustration.TIER_7,
+            )
+            byLevel[minOf(level, byLevel.size) - 1]
+        }
     }
+}
 
 val TierKey.mood: SyllieMood
     get() = when (this) {
@@ -181,7 +181,11 @@ fun ProfileTierCard(summary: TierSummary, next: NextTier?, modifier: Modifier = 
         verticalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically) {
-            IconBadge(key?.icon ?: Icons.Outlined.EmojiEvents, if (key == null) IconBadgeTone.NEUTRAL else IconBadgeTone.REWARD)
+            Image(
+                painterResource(Illustration.tierBadge(summary.level, key).drawable),
+                contentDescription = null,
+                modifier = Modifier.size(Spacing.iconBadge),
+            )
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
                 Text(stringResource(key?.nameRes ?: R.string.no_tier_yet), style = Typography.emphasis, color = SyllColors.ink)
                 Text(
@@ -208,15 +212,15 @@ fun ProfileTierCard(summary: TierSummary, next: NextTier?, modifier: Modifier = 
     }
 }
 
-/** iOS `TierBadgeLabel`: small lifetime-Tier marker for a leaderboard row. Level 0 shows nothing. */
+/** iOS `TierBadgeIcon`: the lifetime-Tier badge beside a name on a leaderboard row. Level 0 shows nothing. */
 @Composable
-fun TierBadgeLabel(badge: TierBadge) {
-    val key = badge.key ?: return
+fun TierBadgeIcon(badge: TierBadge) {
     if (badge.level <= 0) return
-    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xxs), verticalAlignment = Alignment.CenterVertically) {
-        Icon(key.icon, null, tint = SyllColors.mutedInk, modifier = Modifier.size(13.dp))
-        Text(stringResource(key.nameRes), style = Typography.micro.copy(fontWeight = FontWeight.SemiBold), color = SyllColors.mutedInk)
-    }
+    Image(
+        painterResource(Illustration.tierBadge(badge.level, badge.key).drawable),
+        contentDescription = stringResource((badge.key ?: TierKey.UNKNOWN).nameRes),
+        modifier = Modifier.size(Spacing.l),
+    )
 }
 
 /**

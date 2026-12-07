@@ -451,14 +451,21 @@ fun LeaderboardRowView(row: LeaderboardRow, onMore: (() -> Unit)? = null) {
                 modifier = Modifier.width(Spacing.l + Spacing.xxs),
             )
             AvatarView(row.avatarKey, size = Spacing.iconBadge, initial = row.username)
-            Text(
-                row.username,
-                style = Typography.body.copy(fontWeight = FontWeight.SemiBold),
-                color = SyllColors.ink,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
-            )
+            Row(
+                Modifier.weight(1f),
+                horizontalArrangement = Arrangement.spacedBy(Spacing.xxs),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    row.username,
+                    style = Typography.body.copy(fontWeight = FontWeight.SemiBold),
+                    color = SyllColors.ink,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false),
+                )
+                TierBadgeIcon(row.lifetimeTier)
+            }
             if (row.isMe) StatusPill(stringResource(R.string.you), StatusPillTone.ACCENT_SOLID)
             Text(
                 stringResource(R.string.x_lp, row.weeklyLP),

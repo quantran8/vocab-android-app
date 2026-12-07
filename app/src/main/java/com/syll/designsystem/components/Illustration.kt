@@ -26,6 +26,19 @@ enum class Illustration(@DrawableRes val drawable: Int, val tileColor: Color) {
     NEW_WORD_BOX(R.drawable.box_card_spot, SyllColors.blue50),
     NEW_MEANING(R.drawable.newmeaning_spot, SyllColors.blue50),
     JAR(R.drawable.jar_spot, SyllColors.sun50),
+
+    // Tier badges: their own palette, shown bare (no tile), from the profile card down to a leaderboard row
+    // (ios_app docs/DESIGN_SYSTEM.md 4.7). The tile colour is unused.
+    TIER_NONE(R.drawable.tier_0_spot, SyllColors.sun50),
+    TIER_1(R.drawable.tier_1_spot, SyllColors.sun50),
+    TIER_2(R.drawable.tier_2_spot, SyllColors.sun50),
+    TIER_3(R.drawable.tier_3_spot, SyllColors.sun50),
+    TIER_4(R.drawable.tier_4_spot, SyllColors.sun50),
+    TIER_5(R.drawable.tier_5_spot, SyllColors.sun50),
+    TIER_6(R.drawable.tier_6_spot, SyllColors.sun50),
+    TIER_7(R.drawable.tier_7_spot, SyllColors.sun50);
+
+    companion object
 }
 
 /** iOS `SpotTile`: a Spot on its 20-radius tile. Decorative; it never changes with the amount of data. */
