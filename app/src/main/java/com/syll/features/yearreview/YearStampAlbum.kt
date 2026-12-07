@@ -83,10 +83,12 @@ import com.syll.designsystem.tokens.Spacing
 import com.syll.designsystem.tokens.SyllColors
 import com.syll.designsystem.tokens.Typography
 import com.syll.domain.yearreview.YearEdition
+import com.syll.domain.yearreview.YearPeriod
 import com.syll.domain.yearreview.YearReview
 import com.syll.domain.yearreview.YearReviewResponse
 import com.syll.features.journey.formatNumber
 import kotlinx.coroutines.launch
+import com.syll.features.journey.appLocale
 
 // iOS `YearStampAlbum.swift`: the stamp album (ios_app docs/ui-mockup.html 11.A1–11.A3, docs/year-in-review.md §6),
 // every year's set, kept after the season.
@@ -227,6 +229,11 @@ private fun AlbumRow(entry: YearReviewResponse.YearEntry, isNew: Boolean, onOpen
                 Text("${entry.year}", fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, color = SyllColors.ink)
                 if (isNew) StatusPill(stringResource(R.string.s_new), StatusPillTone.ACCENT)
             }
+            Text(
+                YearDay.period(YearPeriod.of(entry.year), appLocale()),
+                style = Typography.caption.copy(fontWeight = FontWeight.SemiBold),
+                color = SyllColors.mutedInk,
+            )
             Text(stringResource(R.string.x_new_words, entry.newWords), style = Typography.secondary, color = SyllColors.bodyInk)
             Text(pluralStringResource(R.plurals.x_study_days, entry.activeDays, entry.activeDays), style = Typography.secondary, color = SyllColors.bodyInk)
         }

@@ -294,7 +294,7 @@
     <string name="free_x_words">無料：%1$d 語</string>
     <string name="from_the_server">サーバーから</string>
     <string name="from_x">出発 · %1$s</string>
-    <string name="from_x_the_day_of_your_first_session_to_today">最初のレッスンの日（%1$s）から今日まで。</string>
+    <string name="first_session_of_the_year_x">この1年の最初のレッスン：%1$s</string>
     <string name="from_x_x_to_x_x">%1$s（%2$s）から%3$s（%4$s）まで</string>
     <string name="general_business">一般ビジネス</string>
     <string name="gentle">ゆったり</string>

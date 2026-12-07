@@ -294,7 +294,7 @@
     <string name="free_x_words">ฟรี: %1$d คำ</string>
     <string name="from_the_server">จากเซิร์ฟเวอร์</string>
     <string name="from_x">ออกเดินทาง · %1$s</string>
-    <string name="from_x_the_day_of_your_first_session_to_today">ตั้งแต่ %1$s วันที่คุณเรียนครั้งแรก จนถึงวันนี้</string>
+    <string name="first_session_of_the_year_x">บทเรียนแรกของปี: %1$s</string>
     <string name="from_x_x_to_x_x">จาก %1$s %2$s ถึง %3$s %4$s</string>
     <string name="general_business">ธุรกิจทั่วไป</string>
     <string name="gentle">สบาย ๆ</string>

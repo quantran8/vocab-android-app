@@ -294,7 +294,7 @@
     <string name="free_x_words">免費：%1$d 個單字</string>
     <string name="from_the_server">從伺服器</string>
     <string name="from_x">出發 · %1$s</string>
-    <string name="from_x_the_day_of_your_first_session_to_today">從你第一次上課的 %1$s 到今天。</string>
+    <string name="first_session_of_the_year_x">這一年的第一堂課：%1$s</string>
     <string name="from_x_x_to_x_x">從 %1$s（%2$s）到 %3$s（%4$s）</string>
     <string name="general_business">一般商務</string>
     <string name="gentle">輕鬆</string>

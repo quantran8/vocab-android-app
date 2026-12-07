@@ -115,6 +115,7 @@ import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.roundToInt
 import kotlin.math.sin
+import com.syll.features.journey.appLocale
 
 // The year's stamp set (ios_app docs/ui-mockup.html 11.12): the share image, and the album's picture of a year.
 
@@ -465,6 +466,7 @@ fun YearStampSetCard(review: YearReview, format: YearStampSetFormat, modifier: M
         SmallStamp(4, SyllColors.green200, SyllColors.green700, Color.White, it.lemma, stringResource(R.string.comeback_word), Vignette.Symbol(Icons.Outlined.Replay))
     }
     val title = stringResource(R.string.syll_x_stamp_set, "${review.year}")
+    val period = YearDay.period(review.period, appLocale())
     val tilts = listOf(-3f, 2f, 2f, -2f, 1f)
 
     @Composable
@@ -498,12 +500,16 @@ fun YearStampSetCard(review: YearReview, format: YearStampSetFormat, modifier: M
                 .clip(RoundedCornerShape(Radii.tile))
                 .yearPaper(review.edition)
                 .padding(Spacing.m)
-                .clearAndSetSemantics { contentDescription = title },
+                .clearAndSetSemantics { contentDescription = "$title, $period" },
             verticalArrangement = Arrangement.spacedBy(Spacing.s),
         ) {
             Row(Modifier.height(28.dp), horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
                 Image(painterResource(R.drawable.launch_syllie), null, Modifier.width(28.dp))
-                ShrinkingText(title.uppercase(), TextStyle(fontSize = 10.5.dp.fixedSp(), fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp), minScale = 0.7f, color = SyllColors.ink800)
+                // The period travels with the image: a shared set says what it counts.
+                Column {
+                    ShrinkingText(title.uppercase(), TextStyle(fontSize = 10.5.dp.fixedSp(), fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp), minScale = 0.7f, color = SyllColors.ink800)
+                    ShrinkingText(period, TextStyle(fontSize = 10.dp.fixedSp(), fontWeight = FontWeight.SemiBold), minScale = 0.7f, color = SyllColors.ink500)
+                }
             }
             when (format) {
                 YearStampSetFormat.STORY -> {

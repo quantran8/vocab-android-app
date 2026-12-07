@@ -298,7 +298,7 @@
     <string name="free_x_words">Free: %1$d words</string>
     <string name="from_the_server">From the server</string>
     <string name="from_x">From · %1$s</string>
-    <string name="from_x_the_day_of_your_first_session_to_today">From %1$s, the day of your first session, to today.</string>
+    <string name="first_session_of_the_year_x">First session of the year: %1$s</string>
     <string name="from_x_x_to_x_x">From %1$s, %2$s, to %3$s, %4$s</string>
     <string name="general_business">General business</string>
     <string name="gentle">Gentle</string>

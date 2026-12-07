@@ -294,7 +294,7 @@
     <string name="free_x_words">Gratis: %1$d kata</string>
     <string name="from_the_server">Dari server</string>
     <string name="from_x">Berangkat · %1$s</string>
-    <string name="from_x_the_day_of_your_first_session_to_today">Dari %1$s, hari sesi pertamamu, sampai hari ini.</string>
+    <string name="first_session_of_the_year_x">Sesi pertama tahun ini: %1$s</string>
     <string name="from_x_x_to_x_x">Dari %1$s, %2$s, ke %3$s, %4$s</string>
     <string name="general_business">Bisnis umum</string>
     <string name="gentle">Santai</string>

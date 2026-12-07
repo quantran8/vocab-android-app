@@ -304,7 +304,7 @@
     <string name="free_x_words">مجانًا: %1$d كلمة</string>
     <string name="from_the_server">من الخادم</string>
     <string name="from_x">المغادرة · %1$s</string>
-    <string name="from_x_the_day_of_your_first_session_to_today">من %1$s، يوم جلستك الأولى، حتى اليوم.</string>
+    <string name="first_session_of_the_year_x">أول جلسة في العام: %1$s</string>
     <string name="from_x_x_to_x_x">من %1$s، %2$s، إلى %3$s، %4$s</string>
     <string name="general_business">الأعمال العامة</string>
     <string name="gentle">خفيف</string>

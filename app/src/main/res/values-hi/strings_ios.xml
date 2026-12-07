@@ -296,7 +296,7 @@
     <string name="free_x_words">मुफ़्त: %1$d शब्द</string>
     <string name="from_the_server">सर्वर से</string>
     <string name="from_x">प्रस्थान · %1$s</string>
-    <string name="from_x_the_day_of_your_first_session_to_today">%1$s से, आपके पहले सत्र के दिन से, आज तक।</string>
+    <string name="first_session_of_the_year_x">साल का पहला सत्र: %1$s</string>
     <string name="from_x_x_to_x_x">%1$s, %2$s से %3$s, %4$s तक</string>
     <string name="general_business">सामान्य व्यापार</string>
     <string name="gentle">हल्का</string>

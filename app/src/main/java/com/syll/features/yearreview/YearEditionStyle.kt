@@ -9,6 +9,7 @@ import com.syll.domain.dailychallenge.PuzzleArt
 import com.syll.domain.dailychallenge.PuzzleSet
 import com.syll.domain.ranking.TierKey
 import com.syll.domain.yearreview.YearEdition
+import com.syll.domain.yearreview.YearPeriod
 import com.syll.domain.yearreview.YearReview
 import java.time.LocalDate
 
@@ -50,7 +51,7 @@ val YearEdition.stampTilt: Float get() = if (this == YearEdition.Y2027) -2f else
 val YearReview.Topic.tint: Color get() = color?.let { Color(0xFF000000 or it.toLong()) } ?: SyllColors.ink400
 
 /**
- * iOS `YearReview.Sample`: fixtures for Settings → Year in Review: a full year, a learner who started in late December,
+ * iOS `YearReview.Sample`: fixtures for Settings → Year in Review: a full year, a learner who started in late November,
  * a very large year, and the 2028 sample issue. The live year comes from `GET /me/year-review` ([YearReviewStore]).
  */
 enum class YearReviewSample(val title: Int) {
@@ -100,10 +101,10 @@ private object YearReviewSamples {
     private fun pictures(count: Int): List<PuzzleArt> = List(count) { demoPictures[it % demoPictures.size] }
 
     val full2027 = YearReview(
-        year = 2027, edition = YearEdition.Y2027, isComplete = true, firstDay = day(14, 3), newWords = 1248, extraMeanings = 154,
-        monthlyWords = listOf(null, null, 62, 148, 131, 96, 170, 188, 121, 140, 112, 80), peakMonth = 8,
+        year = 2027, edition = YearEdition.Y2027, period = YearPeriod.of(2027), firstDay = day(14, 3), newWords = 1248, extraMeanings = 154,
+        monthlyWords = listOf(null, null, null, 62, 148, 131, 176, 170, 188, 121, 140, 112), peakMonth = 8,
         first = YearReview.Word("itinerary", "lịch trình", day(14, 3)),
-        latest = YearReview.Word("resilient", "kiên cường", day(6, 12)), wordsBetween = 1246,
+        latest = YearReview.Word("resilient", "kiên cường", day(28, 11)), wordsBetween = 1246,
         lemmas = lemmaPool, topics = topics2027, topicCount = 18, otherTopics = 12, otherTopicWords = 389, ownWords = 12,
         finishedTopics = listOf("Du lịch", "Mua sắm"),
         comeback = YearReview.Comeback("meticulous", "tỉ mỉ", listOf(day(3, 4), day(18, 6), day(2, 7), day(9, 9)), day(2, 11)),
@@ -115,23 +116,23 @@ private object YearReviewSamples {
     )
 
     val little2027 = YearReview(
-        year = 2027, edition = YearEdition.Y2027, isComplete = false, firstDay = day(20, 12), newWords = 9, extraMeanings = 0,
-        monthlyWords = List(11) { null } + listOf(9), peakMonth = 12,
-        first = YearReview.Word("itinerary", "lịch trình", day(20, 12)),
-        latest = YearReview.Word("souvenir", "quà lưu niệm", day(27, 12)), wordsBetween = 7,
+        year = 2027, edition = YearEdition.Y2027, period = YearPeriod.of(2027), firstDay = day(20, 11), newWords = 9, extraMeanings = 0,
+        monthlyWords = List(11) { null } + listOf(9), peakMonth = 11,
+        first = YearReview.Word("itinerary", "lịch trình", day(20, 11)),
+        latest = YearReview.Word("souvenir", "quà lưu niệm", day(27, 11)), wordsBetween = 7,
         lemmas = lemmaPool.take(9), topics = listOf(YearReview.Topic("Du lịch", 9, hex(SyllColors.markEveryday), "airplane")),
         topicCount = 1, otherTopics = 0, otherTopicWords = 0, ownWords = 0, finishedTopics = emptyList(),
         comeback = null, reviewedWords = 0, reviews = 0, mastered = 0, studyDays = 2, sessions = 2, weeksStudied = 1,
         goalWeeks = null, busiestDay = null, sessionsByHour = emptyList(),
-        speaking = null, effort = YearReview.Effort(120, day(20, 12), 120, null, null, null),
+        speaking = null, effort = YearReview.Effort(120, day(15, 11), 120, null, null, null),
         puzzle = null,
     )
 
     val huge2027 = YearReview(
-        year = 2027, edition = YearEdition.Y2027, isComplete = true, firstDay = day(1, 1), newWords = 12480, extraMeanings = 1920,
-        monthlyWords = listOf(820, 760, 1104, 990, 1210, 1015, 1180, 1302, 1048, 1120, 996, 935), peakMonth = 8,
-        first = YearReview.Word("commute", "đi làm hằng ngày", day(1, 1)),
-        latest = YearReview.Word("serendipity", "sự tình cờ may mắn", day(31, 12)), wordsBetween = 12478,
+        year = 2027, edition = YearEdition.Y2027, period = YearPeriod.of(2027), firstDay = day(1, 12, 2026), newWords = 12480, extraMeanings = 1920,
+        monthlyWords = listOf(935, 820, 760, 1104, 990, 1210, 1015, 1180, 1302, 1048, 1120, 996), peakMonth = 8,
+        first = YearReview.Word("commute", "đi làm hằng ngày", day(1, 12, 2026)),
+        latest = YearReview.Word("serendipity", "sự tình cờ may mắn", day(30, 11)), wordsBetween = 12478,
         lemmas = lemmaPool,
         topics = listOf(
             YearReview.Topic("Du lịch và khám phá thế giới", 1820, hex(SyllColors.markEveryday), "airplane"),
@@ -143,7 +144,7 @@ private object YearReviewSamples {
         ),
         topicCount = 60, otherTopics = 54, otherTopicWords = 4415, ownWords = 120,
         finishedTopics = listOf("Du lịch", "Mua sắm", "Ẩm thực", "Nhà cửa", "Thời tiết", "Gia đình", "Thể thao", "Âm nhạc", "Phim ảnh"),
-        comeback = YearReview.Comeback("conscientious", "tận tâm", listOf(day(2, 2), day(20, 3), day(5, 5), day(1, 7), day(30, 8)), day(12, 12)),
+        comeback = YearReview.Comeback("conscientious", "tận tâm", listOf(day(2, 2), day(20, 3), day(5, 5), day(1, 7), day(30, 8)), day(12, 11)),
         reviewedWords = 11804, reviews = 98450, mastered = 9120, studyDays = 365, sessions = 1204, weeksStudied = 52,
         goalWeeks = YearReview.GoalWeeks(52, 52), busiestDay = YearReview.BusiestDay(day(7, 3), 11), sessionsByHour = hours.map { it * 9 },
         speaking = YearReview.Speaking(4210, 1880, YearReview.Speaking.Best("extraordinarily", 100)),
@@ -152,10 +153,10 @@ private object YearReviewSamples {
     )
 
     val sample2028 = YearReview(
-        year = 2028, edition = YearEdition.Y2028, isComplete = true, firstDay = day(2, 1, 2028), newWords = 1906, extraMeanings = 210,
-        monthlyWords = listOf(140, 122, 181, 166, 150, 173, 205, 190, 160, 148, 139, 132), peakMonth = 7,
-        first = YearReview.Word("commute", "đi làm hằng ngày", day(2, 1, 2028)),
-        latest = YearReview.Word("negotiate", "đàm phán", day(8, 12, 2028)), wordsBetween = 1904,
+        year = 2028, edition = YearEdition.Y2028, period = YearPeriod.of(2028), firstDay = day(2, 12), newWords = 1906, extraMeanings = 210,
+        monthlyWords = listOf(132, 140, 122, 181, 166, 150, 173, 205, 190, 160, 148, 139), peakMonth = 7,
+        first = YearReview.Word("commute", "đi làm hằng ngày", day(2, 12)),
+        latest = YearReview.Word("negotiate", "đàm phán", day(28, 11, 2028)), wordsBetween = 1904,
         lemmas = lemmaPool.reversed(),
         topics = listOf(YearReview.Topic("Công việc", 402, hex(SyllColors.markBusiness), "briefcase")) + topics2027.take(5),
         topicCount = 24, otherTopics = 18, otherTopicWords = 845, ownWords = 0, finishedTopics = listOf("Công việc"),

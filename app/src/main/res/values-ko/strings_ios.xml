@@ -294,7 +294,7 @@
     <string name="free_x_words">무료: %1$d개 단어</string>
     <string name="from_the_server">서버에서</string>
     <string name="from_x">출발 · %1$s</string>
-    <string name="from_x_the_day_of_your_first_session_to_today">첫 수업을 한 %1$s부터 오늘까지.</string>
+    <string name="first_session_of_the_year_x">올해 첫 수업: %1$s</string>
     <string name="from_x_x_to_x_x">%1$s(%2$s)부터 %3$s(%4$s)까지</string>
     <string name="general_business">일반 비즈니스</string>
     <string name="gentle">가볍게</string>

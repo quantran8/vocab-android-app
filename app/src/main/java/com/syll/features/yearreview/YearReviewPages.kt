@@ -26,6 +26,8 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -114,6 +116,7 @@ import com.syll.designsystem.tokens.SyllColors
 import com.syll.designsystem.tokens.Typography
 import com.syll.domain.dailychallenge.PuzzleArt
 import com.syll.domain.ranking.TierKey
+import com.syll.domain.yearreview.YearPeriod
 import com.syll.domain.yearreview.YearPile
 import com.syll.domain.yearreview.YearReview
 import com.syll.features.dailychallenge.PuzzlePainting
@@ -145,6 +148,10 @@ object YearDay {
 
     /** "14/3", "3/14"… */
     fun short(date: LocalDate, locale: Locale): String = date.format(pattern(locale, "dM"))
+    /** "14/12/2026", "12/14/2026"… */
+    fun full(date: LocalDate, locale: Locale): String = date.format(pattern(locale, "yMd"))
+    /** "1/12/2026 – 30/11/2027": the period a year's set counts, both ends in the app language's date order. */
+    fun period(period: YearPeriod, locale: Locale): String = "${full(period.start, locale)} – ${full(period.end, locale)}"
     /** "Saturday 14/8". */
     fun weekdayAndDay(date: LocalDate, locale: Locale): String = date.format(pattern(locale, "EEEEdM"))
     fun monthName(month: Int, year: Int, locale: Locale): String = LocalDate.of(year, month, 1).format(pattern(locale, "LLLL"))
@@ -173,7 +180,7 @@ fun YearCoverPage(review: YearReview) {
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Spacer(Modifier.weight(1f).defaultMinSize(minHeight = Spacing.xl))
-                SyllieView(mood, Modifier.size(200.dp).yearReveal(isShown, 0.1, YearRevealStyle.POP))
+                SyllieView(mood, Modifier.size(160.dp).yearReveal(isShown, 0.1, YearRevealStyle.POP))
                 YearEyebrowText(stringResource(R.string.your_year_of_learning), Color.White.copy(alpha = 0.8f), Modifier.padding(top = Spacing.m).yearReveal(isShown, 0.5))
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                     Row(Modifier.clearAndSetSemantics { contentDescription = "${review.year}" }) {
@@ -193,13 +200,29 @@ fun YearCoverPage(review: YearReview) {
                         }
                     }
                 }
-                Text(
-                    stringResource(R.string.from_x_the_day_of_your_first_session_to_today, YearDay.short(review.firstDay, locale)),
-                    Modifier.padding(top = Spacing.m).yearReveal(isShown, 1.3),
-                    style = Typography.body,
-                    color = Color.White.copy(alpha = 0.9f),
-                    textAlign = TextAlign.Center,
-                )
+                Column(
+                    Modifier.padding(top = Spacing.s).yearReveal(isShown, 1.3),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+                ) {
+                    // The period is part of the year's name: "2027" holds December 2026.
+                    Text(
+                        YearDay.period(review.period, locale),
+                        Modifier
+                            .heightIn(min = 32.dp)
+                            .background(Color.White.copy(alpha = 0.15f), CircleShape)
+                            .border(2.dp, Color.White.copy(alpha = 0.3f), CircleShape)
+                            .padding(horizontal = Spacing.m, vertical = Spacing.xxs),
+                        style = Typography.body.copy(fontWeight = FontWeight.Bold),
+                        maxLines = 1,
+                    )
+                    Text(
+                        stringResource(R.string.first_session_of_the_year_x, YearDay.full(review.firstDay, locale)),
+                        style = Typography.body,
+                        color = Color.White.copy(alpha = 0.9f),
+                        textAlign = TextAlign.Center,
+                    )
+                }
                 Spacer(Modifier.weight(1f).defaultMinSize(minHeight = Spacing.xl))
                 Row(
                     Modifier.defaultMinSize(minHeight = Spacing.minTouchTarget).padding(bottom = Spacing.l).yearReveal(isShown, 2.0, YearRevealStyle.FADE),
@@ -342,15 +365,16 @@ fun YearWordsPage(review: YearReview) {
 }
 
 /**
- * New words per month: twelve slots always, so a late start reads as a start, not as little learning. The 2027 issue
- * prints columns, the 2028 issue dots; both keep the data in Blue.
+ * New words per month: twelve slots always, December of the year before first (the period's order), so a late start
+ * reads as a start, not as little learning. The calendar years are named under the axis where they begin. The 2027
+ * issue prints columns, the 2028 issue dots; both keep the data in Blue.
  */
 @Composable
 private fun YearMonthChart(review: YearReview, isShown: Boolean, modifier: Modifier) {
     val locale = appLocale()
     val maxWords = max(1, review.monthlyWords.filterNotNull().maxOrNull() ?: 1)
     // Zero-based, like the columns.
-    val peak = review.peakMonth?.let { it - 1 }
+    val peak = review.peakMonth?.let { month -> (0 until 12).firstOrNull { review.period.month(it).monthValue == month } }
     // Words per dot: the smallest step that keeps the busiest month at 12 dots or fewer.
     val perDot = listOf(20, 50, 100, 200, 500).firstOrNull { maxWords <= it * 12 } ?: 1000
     val isDots = review.edition.monthChart == YearMonthChart.DOTS
@@ -412,14 +436,36 @@ private fun YearMonthChart(review: YearReview, isShown: Boolean, modifier: Modif
                 }
             }
             Row(Modifier.fillMaxWidth().clearAndSetSemantics { }, horizontalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
-                repeat(12) { month ->
+                repeat(12) { column ->
                     Text(
-                        "${month + 1}",
+                        "${review.period.month(column).monthValue}",
                         Modifier.weight(1f),
                         style = Typography.caption.copy(fontWeight = FontWeight.SemiBold),
-                        color = if (review.monthlyWords[month] == null) SyllColors.ink300 else SyllColors.mutedInk,
+                        color = if (review.monthlyWords[column] == null) SyllColors.ink300 else SyllColors.mutedInk,
                         textAlign = TextAlign.Center,
                     )
+                }
+            }
+            // The calendar year under the first column and under every January after it, a rule before all but the first.
+            Row(Modifier.fillMaxWidth().clearAndSetSemantics { }, horizontalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
+                repeat(12) { column ->
+                    val month = review.period.month(column)
+                    Box(Modifier.weight(1f).height(12.dp), contentAlignment = if (column == 0) Alignment.Center else Alignment.CenterStart) {
+                        if (column == 0 || month.monthValue == 1) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xxs), verticalAlignment = Alignment.CenterVertically) {
+                                if (column > 0) Box(Modifier.width(2.dp).height(12.dp).background(SyllColors.ink200))
+                                Text(
+                                    "${month.year}",
+                                    Modifier.wrapContentWidth(unbounded = true),
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = SyllColors.ink400,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }

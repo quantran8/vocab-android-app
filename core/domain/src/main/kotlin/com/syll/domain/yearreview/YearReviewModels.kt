@@ -5,6 +5,7 @@ import com.syll.domain.dailychallenge.PuzzleArt
 import com.syll.domain.ranking.TierKey
 import kotlinx.serialization.Serializable
 import java.time.LocalDate
+import java.time.YearMonth
 import java.time.temporal.ChronoUnit
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -34,9 +35,13 @@ data class YearReviewResponse(
 data class YearReviewWire(
     val year: Int,
     val edition: String? = null,
-    val complete: Boolean? = null,
+    /** 1/12 of the year before to 30/11, both days included; optional for an older backend (the app then derives it). */
+    val period: Period? = null,
     val pages: Pages,
 ) {
+    @Serializable
+    data class Period(val start: String, val end: String)
+
     @Serializable
     data class Pages(
         val opening: Opening,
@@ -167,6 +172,36 @@ enum class YearEdition {
     }
 }
 
+/**
+ * iOS `YearPeriod`: the twelve months a year's review counts, the last day included. Year Y counts 1/12 of Y−1 to
+ * 30/11 of Y, the same for every learner and closed before the season opens, so its numbers never change.
+ */
+data class YearPeriod(val start: LocalDate, val end: LocalDate) {
+    /** Calendar month of column `index` (0 = the period's first month, December). */
+    fun month(index: Int): YearMonth = YearMonth.from(start).plusMonths(index.toLong())
+
+    /** Column of a calendar month, null outside the period's twelve. */
+    fun index(month: YearMonth): Int? =
+        ChronoUnit.MONTHS.between(YearMonth.from(start), month).toInt().takeIf { it in 0 until 12 }
+
+    /** Column of a "2027-03" month. */
+    fun index(month: String): Int? = runCatching { YearMonth.parse(month) }.getOrNull()?.let(::index)
+
+    fun index(date: LocalDate): Int? = index(YearMonth.from(date))
+
+    companion object {
+        /** 1 December of the year before to 30 November (FRONTEND_FLOW §20). */
+        fun of(year: Int) = YearPeriod(LocalDate.of(year - 1, 12, 1), LocalDate.of(year, 11, 30))
+
+        /** The server's period, "2026-12-01" … "2027-11-30"; null when malformed. */
+        fun parse(start: String, end: String): YearPeriod? {
+            val from = runCatching { LocalDate.parse(start) }.getOrNull() ?: return null
+            val to = runCatching { LocalDate.parse(end) }.getOrNull() ?: return null
+            return if (from <= to) YearPeriod(from, to) else null
+        }
+    }
+}
+
 enum class YearReviewPage { COVER, WORDS, FIRST_AND_LATEST, TOPICS, COMEBACK, REVIEW, RHYTHM, TIME, SPEAKING, EFFORT, PUZZLE, SHARE }
 
 /**
@@ -177,14 +212,18 @@ enum class YearReviewPage { COVER, WORDS, FIRST_AND_LATEST, TOPICS, COMEBACK, RE
 data class YearReview(
     val year: Int,
     val edition: YearEdition,
-    /** False through December: the numbers run to today and still change. */
-    val isComplete: Boolean,
+    /**
+     * What the year counts: 1/12 of the year before to 30/11, the same for every learner and closed before the
+     * season opens, so the numbers never change (ios_app docs/year-in-review.md §2).
+     */
+    val period: YearPeriod,
     val firstDay: LocalDate,
     val newWords: Int,
     /** `newMeanings − newWords`: meanings learned this year that weren't a word's first. */
     val extraMeanings: Int,
-    /** New words per month, January first; null for months before the first study day. */
+    /** New words per month of the period, December of the year before first; null for months before the first study day. */
     val monthlyWords: List<Int?>,
+    /** Calendar month (1–12) of the busiest column. */
     val peakMonth: Int?,
     val first: Word?,
     val latest: Word?,
@@ -303,7 +342,7 @@ data class YearReview(
          * load, so the album never shows a gap or zeros. Its weave has no words of the year.
          */
         fun stampOf(entry: YearReviewResponse.YearEntry) = YearReview(
-            year = entry.year, edition = YearEdition.of(entry.edition), isComplete = true, firstDay = LocalDate.of(entry.year, 1, 1),
+            year = entry.year, edition = YearEdition.of(entry.edition), period = YearPeriod.of(entry.year), firstDay = YearPeriod.of(entry.year).start,
             newWords = entry.newWords, extraMeanings = 0, monthlyWords = List(12) { null }, peakMonth = null, first = null, latest = null,
             wordsBetween = 0, lemmas = emptyList(), topics = emptyList(), topicCount = 0, otherTopics = 0, otherTopicWords = 0, ownWords = 0,
             finishedTopics = emptyList(), comeback = null, reviewedWords = 0, reviews = 0, mastered = 0, studyDays = entry.activeDays,
@@ -315,11 +354,13 @@ data class YearReview(
         fun from(wire: YearReviewWire): YearReview? {
             val pages = wire.pages
             val firstDay = day(pages.opening.firstStudyDay) ?: return null
+            val period = wire.period?.let { YearPeriod.parse(it.start, it.end) } ?: YearPeriod.of(wire.year)
+            val firstColumn = period.index(firstDay) ?: 0
             val vocabulary = pages.vocabulary
             val monthly = MutableList<Int?>(12) { null }
             for (month in vocabulary?.months.orEmpty()) {
-                val number = monthNumber(month.month) ?: continue
-                if (number >= firstDay.monthValue) monthly[number - 1] = month.newWords
+                val column = period.index(month.month) ?: continue
+                if (column >= firstColumn) monthly[column] = month.newWords
             }
             val words = pages.firstAndLatestWord
             val known = listOfNotNull(words?.first?.lemma, words?.latest?.lemma, pages.comeback?.lemma)
@@ -330,7 +371,7 @@ data class YearReview(
             return YearReview(
                 year = wire.year,
                 edition = YearEdition.of(wire.edition),
-                isComplete = wire.complete ?: true,
+                period = period,
                 firstDay = firstDay,
                 newWords = vocabulary?.newWords ?: 0,
                 extraMeanings = vocabulary?.newMeaningsOfKnownWords ?: 0,

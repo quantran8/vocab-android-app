@@ -295,7 +295,7 @@
     <string name="free_x_words">Miễn phí: %1$d từ</string>
     <string name="from_the_server">Từ máy chủ</string>
     <string name="from_x">Đi · %1$s</string>
-    <string name="from_x_the_day_of_your_first_session_to_today">Từ %1$s, ngày bạn học buổi đầu tiên, tới hôm nay.</string>
+    <string name="first_session_of_the_year_x">Buổi học đầu tiên của năm: %1$s</string>
     <string name="from_x_x_to_x_x">Từ %1$s, %2$s, đến %3$s, %4$s</string>
     <string name="general_business">Kinh doanh tổng quát</string>
     <string name="gentle">Nhẹ nhàng</string>

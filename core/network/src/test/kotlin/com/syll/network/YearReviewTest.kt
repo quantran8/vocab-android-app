@@ -1,6 +1,7 @@
 package com.syll.network
 
 import com.syll.domain.ranking.TierKey
+import com.syll.domain.yearreview.YearPeriod
 import com.syll.domain.yearreview.YearPile
 import com.syll.domain.yearreview.YearReview
 import com.syll.domain.yearreview.YearReviewPage
@@ -9,10 +10,11 @@ import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.time.LocalDate
+import java.time.YearMonth
 
 /** iOS `YearReviewTests`: `GET /me/year-review` (backend FRONTEND_FLOW §20) decoded and mapped to the pages. */
 class YearReviewTest {
@@ -25,7 +27,7 @@ class YearReviewTest {
     fun aFullYearHasEveryPage() {
         val review = review(FULL)
         assertEquals(YearReviewPage.entries.toList(), review.pages)
-        assertFalse(review.isComplete)
+        assertEquals(YearPeriod.of(2027), review.period)
         assertEquals(810, review.wordsBetween)
         assertEquals(12, review.ownWords)
         assertEquals(99, review.speaking?.best?.score)
@@ -39,11 +41,27 @@ class YearReviewTest {
     @Test
     fun monthsBeforeTheFirstStudyDayStayEmpty() {
         val review = review(FULL)
-        assertNull("January is before 14 March", review.monthlyWords[0])
-        assertNull(review.monthlyWords[1])
-        assertEquals(64, review.monthlyWords[2])
-        assertEquals("a month with study and no new word is 0, not empty", 0, review.monthlyWords[4])
+        assertNull("December 2026 is before 14 March", review.monthlyWords[0])
+        assertNull(review.monthlyWords[2])
+        assertEquals("the columns run December to November", 64, review.monthlyWords[3])
+        assertEquals("a month with study and no new word is 0, not empty", 0, review.monthlyWords[5])
         assertEquals(4, review.busiestMonth)
+    }
+
+    @Test
+    fun thePeriodRunsFromDecemberBeforeToNovember() {
+        val period = YearPeriod.of(2027)
+        assertEquals(LocalDate.of(2026, 12, 1), period.start)
+        assertEquals(LocalDate.of(2027, 11, 30), period.end)
+        assertEquals(YearMonth.of(2026, 12), period.month(0))
+        assertEquals(YearMonth.of(2027, 1), period.month(1))
+        assertEquals(YearMonth.of(2027, 11), period.month(11))
+        assertEquals(0, period.index("2026-12"))
+        assertEquals(11, period.index("2027-11"))
+        assertNull("December 2027 belongs to the 2028 set", period.index("2027-12"))
+        assertNull(period.index("2026-11"))
+        assertEquals(period, YearPeriod.parse("2026-12-01", "2027-11-30"))
+        assertNull(YearPeriod.parse("2027-11-30", "2026-12-01"))
     }
 
     @Test
@@ -55,6 +73,9 @@ class YearReviewTest {
         )
         assertNull(review.latest)
         assertNull("one month of words names no busiest month", review.busiestMonth)
+        assertEquals("without a period from the server the app derives it", YearPeriod.of(2027), review.period)
+        assertEquals("a month outside the period is dropped", listOf(1), review.monthlyWords.filterNotNull())
+        assertEquals(1, review.monthlyWords[11])
         assertEquals("without sample lemmas the weave uses the words the year names", listOf("apple"), review.lemmas)
     }
 
@@ -127,16 +148,16 @@ class YearReviewTest {
         val FULL = """
             {"asOf":"2027-12-05T04:00:00.000Z","timezone":"Asia/Ho_Chi_Minh","today":"2027-12-05","season":{"year":2027},
              "years":[{"year":2027,"edition":"2027","activeDays":120,"newWords":812}],
-             "review":{"year":2027,"edition":"2027","complete":false,"pages":{
+             "review":{"year":2027,"edition":"2027","period":{"start":"2026-12-01","end":"2027-11-30"},"pages":{
                "opening":{"firstStudyDay":"2027-03-14"},
                "vocabulary":{"newWords":812,"newMeanings":901,"newMeaningsOfKnownWords":89,
-                 "months":[{"month":"2027-01","newWords":0},{"month":"2027-02","newWords":0},{"month":"2027-03","newWords":64},
-                           {"month":"2027-04","newWords":120},{"month":"2027-05","newWords":0},{"month":"2027-06","newWords":80},
-                           {"month":"2027-07","newWords":90},{"month":"2027-08","newWords":100},{"month":"2027-09","newWords":110},
-                           {"month":"2027-10","newWords":88},{"month":"2027-11","newWords":90},{"month":"2027-12","newWords":70}],
+                 "months":[{"month":"2026-12","newWords":0},{"month":"2027-01","newWords":0},{"month":"2027-02","newWords":0},
+                           {"month":"2027-03","newWords":64},{"month":"2027-04","newWords":120},{"month":"2027-05","newWords":0},
+                           {"month":"2027-06","newWords":80},{"month":"2027-07","newWords":90},{"month":"2027-08","newWords":100},
+                           {"month":"2027-09","newWords":110},{"month":"2027-10","newWords":88},{"month":"2027-11","newWords":90}],
                  "peakMonth":{"month":"2027-04","newWords":120}},
                "firstAndLatestWord":{"first":{"wordId":"a","lemma":"apple","meaningText":"quả táo","learnedOn":"2027-03-14"},
-                                     "latest":{"wordId":"b","lemma":"resilient","meaningText":"kiên cường","learnedOn":"2027-12-04"},"wordsBetween":810},
+                                     "latest":{"wordId":"b","lemma":"resilient","meaningText":"kiên cường","learnedOn":"2027-11-28"},"wordsBetween":810},
                "topics":{"topicCount":8,"top":[{"topicId":"t","title":"Du lịch","iosIcon":"airplane","color":"#2F9BF4","count":120}],
                          "others":{"topics":7,"words":680},"wordsWithoutTopic":12,"finished":[{"topicId":"t","title":"Du lịch","finishedOn":"2027-05-02"}]},
                "comeback":{"wordId":"c","lemma":"ambiguous","meaningText":"mơ hồ","forgottenOn":["2027-02-03","2027-04-10"],"rememberedOn":"2027-06-01"},
@@ -155,10 +176,11 @@ class YearReviewTest {
 
         val SHORT = """
             {"today":"2027-12-20","season":{"year":2027},"years":[{"year":2027,"edition":"2027","activeDays":2,"newWords":1}],
-             "review":{"year":2027,"edition":"2027","complete":false,"pages":{
-               "opening":{"firstStudyDay":"2027-12-20"},
-               "vocabulary":{"newWords":1,"newMeaningsOfKnownWords":0,"months":[{"month":"2027-12","newWords":1}],"peakMonth":{"month":"2027-12","newWords":1}},
-               "firstAndLatestWord":{"first":{"wordId":"a","lemma":"apple","meaningText":"quả táo","learnedOn":"2027-12-20"},"latest":null,"wordsBetween":0},
+             "review":{"year":2027,"edition":"2027","pages":{
+               "opening":{"firstStudyDay":"2027-11-20"},
+               "vocabulary":{"newWords":1,"newMeaningsOfKnownWords":0,"months":[{"month":"2027-11","newWords":1},{"month":"2027-12","newWords":5}],
+                             "peakMonth":{"month":"2027-11","newWords":1}},
+               "firstAndLatestWord":{"first":{"wordId":"a","lemma":"apple","meaningText":"quả táo","learnedOn":"2027-11-20"},"latest":null,"wordsBetween":0},
                "topics":null,"comeback":null,"reviews":null,
                "rhythm":{"activeDays":2,"studySessions":2,"peakDay":null,"goalWeeks":null,"studiedWeeks":1,"weeks":[]},
                "studyHours":null,"speaking":null,"effort":null,"puzzle":null}}}

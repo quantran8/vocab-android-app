@@ -300,7 +300,7 @@
     <string name="free_x_words">Gratis: %1$d palabras</string>
     <string name="from_the_server">Desde el servidor</string>
     <string name="from_x">Salida · %1$s</string>
-    <string name="from_x_the_day_of_your_first_session_to_today">Desde el %1$s, el día de tu primera sesión, hasta hoy.</string>
+    <string name="first_session_of_the_year_x">Primera sesión del año: %1$s</string>
     <string name="from_x_x_to_x_x">De %1$s, %2$s, a %3$s, %4$s</string>
     <string name="general_business">Negocios en general</string>
     <string name="gentle">Tranquilo</string>
