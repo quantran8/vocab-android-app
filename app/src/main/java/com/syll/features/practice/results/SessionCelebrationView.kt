@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,6 +16,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bolt
@@ -32,6 +35,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -48,7 +55,6 @@ import com.syll.R
 import com.syll.app.LocalSoundEffects
 import com.syll.data.SharedPreferencesKeyValueStore
 import com.syll.designsystem.components.PinnedActionBar
-import com.syll.designsystem.components.PrimaryButton
 import com.syll.designsystem.components.RiveArtboard
 import com.syll.designsystem.motion.LocalMotion
 import com.syll.designsystem.motion.MotionTokens
@@ -96,24 +102,6 @@ private fun SessionCelebration.title(): String = when {
     else -> stringResource(R.string.nice_work)
 }
 
-/** Only counts, new and reviewed words alike: nothing about right or wrong. */
-@Composable
-private fun SessionCelebration.line(): String? {
-    val new = counts.newWords
-    val meanings = counts.newMeanings
-    val reviewed = counts.reviewed
-    return when {
-        new == 0 && meanings == 0 && reviewed == 0 -> null
-        new == 0 && meanings == 0 -> stringResource(R.string.you_reviewed_x_words, reviewed)
-        meanings == 0 && reviewed == 0 -> stringResource(R.string.you_learned_x_new_words, new)
-        meanings == 0 -> stringResource(R.string.you_learned_x_new_words_and_reviewed_x_words, new, reviewed)
-        new == 0 && reviewed == 0 -> stringResource(R.string.you_learned_x_new_meanings, meanings)
-        new == 0 -> stringResource(R.string.you_learned_x_new_meanings_and_reviewed_x_words, meanings, reviewed)
-        reviewed == 0 -> stringResource(R.string.you_learned_x_new_words_and_x_new_meanings, new, meanings)
-        else -> stringResource(R.string.you_learned_x_new_words_x_new_meanings_and_revie, new, meanings, reviewed)
-    }
-}
-
 /** The artboard is a 390×844 screen: Syllie's stage is centred 230 pt down, about 220 pt tall. */
 private const val ARTBOARD_WIDTH = 390f
 private const val ARTBOARD_HEIGHT = 844f
@@ -124,11 +112,17 @@ private const val STAGGER = 0.15
 private val BADGE_LIFT = 140.dp
 
 /**
- * iOS `SessionCelebrationView`: beat 1 of the end of a session. Syllie celebrates on the `CelebrateV2` artboard, then
- * the title, one line of counts and "Continue" pop in as he lands. Tapping before he lands skips to the end.
+ * iOS `SessionCelebrationView`: the end of a session, one screen. Syllie celebrates on the `CelebrateV2` artboard; as he
+ * lands the title, the LP pill, the caller's [details] (the result tiles, given whether he has landed) and its [actions]
+ * pop in. Below Syllie the content scrolls on short screens. Tapping before he lands skips to the end.
  */
 @Composable
-fun SessionCelebrationView(celebration: SessionCelebration, onContinue: () -> Unit, fixedVariant: CelebrationVariant? = null) {
+fun SessionCelebrationView(
+    celebration: SessionCelebration,
+    fixedVariant: CelebrationVariant? = null,
+    details: @Composable (revealed: Boolean) -> Unit = {},
+    actions: @Composable ColumnScope.() -> Unit,
+) {
     val motion = LocalMotion.current
     val sounds = LocalSoundEffects.current
     val context = LocalContext.current
@@ -136,11 +130,21 @@ fun SessionCelebrationView(celebration: SessionCelebration, onContinue: () -> Un
     var showsCopy by remember { mutableStateOf(false) }
     /** Set once the artboard is playing; the soundtrack starts then. */
     var hasStarted by remember { mutableStateOf(false) }
+    val actionsAlpha = remember { Animatable(0f) }
 
     LaunchedEffect(variant) {
         sounds.prepareCues(listOf(variant.soundtrack))
         if (!motion.reduceMotion) delay((variant.landingSeconds * 1000).toLong())
         showsCopy = true
+    }
+    LaunchedEffect(showsCopy) {
+        if (!showsCopy) return@LaunchedEffect
+        if (motion.reduceMotion) {
+            actionsAlpha.animateTo(1f, MotionTokens.reducedCrossfade.spec())
+        } else {
+            delay((STAGGER * 4 * 1000).toLong())
+            actionsAlpha.animateTo(1f, MotionTokens.entrance.spec())
+        }
     }
     DisposableEffect(variant) { onDispose { sounds.stopCue(variant.soundtrack) } }
 
@@ -152,54 +156,111 @@ fun SessionCelebrationView(celebration: SessionCelebration, onContinue: () -> Un
         // The artboard is drawn from the top of the screen, status bar included, like the design frame.
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
             val scale = maxWidth.value / ARTBOARD_WIDTH
-            if (motion.reduceMotion) {
-                Box(Modifier.fillMaxWidth().padding(top = (COPY_TOP * scale).dp - BADGE_LIFT), contentAlignment = Alignment.TopCenter) {
-                    CelebrationBadge()
-                }
-            } else {
-                CelebrateV2(
-                    variant, celebration.kind, celebration.perfect,
-                    Modifier.fillMaxWidth().height((ARTBOARD_HEIGHT * scale).dp),
-                    onStart = {
-                        if (!hasStarted) {
-                            hasStarted = true
-                            sounds.playCue(variant.soundtrack)
+            StageBehind(
+                Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+                stage = {
+                    if (motion.reduceMotion) {
+                        Box(Modifier.fillMaxWidth().padding(top = (COPY_TOP * scale).dp - BADGE_LIFT), contentAlignment = Alignment.TopCenter) {
+                            CelebrationBadge()
                         }
-                    },
-                )
-            }
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = Spacing.screenGutter)
-                    .padding(top = (COPY_TOP * scale).dp)
-                    .semantics(mergeDescendants = true) {},
-                horizontalAlignment = Alignment.CenterHorizontally,
+                    } else {
+                        CelebrateV2(
+                            variant, celebration.kind, celebration.perfect,
+                            Modifier.fillMaxWidth().height((ARTBOARD_HEIGHT * scale).dp),
+                            onStart = {
+                                if (!hasStarted) {
+                                    hasStarted = true
+                                    sounds.playCue(variant.soundtrack)
+                                }
+                            },
+                        )
+                    }
+                },
             ) {
-                Text(
-                    celebration.title(),
-                    style = Typography.display,
-                    color = SyllColors.ink,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.semantics { heading() }.popIn(showsCopy, 0.0),
-                )
-                celebration.line()?.let {
-                    Text(
-                        it,
-                        style = Typography.ipaCard,
-                        color = SyllColors.mutedInk,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.padding(top = Spacing.xs).popIn(showsCopy, STAGGER),
-                    )
+                Column(
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = Spacing.screenGutter)
+                        .padding(top = (COPY_TOP * scale).dp, bottom = Spacing.l),
+                ) {
+                    Copy(celebration, showsCopy)
+                    details(showsCopy)
                 }
-                celebration.earnedLP?.let { LPPill(it, Modifier.padding(top = Spacing.l).popIn(showsCopy, STAGGER * 2)) }
             }
         }
-        PinnedActionBar(Modifier.graphicsLayer { alpha = if (showsCopy) 1f else 0f }) {
-            PrimaryButton(stringResource(R.string.s_continue), onClick = onContinue, enabled = showsCopy)
+        // Laid out from the start so the scroll area keeps its size; untouchable and unread until Syllie lands.
+        PinnedActionBar(
+            Modifier
+                .graphicsLayer { alpha = actionsAlpha.value.coerceIn(0f, 1f) }
+                .then(if (showsCopy) Modifier else Modifier.clearAndSetSemantics { }.blockTouches()),
+        ) {
+            actions()
         }
     }
 }
+
+/** Swallows every touch before the children see it. */
+private fun Modifier.blockTouches(): Modifier = pointerInput(Unit) {
+    awaitPointerEventScope {
+        while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() }
+    }
+}
+
+/** The title and the LP pill; with no LP earned, one line says why. */
+@Composable
+private fun Copy(celebration: SessionCelebration, showsCopy: Boolean) {
+    Column(
+        Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(
+            celebration.title(),
+            style = Typography.display,
+            color = SyllColors.ink,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.semantics { heading() }.popIn(showsCopy, 0.0),
+        )
+        celebration.earnedLP?.let { lp ->
+            Column(
+                Modifier.padding(top = Spacing.l).popIn(showsCopy, STAGGER),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+            ) {
+                LPPill(lp, Modifier)
+                if (lp == 0) {
+                    Text(
+                        stringResource(R.string.each_word_earns_lp_a_limited_number_of_times_a_d),
+                        style = Typography.micro,
+                        color = SyllColors.mutedInk,
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            }
+        }
+    }
+}
+
+/**
+ * iOS `.background(alignment: .top)`: [stage] is drawn behind [content] from its top edge at its own height, and the
+ * layout is only as tall as [content], so the scroll view scrolls only when the content needs it.
+ */
+@Composable
+private fun StageBehind(modifier: Modifier, stage: @Composable () -> Unit, content: @Composable () -> Unit) {
+    Layout(contents = listOf(stage, content), modifier = modifier) { (stageMeasurables, contentMeasurables), constraints ->
+        val loose = constraints.copy(minHeight = 0, maxHeight = Constraints.Infinity)
+        val contentPlaceables = contentMeasurables.map { it.measure(loose) }
+        val width = contentPlaceables.maxOfOrNull { it.width } ?: constraints.minWidth
+        val height = contentPlaceables.maxOfOrNull { it.height } ?: 0
+        val stagePlaceables = stageMeasurables.map { it.measure(loose) }
+        layout(width, height) {
+            stagePlaceables.forEach { it.place(0, 0) }
+            contentPlaceables.forEach { it.place(0, 0) }
+        }
+    }
+}
+
+/** The pause between the copy's lines; the tiles follow two of them after the title. */
+internal const val CELEBRATION_STAGGER = STAGGER
 
 /** iOS `CelebrationVariant.next`: a random variant, never the one shown last time. */
 private fun nextCelebrationVariant(storage: SharedPreferencesKeyValueStore): CelebrationVariant {

@@ -43,6 +43,7 @@
     <string name="already_knew_x">既知の単語（%1$d）</string>
     <string name="already_learned">学習済み</string>
     <string name="already_on_your_path">すでに学習プランに入っています</string>
+    <string name="an_offer_for_you">あなたへの特別オファー</string>
     <string name="an_untimed_practice_round_with_example_words_it">例の単語で行う時間無制限の練習ラウンドです。星は獲得できません。</string>
     <string name="another_challenge_is_still_open">別のチャレンジがまだ進行中です</string>
     <string name="answer_four_quick_questions_and_i_ll_put_togethe">4つの簡単な質問に答えてください。あなたに合った毎日のレッスンを用意します。</string>
@@ -91,6 +92,7 @@
     <string name="busiest_month_x">最も多く学んだ月：%1$s</string>
     <string name="business">ビジネス</string>
     <string name="business_travel">出張</string>
+    <string name="buy_lifetime">買い切りで購入</string>
     <string name="by_time">時間で</string>
     <string name="by_words">単語数で</string>
     <string name="can_t_reach_syll_check_your_connection_and_try_a">Syllに接続できません。通信状況を確認して、もう一度お試しください。</string>
@@ -134,6 +136,7 @@
     <string name="choose_your_level">レベルを選択してください</string>
     <string name="choose_your_x_plan">%1$sプランを選ぶ</string>
     <string name="chunk_merge">チャンクマージ</string>
+    <string name="claim_offer">特典を受け取る</string>
     <string name="clear_all">すべて解除</string>
     <string name="clear_all_three_rounds_to_place_a_piece">3ラウンド突破で1ピースはめられます。</string>
     <string name="clear_chapter_x_to_unlock_this_chapter">このチャプターを解放するには、チャプター%1$dをクリアしてください。</string>
@@ -273,6 +276,7 @@
         <item quantity="other">%1$dトピックを修了</item>
     </plurals>
     <string name="first_and_latest_word">最初の単語と最新の単語</string>
+    <string name="first_session_of_the_year_x">この1年の最初のレッスン：%1$s</string>
     <string name="first_steps">はじめの一歩</string>
     <string name="fix_the_spelling">スペルを直す</string>
     <string name="flip_letters">フリップレターズ</string>
@@ -292,9 +296,9 @@
     <string name="free">無料</string>
     <string name="free_1_collection_x_topics">無料：1 コレクション、%1$d トピック</string>
     <string name="free_x_words">無料：%1$d 語</string>
+    <string name="from_the_second_year_x_year_cancel_anytime">2年目以降: %1$s / 年。いつでも解約できます。</string>
     <string name="from_the_server">サーバーから</string>
     <string name="from_x">出発 · %1$s</string>
-    <string name="first_session_of_the_year_x">この1年の最初のレッスン：%1$s</string>
     <string name="from_x_x_to_x_x">%1$s（%2$s）から%3$s（%4$s）まで</string>
     <string name="general_business">一般ビジネス</string>
     <string name="gentle">ゆったり</string>
@@ -355,6 +359,7 @@
     <string name="join_the_leaderboard_to_see_who_s_around_you">リーダーボードに参加すると、周りの学習者が見られます。</string>
     <string name="journey">ジャーニー</string>
     <string name="journey_ticket">旅のチケット</string>
+    <string name="just_x_month">月あたりわずか%1$s</string>
     <string name="keep_going">続ける</string>
     <string name="keep_going_at_your_own_pace">自分のペースで続けましょう。</string>
     <string name="keep_it_or_try_for_two">このまま受け取る？それとも2つに挑戦？</string>
@@ -408,6 +413,7 @@
     <string name="leave_the_test_2">テストをやめますか？</string>
     <string name="leave_this_flow">このフローを終了しますか？</string>
     <string name="leave_without_saving">保存せずに終了</string>
+    <string name="let_s_see">さあ、どうかな…</string>
     <string name="letter_cascade">レターカスケード</string>
     <string name="letter_wave">レターウェーブ</string>
     <string name="letter_x_of_x_x">%2$d文字中%1$d文字目、%3$s</string>
@@ -419,6 +425,7 @@
     <string name="level_x_is_open">レベル%1$dが解放されました。</string>
     <string name="level_x_locked">レベル%1$d、ロック中</string>
     <string name="level_x_ready_to_play">レベル%1$d、プレイ可能</string>
+    <string name="lifetime">買い切り</string>
     <string name="listening">リスニング</string>
     <string name="listening_tap_to_stop">聞き取り中… タップで停止します。</string>
     <string name="loading">読み込み中</string>
@@ -460,6 +467,7 @@
     <string name="min">分</string>
     <string name="mistakes">ミス</string>
     <string name="month">月</string>
+    <string name="month_2">/ 月</string>
     <string name="monthly">月額</string>
     <string name="moods">ムード</string>
     <string name="more_actions">その他の操作</string>
@@ -522,12 +530,13 @@
     <string name="no_new_words_yet">まだ新しい単語がありません。</string>
     <string name="no_piece_this_turn">今回はピースなしです。</string>
     <string name="no_piece_yet_look_at_these_words_again_then_have">まだピースはありません。この単語を見直して、もう一度挑戦しましょう。</string>
+    <string name="no_purchase_found_for_this_apple_id">このApple IDの購入は見つかりませんでした。</string>
+    <string name="no_renewal">自動更新なし</string>
     <string name="no_reviews_today">今日は復習なし</string>
     <string name="no_sessions_this_month_yet_finish_one_and_your_a">今月はまだ学習していません。1回終えると、ここに記録が表示されます。</string>
     <string name="no_sessions_this_week_yet_finish_one_and_your_ac">今週はまだ学習していません。1回終えると、ここに記録が表示されます。</string>
     <string name="no_sessions_yet_finish_one_and_your_activity_sho">まだ学習していません。1回終えると、ここに記録が表示されます。</string>
     <string name="no_skills_measured_this_session">このセッションで測定したスキルはありません</string>
-    <string name="no_subscription_found_for_this_apple_id">この Apple ID のサブスクリプションは見つかりませんでした。</string>
     <string name="no_tier_yet">ティアなし</string>
     <string name="no_weak_words_left">苦手な単語はありません</string>
     <string name="no_words_are_waiting_for_review_right_now">現在、復習待ちの単語はありません。</string>
@@ -570,6 +579,7 @@
     <string name="now_you_remember_it">今では覚えています。</string>
     <string name="off">オフ</string>
     <string name="offensive_name">不快な名前</string>
+    <string name="offer_ends_x">特典は%1$sまで</string>
     <string name="office">オフィス</string>
     <string name="on_x_you_remembered_it">%1$sに思い出せました。</string>
     <string name="on_your_path">学習プランに入っています</string>
@@ -580,6 +590,7 @@
     <string name="one_more_try_left_with_3_new_hearts">あと1回挑戦できます（ハート3つ）</string>
     <string name="one_session_isn_t_mastery_come_back_to_the_words">1回のセッションで習得できるわけではありません。下の単語は、1〜2日後にもう一度見直しましょう。</string>
     <string name="one_stamp_set_a_year_since_the_year_you_started">学び始めた年から、1年に1つの切手セット。</string>
+    <string name="one_time">1回のみ</string>
     <string name="only_shown_on_the_leaderboard_if_you_join_it_you">リーダーボードに参加した場合のみ表示されます。メールアドレスは表示されません。</string>
     <string name="only_x_new_words_left_today_in_x">今日の%2$sの新しい単語は、あと%1$d語です</string>
     <string name="opens_the_exercise">問題を開きます。</string>
@@ -588,6 +599,7 @@
     <string name="or">または</string>
     <string name="or_2">または</string>
     <string name="or_choose_it_yourself">または自分で選ぶ</string>
+    <string name="or_pay_once">または一回払い</string>
     <string name="other_meanings">ほかの意味</string>
     <string name="other_meanings_of_x">“%1$s” のほかの意味</string>
     <string name="other_meanings_x">ほかの意味、%1$d件</string>
@@ -705,6 +717,7 @@
     <string name="remove_this_word">この単語を削除しますか？</string>
     <string name="removes_the_letter_from_your_answer">この文字を答えから取り除きます</string>
     <string name="renews">次回更新</string>
+    <string name="renews_at_x_a_year_unless_cancelled_at_least_24">期間終了の24時間前までにApp Storeのアカウント設定で解約しない限り、年額%1$sで自動更新されます。</string>
     <string name="renews_x">%1$sに更新</string>
     <string name="replace_with">置き換える文字</string>
     <string name="replay">もう一度再生</string>
@@ -747,7 +760,6 @@
     <string name="right_with_help_x">ヒントありで正解（%1$d）</string>
     <string name="routine_updated">学習スケジュールを更新しました</string>
     <string name="runs_close_after_a_while_start_a_new_one_from_th">プレイはしばらくすると終了します。マップから新しく始めてください。</string>
-    <string name="s_12_months_x">12か月 · %1$s</string>
     <string name="s_1_of_1_meaning_learned">学習済みの意味 1 / 1</string>
     <string name="s_1_wager">勝負の1問</string>
     <string name="s_2027_full_year">2027・1年分</string>
@@ -757,6 +769,7 @@
     <string name="s_3_20_letters_numbers_or_starting_with_a_letter">3〜20文字の英字、数字、“_”、“.” で、先頭は英字にしてください。</string>
     <string name="s_3_hearts_each_mistake_costs_one">ハートは3つ。間違えると1つ減ります。</string>
     <string name="s_6_digit_code">6桁のコード</string>
+    <string name="s_6_months">6か月</string>
     <string name="s_continue">続ける</string>
     <string name="s_new">新着</string>
     <string name="said_fluently">すらすら言える</string>
@@ -794,6 +807,7 @@
     <string name="see_details">詳細を見る</string>
     <string name="see_meanings">意味を見る</string>
     <string name="see_my_level">自分のレベルを見る</string>
+    <string name="see_other_plans">他のプランを見る</string>
     <string name="see_plans">プランを見る</string>
     <string name="see_results">結果を見る</string>
     <string name="see_session_details">セッションの詳細を見る</string>
@@ -885,6 +899,7 @@
     </plurals>
     <string name="subscribe">登録する</string>
     <string name="subscriptions_renew_automatically_unless_cancell">サブスクリプションは、期間終了の24時間前までに解約しない限り自動更新されます。管理や解約は App Store のアカウント設定から行えます。</string>
+    <string name="subscriptions_renew_automatically_unless_cancell_2">サブスクリプションは、期間終了の24時間前までにApp Storeのアカウント設定で解約しない限り自動更新されます。買い切りは1回のみの購入です。</string>
     <string name="suspicious_activity">不審な行為</string>
     <string name="swipe_reveal">スワイプリビール</string>
     <string name="syll">Syll</string>
@@ -1065,6 +1080,7 @@
     <string name="workplace">職場</string>
     <string name="workplace_english_that_shows_up_on_the_test">テストによく出る職場の英語</string>
     <string name="wrong_email_or_password">メールアドレスまたはパスワードが正しくありません。</string>
+    <string name="x_6_months">%1$s / 6か月</string>
     <string name="x_after_this_session">このセッション後は%1$s</string>
     <string name="x_already_knew">+%1$d語は既知</string>
     <string name="x_and_x_more">%1$s ほか%2$d語</string>
@@ -1081,6 +1097,7 @@
         <item quantity="other">期限の来た%1$d語を復習として数えました</item>
     </plurals>
     <string name="x_examples">%1$d件の例</string>
+    <string name="x_first_year_then_x_year">初年度 %1$s、以降 %2$s / 年</string>
     <string name="x_free_then_x">%1$s無料、その後 %2$s</string>
     <string name="x_is_listed_for_review">“%1$s” を復習リストに入れました。</string>
     <string name="x_isn_t_the_word_that_means_x_here_x_attempts_le">ここで “%2$s” の意味になる単語は “%1$s” ではありません。残り%3$d回です。ヒントを使ってみましょう。</string>
@@ -1233,6 +1250,7 @@
     <string name="x_year">%1$s / 年</string>
     <string name="year_in_review">1年のふりかえり</string>
     <string name="yearly">年額</string>
+    <string name="yearly_first_year">年額 · 初年度</string>
     <string name="you">あなた</string>
     <string name="you_already_knew_these">これらはすでに知っていました</string>
     <plurals name="you_already_know_these_x_words_now_learn_one_mor">
@@ -1287,6 +1305,7 @@
     <string name="you_ve_learned_every_word_in_x_2">%1$sの単語をすべて学習しました！</string>
     <string name="you_ve_learned_on_many_different_days_at_your_ow">自分のペースで、たくさんの日に学習してきました。</string>
     <string name="you_ve_learned_your_x_free_words">無料の %1$d 語をすべて学びました</string>
+    <string name="you_ve_learned_your_x_free_words_keep_learning_w">無料の%1$d語を学び終えました。制限なしで学び続けましょう。</string>
     <string name="you_ve_learned_your_x_free_words_upgrade_to_keep">無料の %1$d 語をすべて学びました。新しい単語を学び続けるにはアップグレードしてください。</string>
     <string name="you_ve_put_in_real_effort_and_keep_building_this">しっかり努力を重ねて、この旅を築き続けています。</string>
     <string name="you_ve_reached_the_highest_tier_your_lp_keeps_ad">最高のティアに到達しました。LPはこれからも加算されます。</string>
@@ -1303,6 +1322,8 @@
     <string name="your_effort_has_become_a_lasting_mark_on_your_jo">あなたの努力は、Syllとの旅の消えない足跡になりました。</string>
     <string name="your_first_lesson_has_x_new_words">最初のレッスンの新しい単語は%1$d語です。</string>
     <string name="your_first_lesson_takes_about_x_minutes">最初のレッスンは約%1$d分です。</string>
+    <string name="your_first_year_of_x_for_less">%1$sの初年度を特別価格で</string>
+    <string name="your_first_year_of_x_x_x_off">%1$sの初年度が%2$d%%オフ</string>
     <string name="your_focus">あなたの重点</string>
     <string name="your_journey">あなたの歩み</string>
     <string name="your_journey_starts_with_one_word">歩みは1つの単語から始まります</string>

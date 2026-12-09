@@ -135,14 +135,27 @@ fun MainShellView(
         wordsPage = ShellPage.RANDOM_PRACTICE
     }
 
+    /** The commit that used up the free words opens the limit offer on the next `/me`: shown at once, a single time. */
+    fun presentLimitOfferOnce() {
+        val offer = learner.openLimitOffer() ?: return
+        if (paywallReason != null || planSheet != null) return
+        // The deadline of the offer last opened by itself, so each offer opens once on this device.
+        val storage = com.syll.data.SharedPreferencesKeyValueStore(context)
+        val deadline = offer.expiresAt.epochSecond.toString()
+        if (storage.getString(LIMIT_OFFER_SHOWN_KEY) == deadline) return
+        storage.putString(LIMIT_OFFER_SHOWN_KEY, deadline)
+        paywallReason = PaywallReason.Words(learner.freeLimits?.maxNewWords ?: 0)
+    }
+
     LaunchedEffect(Unit) {
         // A session screen may have asked for the next step (choose topics, practise, Premium) as it closed.
+        var mayOfferLimit = false
         when (practice.consumeFollowUp()) {
             PracticeSessionStore.FollowUp.CHOOSE_TOPICS -> openFocus()
             PracticeSessionStore.FollowUp.RANDOM_PRACTICE -> openRandomPractice()
             PracticeSessionStore.FollowUp.UPGRADE -> paywallReason = PaywallReason.Words(learner.freeLimits?.maxNewWords ?: 0)
             // Between sessions only, and never over a next step the learner just picked.
-            null -> ads.presentIfDue()
+            null -> mayOfferLimit = !ads.presentIfDue()
         }
         coroutineScope {
             launch { learner.refresh() }
@@ -156,6 +169,7 @@ fun MainShellView(
             // Settles a run the app was killed in; it refreshes the map again once done.
             launch { challengeRun.recoverPendingRun() }
         }
+        if (mayOfferLimit) presentLimitOfferOnce()
     }
     // Back closes the pushed page first, then returns to Home before leaving the app.
     val page = when (tab) {
@@ -300,3 +314,5 @@ private fun PushedPage(page: ShellPage?, content: @Composable (ShellPage?) -> Un
         label = "shellPage",
     ) { content(it) }
 }
+
+private const val LIMIT_OFFER_SHOWN_KEY = "limitOfferShownUntil"

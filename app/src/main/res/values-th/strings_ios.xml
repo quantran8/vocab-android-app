@@ -43,6 +43,7 @@
     <string name="already_knew_x">รู้อยู่แล้ว (%1$d)</string>
     <string name="already_learned">เรียนแล้ว</string>
     <string name="already_on_your_path">อยู่ในเส้นทางของคุณแล้ว</string>
+    <string name="an_offer_for_you">ข้อเสนอสำหรับคุณ</string>
     <string name="an_untimed_practice_round_with_example_words_it">รอบฝึกแบบไม่จับเวลาด้วยคำศัพท์ตัวอย่าง รอบนี้ไม่ได้ดาว</string>
     <string name="another_challenge_is_still_open">ยังมีอีกชาเลนจ์ที่เปิดอยู่</string>
     <string name="answer_four_quick_questions_and_i_ll_put_togethe">ตอบคำถามสั้น ๆ สี่ข้อ แล้วเราจะจัดบทเรียนประจำวันที่เหมาะกับคุณ</string>
@@ -91,6 +92,7 @@
     <string name="busiest_month_x">เดือนที่เรียนมากที่สุด: %1$s</string>
     <string name="business">ธุรกิจ</string>
     <string name="business_travel">เดินทางเพื่องาน</string>
+    <string name="buy_lifetime">ซื้อแบบตลอดชีพ</string>
     <string name="by_time">ตามเวลา</string>
     <string name="by_words">ตามจำนวนคำ</string>
     <string name="can_t_reach_syll_check_your_connection_and_try_a">เชื่อมต่อ Syll ไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
@@ -134,6 +136,7 @@
     <string name="choose_your_level">เลือกระดับของคุณ</string>
     <string name="choose_your_x_plan">เลือกแพ็กเกจ %1$s</string>
     <string name="chunk_merge">รวมกลุ่มคำ</string>
+    <string name="claim_offer">รับข้อเสนอ</string>
     <string name="clear_all">ล้างทั้งหมด</string>
     <string name="clear_all_three_rounds_to_place_a_piece">ผ่านสามด่านเพื่อต่อหนึ่งชิ้น</string>
     <string name="clear_chapter_x_to_unlock_this_chapter">ผ่านบทที่ %1$d เพื่อปลดล็อกบทนี้</string>
@@ -273,6 +276,7 @@
         <item quantity="other">เรียนจบ %1$d หัวข้อ</item>
     </plurals>
     <string name="first_and_latest_word">คำแรกและคำล่าสุด</string>
+    <string name="first_session_of_the_year_x">บทเรียนแรกของปี: %1$s</string>
     <string name="first_steps">ก้าวแรก</string>
     <string name="fix_the_spelling">แก้คำสะกด</string>
     <string name="flip_letters">พลิกตัวอักษร</string>
@@ -292,9 +296,9 @@
     <string name="free">ฟรี</string>
     <string name="free_1_collection_x_topics">ฟรี: 1 คอลเลกชัน, %1$d หัวข้อ</string>
     <string name="free_x_words">ฟรี: %1$d คำ</string>
+    <string name="from_the_second_year_x_year_cancel_anytime">ตั้งแต่ปีที่สอง: %1$s / ปี ยกเลิกได้ทุกเมื่อ</string>
     <string name="from_the_server">จากเซิร์ฟเวอร์</string>
     <string name="from_x">ออกเดินทาง · %1$s</string>
-    <string name="first_session_of_the_year_x">บทเรียนแรกของปี: %1$s</string>
     <string name="from_x_x_to_x_x">จาก %1$s %2$s ถึง %3$s %4$s</string>
     <string name="general_business">ธุรกิจทั่วไป</string>
     <string name="gentle">สบาย ๆ</string>
@@ -355,6 +359,7 @@
     <string name="join_the_leaderboard_to_see_who_s_around_you">เข้าร่วมอันดับเพื่อดูว่าใครอยู่รอบตัวคุณ</string>
     <string name="journey">เส้นทาง</string>
     <string name="journey_ticket">ตั๋วการเดินทาง</string>
+    <string name="just_x_month">เพียง %1$s / เดือน</string>
     <string name="keep_going">ไปต่อ</string>
     <string name="keep_going_at_your_own_pace">ไปต่อตามจังหวะของคุณ</string>
     <string name="keep_it_or_try_for_two">เก็บไว้ หรือลองลุ้นสองชิ้น</string>
@@ -408,6 +413,7 @@
     <string name="leave_the_test_2">ออกจากแบบทดสอบไหม</string>
     <string name="leave_this_flow">ออกจาก flow นี้ไหม</string>
     <string name="leave_without_saving">ออกโดยไม่บันทึก</string>
+    <string name="let_s_see">มาดูกันเลย…</string>
     <string name="letter_cascade">ตัวอักษรร่วงหล่น</string>
     <string name="letter_wave">คลื่นตัวอักษร</string>
     <string name="letter_x_of_x_x">ตัวอักษรที่ %1$d จาก %2$d, %3$s</string>
@@ -419,6 +425,7 @@
     <string name="level_x_is_open">เปิดระดับ %1$d แล้ว</string>
     <string name="level_x_locked">ระดับ %1$d ล็อกอยู่</string>
     <string name="level_x_ready_to_play">ระดับ %1$d พร้อมเล่น</string>
+    <string name="lifetime">ตลอดชีพ</string>
     <string name="listening">การฟัง</string>
     <string name="listening_tap_to_stop">กำลังฟัง… แตะเพื่อหยุด</string>
     <string name="loading">กำลังโหลด</string>
@@ -460,6 +467,7 @@
     <string name="min">นาที</string>
     <string name="mistakes">ข้อผิดพลาด</string>
     <string name="month">เดือน</string>
+    <string name="month_2">/ เดือน</string>
     <string name="monthly">รายเดือน</string>
     <string name="moods">อารมณ์</string>
     <string name="more_actions">การทำงานเพิ่มเติม</string>
@@ -522,12 +530,13 @@
     <string name="no_new_words_yet">ยังไม่มีคำใหม่</string>
     <string name="no_piece_this_turn">รอบนี้ไม่ได้ชิ้นส่วน</string>
     <string name="no_piece_yet_look_at_these_words_again_then_have">ยังไม่ได้ชิ้นส่วน ดูคำเหล่านี้อีกครั้งแล้วลองใหม่นะ</string>
+    <string name="no_purchase_found_for_this_apple_id">ไม่พบการซื้อสำหรับ Apple ID นี้</string>
+    <string name="no_renewal">ไม่มีการต่ออายุ</string>
     <string name="no_reviews_today">วันนี้ไม่มีคำทบทวน</string>
     <string name="no_sessions_this_month_yet_finish_one_and_your_a">เดือนนี้ยังไม่ได้เรียน เรียนจบหนึ่งครั้งแล้วกิจกรรมจะแสดงที่นี่</string>
     <string name="no_sessions_this_week_yet_finish_one_and_your_ac">สัปดาห์นี้ยังไม่ได้เรียน เรียนจบหนึ่งครั้งแล้วกิจกรรมจะแสดงที่นี่</string>
     <string name="no_sessions_yet_finish_one_and_your_activity_sho">ยังไม่ได้เรียน เรียนจบหนึ่งครั้งแล้วกิจกรรมจะแสดงที่นี่</string>
     <string name="no_skills_measured_this_session">เซสชันนี้ไม่ได้วัดทักษะ</string>
-    <string name="no_subscription_found_for_this_apple_id">ไม่พบการสมัครสมาชิกสำหรับ Apple ID นี้</string>
     <string name="no_tier_yet">ยังไม่มี Tier</string>
     <string name="no_weak_words_left">ไม่เหลือคำที่ยังอ่อนแล้ว</string>
     <string name="no_words_are_waiting_for_review_right_now">ตอนนี้ไม่มีคำที่รอทบทวน</string>
@@ -570,6 +579,7 @@
     <string name="now_you_remember_it">ตอนนี้คุณจำได้แล้ว</string>
     <string name="off">ปิด</string>
     <string name="offensive_name">ชื่อที่ไม่เหมาะสม</string>
+    <string name="offer_ends_x">ข้อเสนอสิ้นสุด %1$s</string>
     <string name="office">ออฟฟิศ</string>
     <string name="on_x_you_remembered_it">วันที่ %1$s คุณจำได้</string>
     <string name="on_your_path">อยู่ในเส้นทางของคุณ</string>
@@ -580,6 +590,7 @@
     <string name="one_more_try_left_with_3_new_hearts">เล่นซ้ำได้อีก 1 ครั้ง พร้อมหัวใจใหม่ 3 ดวง</string>
     <string name="one_session_isn_t_mastery_come_back_to_the_words">เซสชันเดียวยังไม่ทำให้เชี่ยวชาญ — กลับมาทบทวนคำด้านล่างอีกครั้งในอีกวันสองวัน</string>
     <string name="one_stamp_set_a_year_since_the_year_you_started">ปีละหนึ่งชุดแสตมป์ ตั้งแต่ปีที่คุณเริ่มเรียน</string>
+    <string name="one_time">จ่ายครั้งเดียว</string>
     <string name="only_shown_on_the_leaderboard_if_you_join_it_you">แสดงบนอันดับเฉพาะเมื่อคุณเข้าร่วม อีเมลของคุณจะไม่ถูกแสดงเลย</string>
     <string name="only_x_new_words_left_today_in_x">วันนี้เหลือคำใหม่ใน %2$s เพียง %1$d คำ</string>
     <string name="opens_the_exercise">เปิดแบบฝึกหัด</string>
@@ -588,6 +599,7 @@
     <string name="or">หรือ</string>
     <string name="or_2">หรือ</string>
     <string name="or_choose_it_yourself">หรือเลือกเอง</string>
+    <string name="or_pay_once">หรือจ่ายครั้งเดียว</string>
     <string name="other_meanings">ความหมายอื่น</string>
     <string name="other_meanings_of_x">ความหมายอื่นของ “%1$s”</string>
     <string name="other_meanings_x">ความหมายอื่น, %1$d</string>
@@ -705,6 +717,7 @@
     <string name="remove_this_word">ลบคำนี้ไหม</string>
     <string name="removes_the_letter_from_your_answer">ลบตัวอักษรออกจากคำตอบ</string>
     <string name="renews">ต่ออายุ</string>
+    <string name="renews_at_x_a_year_unless_cancelled_at_least_24">ต่ออายุอัตโนมัติที่ %1$s ต่อปี เว้นแต่คุณยกเลิกอย่างน้อย 24 ชั่วโมงก่อนสิ้นสุดรอบ ในการตั้งค่าบัญชี App Store</string>
     <string name="renews_x">ต่ออายุ %1$s</string>
     <string name="replace_with">แทนที่ด้วย</string>
     <string name="replay">เล่นซ้ำ</string>
@@ -747,7 +760,6 @@
     <string name="right_with_help_x">ถูกโดยมีตัวช่วย (%1$d)</string>
     <string name="routine_updated">อัปเดตตารางเรียนแล้ว</string>
     <string name="runs_close_after_a_while_start_a_new_one_from_th">รอบเล่นจะปิดเองหลังผ่านไปสักพัก เริ่มรอบใหม่ได้จากแผนที่</string>
-    <string name="s_12_months_x">12 เดือน · %1$s</string>
     <string name="s_1_of_1_meaning_learned">เรียนแล้ว 1 จาก 1 ความหมาย</string>
     <string name="s_1_wager">ข้อเดิมพัน 1 ข้อ</string>
     <string name="s_2027_full_year">2027 · ทั้งปี</string>
@@ -757,6 +769,7 @@
     <string name="s_3_20_letters_numbers_or_starting_with_a_letter">3–20 ตัวอักษร ตัวเลข “_” หรือ “.” และขึ้นต้นด้วยตัวอักษร</string>
     <string name="s_3_hearts_each_mistake_costs_one">มีหัวใจ 3 ดวง ผิดครั้งละดวง</string>
     <string name="s_6_digit_code">รหัส 6 หลัก</string>
+    <string name="s_6_months">6 เดือน</string>
     <string name="s_continue">ต่อไป</string>
     <string name="s_new">ใหม่</string>
     <string name="said_fluently">พูดได้คล่อง</string>
@@ -794,6 +807,7 @@
     <string name="see_details">ดูรายละเอียด</string>
     <string name="see_meanings">ดูความหมาย</string>
     <string name="see_my_level">ดูระดับของฉัน</string>
+    <string name="see_other_plans">ดูแพ็กเกจอื่น</string>
     <string name="see_plans">ดูแพ็กเกจ</string>
     <string name="see_results">ดูผลลัพธ์</string>
     <string name="see_session_details">ดูรายละเอียดเซสชัน</string>
@@ -885,6 +899,7 @@
     </plurals>
     <string name="subscribe">สมัครสมาชิก</string>
     <string name="subscriptions_renew_automatically_unless_cancell">การสมัครสมาชิกจะต่ออายุอัตโนมัติ เว้นแต่ยกเลิกอย่างน้อย 24 ชั่วโมงก่อนสิ้นสุดรอบ จัดการหรือยกเลิกได้ในการตั้งค่าบัญชี App Store</string>
+    <string name="subscriptions_renew_automatically_unless_cancell_2">การสมัครสมาชิกจะต่ออายุอัตโนมัติ เว้นแต่คุณยกเลิกอย่างน้อย 24 ชั่วโมงก่อนสิ้นสุดรอบ ในการตั้งค่าบัญชี App Store แบบตลอดชีพเป็นการซื้อครั้งเดียว</string>
     <string name="suspicious_activity">กิจกรรมน่าสงสัย</string>
     <string name="swipe_reveal">ปัดเพื่อเปิดเผย</string>
     <string name="syll">Syll</string>
@@ -1065,6 +1080,7 @@
     <string name="workplace">ที่ทำงาน</string>
     <string name="workplace_english_that_shows_up_on_the_test">อังกฤษในที่ทำงานที่ออกในข้อสอบ</string>
     <string name="wrong_email_or_password">อีเมลหรือรหัสผ่านไม่ถูกต้อง</string>
+    <string name="x_6_months">%1$s / 6 เดือน</string>
     <string name="x_after_this_session">%1$s หลังจบเซสชันนี้</string>
     <string name="x_already_knew">+%1$d รู้อยู่แล้ว</string>
     <string name="x_and_x_more">%1$s และอีก %2$d คำ</string>
@@ -1081,6 +1097,7 @@
         <item quantity="other">%1$d คำที่ถึงกำหนดถูกนับเป็นการทบทวน</item>
     </plurals>
     <string name="x_examples">%1$d ตัวอย่าง</string>
+    <string name="x_first_year_then_x_year">ปีแรก %1$s จากนั้น %2$s / ปี</string>
     <string name="x_free_then_x">ฟรี %1$s จากนั้น %2$s</string>
     <string name="x_is_listed_for_review">“%1$s” อยู่ในรายการทบทวนแล้ว</string>
     <string name="x_isn_t_the_word_that_means_x_here_x_attempts_le">“%1$s” ไม่ใช่คำที่มีความหมายว่า “%2$s” ในที่นี้ เหลือโอกาสอีก %3$d ครั้ง — คำใบ้อาจช่วยได้</string>
@@ -1233,6 +1250,7 @@
     <string name="x_year">%1$s / ปี</string>
     <string name="year_in_review">สรุปปี</string>
     <string name="yearly">รายปี</string>
+    <string name="yearly_first_year">รายปี · ปีแรก</string>
     <string name="you">คุณ</string>
     <string name="you_already_knew_these">คุณรู้คำเหล่านี้อยู่แล้ว</string>
     <plurals name="you_already_know_these_x_words_now_learn_one_mor">
@@ -1287,6 +1305,7 @@
     <string name="you_ve_learned_every_word_in_x_2">คุณเรียนทุกคำใน %1$s แล้ว!</string>
     <string name="you_ve_learned_on_many_different_days_at_your_ow">คุณเรียนมาหลายวัน ตามจังหวะของตัวเอง</string>
     <string name="you_ve_learned_your_x_free_words">คุณเรียนคำฟรีครบ %1$d คำแล้ว</string>
+    <string name="you_ve_learned_your_x_free_words_keep_learning_w">คุณเรียนคำฟรีครบ %1$d คำแล้ว เรียนต่อได้แบบไม่จำกัด</string>
     <string name="you_ve_learned_your_x_free_words_upgrade_to_keep">คุณเรียนคำฟรีครบ %1$d คำแล้ว อัปเกรดเพื่อเรียนคำใหม่ต่อ</string>
     <string name="you_ve_put_in_real_effort_and_keep_building_this">คุณทุ่มเทอย่างจริงจังและสร้างเส้นทางนี้ต่อเนื่อง</string>
     <string name="you_ve_reached_the_highest_tier_your_lp_keeps_ad">คุณถึง Tier สูงสุดแล้ว LP ของคุณยังสะสมต่อไป</string>
@@ -1303,6 +1322,8 @@
     <string name="your_effort_has_become_a_lasting_mark_on_your_jo">ความพยายามของคุณกลายเป็นรอยประทับถาวรบนเส้นทางของคุณกับ Syll</string>
     <string name="your_first_lesson_has_x_new_words">บทเรียนแรกของคุณมี %1$d คำใหม่</string>
     <string name="your_first_lesson_takes_about_x_minutes">บทเรียนแรกใช้เวลาประมาณ %1$d นาที</string>
+    <string name="your_first_year_of_x_for_less">%1$s ปีแรกในราคาพิเศษ</string>
+    <string name="your_first_year_of_x_x_x_off">%1$s ปีแรก ลด %2$d%%</string>
     <string name="your_focus">โฟกัสของคุณ</string>
     <string name="your_journey">เส้นทางของคุณ</string>
     <string name="your_journey_starts_with_one_word">เส้นทางของคุณเริ่มจากคำเดียว</string>

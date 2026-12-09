@@ -24,8 +24,15 @@ object PremiumText {
         return format.format(micros / 1_000_000.0)
     }
 
-    /** A yearly plan's price per month (iOS `monthlyDisplayPrice`). */
-    fun monthlyPrice(offer: PremiumOffer, locale: Locale): String = price(offer.priceMicros / 12, offer.currencyCode, locale)
+    /** A yearly or six-month plan's price per month (iOS `monthlyDisplayPrice`); the price itself otherwise. */
+    fun monthlyPrice(offer: PremiumOffer, locale: Locale): String {
+        val months = offer.months?.takeIf { it > 1 } ?: return offer.displayPrice
+        return price(offer.priceMicros / months, offer.currencyCode, locale)
+    }
+
+    /** The first year's introductory price per month (iOS `IntroPrice.monthlyDisplayPrice`). */
+    fun introMonthlyPrice(offer: PremiumOffer, locale: Locale): String? =
+        offer.introPrice?.let { price(it.priceMicros / 12, offer.currencyCode, locale) }
 
     /** "1 week", "3 days": a trial's ISO 8601 length; null for a length this can't read. */
     fun trialLength(iso: String, locale: Locale): String? {

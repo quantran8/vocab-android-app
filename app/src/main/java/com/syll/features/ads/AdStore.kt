@@ -65,16 +65,17 @@ class AdStore(
         if (sessionsSinceAd + 1 >= interval) scope.launch { provider.preload() }
     }
 
-    /** Called when the shell reappears after a session screen closed. */
-    suspend fun presentIfDue() {
-        if (!isDue || !finishedSinceLaunch) return
+    /** Called when the shell reappears after a session screen closed. True when an ad was shown. */
+    suspend fun presentIfDue(): Boolean {
+        if (!isDue || !finishedSinceLaunch) return false
         if (!provider.present()) {
             // Not loaded yet (no fill, offline): try again after the next session.
             scope.launch { provider.preload() }
-            return
+            return false
         }
         sessionsSinceAd = 0
         save()
+        return true
     }
 
     private fun save() {

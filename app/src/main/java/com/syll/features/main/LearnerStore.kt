@@ -239,6 +239,13 @@ class LearnerStore(
     /** Premium can be bought: the server runs freemium, or the learner already has it (to manage it). */
     val offersPremium: Boolean get() = profile?.features?.freemiumEnabled == true || isPremium
     val canRedeem: Boolean get() = profile?.features?.redeemEnabled == true
+    /** The plans the paywall lists, in the server's order. */
+    val paywallProductIds: List<String> get() = profile?.features?.playStorePaywall ?: com.syll.domain.premium.PremiumProduct.paywall
+    /** The limit offer while it lasts and the free plan still limits the learner. */
+    fun openLimitOffer(now: java.time.Instant = java.time.Instant.now()): com.syll.network.LimitOffer? {
+        val offer = profile?.limitOffer ?: return null
+        return offer.takeIf { freeLimits != null && it.isOpen(now) }
+    }
     /**
      * iOS `accountToken`: the Play purchase's `obfuscatedAccountId`, so the backend's Play notifications find this
      * account.

@@ -44,8 +44,15 @@ import com.syll.designsystem.tokens.Spacing
 import com.syll.designsystem.tokens.SyllColors
 import com.syll.designsystem.tokens.Typography
 import com.syll.domain.practice.ResultTile
-import com.syll.features.practice.SyllieReactionView
-import com.syll.designsystem.components.SyllieMood
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.GpsFixed
+import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Shuffle
+import androidx.compose.material3.Icon
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 
 /**
  * iOS `ResultTileView`: one of the equal-height tiles on the results screen, a title, one number and a caption.
@@ -53,7 +60,6 @@ import com.syll.designsystem.components.SyllieMood
  */
 @Composable
 fun ResultTileView(tile: ResultTile, revealed: Boolean, modifier: Modifier = Modifier, onTap: (() -> Unit)? = null) {
-    val motion = LocalMotion.current
     val hint = stringResource(R.string.shows_the_words)
     val numberLabel = numberLabel(tile.number)
     val title = tile.title()
@@ -66,7 +72,8 @@ fun ResultTileView(tile: ResultTile, revealed: Boolean, modifier: Modifier = Mod
             .padding(Spacing.m)
             .semantics(mergeDescendants = true) { contentDescription = "$title, $numberLabel $caption${if (onTap != null) ". $hint" else ""}" },
     ) {
-        Row(verticalAlignment = Alignment.Top) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xxs), verticalAlignment = Alignment.CenterVertically) {
+            Icon(tile.kind.icon, null, tint = tile.kind.tint, modifier = Modifier.size(16.dp))
             Text(
                 title,
                 style = Typography.micro.copy(fontWeight = FontWeight.SemiBold),
@@ -74,9 +81,6 @@ fun ResultTileView(tile: ResultTile, revealed: Boolean, modifier: Modifier = Mod
                 maxLines = 2,
                 modifier = Modifier.weight(1f),
             )
-            if (tile.celebrates) {
-                SyllieReactionView(if (motion.reduceMotion) SyllieMood.IDLE else SyllieMood.PROUD, Modifier.size(36.dp, 32.dp))
-            }
         }
         val numberStyle = Typography.stat.copy(letterSpacing = Typography.tightTracking.sp)
         Box(Modifier.padding(top = Spacing.xxs)) {
@@ -204,3 +208,22 @@ fun ResultTile.Line.text(): String = when (this) {
     is ResultTile.Line.BecameFluent -> stringResource(R.string.x_now_fluent, count)
     is ResultTile.Line.Slipped -> stringResource(R.string.x_to_practise_again, count)
 }
+
+/** iOS `ResultTile.Kind.systemImage`: one icon per meaning, used everywhere (DESIGN_SYSTEM 4.6). */
+val ResultTile.Kind.icon: ImageVector
+    get() = when (this) {
+        ResultTile.Kind.REVIEW -> Icons.Filled.Refresh
+        ResultTile.Kind.NEW_WORDS -> Icons.Filled.AutoAwesome
+        ResultTile.Kind.PRACTICE -> Icons.Filled.Shuffle
+        ResultTile.Kind.WEAK_REMAINING -> Icons.Filled.GpsFixed
+        ResultTile.Kind.SPEAKING -> Icons.Filled.Mic
+    }
+
+/** iOS `ResultTile.Kind.tint`: each tile in a row gets its own colour (DESIGN_SYSTEM 6.6). */
+val ResultTile.Kind.tint: Color
+    get() = when (this) {
+        ResultTile.Kind.REVIEW, ResultTile.Kind.PRACTICE -> SyllColors.green600
+        ResultTile.Kind.NEW_WORDS -> SyllColors.sun600
+        ResultTile.Kind.WEAK_REMAINING -> SyllColors.coral600
+        ResultTile.Kind.SPEAKING -> SyllColors.blue600
+    }

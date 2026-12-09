@@ -43,6 +43,7 @@
     <string name="already_knew_x">पहले से पता थे (%1$d)</string>
     <string name="already_learned">पहले ही सीख लिया</string>
     <string name="already_on_your_path">पहले से आपके रास्ते में है</string>
+    <string name="an_offer_for_you">आपके लिए एक ऑफ़र</string>
     <string name="an_untimed_practice_round_with_example_words_it">उदाहरण शब्दों के साथ बिना समय-सीमा का अभ्यास राउंड। इसमें सितारे नहीं मिलते।</string>
     <string name="another_challenge_is_still_open">एक और चुनौती अभी खुली है</string>
     <string name="answer_four_quick_questions_and_i_ll_put_togethe">चार छोटे सवालों के जवाब दें, मैं आपके लिए सही दैनिक पाठ तैयार कर दूँगा।</string>
@@ -91,6 +92,7 @@
     <string name="busiest_month_x">सबसे ज़्यादा सीखने वाला महीना: %1$s</string>
     <string name="business">व्यापार</string>
     <string name="business_travel">व्यावसायिक यात्रा</string>
+    <string name="buy_lifetime">लाइफ़टाइम खरीदें</string>
     <string name="by_time">समय से</string>
     <string name="by_words">शब्दों से</string>
     <string name="can_t_reach_syll_check_your_connection_and_try_a">Syll से कनेक्ट नहीं हो पा रहा। अपना कनेक्शन जाँचकर फिर कोशिश करें।</string>
@@ -134,6 +136,7 @@
     <string name="choose_your_level">अपना स्तर चुनें</string>
     <string name="choose_your_x_plan">अपना %1$s प्लान चुनें</string>
     <string name="chunk_merge">Chunk Merge</string>
+    <string name="claim_offer">ऑफ़र पाएँ</string>
     <string name="clear_all">सभी हटाएँ</string>
     <string name="clear_all_three_rounds_to_place_a_piece">एक टुकड़ा जोड़ने के लिए तीनों राउंड पूरे करें।</string>
     <string name="clear_chapter_x_to_unlock_this_chapter">इस अध्याय को खोलने के लिए अध्याय %1$d पूरा करें।</string>
@@ -274,6 +277,7 @@
         <item quantity="other">%1$d विषय पूरे किए</item>
     </plurals>
     <string name="first_and_latest_word">पहला और सबसे नया शब्द</string>
+    <string name="first_session_of_the_year_x">साल का पहला सत्र: %1$s</string>
     <string name="first_steps">पहले कदम</string>
     <string name="fix_the_spelling">वर्तनी सुधारें</string>
     <string name="flip_letters">अक्षर पलटें</string>
@@ -294,9 +298,9 @@
     <string name="free">मुफ़्त</string>
     <string name="free_1_collection_x_topics">मुफ़्त: 1 संग्रह, %1$d विषय</string>
     <string name="free_x_words">मुफ़्त: %1$d शब्द</string>
+    <string name="from_the_second_year_x_year_cancel_anytime">दूसरे साल से: %1$s / साल। कभी भी रद्द करें।</string>
     <string name="from_the_server">सर्वर से</string>
     <string name="from_x">प्रस्थान · %1$s</string>
-    <string name="first_session_of_the_year_x">साल का पहला सत्र: %1$s</string>
     <string name="from_x_x_to_x_x">%1$s, %2$s से %3$s, %4$s तक</string>
     <string name="general_business">सामान्य व्यापार</string>
     <string name="gentle">हल्का</string>
@@ -358,6 +362,7 @@
     <string name="join_the_leaderboard_to_see_who_s_around_you">आपके आस-पास कौन है, यह देखने के लिए लीडरबोर्ड से जुड़ें।</string>
     <string name="journey">यात्रा</string>
     <string name="journey_ticket">यात्रा टिकट</string>
+    <string name="just_x_month">सिर्फ़ %1$s / माह</string>
     <string name="keep_going">जारी रखें</string>
     <string name="keep_going_at_your_own_pace">अपनी रफ़्तार से आगे बढ़ते रहें।</string>
     <string name="keep_it_or_try_for_two">इसे रखें, या दो के लिए कोशिश करें?</string>
@@ -411,6 +416,7 @@
     <string name="leave_the_test_2">टेस्ट छोड़ें?</string>
     <string name="leave_this_flow">यह फ़्लो छोड़ें?</string>
     <string name="leave_without_saving">बिना सेव किए निकलें</string>
+    <string name="let_s_see">चलो देखते हैं…</string>
     <string name="letter_cascade">अक्षरों की झड़ी</string>
     <string name="letter_wave">अक्षरों की लहर</string>
     <string name="letter_x_of_x_x">अक्षर %1$d / %2$d, %3$s</string>
@@ -422,6 +428,7 @@
     <string name="level_x_is_open">स्तर %1$d खुला है।</string>
     <string name="level_x_locked">स्तर %1$d, बंद</string>
     <string name="level_x_ready_to_play">स्तर %1$d, खेलने के लिए तैयार</string>
+    <string name="lifetime">लाइफ़टाइम</string>
     <string name="listening">सुनना</string>
     <string name="listening_tap_to_stop">सुन रहा है… रोकने के लिए टैप करें।</string>
     <string name="loading">लोड हो रहा है</string>
@@ -463,6 +470,7 @@
     <string name="min">मिनट</string>
     <string name="mistakes">गलतियाँ</string>
     <string name="month">महीना</string>
+    <string name="month_2">/ माह</string>
     <string name="monthly">मासिक</string>
     <string name="moods">मूड</string>
     <string name="more_actions">और विकल्प</string>
@@ -525,12 +533,13 @@
     <string name="no_new_words_yet">अभी कोई नया शब्द नहीं।</string>
     <string name="no_piece_this_turn">इस बारी कोई टुकड़ा नहीं मिला।</string>
     <string name="no_piece_yet_look_at_these_words_again_then_have">अभी कोई टुकड़ा नहीं मिला। इन शब्दों को फिर देखें और दोबारा कोशिश करें।</string>
+    <string name="no_purchase_found_for_this_apple_id">इस Apple ID के लिए कोई खरीद नहीं मिली।</string>
+    <string name="no_renewal">कोई नवीनीकरण नहीं</string>
     <string name="no_reviews_today">आज कोई दोहराव नहीं</string>
     <string name="no_sessions_this_month_yet_finish_one_and_your_a">इस महीने अभी कोई सत्र नहीं। एक सत्र पूरा करें, आपकी गतिविधि यहाँ दिखेगी।</string>
     <string name="no_sessions_this_week_yet_finish_one_and_your_ac">इस सप्ताह अभी कोई सत्र नहीं। एक सत्र पूरा करें, आपकी गतिविधि यहाँ दिखेगी।</string>
     <string name="no_sessions_yet_finish_one_and_your_activity_sho">अभी कोई सत्र नहीं। एक सत्र पूरा करें, आपकी गतिविधि यहाँ दिखेगी।</string>
     <string name="no_skills_measured_this_session">इस सत्र में कोई कौशल नहीं मापा गया</string>
-    <string name="no_subscription_found_for_this_apple_id">इस Apple ID के लिए कोई सदस्यता नहीं मिली।</string>
     <string name="no_tier_yet">अभी कोई टियर नहीं</string>
     <string name="no_weak_words_left">कोई कमज़ोर शब्द नहीं बचा</string>
     <string name="no_words_are_waiting_for_review_right_now">अभी कोई शब्द दोहराव के इंतज़ार में नहीं है।</string>
@@ -573,6 +582,7 @@
     <string name="now_you_remember_it">अब यह आपको याद है।</string>
     <string name="off">बंद</string>
     <string name="offensive_name">आपत्तिजनक नाम</string>
+    <string name="offer_ends_x">ऑफ़र %1$s तक</string>
     <string name="office">दफ़्तर</string>
     <string name="on_x_you_remembered_it">%1$s को आपने इसे याद कर लिया।</string>
     <string name="on_your_path">आपके रास्ते में</string>
@@ -583,6 +593,7 @@
     <string name="one_more_try_left_with_3_new_hearts">एक और मौका, 3 नए दिलों के साथ</string>
     <string name="one_session_isn_t_mastery_come_back_to_the_words">एक सत्र से महारत नहीं आती — नीचे दिए शब्दों पर एक-दो दिन में फिर आएँ।</string>
     <string name="one_stamp_set_a_year_since_the_year_you_started">हर साल एक टिकट सेट, उस साल से जब आपने सीखना शुरू किया।</string>
+    <string name="one_time">एक बार</string>
     <string name="only_shown_on_the_leaderboard_if_you_join_it_you">सिर्फ़ तब लीडरबोर्ड पर दिखता है जब आप जुड़ते हैं। आपका ईमेल कभी नहीं दिखाया जाता।</string>
     <string name="only_x_new_words_left_today_in_x">आज %2$s में सिर्फ़ %1$d नए शब्द बचे हैं</string>
     <string name="opens_the_exercise">अभ्यास खोलता है।</string>
@@ -591,6 +602,7 @@
     <string name="or">या</string>
     <string name="or_2">या</string>
     <string name="or_choose_it_yourself">या खुद चुनें</string>
+    <string name="or_pay_once">या एक बार भुगतान करें</string>
     <string name="other_meanings">दूसरे अर्थ</string>
     <string name="other_meanings_of_x">“%1$s” के दूसरे अर्थ</string>
     <string name="other_meanings_x">दूसरे अर्थ, %1$d</string>
@@ -708,6 +720,7 @@
     <string name="remove_this_word">यह शब्द हटाएँ?</string>
     <string name="removes_the_letter_from_your_answer">अक्षर को आपके उत्तर से हटाता है</string>
     <string name="renews">रिन्यूअल</string>
+    <string name="renews_at_x_a_year_unless_cancelled_at_least_24">हर साल %1$s पर अपने-आप नवीनीकृत होता है, जब तक आप अवधि खत्म होने से कम से कम 24 घंटे पहले App Store खाता सेटिंग में रद्द न करें।</string>
     <string name="renews_x">%1$s को रिन्यू होगा</string>
     <string name="replace_with">इससे बदलें</string>
     <string name="replay">फिर चलाएँ</string>
@@ -750,7 +763,6 @@
     <string name="right_with_help_x">मदद से सही (%1$d)</string>
     <string name="routine_updated">दिनचर्या अपडेट हुई</string>
     <string name="runs_close_after_a_while_start_a_new_one_from_th">राउंड कुछ देर बाद अपने आप बंद हो जाते हैं। मैप से नया शुरू करें।</string>
-    <string name="s_12_months_x">12 महीने · %1$s</string>
     <string name="s_1_of_1_meaning_learned">1 में से 1 अर्थ सीखा</string>
     <string name="s_1_wager">1 दाँव</string>
     <string name="s_2027_full_year">2027 · पूरा साल</string>
@@ -760,6 +772,7 @@
     <string name="s_3_20_letters_numbers_or_starting_with_a_letter">3–20 अक्षर, अंक, “_” या “.”, और शुरुआत अक्षर से हो।</string>
     <string name="s_3_hearts_each_mistake_costs_one">3 दिल। हर गलती पर एक कम।</string>
     <string name="s_6_digit_code">6 अंकों का कोड</string>
+    <string name="s_6_months">6 महीने</string>
     <string name="s_continue">जारी रखें</string>
     <string name="s_new">नया</string>
     <string name="said_fluently">धाराप्रवाह बोले गए</string>
@@ -797,6 +810,7 @@
     <string name="see_details">ब्योरा देखें</string>
     <string name="see_meanings">अर्थ देखें</string>
     <string name="see_my_level">मेरा स्तर देखें</string>
+    <string name="see_other_plans">दूसरे प्लान देखें</string>
     <string name="see_plans">प्लान देखें</string>
     <string name="see_results">नतीजे देखें</string>
     <string name="see_session_details">सत्र का ब्योरा देखें</string>
@@ -888,6 +902,7 @@
     </plurals>
     <string name="subscribe">सदस्यता लें</string>
     <string name="subscriptions_renew_automatically_unless_cancell">सदस्यताएँ अपने-आप रिन्यू होती हैं, जब तक अवधि खत्म होने से कम से कम 24 घंटे पहले रद्द न की जाएँ। इन्हें अपनी App Store खाता सेटिंग में प्रबंधित या रद्द करें।</string>
+    <string name="subscriptions_renew_automatically_unless_cancell_2">सदस्यताएँ अपने-आप नवीनीकृत होती हैं, जब तक आप अवधि खत्म होने से कम से कम 24 घंटे पहले अपनी App Store खाता सेटिंग में उन्हें रद्द न करें। लाइफ़टाइम एक बार की खरीद है।</string>
     <string name="suspicious_activity">संदिग्ध गतिविधि</string>
     <string name="swipe_reveal">स्वाइप करके देखें</string>
     <string name="syll">Syll</string>
@@ -1068,6 +1083,7 @@
     <string name="workplace">कार्यस्थल</string>
     <string name="workplace_english_that_shows_up_on_the_test">दफ़्तर की अंग्रेज़ी जो टेस्ट में आती है</string>
     <string name="wrong_email_or_password">ईमेल या पासवर्ड गलत है।</string>
+    <string name="x_6_months">%1$s / 6 महीने</string>
     <string name="x_after_this_session">इस सत्र के बाद %1$s</string>
     <string name="x_already_knew">+%1$d पहले से पता थे</string>
     <string name="x_and_x_more">%1$s और %2$d अन्य</string>
@@ -1086,6 +1102,7 @@
         <item quantity="other">%1$d देय शब्द दोहराव में गिने गए</item>
     </plurals>
     <string name="x_examples">%1$d उदाहरण</string>
+    <string name="x_first_year_then_x_year">पहले साल %1$s, फिर %2$s / साल</string>
     <string name="x_free_then_x">%1$s मुफ़्त, फिर %2$s</string>
     <string name="x_is_listed_for_review">“%1$s” दोहराव की सूची में है।</string>
     <string name="x_isn_t_the_word_that_means_x_here_x_attempts_le">यहाँ “%1$s” का मतलब “%2$s” नहीं है। %3$d कोशिशें बाकी हैं — संकेत मदद कर सकता है।</string>
@@ -1256,6 +1273,7 @@
     <string name="x_year">%1$s / वर्ष</string>
     <string name="year_in_review">साल का सार</string>
     <string name="yearly">वार्षिक</string>
+    <string name="yearly_first_year">सालाना · पहला साल</string>
     <string name="you">आप</string>
     <string name="you_already_knew_these">ये शब्द आपको पहले से आते थे</string>
     <plurals name="you_already_know_these_x_words_now_learn_one_mor">
@@ -1311,6 +1329,7 @@
     <string name="you_ve_learned_every_word_in_x_2">आपने %1$s का हर शब्द सीख लिया!</string>
     <string name="you_ve_learned_on_many_different_days_at_your_ow">आपने कई अलग-अलग दिनों में, अपनी रफ़्तार से सीखा है।</string>
     <string name="you_ve_learned_your_x_free_words">आप अपने %1$d मुफ़्त शब्द सीख चुके हैं</string>
+    <string name="you_ve_learned_your_x_free_words_keep_learning_w">आप अपने %1$d मुफ़्त शब्द सीख चुके हैं। बिना सीमा के सीखते रहें।</string>
     <string name="you_ve_learned_your_x_free_words_upgrade_to_keep">आप अपने %1$d मुफ़्त शब्द सीख चुके हैं। नए शब्द सीखते रहने के लिए अपग्रेड करें।</string>
     <string name="you_ve_put_in_real_effort_and_keep_building_this">आपने सच्ची मेहनत की है और इस यात्रा को आगे बढ़ा रहे हैं।</string>
     <string name="you_ve_reached_the_highest_tier_your_lp_keeps_ad">आप सबसे ऊँचे टियर पर पहुँच गए हैं। आपके LP जुड़ते रहते हैं।</string>
@@ -1327,6 +1346,8 @@
     <string name="your_effort_has_become_a_lasting_mark_on_your_jo">आपकी मेहनत Syll के साथ आपकी यात्रा में एक स्थायी छाप बन गई है।</string>
     <string name="your_first_lesson_has_x_new_words">आपके पहले पाठ में %1$d नए शब्द हैं।</string>
     <string name="your_first_lesson_takes_about_x_minutes">आपका पहला पाठ लगभग %1$d मिनट का है।</string>
+    <string name="your_first_year_of_x_for_less">%1$s का पहला साल, कम कीमत पर</string>
+    <string name="your_first_year_of_x_x_x_off">%1$s का पहला साल, %2$d%% की छूट</string>
     <string name="your_focus">आपका फ़ोकस</string>
     <string name="your_journey">आपकी यात्रा</string>
     <string name="your_journey_starts_with_one_word">आपकी यात्रा एक शब्द से शुरू होती है</string>

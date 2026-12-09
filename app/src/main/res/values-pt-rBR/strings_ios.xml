@@ -43,6 +43,7 @@
     <string name="already_knew_x">Já sabia (%1$d)</string>
     <string name="already_learned">Já aprendida</string>
     <string name="already_on_your_path">Já está no seu caminho</string>
+    <string name="an_offer_for_you">Uma oferta para você</string>
     <string name="an_untimed_practice_round_with_example_words_it">Uma rodada de prática sem tempo, com palavras de exemplo. Não rende estrelas.</string>
     <string name="another_challenge_is_still_open">Outro desafio ainda está aberto</string>
     <string name="answer_four_quick_questions_and_i_ll_put_togethe">Responda a quatro perguntas rápidas e eu monto uma lição diária que combina com você.</string>
@@ -93,6 +94,7 @@
     <string name="busiest_month_x">Mês com mais palavras: %1$s</string>
     <string name="business">Negócios</string>
     <string name="business_travel">Viagem de negócios</string>
+    <string name="buy_lifetime">Comprar vitalício</string>
     <string name="by_time">Por tempo</string>
     <string name="by_words">Por palavras</string>
     <string name="can_t_reach_syll_check_your_connection_and_try_a">Não foi possível acessar o Syll. Verifique sua conexão e tente de novo.</string>
@@ -136,6 +138,7 @@
     <string name="choose_your_level">Escolha seu nível</string>
     <string name="choose_your_x_plan">Escolha seu plano %1$s</string>
     <string name="chunk_merge">Chunk Merge</string>
+    <string name="claim_offer">Aproveitar oferta</string>
     <string name="clear_all">Limpar tudo</string>
     <string name="clear_all_three_rounds_to_place_a_piece">Vença as três rodadas para encaixar uma peça.</string>
     <string name="clear_chapter_x_to_unlock_this_chapter">Conclua o Capítulo %1$d para desbloquear este capítulo.</string>
@@ -277,6 +280,7 @@
         <item quantity="other">Concluiu %1$d tópicos</item>
     </plurals>
     <string name="first_and_latest_word">Primeira e última palavra</string>
+    <string name="first_session_of_the_year_x">Primeira sessão do ano: %1$s</string>
     <string name="first_steps">Primeiros passos</string>
     <string name="fix_the_spelling">Corrija a ortografia</string>
     <string name="flip_letters">Flip Letters</string>
@@ -298,9 +302,9 @@
     <string name="free">Grátis</string>
     <string name="free_1_collection_x_topics">Grátis: 1 coleção, %1$d temas</string>
     <string name="free_x_words">Grátis: %1$d palavras</string>
+    <string name="from_the_second_year_x_year_cancel_anytime">A partir do segundo ano: %1$s / ano. Cancele quando quiser.</string>
     <string name="from_the_server">Do servidor</string>
     <string name="from_x">Partida · %1$s</string>
-    <string name="first_session_of_the_year_x">Primeira sessão do ano: %1$s</string>
     <string name="from_x_x_to_x_x">De %1$s, %2$s, até %3$s, %4$s</string>
     <string name="general_business">Negócios em geral</string>
     <string name="gentle">Tranquilo</string>
@@ -365,6 +369,7 @@
     <string name="join_the_leaderboard_to_see_who_s_around_you">Participe do ranking para ver quem está perto de você.</string>
     <string name="journey">Jornada</string>
     <string name="journey_ticket">Bilhete de viagem</string>
+    <string name="just_x_month">Apenas %1$s / mês</string>
     <string name="keep_going">Continue</string>
     <string name="keep_going_at_your_own_pace">Continue no seu ritmo.</string>
     <string name="keep_it_or_try_for_two">Ficar com ela ou tentar duas?</string>
@@ -420,6 +425,7 @@
     <string name="leave_the_test_2">Sair do teste?</string>
     <string name="leave_this_flow">Sair desta sessão?</string>
     <string name="leave_without_saving">Sair sem salvar</string>
+    <string name="let_s_see">Vamos ver…</string>
     <string name="letter_cascade">Letter Cascade</string>
     <string name="letter_wave">Letter Wave</string>
     <string name="letter_x_of_x_x">Letra %1$d de %2$d, %3$s</string>
@@ -431,6 +437,7 @@
     <string name="level_x_is_open">O nível %1$d está aberto.</string>
     <string name="level_x_locked">Nível %1$d, bloqueado</string>
     <string name="level_x_ready_to_play">Nível %1$d, pronto para jogar</string>
+    <string name="lifetime">Vitalício</string>
     <string name="listening">Audição</string>
     <string name="listening_tap_to_stop">Ouvindo… toque para parar.</string>
     <string name="loading">Carregando</string>
@@ -472,6 +479,7 @@
     <string name="min">min</string>
     <string name="mistakes">Erros</string>
     <string name="month">Mês</string>
+    <string name="month_2">/ mês</string>
     <string name="monthly">Mensal</string>
     <string name="moods">Humores</string>
     <string name="more_actions">Mais ações</string>
@@ -534,12 +542,13 @@
     <string name="no_new_words_yet">Ainda não há palavras novas.</string>
     <string name="no_piece_this_turn">Nenhuma peça nesta rodada.</string>
     <string name="no_piece_yet_look_at_these_words_again_then_have">Ainda sem peça. Reveja estas palavras e tente de novo.</string>
+    <string name="no_purchase_found_for_this_apple_id">Nenhuma compra encontrada para este Apple ID.</string>
+    <string name="no_renewal">Sem renovação</string>
     <string name="no_reviews_today">sem revisões hoje</string>
     <string name="no_sessions_this_month_yet_finish_one_and_your_a">Ainda não há sessões neste mês. Conclua uma e sua atividade aparece aqui.</string>
     <string name="no_sessions_this_week_yet_finish_one_and_your_ac">Ainda não há sessões nesta semana. Conclua uma e sua atividade aparece aqui.</string>
     <string name="no_sessions_yet_finish_one_and_your_activity_sho">Ainda não há sessões. Conclua uma e sua atividade aparece aqui.</string>
     <string name="no_skills_measured_this_session">nenhuma habilidade medida nesta sessão</string>
-    <string name="no_subscription_found_for_this_apple_id">Nenhuma assinatura encontrada para este ID Apple.</string>
     <string name="no_tier_yet">Ainda sem divisão</string>
     <string name="no_weak_words_left">nenhuma palavra fraca restante</string>
     <string name="no_words_are_waiting_for_review_right_now">Nenhuma palavra aguarda revisão no momento.</string>
@@ -582,6 +591,7 @@
     <string name="now_you_remember_it">Agora você lembra.</string>
     <string name="off">Desativado</string>
     <string name="offensive_name">Nome ofensivo</string>
+    <string name="offer_ends_x">Oferta válida até %1$s</string>
     <string name="office">Escritório</string>
     <string name="on_x_you_remembered_it">Em %1$s você lembrou.</string>
     <string name="on_your_path">No seu caminho</string>
@@ -592,6 +602,7 @@
     <string name="one_more_try_left_with_3_new_hearts">Resta mais uma tentativa, com 3 corações novos</string>
     <string name="one_session_isn_t_mastery_come_back_to_the_words">Uma sessão não é domínio — volte às palavras abaixo em um ou dois dias.</string>
     <string name="one_stamp_set_a_year_since_the_year_you_started">Um conjunto de selos por ano, desde o ano em que você começou a aprender.</string>
+    <string name="one_time">pagamento único</string>
     <string name="only_shown_on_the_leaderboard_if_you_join_it_you">Só aparece no ranking se você participar. Seu e-mail nunca é exibido.</string>
     <string name="only_x_new_words_left_today_in_x">Restam só %1$d palavras novas hoje em %2$s</string>
     <string name="opens_the_exercise">Abre o exercício.</string>
@@ -600,6 +611,7 @@
     <string name="or">ou</string>
     <string name="or_2">Ou</string>
     <string name="or_choose_it_yourself">Ou escolha você mesmo</string>
+    <string name="or_pay_once">Ou pague uma vez</string>
     <string name="other_meanings">Outros significados</string>
     <string name="other_meanings_of_x">Outros significados de “%1$s”</string>
     <string name="other_meanings_x">Outros significados, %1$d</string>
@@ -717,6 +729,7 @@
     <string name="remove_this_word">Remover esta palavra?</string>
     <string name="removes_the_letter_from_your_answer">Remove a letra da sua resposta</string>
     <string name="renews">Renova em</string>
+    <string name="renews_at_x_a_year_unless_cancelled_at_least_24">Renova por %1$s ao ano, a menos que seja cancelado pelo menos 24 horas antes do fim do período, nos ajustes da sua conta da App Store.</string>
     <string name="renews_x">Renova em %1$s</string>
     <string name="replace_with">Substituir por</string>
     <string name="replay">Repetir</string>
@@ -761,7 +774,6 @@
     <string name="right_with_help_x">Acertou com ajuda (%1$d)</string>
     <string name="routine_updated">Rotina atualizada</string>
     <string name="runs_close_after_a_while_start_a_new_one_from_th">As partidas se encerram depois de um tempo. Inicie uma nova pelo mapa.</string>
-    <string name="s_12_months_x">12 meses · %1$s</string>
     <string name="s_1_of_1_meaning_learned">1 de 1 significado aprendido</string>
     <string name="s_1_wager">1 aposta</string>
     <string name="s_2027_full_year">2027 · Ano completo</string>
@@ -771,6 +783,7 @@
     <string name="s_3_20_letters_numbers_or_starting_with_a_letter">3–20 letras, números, “_” ou “.”, começando com uma letra.</string>
     <string name="s_3_hearts_each_mistake_costs_one">3 corações. Cada erro custa um.</string>
     <string name="s_6_digit_code">Código de 6 dígitos</string>
+    <string name="s_6_months">6 meses</string>
     <string name="s_continue">Continuar</string>
     <string name="s_new">Novo</string>
     <string name="said_fluently">Ditas com fluência</string>
@@ -810,6 +823,7 @@
     <string name="see_details">Ver detalhes</string>
     <string name="see_meanings">Ver significados</string>
     <string name="see_my_level">Ver meu nível</string>
+    <string name="see_other_plans">Ver outros planos</string>
     <string name="see_plans">Ver planos</string>
     <string name="see_results">Ver resultados</string>
     <string name="see_session_details">Ver detalhes da sessão</string>
@@ -903,6 +917,7 @@
     </plurals>
     <string name="subscribe">Assinar</string>
     <string name="subscriptions_renew_automatically_unless_cancell">As assinaturas são renovadas automaticamente, a menos que sejam canceladas pelo menos 24 horas antes do fim do período. Gerencie ou cancele nos ajustes da sua conta da App Store.</string>
+    <string name="subscriptions_renew_automatically_unless_cancell_2">As assinaturas são renovadas automaticamente, a menos que sejam canceladas pelo menos 24 horas antes do fim do período, nos ajustes da sua conta da App Store. O vitalício é uma compra única.</string>
     <string name="suspicious_activity">Atividade suspeita</string>
     <string name="swipe_reveal">Swipe Reveal</string>
     <string name="syll">Syll</string>
@@ -1083,6 +1098,7 @@
     <string name="workplace">Ambiente de trabalho</string>
     <string name="workplace_english_that_shows_up_on_the_test">Inglês profissional que cai no teste</string>
     <string name="wrong_email_or_password">E-mail ou senha incorretos.</string>
+    <string name="x_6_months">%1$s / 6 meses</string>
     <string name="x_after_this_session">%1$s após esta sessão</string>
     <string name="x_already_knew">+%1$d já sabia</string>
     <string name="x_and_x_more">%1$s e mais %2$d</string>
@@ -1105,6 +1121,7 @@
         <item quantity="other">%1$d palavras pendentes contaram como revisão</item>
     </plurals>
     <string name="x_examples">%1$d exemplos</string>
+    <string name="x_first_year_then_x_year">%1$s no primeiro ano, depois %2$s / ano</string>
     <string name="x_free_then_x">%1$s grátis, depois %2$s</string>
     <string name="x_is_listed_for_review">“%1$s” está na lista de revisão.</string>
     <string name="x_isn_t_the_word_that_means_x_here_x_attempts_le">“%1$s” não é a palavra que significa “%2$s” aqui. Restam %3$d tentativas — uma dica pode ajudar.</string>
@@ -1307,6 +1324,7 @@
     <string name="x_year">%1$s / ano</string>
     <string name="year_in_review">Retrospectiva do ano</string>
     <string name="yearly">Anual</string>
+    <string name="yearly_first_year">Anual · primeiro ano</string>
     <string name="you">Você</string>
     <string name="you_already_knew_these">Você já sabia estas</string>
     <plurals name="you_already_know_these_x_words_now_learn_one_mor">
@@ -1365,6 +1383,7 @@
     <string name="you_ve_learned_every_word_in_x_2">Você aprendeu todas as palavras de %1$s!</string>
     <string name="you_ve_learned_on_many_different_days_at_your_ow">Você aprendeu em muitos dias diferentes, no seu ritmo.</string>
     <string name="you_ve_learned_your_x_free_words">Você aprendeu suas %1$d palavras grátis</string>
+    <string name="you_ve_learned_your_x_free_words_keep_learning_w">Você já aprendeu suas %1$d palavras grátis. Continue aprendendo sem limites.</string>
     <string name="you_ve_learned_your_x_free_words_upgrade_to_keep">Você já aprendeu suas %1$d palavras grátis. Assine para continuar aprendendo palavras novas.</string>
     <string name="you_ve_put_in_real_effort_and_keep_building_this">Você se dedicou de verdade e continua construindo esta jornada.</string>
     <string name="you_ve_reached_the_highest_tier_your_lp_keeps_ad">Você chegou à divisão mais alta. Seus LP continuam somando.</string>
@@ -1381,6 +1400,8 @@
     <string name="your_effort_has_become_a_lasting_mark_on_your_jo">Seu esforço virou uma marca duradoura na sua jornada com o Syll.</string>
     <string name="your_first_lesson_has_x_new_words">Sua primeira lição tem %1$d palavras novas.</string>
     <string name="your_first_lesson_takes_about_x_minutes">Sua primeira lição leva cerca de %1$d minutos.</string>
+    <string name="your_first_year_of_x_for_less">Seu primeiro ano de %1$s por menos</string>
+    <string name="your_first_year_of_x_x_x_off">Seu primeiro ano de %1$s com %2$d%% de desconto</string>
     <string name="your_focus">Seu foco</string>
     <string name="your_journey">Sua jornada</string>
     <string name="your_journey_starts_with_one_word">Sua jornada começa com uma palavra</string>

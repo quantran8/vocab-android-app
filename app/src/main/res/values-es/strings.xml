@@ -6,8 +6,10 @@
     <string name="apple_sign_in_isn_t_set_up_yet">El inicio de sesión con Apple aún no está configurado.</string>
     <!-- Premium on Google Play (iOS says App Store and Apple ID). -->
     <string name="subscriptions_renew_automatically_google_play">Las suscripciones se renuevan automáticamente hasta que las canceles. Gestiónalas o cancélalas en Google Play, en Pagos y suscripciones.</string>
+    <string name="subscriptions_renew_automatically_google_play_lifetime">Las suscripciones se renuevan automáticamente hasta que las canceles. Gestiónalas o cancélalas en Google Play, en Pagos y suscripciones. De por vida es un pago único.</string>
+    <string name="renews_at_x_a_year_google_play">Se renueva a %1$s al año hasta que lo canceles. Gestiónalo o cancélalo en Google Play, en Pagos y suscripciones.</string>
     <string name="your_plan_is_managed_in_google_play">Tu plan se gestiona en Google Play. Cancélalo antes de que se renueve para que no se te cobre el siguiente periodo.</string>
-    <string name="no_subscription_found_for_this_google_account">No se encontró ninguna suscripción para esta cuenta de Google.</string>
+    <string name="no_purchase_found_for_this_google_account">No se encontró ninguna compra para esta cuenta de Google.</string>
     <string name="couldn_t_reach_google_play_please_try_again">No se pudo conectar con Google Play. Inténtalo de nuevo.</string>
     <!-- Learning journey: new words by topic (iOS adds these in parallel; drop them here once the converter brings them). -->
     <!-- Dropped from the iOS catalog; Android Home still uses it. -->

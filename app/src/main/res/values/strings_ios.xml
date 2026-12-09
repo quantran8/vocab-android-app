@@ -43,6 +43,7 @@
     <string name="already_knew_x">Already knew (%1$d)</string>
     <string name="already_learned">Already learned</string>
     <string name="already_on_your_path">Already on your path</string>
+    <string name="an_offer_for_you">An offer for you</string>
     <string name="an_untimed_practice_round_with_example_words_it">An untimed practice round with example words. It earns no stars.</string>
     <string name="another_challenge_is_still_open">Another challenge is still open</string>
     <string name="answer_four_quick_questions_and_i_ll_put_togethe">Answer four quick questions and I’ll put together a daily lesson that suits you.</string>
@@ -92,6 +93,7 @@
     <string name="busiest_month_x">Busiest month: %1$s</string>
     <string name="business">Business</string>
     <string name="business_travel">Business travel</string>
+    <string name="buy_lifetime">Buy lifetime</string>
     <string name="by_time">By time</string>
     <string name="by_words">By words</string>
     <string name="can_t_reach_syll_check_your_connection_and_try_a">Can’t reach Syll. Check your connection and try again.</string>
@@ -135,6 +137,7 @@
     <string name="choose_your_level">Choose your level</string>
     <string name="choose_your_x_plan">Choose your %1$s plan</string>
     <string name="chunk_merge">Chunk Merge</string>
+    <string name="claim_offer">Claim offer</string>
     <string name="clear_all">Clear all</string>
     <string name="clear_all_three_rounds_to_place_a_piece">Clear all three rounds to place a piece.</string>
     <string name="clear_chapter_x_to_unlock_this_chapter">Clear Chapter %1$d to unlock this chapter.</string>
@@ -276,6 +279,7 @@
         <item quantity="other">Finished %1$d topics</item>
     </plurals>
     <string name="first_and_latest_word">First and latest word</string>
+    <string name="first_session_of_the_year_x">First session of the year: %1$s</string>
     <string name="first_steps">First Steps</string>
     <string name="fix_the_spelling">Fix the spelling</string>
     <string name="flip_letters">Flip Letters</string>
@@ -296,9 +300,9 @@
     <string name="free">Free</string>
     <string name="free_1_collection_x_topics">Free: 1 collection, %1$d topics</string>
     <string name="free_x_words">Free: %1$d words</string>
+    <string name="from_the_second_year_x_year_cancel_anytime">From the second year: %1$s / year. Cancel anytime.</string>
     <string name="from_the_server">From the server</string>
     <string name="from_x">From · %1$s</string>
-    <string name="first_session_of_the_year_x">First session of the year: %1$s</string>
     <string name="from_x_x_to_x_x">From %1$s, %2$s, to %3$s, %4$s</string>
     <string name="general_business">General business</string>
     <string name="gentle">Gentle</string>
@@ -361,6 +365,7 @@
     <string name="join_the_leaderboard_to_see_who_s_around_you">Join the leaderboard to see who’s around you.</string>
     <string name="journey">Journey</string>
     <string name="journey_ticket">Journey ticket</string>
+    <string name="just_x_month">Just %1$s / month</string>
     <string name="keep_going">Keep going</string>
     <string name="keep_going_at_your_own_pace">Keep going at your own pace.</string>
     <string name="keep_it_or_try_for_two">Keep it, or try for two?</string>
@@ -415,6 +420,7 @@
     <string name="leave_the_test_2">Leave the test?</string>
     <string name="leave_this_flow">Leave this flow?</string>
     <string name="leave_without_saving">Leave without saving</string>
+    <string name="let_s_see">Let’s see…</string>
     <string name="letter_cascade">Letter Cascade</string>
     <string name="letter_wave">Letter Wave</string>
     <string name="letter_x_of_x_x">Letter %1$d of %2$d, %3$s</string>
@@ -426,6 +432,7 @@
     <string name="level_x_is_open">Level %1$d is open.</string>
     <string name="level_x_locked">Level %1$d, locked</string>
     <string name="level_x_ready_to_play">Level %1$d, ready to play</string>
+    <string name="lifetime">Lifetime</string>
     <string name="listening">Listening</string>
     <string name="listening_tap_to_stop">Listening… tap to stop.</string>
     <string name="loading">Loading</string>
@@ -467,6 +474,7 @@
     <string name="min">min</string>
     <string name="mistakes">Mistakes</string>
     <string name="month">Month</string>
+    <string name="month_2">/ month</string>
     <string name="monthly">Monthly</string>
     <string name="moods">Moods</string>
     <string name="more_actions">More actions</string>
@@ -529,12 +537,13 @@
     <string name="no_new_words_yet">No new words yet.</string>
     <string name="no_piece_this_turn">No piece this turn.</string>
     <string name="no_piece_yet_look_at_these_words_again_then_have">No piece yet. Look at these words again, then have another go.</string>
+    <string name="no_purchase_found_for_this_apple_id">No purchase found for this Apple ID.</string>
+    <string name="no_renewal">No renewal</string>
     <string name="no_reviews_today">no reviews today</string>
     <string name="no_sessions_this_month_yet_finish_one_and_your_a">No sessions this month yet. Finish one and your activity shows here.</string>
     <string name="no_sessions_this_week_yet_finish_one_and_your_ac">No sessions this week yet. Finish one and your activity shows here.</string>
     <string name="no_sessions_yet_finish_one_and_your_activity_sho">No sessions yet. Finish one and your activity shows here.</string>
     <string name="no_skills_measured_this_session">no skills measured this session</string>
-    <string name="no_subscription_found_for_this_apple_id">No subscription found for this Apple ID.</string>
     <string name="no_tier_yet">No Tier yet</string>
     <string name="no_weak_words_left">no weak words left</string>
     <string name="no_words_are_waiting_for_review_right_now">No words are waiting for review right now.</string>
@@ -577,6 +586,7 @@
     <string name="now_you_remember_it">Now you remember it.</string>
     <string name="off">Off</string>
     <string name="offensive_name">Offensive name</string>
+    <string name="offer_ends_x">Offer ends %1$s</string>
     <string name="office">Office</string>
     <string name="on_x_you_remembered_it">On %1$s you remembered it.</string>
     <string name="on_your_path">On your path</string>
@@ -587,6 +597,7 @@
     <string name="one_more_try_left_with_3_new_hearts">One more try left, with 3 new hearts</string>
     <string name="one_session_isn_t_mastery_come_back_to_the_words">One session isn’t mastery — come back to the words below in a day or two.</string>
     <string name="one_stamp_set_a_year_since_the_year_you_started">One stamp set a year, since the year you started learning.</string>
+    <string name="one_time">one time</string>
     <string name="only_shown_on_the_leaderboard_if_you_join_it_you">Only shown on the leaderboard if you join it. Your email is never shown.</string>
     <string name="only_x_new_words_left_today_in_x">Only %1$d new words left today in %2$s</string>
     <string name="opens_the_exercise">Opens the exercise.</string>
@@ -595,6 +606,7 @@
     <string name="or">or</string>
     <string name="or_2">Or</string>
     <string name="or_choose_it_yourself">Or choose it yourself</string>
+    <string name="or_pay_once">Or pay once</string>
     <string name="other_meanings">Other meanings</string>
     <string name="other_meanings_of_x">Other meanings of “%1$s”</string>
     <string name="other_meanings_x">Other meanings, %1$d</string>
@@ -713,6 +725,7 @@
     <string name="remove_this_word">Remove this word?</string>
     <string name="removes_the_letter_from_your_answer">Removes the letter from your answer</string>
     <string name="renews">Renews</string>
+    <string name="renews_at_x_a_year_unless_cancelled_at_least_24">Renews at %1$s a year unless cancelled at least 24 hours before the end of the period, in your App Store account settings.</string>
     <string name="renews_x">Renews %1$s</string>
     <string name="replace_with">Replace with</string>
     <string name="replay">Replay</string>
@@ -757,7 +770,6 @@
     <string name="right_with_help_x">Right with help (%1$d)</string>
     <string name="routine_updated">Routine updated</string>
     <string name="runs_close_after_a_while_start_a_new_one_from_th">Runs close after a while. Start a new one from the map.</string>
-    <string name="s_12_months_x">12 months · %1$s</string>
     <string name="s_1_of_1_meaning_learned">1 of 1 meaning learned</string>
     <string name="s_1_wager">1 wager</string>
     <string name="s_2027_full_year">2027 · Full year</string>
@@ -767,6 +779,7 @@
     <string name="s_3_20_letters_numbers_or_starting_with_a_letter">3–20 letters, numbers, “_” or “.”, starting with a letter.</string>
     <string name="s_3_hearts_each_mistake_costs_one">3 hearts. Each mistake costs one.</string>
     <string name="s_6_digit_code">6-digit code</string>
+    <string name="s_6_months">6 months</string>
     <string name="s_continue">Continue</string>
     <string name="s_new">New</string>
     <string name="said_fluently">Said fluently</string>
@@ -805,6 +818,7 @@
     <string name="see_details">See details</string>
     <string name="see_meanings">See meanings</string>
     <string name="see_my_level">See my level</string>
+    <string name="see_other_plans">See other plans</string>
     <string name="see_plans">See plans</string>
     <string name="see_results">See results</string>
     <string name="see_session_details">See session details</string>
@@ -897,6 +911,7 @@
     </plurals>
     <string name="subscribe">Subscribe</string>
     <string name="subscriptions_renew_automatically_unless_cancell">Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Manage or cancel them in your App Store account settings.</string>
+    <string name="subscriptions_renew_automatically_unless_cancell_2">Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period, in your App Store account settings. Lifetime is a one-time purchase.</string>
     <string name="summary">Summary</string>
     <string name="suspicious_activity">Suspicious activity</string>
     <string name="swipe_reveal">Swipe Reveal</string>
@@ -1079,6 +1094,7 @@
     <string name="workplace">Workplace</string>
     <string name="workplace_english_that_shows_up_on_the_test">Workplace English that shows up on the test</string>
     <string name="wrong_email_or_password">Wrong email or password.</string>
+    <string name="x_6_months">%1$s / 6 months</string>
     <string name="x_after_this_session">%1$s after this session</string>
     <string name="x_already_knew">+%1$d already knew</string>
     <string name="x_and_x_more">%1$s and %2$d more</string>
@@ -1098,6 +1114,7 @@
         <item quantity="other">%1$d due words counted as review</item>
     </plurals>
     <string name="x_examples">%1$d examples</string>
+    <string name="x_first_year_then_x_year">%1$s first year, then %2$s / year</string>
     <string name="x_free_then_x">%1$s free, then %2$s</string>
     <string name="x_is_listed_for_review">“%1$s” is listed for review.</string>
     <string name="x_isn_t_the_word_that_means_x_here_x_attempts_le">“%1$s” isn’t the word that means “%2$s” here. %3$d attempts left — a hint can help.</string>
@@ -1275,6 +1292,7 @@
     <string name="x_year">%1$s / year</string>
     <string name="year_in_review">Year in Review</string>
     <string name="yearly">Yearly</string>
+    <string name="yearly_first_year">Yearly · first year</string>
     <string name="you">You</string>
     <string name="you_already_knew_these">You already knew these</string>
     <plurals name="you_already_know_these_x_words_now_learn_one_mor">
@@ -1334,6 +1352,7 @@
     <string name="you_ve_learned_every_word_in_x_2">You’ve learned every word in %1$s!</string>
     <string name="you_ve_learned_on_many_different_days_at_your_ow">You’ve learned on many different days, at your own pace.</string>
     <string name="you_ve_learned_your_x_free_words">You’ve learned your %1$d free words</string>
+    <string name="you_ve_learned_your_x_free_words_keep_learning_w">You’ve learned your %1$d free words. Keep learning without limits.</string>
     <string name="you_ve_learned_your_x_free_words_upgrade_to_keep">You’ve learned your %1$d free words. Upgrade to keep learning new words.</string>
     <string name="you_ve_put_in_real_effort_and_keep_building_this">You’ve put in real effort and keep building this journey.</string>
     <string name="you_ve_reached_the_highest_tier_your_lp_keeps_ad">You’ve reached the highest Tier. Your LP keeps adding up.</string>
@@ -1350,6 +1369,8 @@
     <string name="your_effort_has_become_a_lasting_mark_on_your_jo">Your effort has become a lasting mark on your journey with Syll.</string>
     <string name="your_first_lesson_has_x_new_words">Your first lesson has %1$d new words.</string>
     <string name="your_first_lesson_takes_about_x_minutes">Your first lesson takes about %1$d minutes.</string>
+    <string name="your_first_year_of_x_for_less">Your first year of %1$s for less</string>
+    <string name="your_first_year_of_x_x_x_off">Your first year of %1$s, %2$d%% off</string>
     <string name="your_focus">Your focus</string>
     <string name="your_journey">Your journey</string>
     <string name="your_journey_starts_with_one_word">Your journey starts with one word</string>

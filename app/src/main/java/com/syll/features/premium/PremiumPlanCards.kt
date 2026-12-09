@@ -143,9 +143,10 @@ fun ProfilePremiumCard(plan: PremiumPlan?, onClick: () -> Unit, modifier: Modifi
     }
 }
 
-/** iOS `PremiumPlanText.dateLine`: "Renews 23 Nov 2027" for a store plan that renews, otherwise "Until …". */
+/** iOS `PremiumPlanText.dateLine`: "Renews 23 Nov 2027" for a store plan that renews, "Lifetime" for a one-time purchase, otherwise "Until …". */
 @Composable
 private fun dateLine(plan: PremiumPlan?): String? {
+    if (plan?.isLifetime == true) return stringResource(R.string.lifetime)
     val until = plan?.premiumUntil ?: return null
     val date = PremiumText.date(until, LocalConfiguration.current.locales[0])
     return stringResource(if (plan.autoRenew == true) R.string.renews_x else R.string.until_x, date)
@@ -155,7 +156,8 @@ private fun dateLine(plan: PremiumPlan?): String? {
  * iOS `PremiumPlanSheet` (6.6b "Your plan"): a short bottom sheet. An info card (plan, renewal or end date, Play
  * price), the pronunciation scoring minutes left (when the server counts them), one line about cancelling, "Restore purchases" and "Redeem a code" (while the server allows it), and the
  * outline "Manage subscription" (Google Play's subscription centre). A redeemed plan shows "Expires" and has no price
- * and no manage button; one bought on an iPhone is managed in the App Store.
+ * and no manage button; one bought on an iPhone is managed in the App Store. A lifetime purchase has no date, no
+ * cancel line and no manage button.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -169,6 +171,7 @@ fun PremiumPlanSheet(onDismiss: () -> Unit) {
     val plan = learner.profile?.plan
     val isPlay = plan?.source == PremiumPlan.Source.PLAYSTORE
     val isAppStore = plan?.source == PremiumPlan.Source.APPSTORE
+    val renews = (isPlay || isAppStore) && plan?.isLifetime != true
 
     LaunchedEffect(Unit) {
         purchases.clearNotice()
@@ -194,7 +197,7 @@ fun PremiumPlanSheet(onDismiss: () -> Unit) {
             )
             Column(Modifier.padding(top = Spacing.l).cardSurface()) {
                 InfoRow(stringResource(R.string.plan), planName(plan))
-                plan?.premiumUntil?.let { until ->
+                plan?.premiumUntil?.takeIf { !plan.isLifetime }?.let { until ->
                     CardDivider()
                     InfoRow(
                         stringResource(if ((isPlay || isAppStore) && plan.autoRenew == true) R.string.renews else R.string.expires),
@@ -209,7 +212,7 @@ fun PremiumPlanSheet(onDismiss: () -> Unit) {
                 }
             }
             learner.profile?.speechAllowance?.let { SpeechAllowanceCard(it, Modifier.padding(top = Spacing.s)) }
-            if (isPlay || isAppStore) {
+            if (renews) {
                 Text(
                     stringResource(if (isPlay) R.string.your_plan_is_managed_in_google_play else R.string.your_plan_is_managed_in_the_app_store_cancel_at),
                     style = Typography.micro,
@@ -239,7 +242,7 @@ fun PremiumPlanSheet(onDismiss: () -> Unit) {
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
-            if (isPlay) {
+            if (isPlay && renews) {
                 SecondaryButton(
                     stringResource(R.string.manage_subscription),
                     onClick = { context.openUrl(PremiumLinks.manage(plan?.productId, context.packageName)) },
@@ -261,10 +264,17 @@ private fun InfoRow(label: String, value: String) {
 }
 
 @Composable
-private fun planName(plan: PremiumPlan?): String = when (plan?.productId) {
-    PremiumProduct.YEARLY -> "Syll Premium · " + stringResource(R.string.yearly)
-    PremiumProduct.MONTHLY -> "Syll Premium · " + stringResource(R.string.monthly)
-    else -> "Syll Premium"
+private fun planName(plan: PremiumPlan?): String {
+    val name = when {
+        plan?.isLifetime == true -> stringResource(R.string.lifetime)
+        else -> when (plan?.productId) {
+            PremiumProduct.YEARLY, PremiumProduct.YEARLY_WELCOME -> stringResource(R.string.yearly)
+            PremiumProduct.HALF_YEAR -> stringResource(R.string.s_6_months)
+            PremiumProduct.MONTHLY -> stringResource(R.string.monthly)
+            else -> null
+        }
+    }
+    return if (name == null) "Syll Premium" else "Syll Premium · $name"
 }
 
 /** Google Play's price for the learner's product, once the offers have loaded. */
@@ -273,8 +283,9 @@ private fun price(plan: PremiumPlan?, offers: List<PremiumOffer>): String? {
     val offer = offers.firstOrNull { it.id == plan?.productId } ?: return null
     return when (offer.period) {
         PremiumOffer.Period.YEAR -> stringResource(R.string.x_year, offer.displayPrice)
+        PremiumOffer.Period.SIX_MONTHS -> stringResource(R.string.x_6_months, offer.displayPrice)
         PremiumOffer.Period.MONTH -> stringResource(R.string.x_month, offer.displayPrice)
-        PremiumOffer.Period.OTHER -> offer.displayPrice
+        PremiumOffer.Period.LIFETIME, PremiumOffer.Period.OTHER -> offer.displayPrice
     }
 }
 

@@ -6,7 +6,6 @@ import androidx.compose.runtime.setValue
 import com.syll.R
 import com.syll.app.UserMessage
 import com.syll.domain.premium.PremiumOffer
-import com.syll.domain.premium.PremiumProduct
 import com.syll.features.main.LearnerStore
 import com.syll.network.VocabApi
 import com.syll.network.asApiError
@@ -45,6 +44,7 @@ class PurchaseStore(
         private set
 
     private var updates: Job? = null
+    private var loadedIds: Set<String> = emptySet()
 
     /** Call once at launch: Play delivers pending payments that complete and purchases from elsewhere here. */
     fun listen() {
@@ -69,11 +69,19 @@ class PurchaseStore(
         purchases.forEach { deliver(it) }
     }
 
+    /** The paywall's products plus the limit offer's; loads again only when that set changes. */
     suspend fun loadOffers() {
-        if (offers.isNotEmpty() || activity != Activity.Idle) return
+        val ids = buildList {
+            addAll(learner.paywallProductIds)
+            learner.openLimitOffer()?.productId?.let { add(it) }
+            // The plan sheet prices the learner's own product, which may have left the paywall.
+            learner.profile?.plan?.productId?.let { add(it) }
+        }.distinct()
+        if ((ids.toSet() == loadedIds && offers.isNotEmpty()) || activity != Activity.Idle) return
         activity = Activity.LoadingOffers
         try {
-            offers = client.offers(PremiumProduct.ids)
+            offers = client.offers(ids)
+            loadedIds = ids.toSet()
             if (offers.isEmpty()) notice = UserMessage.Resource(R.string.premium_isn_t_available_right_now_please_try_aga)
         } catch (e: CancellationException) {
             throw e
@@ -119,7 +127,7 @@ class PurchaseStore(
             }
             purchases.forEach { deliver(it, reportsFailure = true) }
             if (!learner.isPremium && notice == null) {
-                notice = UserMessage.Resource(R.string.no_subscription_found_for_this_google_account)
+                notice = UserMessage.Resource(R.string.no_purchase_found_for_this_google_account)
             }
         } finally {
             activity = Activity.Idle

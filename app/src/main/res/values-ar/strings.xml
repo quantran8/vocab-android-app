@@ -6,8 +6,10 @@
     <string name="apple_sign_in_isn_t_set_up_yet">لم يتم إعداد تسجيل الدخول عبر Apple بعد.</string>
     <!-- Premium on Google Play (iOS says App Store and Apple ID). -->
     <string name="subscriptions_renew_automatically_google_play">تتجدّد الاشتراكات تلقائيًا إلى أن تُلغيها. يمكنك إدارتها أو إلغاؤها من Google Play ضمن «الدفعات والاشتراكات».</string>
+    <string name="subscriptions_renew_automatically_google_play_lifetime">تتجدّد الاشتراكات تلقائيًا إلى أن تُلغيها. يمكنك إدارتها أو إلغاؤها من Google Play ضمن «الدفعات والاشتراكات». الخطة مدى الحياة عملية شراء لمرة واحدة.</string>
+    <string name="renews_at_x_a_year_google_play">يتجدّد بسعر %1$s سنويًا إلى أن تُلغيه. يمكنك إدارته أو إلغاؤه من Google Play ضمن «الدفعات والاشتراكات».</string>
     <string name="your_plan_is_managed_in_google_play">تُدار خطتك في Google Play. ألغِها قبل التجديد حتى لا تُحاسَب على الفترة التالية.</string>
-    <string name="no_subscription_found_for_this_google_account">لم يُعثر على اشتراك لحساب Google هذا.</string>
+    <string name="no_purchase_found_for_this_google_account">لم يُعثر على أي عملية شراء لحساب Google هذا.</string>
     <string name="couldn_t_reach_google_play_please_try_again">تعذّر الوصول إلى Google Play. حاول مرة أخرى.</string>
     <!-- Learning journey: new words by topic (iOS adds these in parallel; drop them here once the converter brings them). -->
     <!-- Dropped from the iOS catalog; Android Home still uses it. -->

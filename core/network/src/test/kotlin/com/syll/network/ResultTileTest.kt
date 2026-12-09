@@ -119,10 +119,9 @@ class ResultTileTest {
         assertEquals(emptyList<ResultTile.Line>(), ResultTiles.weakTile(NeedPracticeCount(before = 4, after = 4)).lines)
     }
 
-    @Test fun weakTileAtZeroCelebrates() {
+    @Test fun weakTileAtZeroSaysNoneLeft() {
         val tile = ResultTiles.weakTile(NeedPracticeCount(before = 1, after = 0))
         assertEquals(ResultTile.Caption.NO_WEAK_WORDS_LEFT, tile.caption)
-        assertTrue(tile.celebrates)
         assertTrue(ResultTiles.weakTile(null).isEmpty)
     }
 

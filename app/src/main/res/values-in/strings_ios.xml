@@ -43,6 +43,7 @@
     <string name="already_knew_x">Sudah tahu (%1$d)</string>
     <string name="already_learned">Sudah dipelajari</string>
     <string name="already_on_your_path">Sudah ada di jalur belajarmu</string>
+    <string name="an_offer_for_you">Penawaran untukmu</string>
     <string name="an_untimed_practice_round_with_example_words_it">Satu ronde latihan tanpa batas waktu dengan kata contoh. Ronde ini tidak memberi bintang.</string>
     <string name="another_challenge_is_still_open">Tantangan lain masih terbuka</string>
     <string name="answer_four_quick_questions_and_i_ll_put_togethe">Jawab empat pertanyaan singkat, lalu aku akan menyusun pelajaran harian yang cocok untukmu.</string>
@@ -91,6 +92,7 @@
     <string name="busiest_month_x">Bulan paling banyak belajar: %1$s</string>
     <string name="business">Bisnis</string>
     <string name="business_travel">Perjalanan bisnis</string>
+    <string name="buy_lifetime">Beli seumur hidup</string>
     <string name="by_time">Berdasarkan waktu</string>
     <string name="by_words">Berdasarkan kata</string>
     <string name="can_t_reach_syll_check_your_connection_and_try_a">Tidak dapat terhubung ke Syll. Periksa koneksimu lalu coba lagi.</string>
@@ -134,6 +136,7 @@
     <string name="choose_your_level">Pilih levelmu</string>
     <string name="choose_your_x_plan">Pilih paket %1$s</string>
     <string name="chunk_merge">Gabung Potongan</string>
+    <string name="claim_offer">Ambil penawaran</string>
     <string name="clear_all">Hapus semua pilihan</string>
     <string name="clear_all_three_rounds_to_place_a_piece">Lewati tiga babak untuk memasang satu keping.</string>
     <string name="clear_chapter_x_to_unlock_this_chapter">Selesaikan Bab %1$d untuk membuka bab ini.</string>
@@ -273,6 +276,7 @@
         <item quantity="other">Menyelesaikan %1$d topik</item>
     </plurals>
     <string name="first_and_latest_word">Kata pertama dan terbaru</string>
+    <string name="first_session_of_the_year_x">Sesi pertama tahun ini: %1$s</string>
     <string name="first_steps">Langkah Awal</string>
     <string name="fix_the_spelling">Perbaiki ejaan</string>
     <string name="flip_letters">Balik Huruf</string>
@@ -292,9 +296,9 @@
     <string name="free">Gratis</string>
     <string name="free_1_collection_x_topics">Gratis: 1 koleksi, %1$d topik</string>
     <string name="free_x_words">Gratis: %1$d kata</string>
+    <string name="from_the_second_year_x_year_cancel_anytime">Mulai tahun kedua: %1$s / tahun. Batalkan kapan saja.</string>
     <string name="from_the_server">Dari server</string>
     <string name="from_x">Berangkat · %1$s</string>
-    <string name="first_session_of_the_year_x">Sesi pertama tahun ini: %1$s</string>
     <string name="from_x_x_to_x_x">Dari %1$s, %2$s, ke %3$s, %4$s</string>
     <string name="general_business">Bisnis umum</string>
     <string name="gentle">Santai</string>
@@ -355,6 +359,7 @@
     <string name="join_the_leaderboard_to_see_who_s_around_you">Gabung ke papan peringkat untuk melihat siapa saja di sekitarmu.</string>
     <string name="journey">Perjalanan</string>
     <string name="journey_ticket">Tiket perjalanan</string>
+    <string name="just_x_month">Hanya %1$s / bulan</string>
     <string name="keep_going">Lanjutkan</string>
     <string name="keep_going_at_your_own_pace">Lanjutkan sesuai kecepatanmu sendiri.</string>
     <string name="keep_it_or_try_for_two">Simpan, atau coba dapat dua?</string>
@@ -408,6 +413,7 @@
     <string name="leave_the_test_2">Keluar dari tes?</string>
     <string name="leave_this_flow">Keluar dari alur ini?</string>
     <string name="leave_without_saving">Keluar tanpa menyimpan</string>
+    <string name="let_s_see">Mari kita lihat…</string>
     <string name="letter_cascade">Huruf Berjatuhan</string>
     <string name="letter_wave">Gelombang Huruf</string>
     <string name="letter_x_of_x_x">Huruf %1$d dari %2$d, %3$s</string>
@@ -419,6 +425,7 @@
     <string name="level_x_is_open">Level %1$d terbuka.</string>
     <string name="level_x_locked">Level %1$d, terkunci</string>
     <string name="level_x_ready_to_play">Level %1$d, siap dimainkan</string>
+    <string name="lifetime">Seumur hidup</string>
     <string name="listening">Menyimak</string>
     <string name="listening_tap_to_stop">Mendengarkan… ketuk untuk berhenti.</string>
     <string name="loading">Memuat</string>
@@ -460,6 +467,7 @@
     <string name="min">mnt</string>
     <string name="mistakes">Kesalahan</string>
     <string name="month">Bulan</string>
+    <string name="month_2">/ bulan</string>
     <string name="monthly">Bulanan</string>
     <string name="moods">Suasana hati</string>
     <string name="more_actions">Tindakan lainnya</string>
@@ -522,12 +530,13 @@
     <string name="no_new_words_yet">Belum ada kata baru.</string>
     <string name="no_piece_this_turn">Tidak ada keping kali ini.</string>
     <string name="no_piece_yet_look_at_these_words_again_then_have">Belum dapat keping. Lihat lagi kata-kata ini, lalu coba lagi.</string>
+    <string name="no_purchase_found_for_this_apple_id">Tidak ada pembelian untuk Apple ID ini.</string>
+    <string name="no_renewal">Tanpa perpanjangan</string>
     <string name="no_reviews_today">tidak ada ulasan hari ini</string>
     <string name="no_sessions_this_month_yet_finish_one_and_your_a">Belum ada sesi bulan ini. Selesaikan satu dan aktivitasmu muncul di sini.</string>
     <string name="no_sessions_this_week_yet_finish_one_and_your_ac">Belum ada sesi minggu ini. Selesaikan satu dan aktivitasmu muncul di sini.</string>
     <string name="no_sessions_yet_finish_one_and_your_activity_sho">Belum ada sesi. Selesaikan satu dan aktivitasmu muncul di sini.</string>
     <string name="no_skills_measured_this_session">tidak ada keterampilan yang diukur di sesi ini</string>
-    <string name="no_subscription_found_for_this_apple_id">Tidak ada langganan untuk Apple ID ini.</string>
     <string name="no_tier_yet">Belum ada Tier</string>
     <string name="no_weak_words_left">tidak ada kata lemah lagi</string>
     <string name="no_words_are_waiting_for_review_right_now">Belum ada kata yang menunggu diulas saat ini.</string>
@@ -570,6 +579,7 @@
     <string name="now_you_remember_it">Sekarang kamu ingat.</string>
     <string name="off">Mati</string>
     <string name="offensive_name">Nama yang menyinggung</string>
+    <string name="offer_ends_x">Penawaran berakhir %1$s</string>
     <string name="office">Kantor</string>
     <string name="on_x_you_remembered_it">Pada %1$s kamu berhasil ingat.</string>
     <string name="on_your_path">Ada di jalur belajarmu</string>
@@ -580,6 +590,7 @@
     <string name="one_more_try_left_with_3_new_hearts">Sisa satu kesempatan lagi, dengan 3 nyawa baru</string>
     <string name="one_session_isn_t_mastery_come_back_to_the_words">Satu sesi belum cukup untuk menguasai — kembali ke kata-kata di bawah ini dalam satu atau dua hari.</string>
     <string name="one_stamp_set_a_year_since_the_year_you_started">Satu set prangko setiap tahun, sejak tahun kamu mulai belajar.</string>
+    <string name="one_time">sekali bayar</string>
     <string name="only_shown_on_the_leaderboard_if_you_join_it_you">Hanya ditampilkan di papan peringkat jika kamu bergabung. Emailmu tidak pernah ditampilkan.</string>
     <string name="only_x_new_words_left_today_in_x">Hari ini hanya tersisa %1$d kata baru di %2$s</string>
     <string name="opens_the_exercise">Membuka latihan.</string>
@@ -588,6 +599,7 @@
     <string name="or">atau</string>
     <string name="or_2">Atau</string>
     <string name="or_choose_it_yourself">Atau pilih sendiri</string>
+    <string name="or_pay_once">Atau bayar sekali</string>
     <string name="other_meanings">Arti lain</string>
     <string name="other_meanings_of_x">Arti lain dari “%1$s”</string>
     <string name="other_meanings_x">Arti lain, %1$d</string>
@@ -705,6 +717,7 @@
     <string name="remove_this_word">Hapus kata ini?</string>
     <string name="removes_the_letter_from_your_answer">Menghapus huruf dari jawabanmu</string>
     <string name="renews">Diperpanjang</string>
+    <string name="renews_at_x_a_year_unless_cancelled_at_least_24">Diperpanjang %1$s per tahun kecuali dibatalkan paling lambat 24 jam sebelum periode berakhir, di pengaturan akun App Store.</string>
     <string name="renews_x">Diperpanjang %1$s</string>
     <string name="replace_with">Ganti dengan</string>
     <string name="replay">Putar ulang</string>
@@ -747,7 +760,6 @@
     <string name="right_with_help_x">Benar dengan bantuan (%1$d)</string>
     <string name="routine_updated">Rutinitas diperbarui</string>
     <string name="runs_close_after_a_while_start_a_new_one_from_th">Ronde akan ditutup setelah beberapa waktu. Mulai ronde baru dari peta.</string>
-    <string name="s_12_months_x">12 bulan · %1$s</string>
     <string name="s_1_of_1_meaning_learned">1 dari 1 arti dipelajari</string>
     <string name="s_1_wager">1 taruhan</string>
     <string name="s_2027_full_year">2027 · Setahun penuh</string>
@@ -757,6 +769,7 @@
     <string name="s_3_20_letters_numbers_or_starting_with_a_letter">3–20 huruf, angka, “_” atau “.”, diawali huruf.</string>
     <string name="s_3_hearts_each_mistake_costs_one">3 nyawa. Setiap salah berkurang satu.</string>
     <string name="s_6_digit_code">Kode 6 digit</string>
+    <string name="s_6_months">6 bulan</string>
     <string name="s_continue">Lanjut</string>
     <string name="s_new">Baru</string>
     <string name="said_fluently">Diucapkan lancar</string>
@@ -794,6 +807,7 @@
     <string name="see_details">Lihat detail</string>
     <string name="see_meanings">Lihat arti</string>
     <string name="see_my_level">Lihat levelku</string>
+    <string name="see_other_plans">Lihat paket lain</string>
     <string name="see_plans">Lihat paket</string>
     <string name="see_results">Lihat hasil</string>
     <string name="see_session_details">Lihat detail sesi</string>
@@ -885,6 +899,7 @@
     </plurals>
     <string name="subscribe">Berlangganan</string>
     <string name="subscriptions_renew_automatically_unless_cancell">Langganan diperpanjang otomatis kecuali dibatalkan paling lambat 24 jam sebelum periode berakhir. Kelola atau batalkan di pengaturan akun App Store.</string>
+    <string name="subscriptions_renew_automatically_unless_cancell_2">Langganan diperpanjang otomatis kecuali dibatalkan paling lambat 24 jam sebelum periode berakhir, di pengaturan akun App Store. Seumur hidup adalah pembelian sekali.</string>
     <string name="suspicious_activity">Aktivitas mencurigakan</string>
     <string name="swipe_reveal">Geser untuk Melihat</string>
     <string name="syll">Syll</string>
@@ -1065,6 +1080,7 @@
     <string name="workplace">Tempat kerja</string>
     <string name="workplace_english_that_shows_up_on_the_test">Bahasa Inggris tempat kerja yang muncul dalam tes</string>
     <string name="wrong_email_or_password">Email atau kata sandi salah.</string>
+    <string name="x_6_months">%1$s / 6 bulan</string>
     <string name="x_after_this_session">%1$s setelah sesi ini</string>
     <string name="x_already_knew">+%1$d sudah tahu</string>
     <string name="x_and_x_more">%1$s dan %2$d lainnya</string>
@@ -1081,6 +1097,7 @@
         <item quantity="other">%1$d kata jatuh tempo dihitung sebagai ulasan</item>
     </plurals>
     <string name="x_examples">%1$d contoh</string>
+    <string name="x_first_year_then_x_year">%1$s tahun pertama, lalu %2$s / tahun</string>
     <string name="x_free_then_x">Gratis %1$s, lalu %2$s</string>
     <string name="x_is_listed_for_review">“%1$s” masuk ke daftar ulasan.</string>
     <string name="x_isn_t_the_word_that_means_x_here_x_attempts_le">“%1$s” bukan kata yang berarti “%2$s” di sini. Sisa %3$d percobaan — petunjuk bisa membantu.</string>
@@ -1233,6 +1250,7 @@
     <string name="x_year">%1$s / tahun</string>
     <string name="year_in_review">Kilas balik tahun</string>
     <string name="yearly">Tahunan</string>
+    <string name="yearly_first_year">Tahunan · tahun pertama</string>
     <string name="you">Kamu</string>
     <string name="you_already_knew_these">Kamu sudah tahu kata-kata ini</string>
     <plurals name="you_already_know_these_x_words_now_learn_one_mor">
@@ -1287,6 +1305,7 @@
     <string name="you_ve_learned_every_word_in_x_2">Kamu sudah mempelajari semua kata di %1$s!</string>
     <string name="you_ve_learned_on_many_different_days_at_your_ow">Kamu sudah belajar di banyak hari berbeda, sesuai kecepatanmu sendiri.</string>
     <string name="you_ve_learned_your_x_free_words">Kamu sudah mempelajari %1$d kata gratis</string>
+    <string name="you_ve_learned_your_x_free_words_keep_learning_w">Kamu sudah mempelajari %1$d kata gratis. Terus belajar tanpa batas.</string>
     <string name="you_ve_learned_your_x_free_words_upgrade_to_keep">Kamu sudah mempelajari %1$d kata gratis. Upgrade untuk terus belajar kata baru.</string>
     <string name="you_ve_put_in_real_effort_and_keep_building_this">Kamu sudah berusaha dengan sungguh-sungguh dan terus membangun perjalanan ini.</string>
     <string name="you_ve_reached_the_highest_tier_your_lp_keeps_ad">Kamu sudah mencapai Tier tertinggi. LP-mu terus bertambah.</string>
@@ -1303,6 +1322,8 @@
     <string name="your_effort_has_become_a_lasting_mark_on_your_jo">Usahamu telah menjadi jejak abadi dalam perjalananmu bersama Syll.</string>
     <string name="your_first_lesson_has_x_new_words">Pelajaran pertamamu berisi %1$d kata baru.</string>
     <string name="your_first_lesson_takes_about_x_minutes">Pelajaran pertamamu sekitar %1$d menit.</string>
+    <string name="your_first_year_of_x_for_less">Tahun pertama %1$s lebih hemat</string>
+    <string name="your_first_year_of_x_x_x_off">Tahun pertama %1$s, hemat %2$d%%</string>
     <string name="your_focus">Fokusmu</string>
     <string name="your_journey">Perjalananmu</string>
     <string name="your_journey_starts_with_one_word">Perjalananmu dimulai dari satu kata</string>

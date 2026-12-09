@@ -14,6 +14,7 @@ import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
 import com.syll.domain.premium.PremiumOffer
+import com.syll.domain.premium.PremiumProduct
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -57,7 +58,7 @@ interface PlayBillingClient {
     suspend fun purchase(offer: PremiumOffer, accountId: String): PurchaseOutcome
     /** Purchases made or completed outside a [purchase] call: pending payments completing, other devices. */
     val purchaseUpdates: Flow<VerifiedPurchase>
-    /** The subscriptions this Google account holds now (Play answers from its cache, refreshed in the background). */
+    /** The subscriptions and the lifetime purchase this Google account holds now (Play answers from its cache, refreshed in the background). */
     suspend fun currentPurchases(): List<VerifiedPurchase>
 }
 
@@ -108,14 +109,20 @@ class LivePlayBilling(context: Context) : PlayBillingClient {
 
     override suspend fun offers(ids: List<String>): List<PremiumOffer> {
         ready()
+        // Play wants one product type per query: the lifetime purchase is a one-time product, the rest subscriptions.
+        val (oneTime, subscriptions) = ids.partition { it in PremiumProduct.lifetimeIds }
+        val list = query(subscriptions, BillingClient.ProductType.SUBS) + query(oneTime, BillingClient.ProductType.INAPP)
+        list.forEach { details[it.productId] = it }
+        // The order the paywall lists them in: `ids`' order.
+        return list.mapNotNull(::offer).sortedBy { ids.indexOf(it.id) }
+    }
+
+    private suspend fun query(ids: List<String>, type: String): List<ProductDetails> {
+        if (ids.isEmpty()) return emptyList()
         val params = QueryProductDetailsParams.newBuilder()
-            .setProductList(
-                ids.map {
-                    QueryProductDetailsParams.Product.newBuilder().setProductId(it).setProductType(BillingClient.ProductType.SUBS).build()
-                },
-            )
+            .setProductList(ids.map { QueryProductDetailsParams.Product.newBuilder().setProductId(it).setProductType(type).build() })
             .build()
-        val list = suspendCancellableCoroutine { continuation ->
+        return suspendCancellableCoroutine { continuation ->
             client.queryProductDetailsAsync(params) { result, found ->
                 if (result.responseCode == BillingClient.BillingResponseCode.OK) {
                     continuation.resume(Result.success(found.productDetailsList))
@@ -124,9 +131,6 @@ class LivePlayBilling(context: Context) : PlayBillingClient {
                 }
             }
         }.getOrThrow()
-        list.forEach { details[it.productId] = it }
-        // The order the paywall lists them in: `ids`' order.
-        return list.mapNotNull(::offer).sortedBy { ids.indexOf(it.id) }
     }
 
     override suspend fun purchase(offer: PremiumOffer, accountId: String): PurchaseOutcome {
@@ -135,7 +139,11 @@ class LivePlayBilling(context: Context) : PlayBillingClient {
         val host = activity ?: throw BillingException(BillingClient.BillingResponseCode.ERROR)
         val params = BillingFlowParams.newBuilder()
             .setProductDetailsParamsList(
-                listOf(BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(product).setOfferToken(offer.offerToken).build()),
+                listOf(
+                    BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(product)
+                        .apply { if (offer.offerToken.isNotEmpty()) setOfferToken(offer.offerToken) }
+                        .build(),
+                ),
             )
             .setObfuscatedAccountId(accountId)
             .build()
@@ -170,7 +178,11 @@ class LivePlayBilling(context: Context) : PlayBillingClient {
 
     override suspend fun currentPurchases(): List<VerifiedPurchase> {
         ready()
-        val params = QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.SUBS).build()
+        return purchases(BillingClient.ProductType.SUBS) + purchases(BillingClient.ProductType.INAPP)
+    }
+
+    private suspend fun purchases(type: String): List<VerifiedPurchase> {
+        val params = QueryPurchasesParams.newBuilder().setProductType(type).build()
         return suspendCancellableCoroutine { continuation ->
             client.queryPurchasesAsync(params) { result, purchases ->
                 continuation.resume(if (result.responseCode == BillingClient.BillingResponseCode.OK) purchases.mapNotNull(::verified) else emptyList())
@@ -211,16 +223,19 @@ class LivePlayBilling(context: Context) : PlayBillingClient {
     }
 
     /**
-     * The offer the paywall sells: an introductory free trial when Play offers one to this account (Play lists only
-     * offers the account is eligible for), else the base plan.
+     * The offer the paywall sells: an introductory free trial or a cheaper first year (the limit offer's plan) when
+     * Play offers one to this account (Play lists only offers the account is eligible for), else the base plan.
      */
     private fun offer(product: ProductDetails): PremiumOffer? {
+        if (product.productType == BillingClient.ProductType.INAPP) return oneTimeOffer(product)
         val options = product.subscriptionOfferDetails.orEmpty()
         val trial = options.firstOrNull { option -> option.pricingPhases.pricingPhaseList.firstOrNull()?.priceAmountMicros == 0L }
-        val chosen = trial ?: options.firstOrNull { it.offerId == null } ?: options.firstOrNull() ?: return null
+        val firstYear = options.firstOrNull { it.offerId != null && firstYearPhase(it) != null }
+        val chosen = trial ?: firstYear ?: options.firstOrNull { it.offerId == null } ?: options.firstOrNull() ?: return null
         val phases = chosen.pricingPhases.pricingPhaseList
         val recurring = phases.lastOrNull { it.recurrenceMode == ProductDetails.RecurrenceMode.INFINITE_RECURRING }
             ?: phases.lastOrNull() ?: return null
+        val intro = firstYearPhase(chosen)?.takeIf { it.priceAmountMicros < recurring.priceAmountMicros }
         return PremiumOffer(
             id = product.productId,
             displayName = product.name,
@@ -230,6 +245,31 @@ class LivePlayBilling(context: Context) : PlayBillingClient {
             currencyCode = recurring.priceCurrencyCode,
             freeTrialPeriod = phases.firstOrNull()?.takeIf { trial != null && it.priceAmountMicros == 0L }?.billingPeriod,
             offerToken = chosen.offerToken,
+            introPrice = intro?.let { PremiumOffer.IntroPrice(it.formattedPrice, it.priceAmountMicros) },
         )
+    }
+
+    /** The lifetime purchase: one price, paid once. */
+    private fun oneTimeOffer(product: ProductDetails): PremiumOffer? {
+        val price = product.oneTimePurchaseOfferDetailsList?.firstOrNull() ?: product.oneTimePurchaseOfferDetails ?: return null
+        return PremiumOffer(
+            id = product.productId,
+            displayName = product.name,
+            displayPrice = price.formattedPrice,
+            period = PremiumOffer.Period.LIFETIME,
+            priceMicros = price.priceAmountMicros,
+            currencyCode = price.priceCurrencyCode,
+            offerToken = price.offerToken.orEmpty(),
+        )
+    }
+
+    /** iOS `payUpFront` for one year: a paid first phase of one yearly cycle before the recurring price. */
+    private fun firstYearPhase(option: ProductDetails.SubscriptionOfferDetails): ProductDetails.PricingPhase? {
+        val phases = option.pricingPhases.pricingPhaseList
+        val first = phases.firstOrNull() ?: return null
+        return first.takeIf {
+            phases.size > 1 && it.priceAmountMicros > 0 && it.billingCycleCount == 1 &&
+                it.recurrenceMode == ProductDetails.RecurrenceMode.FINITE_RECURRING && PremiumOffer.period(it.billingPeriod) == PremiumOffer.Period.YEAR
+        }
     }
 }

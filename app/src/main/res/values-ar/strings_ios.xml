@@ -43,6 +43,7 @@
     <string name="already_knew_x">كنت تعرفها (%1$d)</string>
     <string name="already_learned">تم تعلّمها مسبقًا</string>
     <string name="already_on_your_path">موجودة في مسارك</string>
+    <string name="an_offer_for_you">عرض خاص لك</string>
     <string name="an_untimed_practice_round_with_example_words_it">جولة تدريب بلا وقت محدد بكلمات للتجربة. لا تمنح نجومًا.</string>
     <string name="another_challenge_is_still_open">هناك تحدٍّ آخر لا يزال مفتوحًا</string>
     <string name="answer_four_quick_questions_and_i_ll_put_togethe">أجب عن أربعة أسئلة سريعة وسأعدّ لك درسًا يوميًا يناسبك.</string>
@@ -91,6 +92,7 @@
     <string name="busiest_month_x">أكثر شهر تعلّمًا: %1$s</string>
     <string name="business">الأعمال</string>
     <string name="business_travel">السفر للعمل</string>
+    <string name="buy_lifetime">اشترِ مدى الحياة</string>
     <string name="by_time">حسب الوقت</string>
     <string name="by_words">حسب الكلمات</string>
     <string name="can_t_reach_syll_check_your_connection_and_try_a">تعذّر الوصول إلى Syll. تحقق من اتصالك وحاول مرة أخرى.</string>
@@ -134,6 +136,7 @@
     <string name="choose_your_level">اختر مستواك</string>
     <string name="choose_your_x_plan">اختر خطة %1$s</string>
     <string name="chunk_merge">دمج المقاطع</string>
+    <string name="claim_offer">احصل على العرض</string>
     <string name="clear_all">إلغاء تحديد الكل</string>
     <string name="clear_all_three_rounds_to_place_a_piece">اجتز الجولات الثلاث لتركّب قطعة.</string>
     <string name="clear_chapter_x_to_unlock_this_chapter">أنهِ الفصل %1$d لفتح هذا الفصل.</string>
@@ -278,6 +281,7 @@
         <item quantity="other">أنهيت %1$d موضوعًا</item>
     </plurals>
     <string name="first_and_latest_word">الكلمة الأولى والأحدث</string>
+    <string name="first_session_of_the_year_x">أول جلسة في العام: %1$s</string>
     <string name="first_steps">الخطوات الأولى</string>
     <string name="fix_the_spelling">صحّح الإملاء</string>
     <string name="flip_letters">قلب الحروف</string>
@@ -302,9 +306,9 @@
     <string name="free">مجاني</string>
     <string name="free_1_collection_x_topics">مجانًا: مجموعة واحدة، %1$d مواضيع</string>
     <string name="free_x_words">مجانًا: %1$d كلمة</string>
+    <string name="from_the_second_year_x_year_cancel_anytime">من السنة الثانية: %1$s / سنة. ألغِ في أي وقت.</string>
     <string name="from_the_server">من الخادم</string>
     <string name="from_x">المغادرة · %1$s</string>
-    <string name="first_session_of_the_year_x">أول جلسة في العام: %1$s</string>
     <string name="from_x_x_to_x_x">من %1$s، %2$s، إلى %3$s، %4$s</string>
     <string name="general_business">الأعمال العامة</string>
     <string name="gentle">خفيف</string>
@@ -370,6 +374,7 @@
     <string name="join_the_leaderboard_to_see_who_s_around_you">انضم إلى لوحة الصدارة لترى من حولك.</string>
     <string name="journey">الرحلة</string>
     <string name="journey_ticket">تذكرة الرحلة</string>
+    <string name="just_x_month">فقط %1$s / شهريًا</string>
     <string name="keep_going">واصل</string>
     <string name="keep_going_at_your_own_pace">واصل بالوتيرة التي تناسبك.</string>
     <string name="keep_it_or_try_for_two">هل تحتفظ بها أم تحاول الفوز بقطعتين؟</string>
@@ -423,6 +428,7 @@
     <string name="leave_the_test_2">هل تريد مغادرة الاختبار؟</string>
     <string name="leave_this_flow">هل تريد مغادرة هذه الجلسة؟</string>
     <string name="leave_without_saving">مغادرة دون حفظ</string>
+    <string name="let_s_see">لنرَ…</string>
     <string name="letter_cascade">تتابع الحروف</string>
     <string name="letter_wave">موجة الحروف</string>
     <string name="letter_x_of_x_x">الحرف %1$d من %2$d، %3$s</string>
@@ -434,6 +440,7 @@
     <string name="level_x_is_open">المستوى %1$d مفتوح.</string>
     <string name="level_x_locked">المستوى %1$d، مقفل</string>
     <string name="level_x_ready_to_play">المستوى %1$d، جاهز للعب</string>
+    <string name="lifetime">مدى الحياة</string>
     <string name="listening">الاستماع</string>
     <string name="listening_tap_to_stop">جارٍ الاستماع… اضغط للإيقاف.</string>
     <string name="loading">جارٍ التحميل</string>
@@ -475,6 +482,7 @@
     <string name="min">د</string>
     <string name="mistakes">الأخطاء</string>
     <string name="month">شهر</string>
+    <string name="month_2">/ شهريًا</string>
     <string name="monthly">شهري</string>
     <string name="moods">الحالات المزاجية</string>
     <string name="more_actions">المزيد من الإجراءات</string>
@@ -537,12 +545,13 @@
     <string name="no_new_words_yet">لا توجد كلمات جديدة بعد.</string>
     <string name="no_piece_this_turn">لا قطعة في هذه الجولة.</string>
     <string name="no_piece_yet_look_at_these_words_again_then_have">لا قطعة بعد. راجع هذه الكلمات ثم حاول مجددًا.</string>
+    <string name="no_purchase_found_for_this_apple_id">لم يتم العثور على أي عملية شراء لمعرّف Apple هذا.</string>
+    <string name="no_renewal">بلا تجديد</string>
     <string name="no_reviews_today">لا مراجعات اليوم</string>
     <string name="no_sessions_this_month_yet_finish_one_and_your_a">لا توجد جلسات هذا الشهر بعد. أكمل جلسة وسيظهر نشاطك هنا.</string>
     <string name="no_sessions_this_week_yet_finish_one_and_your_ac">لا توجد جلسات هذا الأسبوع بعد. أكمل جلسة وسيظهر نشاطك هنا.</string>
     <string name="no_sessions_yet_finish_one_and_your_activity_sho">لا توجد جلسات بعد. أكمل جلسة وسيظهر نشاطك هنا.</string>
     <string name="no_skills_measured_this_session">لم تُقَس أي مهارات في هذه الجلسة</string>
-    <string name="no_subscription_found_for_this_apple_id">لم يُعثر على اشتراك لهذا الـ Apple ID.</string>
     <string name="no_tier_yet">لا فئة بعد</string>
     <string name="no_weak_words_left">لا كلمات ضعيفة متبقية</string>
     <string name="no_words_are_waiting_for_review_right_now">لا توجد كلمات بانتظار المراجعة الآن.</string>
@@ -585,6 +594,7 @@
     <string name="now_you_remember_it">والآن تتذكرها.</string>
     <string name="off">متوقف</string>
     <string name="offensive_name">اسم مسيء</string>
+    <string name="offer_ends_x">ينتهي العرض في %1$s</string>
     <string name="office">المكتب</string>
     <string name="on_x_you_remembered_it">في %1$s تذكرتها.</string>
     <string name="on_your_path">في مسارك</string>
@@ -595,6 +605,7 @@
     <string name="one_more_try_left_with_3_new_hearts">بقيت لك محاولة أخرى مع 3 قلوب جديدة</string>
     <string name="one_session_isn_t_mastery_come_back_to_the_words">جلسة واحدة لا تعني الإتقان — عُد إلى الكلمات أدناه بعد يوم أو يومين.</string>
     <string name="one_stamp_set_a_year_since_the_year_you_started">مجموعة طوابع لكل عام، منذ العام الذي بدأت فيه التعلّم.</string>
+    <string name="one_time">مرة واحدة</string>
     <string name="only_shown_on_the_leaderboard_if_you_join_it_you">يظهر في لوحة الصدارة فقط إذا انضممت إليها. لا يظهر بريدك الإلكتروني أبدًا.</string>
     <string name="only_x_new_words_left_today_in_x">الكلمات الجديدة المتبقية اليوم في %2$s: %1$d فقط</string>
     <string name="opens_the_exercise">يفتح التمرين.</string>
@@ -603,6 +614,7 @@
     <string name="or">أو</string>
     <string name="or_2">أو</string>
     <string name="or_choose_it_yourself">أو اختره بنفسك</string>
+    <string name="or_pay_once">أو ادفع مرة واحدة</string>
     <string name="other_meanings">معانٍ أخرى</string>
     <string name="other_meanings_of_x">معانٍ أخرى لـ “%1$s”</string>
     <string name="other_meanings_x">معانٍ أخرى، %1$d</string>
@@ -720,6 +732,7 @@
     <string name="remove_this_word">هل تريد إزالة هذه الكلمة؟</string>
     <string name="removes_the_letter_from_your_answer">يزيل الحرف من إجابتك</string>
     <string name="renews">التجديد</string>
+    <string name="renews_at_x_a_year_unless_cancelled_at_least_24">يتجدد بسعر %1$s سنويًا ما لم تُلغِه قبل 24 ساعة على الأقل من نهاية الفترة، من إعدادات حسابك في App Store.</string>
     <string name="renews_x">يتجدّد في %1$s</string>
     <string name="replace_with">استبدل بـ</string>
     <string name="replay">إعادة التشغيل</string>
@@ -762,7 +775,6 @@
     <string name="right_with_help_x">صحيحة بمساعدة (%1$d)</string>
     <string name="routine_updated">تم تحديث الروتين</string>
     <string name="runs_close_after_a_while_start_a_new_one_from_th">تُغلق الجولات بعد فترة. ابدأ جولة جديدة من الخريطة.</string>
-    <string name="s_12_months_x">12 شهرًا · %1$s</string>
     <string name="s_1_of_1_meaning_learned">تم تعلّم معنى واحد من أصل معنى واحد</string>
     <string name="s_1_wager">رهان واحد</string>
     <string name="s_2027_full_year">2027 · عام كامل</string>
@@ -772,6 +784,7 @@
     <string name="s_3_20_letters_numbers_or_starting_with_a_letter">من 3 إلى 20 حرفًا أو رقمًا أو “_” أو “.”، وتبدأ بحرف.</string>
     <string name="s_3_hearts_each_mistake_costs_one">3 قلوب، وكل خطأ يكلّفك قلبًا.</string>
     <string name="s_6_digit_code">رمز من 6 أرقام</string>
+    <string name="s_6_months">6 أشهر</string>
     <string name="s_continue">متابعة</string>
     <string name="s_new">جديد</string>
     <string name="said_fluently">تنطقها بطلاقة</string>
@@ -809,6 +822,7 @@
     <string name="see_details">عرض التفاصيل</string>
     <string name="see_meanings">عرض المعاني</string>
     <string name="see_my_level">عرض مستواي</string>
+    <string name="see_other_plans">عرض الخطط الأخرى</string>
     <string name="see_plans">عرض الخطط</string>
     <string name="see_results">عرض النتائج</string>
     <string name="see_session_details">عرض تفاصيل الجلسة</string>
@@ -900,6 +914,7 @@
     </plurals>
     <string name="subscribe">اشترك</string>
     <string name="subscriptions_renew_automatically_unless_cancell">تتجدّد الاشتراكات تلقائيًا ما لم تُلغَ قبل 24 ساعة على الأقل من نهاية الفترة. يمكنك إدارتها أو إلغاؤها من إعدادات حسابك في App Store.</string>
+    <string name="subscriptions_renew_automatically_unless_cancell_2">تتجدد الاشتراكات تلقائيًا ما لم تُلغِها قبل 24 ساعة على الأقل من نهاية الفترة، من إعدادات حسابك في App Store. خطة مدى الحياة شراء لمرة واحدة.</string>
     <string name="suspicious_activity">نشاط مريب</string>
     <string name="swipe_reveal">اسحب للكشف</string>
     <string name="syll">Syll</string>
@@ -1080,6 +1095,7 @@
     <string name="workplace">بيئة العمل</string>
     <string name="workplace_english_that_shows_up_on_the_test">الإنجليزية المهنية التي تظهر في الاختبار</string>
     <string name="wrong_email_or_password">البريد الإلكتروني أو كلمة المرور غير صحيحة.</string>
+    <string name="x_6_months">%1$s / 6 أشهر</string>
     <string name="x_after_this_session">%1$s بعد هذه الجلسة</string>
     <string name="x_already_knew">+%1$d كنت تعرفها</string>
     <string name="x_and_x_more">%1$s و%2$d أخرى</string>
@@ -1106,6 +1122,7 @@
         <item quantity="other">%1$d كلمة مستحقة احتُسبت كمراجعة</item>
     </plurals>
     <string name="x_examples">الأمثلة: %1$d</string>
+    <string name="x_first_year_then_x_year">%1$s للسنة الأولى، ثم %2$s / سنة</string>
     <string name="x_free_then_x">%1$s مجانًا، ثم %2$s</string>
     <string name="x_is_listed_for_review">“%1$s” مدرجة في قائمة المراجعة.</string>
     <string name="x_isn_t_the_word_that_means_x_here_x_attempts_le">“%1$s” ليست الكلمة التي تعني “%2$s” هنا. المحاولات المتبقية: %3$d — قد يساعدك التلميح.</string>
@@ -1348,6 +1365,7 @@
     <string name="x_year">%1$s / سنة</string>
     <string name="year_in_review">حصاد العام</string>
     <string name="yearly">سنوي</string>
+    <string name="yearly_first_year">سنوي · السنة الأولى</string>
     <string name="you">أنت</string>
     <string name="you_already_knew_these">كنت تعرف هذه الكلمات مسبقًا</string>
     <plurals name="you_already_know_these_x_words_now_learn_one_mor">
@@ -1412,6 +1430,7 @@
     <string name="you_ve_learned_every_word_in_x_2">لقد تعلّمت كل كلمات %1$s!</string>
     <string name="you_ve_learned_on_many_different_days_at_your_ow">تعلّمت في أيام كثيرة مختلفة وبوتيرتك الخاصة.</string>
     <string name="you_ve_learned_your_x_free_words">لقد تعلّمت كلماتك المجانية الـ %1$d</string>
+    <string name="you_ve_learned_your_x_free_words_keep_learning_w">لقد تعلّمت كلماتك المجانية الـ %1$d. واصل التعلّم بلا حدود.</string>
     <string name="you_ve_learned_your_x_free_words_upgrade_to_keep">لقد تعلّمت كلماتك المجانية الـ %1$d. رقِّ لمواصلة تعلّم كلمات جديدة.</string>
     <string name="you_ve_put_in_real_effort_and_keep_building_this">بذلت جهدًا حقيقيًا وما زلت تواصل بناء هذه الرحلة.</string>
     <string name="you_ve_reached_the_highest_tier_your_lp_keeps_ad">لقد وصلت إلى أعلى فئة. يواصل LP لديك التراكم.</string>
@@ -1428,6 +1447,8 @@
     <string name="your_effort_has_become_a_lasting_mark_on_your_jo">أصبح جهدك أثرًا دائمًا في رحلتك مع Syll.</string>
     <string name="your_first_lesson_has_x_new_words">كلمات درسك الأول الجديدة: %1$d.</string>
     <string name="your_first_lesson_takes_about_x_minutes">يستغرق درسك الأول نحو %1$d دقيقة.</string>
+    <string name="your_first_year_of_x_for_less">سنتك الأولى من %1$s بسعر أقل</string>
+    <string name="your_first_year_of_x_x_x_off">سنتك الأولى من %1$s بخصم %2$d%%</string>
     <string name="your_focus">تركيزك</string>
     <string name="your_journey">رحلتك</string>
     <string name="your_journey_starts_with_one_word">رحلتك تبدأ بكلمة واحدة</string>

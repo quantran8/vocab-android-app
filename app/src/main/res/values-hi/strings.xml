@@ -6,8 +6,10 @@
     <string name="apple_sign_in_isn_t_set_up_yet">Apple से साइन इन अभी सेट नहीं है।</string>
     <!-- Premium on Google Play (iOS says App Store and Apple ID). -->
     <string name="subscriptions_renew_automatically_google_play">सदस्यताएँ रद्द करने तक अपने आप रिन्यू होती हैं। इन्हें Google Play में भुगतान और सदस्यताएँ के तहत मैनेज या रद्द करें।</string>
+    <string name="subscriptions_renew_automatically_google_play_lifetime">सदस्यताएँ रद्द करने तक अपने आप रिन्यू होती हैं। इन्हें Google Play में भुगतान और सदस्यताएँ के तहत मैनेज या रद्द करें। लाइफ़टाइम एक बार की खरीदारी है।</string>
+    <string name="renews_at_x_a_year_google_play">रद्द करने तक %1$s प्रति वर्ष पर अपने आप रिन्यू होता है। इसे Google Play में भुगतान और सदस्यताएँ के तहत मैनेज या रद्द करें।</string>
     <string name="your_plan_is_managed_in_google_play">आपका प्लान Google Play में मैनेज होता है। अगली अवधि का शुल्क न लगे, इसके लिए रिन्यू होने से पहले रद्द करें।</string>
-    <string name="no_subscription_found_for_this_google_account">इस Google खाते के लिए कोई सदस्यता नहीं मिली।</string>
+    <string name="no_purchase_found_for_this_google_account">इस Google खाते के लिए कोई खरीदारी नहीं मिली।</string>
     <string name="couldn_t_reach_google_play_please_try_again">Google Play से कनेक्ट नहीं हो सका। कृपया फिर से कोशिश करें।</string>
     <!-- Learning journey: new words by topic (iOS adds these in parallel; drop them here once the converter brings them). -->
     <!-- Dropped from the iOS catalog; Android Home still uses it. -->

@@ -42,8 +42,6 @@ data class ResultTile(
     val lines: List<Line> = emptyList(),
     /** Nothing to report: the screen leaves the tile out. */
     val isEmpty: Boolean = false,
-    /** Weak practice cleared every weak word. */
-    val celebrates: Boolean = false,
 ) {
     enum class Kind { REVIEW, NEW_WORDS, PRACTICE, WEAK_REMAINING, SPEAKING }
 
@@ -167,7 +165,7 @@ object ResultTiles {
         return ResultTile(
             ResultTile.Kind.WEAK_REMAINING, ResultTile.Number.Count(after),
             if (after == 0) ResultTile.Caption.NO_WEAK_WORDS_LEFT else ResultTile.Caption.WEAK_REMAINING,
-            lines = lines, celebrates = after == 0,
+            lines = lines,
         )
     }
 

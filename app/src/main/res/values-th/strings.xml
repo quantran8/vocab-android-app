@@ -6,8 +6,10 @@
     <string name="apple_sign_in_isn_t_set_up_yet">ยังไม่ได้ตั้งค่าการเข้าสู่ระบบด้วย Apple</string>
     <!-- Premium on Google Play (iOS says App Store and Apple ID). -->
     <string name="subscriptions_renew_automatically_google_play">การสมัครสมาชิกจะต่ออายุโดยอัตโนมัติจนกว่าคุณจะยกเลิก จัดการหรือยกเลิกได้ใน Google Play ที่การชำระเงินและการสมัครใช้บริการ</string>
+    <string name="subscriptions_renew_automatically_google_play_lifetime">การสมัครสมาชิกจะต่ออายุโดยอัตโนมัติจนกว่าคุณจะยกเลิก จัดการหรือยกเลิกได้ใน Google Play ที่การชำระเงินและการสมัครใช้บริการ แบบตลอดชีพเป็นการซื้อครั้งเดียว</string>
+    <string name="renews_at_x_a_year_google_play">ต่ออายุในราคา %1$s ต่อปีจนกว่าคุณจะยกเลิก จัดการหรือยกเลิกได้ใน Google Play ที่การชำระเงินและการสมัครใช้บริการ</string>
     <string name="your_plan_is_managed_in_google_play">แผนของคุณจัดการใน Google Play ยกเลิกก่อนการต่ออายุเพื่อไม่ให้ถูกเรียกเก็บเงินในรอบถัดไป</string>
-    <string name="no_subscription_found_for_this_google_account">ไม่พบการสมัครสมาชิกสำหรับบัญชี Google นี้</string>
+    <string name="no_purchase_found_for_this_google_account">ไม่พบการซื้อสำหรับบัญชี Google นี้</string>
     <string name="couldn_t_reach_google_play_please_try_again">เชื่อมต่อ Google Play ไม่ได้ โปรดลองอีกครั้ง</string>
     <!-- Learning journey: new words by topic (iOS adds these in parallel; drop them here once the converter brings them). -->
     <!-- Dropped from the iOS catalog; Android Home still uses it. -->

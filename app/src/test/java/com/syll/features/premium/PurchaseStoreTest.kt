@@ -10,6 +10,7 @@ import com.syll.features.plan.LearningPlanStore
 import com.syll.features.plan.NoReminders
 import com.syll.network.ApiError
 import com.syll.network.AppFeatures
+import com.syll.network.LimitOffer
 import com.syll.network.PremiumPlan
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -28,11 +29,12 @@ class PurchaseStoreTest {
     private val api = StubVocabApi()
     private val scope = CoroutineScope(Dispatchers.Unconfined)
 
-    private suspend fun signedInLearner(features: AppFeatures? = null): LearnerStore {
+    private suspend fun signedInLearner(features: AppFeatures? = null, limitOffer: LimitOffer? = null): LearnerStore {
         api.profileResult = Result.success(
             StubVocabApi.profile().copy(
                 id = "0193f0a0-0000-7000-8000-000000000001",
                 plan = PremiumPlan(PremiumPlan.Tier.FREE, limits = PremiumPlan.Limits(3, 150, 0)),
+                limitOffer = limitOffer,
                 features = features,
             ),
         )
@@ -97,7 +99,7 @@ class PurchaseStoreTest {
         val learner = signedInLearner()
         val store = PurchaseStore(FakePlayBilling(), api, learner, scope)
         store.restore()
-        assertEquals(com.syll.app.UserMessage.Resource(com.syll.R.string.no_subscription_found_for_this_google_account), store.notice)
+        assertEquals(com.syll.app.UserMessage.Resource(com.syll.R.string.no_purchase_found_for_this_google_account), store.notice)
         assertEquals(PurchaseStore.Activity.Idle, store.activity)
     }
 
@@ -107,6 +109,24 @@ class PurchaseStoreTest {
         val learner = signedInLearner(AppFeatures(freemiumEnabled = true, redeemEnabled = true))
         assertTrue(learner.offersPremium)
         assertTrue(learner.canRedeem)
+    }
+
+    @Test
+    fun theLimitOfferIsOpenOnlyWhileTheFreePlanLimits() = runBlocking {
+        val now = java.time.Instant.now()
+        val learner = signedInLearner(limitOffer = LimitOffer(PremiumProduct.YEARLY_WELCOME, now.plusSeconds(3_600)))
+        assertNotNull(learner.openLimitOffer())
+        assertNull(learner.openLimitOffer(now.plusSeconds(7_200)))
+        assertEquals("An older backend: the built-in list", PremiumProduct.paywall, learner.paywallProductIds)
+        api.profileResult = Result.success(api.profileResult.getOrThrow().copy(plan = PremiumPlan(PremiumPlan.Tier.PREMIUM, source = PremiumPlan.Source.PLAYSTORE)))
+        learner.reloadProfile()
+        assertNull("Premium closes it even before the deadline", learner.openLimitOffer())
+    }
+
+    @Test
+    fun thePaywallFollowsTheServersPlayList() = runBlocking {
+        val order = listOf(PremiumProduct.YEARLY, PremiumProduct.LIFETIME)
+        assertEquals(order, signedInLearner(AppFeatures(freemiumEnabled = true, playStorePaywall = order)).paywallProductIds)
     }
 
     @Test

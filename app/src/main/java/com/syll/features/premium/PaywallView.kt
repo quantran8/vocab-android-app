@@ -36,6 +36,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.WorkspacePremium
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -103,7 +104,7 @@ import com.syll.designsystem.tokens.Spacing
 import com.syll.designsystem.tokens.SyllColors
 import com.syll.designsystem.tokens.Typography
 import com.syll.domain.premium.PremiumOffer
-import com.syll.domain.premium.paywallOrder
+import com.syll.domain.premium.PaywallPlanList
 import com.syll.domain.premium.yearlySavingPercent
 import kotlinx.coroutines.launch
 
@@ -130,13 +131,14 @@ object PremiumLinks {
         "https://play.google.com/store/account/subscriptions" + (productId?.let { "?sku=$it&package=$packageName" } ?: "")
 }
 
-private enum class PaywallStep { COMPARE, PLANS }
+private enum class PaywallStep { OFFER, COMPARE, PLANS }
 
 /**
  * iOS `PaywallView`: Premium in two steps (redesign v1, 6.1 and 6.2). Step 1 compares Free and Premium (the Premium
- * column a flat Grape block); step 2 shows both plans as cards. A full-screen dialog (Android's form of the iOS
- * `.large` sheet): ✕ at the top right, the back arrow on step 2, the Sun Premium button pinned at the bottom. Prices
- * and the trial come from Google Play. It closes itself once the server says the learner is Premium.
+ * column a flat Grape block); step 2 lists the plans as rows. Out of free words with the limit offer open, the offer
+ * (6.2b) replaces step 1. A full-screen dialog (Android's form of the iOS `.large` sheet): ✕ at the top right, the
+ * back arrow on step 2, the Sun Premium button pinned at the bottom. Prices, the trial and the offer's first-year
+ * price come from Google Play. It closes itself once the server says the learner is Premium.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -145,15 +147,32 @@ fun PaywallView(reason: PaywallReason, onDismiss: () -> Unit) {
     val learner = LocalLearnerStore.current
     val appScope = LocalAppScope.current
     val motion = LocalMotion.current
-    var step by rememberSaveable { mutableStateOf(PaywallStep.COMPARE) }
+    /** Null until the learner moves: the paywall then opens on the offer or the comparison. */
+    var chosenStep by rememberSaveable { mutableStateOf<PaywallStep?>(null) }
+    var offersLoaded by remember { mutableStateOf(false) }
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
     var isRedeeming by remember { mutableStateOf(false) }
+
+    val openOffer = learner.openLimitOffer()
+    // The limit offer's yearly plan, shown while it lasts and Play gives this account its first-year price.
+    val limitOffer = openOffer?.let { open -> purchases.offers.firstOrNull { it.id == open.productId && it.introPrice != null } }
+    // Opens on the offer only when the free words ran out. While the products load it holds the offer's place;
+    // without a first-year price for this account it falls back to the comparison.
+    val firstStep = when {
+        reason !is PaywallReason.Words || openOffer == null -> PaywallStep.COMPARE
+        !offersLoaded || limitOffer != null -> PaywallStep.OFFER
+        else -> PaywallStep.COMPARE
+    }
+    val step = chosenStep ?: firstStep
+    val plans = PaywallPlanList(purchases.offers, learner.paywallProductIds, openOffer?.productId)
 
     LaunchedEffect(Unit) {
         purchases.clearNotice()
         purchases.loadOffers()
+        offersLoaded = true
         if (selectedId == null) {
-            selectedId = (purchases.offers.firstOrNull { it.period == PremiumOffer.Period.YEAR } ?: purchases.offers.firstOrNull())?.id
+            val loaded = PaywallPlanList(purchases.offers, learner.paywallProductIds, learner.openLimitOffer()?.productId)
+            selectedId = (loaded.subscriptions.firstOrNull { it.period == PremiumOffer.Period.YEAR } ?: loaded.subscriptions.firstOrNull() ?: loaded.lifetime)?.id
         }
     }
     LaunchedEffect(purchases.didUnlock) {
@@ -162,13 +181,15 @@ fun PaywallView(reason: PaywallReason, onDismiss: () -> Unit) {
             onDismiss()
         }
     }
-    LaunchedEffect(learner.isPremium) {
-        if (learner.isPremium) onDismiss()
+    // A redeem keeps the paywall up until its own "You’re Premium!" screen is closed.
+    LaunchedEffect(learner.isPremium, isRedeeming) {
+        if (learner.isPremium && !isRedeeming) onDismiss()
     }
-    val selectedOffer = purchases.offers.firstOrNull { it.id == selectedId } ?: purchases.offers.firstOrNull()
+    val listed = plans.subscriptions + listOfNotNull(plans.lifetime)
+    val selectedOffer = listed.firstOrNull { it.id == selectedId } ?: listed.firstOrNull()
 
     Dialog(
-        onDismissRequest = { if (step == PaywallStep.PLANS) step = PaywallStep.COMPARE else onDismiss() },
+        onDismissRequest = { if (step == PaywallStep.PLANS) chosenStep = firstStep else onDismiss() },
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
     ) {
         Box(Modifier.fillMaxSize().background(SyllColors.surface)) {
@@ -178,7 +199,7 @@ fun PaywallView(reason: PaywallReason, onDismiss: () -> Unit) {
                 topBar = {
                     TopAppBar(
                         title = {},
-                        navigationIcon = { if (step == PaywallStep.PLANS) BackButton({ step = PaywallStep.COMPARE }) },
+                        navigationIcon = { if (step == PaywallStep.PLANS) BackButton({ chosenStep = firstStep }) },
                         actions = {
                             IconButton(onClick = onDismiss) {
                                 Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.close), tint = SyllColors.ink)
@@ -188,7 +209,7 @@ fun PaywallView(reason: PaywallReason, onDismiss: () -> Unit) {
                     )
                 },
                 bottomBar = {
-                    // Only the main action is pinned: the Sun Premium button. Restore and redeem sit in the plan step.
+                    // Only the main action is pinned: the Sun Premium button. Restore and redeem sit in the content.
                     Column(
                         Modifier
                             .fillMaxWidth()
@@ -201,19 +222,29 @@ fun PaywallView(reason: PaywallReason, onDismiss: () -> Unit) {
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(Spacing.xs),
                         ) {
+                            val busy = purchases.activity != PurchaseStore.Activity.Idle &&
+                                purchases.activity != PurchaseStore.Activity.LoadingOffers
                             when (step) {
                                 PaywallStep.COMPARE -> PrimaryButton(
                                     stringResource(R.string.see_plans),
-                                    onClick = { step = PaywallStep.PLANS },
+                                    onClick = { chosenStep = PaywallStep.PLANS },
                                     icon = Icons.Filled.WorkspacePremium,
                                     kind = ActionButtonKind.PREMIUM,
                                 )
-                                PaywallStep.PLANS -> {
-                                    val busy = purchases.activity != PurchaseStore.Activity.Idle &&
-                                        purchases.activity != PurchaseStore.Activity.LoadingOffers
+                                PaywallStep.OFFER -> {
                                     if (busy) CircularProgressIndicator(Modifier.size(24.dp), color = SyllColors.mutedInk, strokeWidth = 2.5.dp)
                                     PrimaryButton(
-                                        stringResource(if (selectedOffer?.freeTrialPeriod == null) R.string.subscribe else R.string.start_free_trial),
+                                        stringResource(R.string.claim_offer),
+                                        onClick = { limitOffer?.let { offer -> appScope.launch { purchases.purchase(offer) } } },
+                                        icon = Icons.Filled.WorkspacePremium,
+                                        enabled = limitOffer != null && purchases.activity == PurchaseStore.Activity.Idle,
+                                        kind = ActionButtonKind.PREMIUM,
+                                    )
+                                }
+                                PaywallStep.PLANS -> {
+                                    if (busy) CircularProgressIndicator(Modifier.size(24.dp), color = SyllColors.mutedInk, strokeWidth = 2.5.dp)
+                                    PrimaryButton(
+                                        stringResource(actionTitle(selectedOffer)),
                                         onClick = { selectedOffer?.let { offer -> appScope.launch { purchases.purchase(offer) } } },
                                         icon = Icons.Filled.WorkspacePremium,
                                         enabled = selectedOffer != null && purchases.activity == PurchaseStore.Activity.Idle,
@@ -228,18 +259,27 @@ fun PaywallView(reason: PaywallReason, onDismiss: () -> Unit) {
                 AnimatedContent(
                     step,
                     modifier = Modifier.padding(padding),
-                    transitionSpec = { motion.stepTransition(isMovingBack = targetState == PaywallStep.COMPARE) },
+                    transitionSpec = { motion.stepTransition(isMovingBack = targetState != PaywallStep.PLANS) },
                     label = "paywallStep",
                 ) { shown ->
                     when (shown) {
+                        PaywallStep.OFFER -> OfferStep(limitOffer, openOffer?.expiresAt, onOtherPlans = { chosenStep = PaywallStep.PLANS })
                         PaywallStep.COMPARE -> CompareStep(reason)
-                        PaywallStep.PLANS -> PlansStep(selectedOffer?.id, onSelect = { selectedId = it }, onRedeem = { isRedeeming = true })
+                        PaywallStep.PLANS -> PlansStep(plans, selectedOffer?.id, onSelect = { selectedId = it }, onRedeem = { isRedeeming = true })
                     }
                 }
             }
         }
     }
     if (isRedeeming) RedeemCodeSheet(onDismiss = { isRedeeming = false })
+}
+
+/** The pinned action follows the chosen plan. */
+private fun actionTitle(offer: PremiumOffer?): Int = when {
+    offer?.period == PremiumOffer.Period.LIFETIME -> R.string.buy_lifetime
+    offer?.introPrice != null -> R.string.claim_offer
+    offer?.freeTrialPeriod != null -> R.string.start_free_trial
+    else -> R.string.subscribe
 }
 
 // Key visual
@@ -249,8 +289,15 @@ fun PaywallView(reason: PaywallReason, onDismiss: () -> Unit) {
  * tilted behind a white word card ("unlimited", its IPA and meaning), with two small Sun sparkles. The cards spread
  * out when the paywall opens; with reduced motion they are already spread.
  */
+private enum class KeyVisualSize(val height: androidx.compose.ui.unit.Dp, val scale: Float) {
+    FULL(150.dp, 0.8f),
+    COMPACT(132.dp, 0.72f),
+    /** The plan step, which keeps four plans on one screen. */
+    SMALL(72.dp, 0.4f),
+}
+
 @Composable
-private fun PremiumKeyVisual(compact: Boolean = false) {
+private fun PremiumKeyVisual(size: KeyVisualSize = KeyVisualSize.FULL) {
     val motion = LocalMotion.current
     var spread by remember { mutableStateOf(motion.reduceMotion) }
     LaunchedEffect(Unit) { spread = true }
@@ -262,11 +309,11 @@ private fun PremiumKeyVisual(compact: Boolean = false) {
     Box(
         Modifier
             .fillMaxWidth()
-            .height(if (compact) 132.dp else 150.dp)
+            .height(size.height)
             .clearAndSetSemantics {},
         contentAlignment = Alignment.Center,
     ) {
-        Box(Modifier.requiredSize(260.dp, 170.dp).scale(if (compact) 0.72f else 0.8f), contentAlignment = Alignment.Center) {
+        Box(Modifier.requiredSize(260.dp, 170.dp).scale(size.scale), contentAlignment = Alignment.Center) {
             BackCard(SyllColors.grape500, SyllColors.grape700, -16f, -44, 6, amount)
             BackCard(SyllColors.coral400, SyllColors.coral700, 13f, 46, 4, amount)
             BackCard(SyllColors.sun400, SyllColors.sun700, -5f, -10, -10, amount)
@@ -503,13 +550,10 @@ private fun BenefitTable(rows: List<BenefitRow>, modifier: Modifier = Modifier) 
 
 // Step 2: plans
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun PlansStep(selectedId: String?, onSelect: (String) -> Unit, onRedeem: () -> Unit) {
+private fun PlansStep(plans: PaywallPlanList, selectedId: String?, onSelect: (String) -> Unit, onRedeem: () -> Unit) {
     val purchases = LocalPurchaseStore.current
     val learner = LocalLearnerStore.current
-    val appScope = LocalAppScope.current
-    val context = LocalContext.current
     Column(
         Modifier
             .fillMaxSize()
@@ -518,9 +562,9 @@ private fun PlansStep(selectedId: String?, onSelect: (String) -> Unit, onRedeem:
             .padding(bottom = Spacing.l),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        PremiumKeyVisual(compact = true)
+        PremiumKeyVisual(KeyVisualSize.SMALL)
         Text(
-            choosePlanTitle(stringResource(R.string.choose_your_x_plan)),
+            premiumTitle(stringResource(R.string.choose_your_x_plan)),
             style = Typography.display.copy(letterSpacing = Typography.displayTracking.sp),
             color = SyllColors.ink,
             textAlign = TextAlign.Center,
@@ -534,43 +578,72 @@ private fun PlansStep(selectedId: String?, onSelect: (String) -> Unit, onRedeem:
             modifier = Modifier.padding(top = Spacing.xs),
         )
 
-        val offers = purchases.offers
-        if (offers.isEmpty()) {
+        val listed = plans.subscriptions + listOfNotNull(plans.lifetime)
+        if (listed.isEmpty()) {
             if (purchases.activity == PurchaseStore.Activity.LoadingOffers) {
-                PlanCardsSkeleton(Modifier.padding(top = Spacing.l))
+                PlanRowsSkeleton(Modifier.padding(top = Spacing.m))
             }
         } else {
-            val selected = offers.firstOrNull { it.id == selectedId } ?: offers.first()
-            Column(Modifier.padding(top = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                offers.paywallOrder().forEach { offer ->
-                    PlanCard(offer, offers, isOn = offer.id == selected.id, onClick = { onSelect(offer.id) })
+            val selected = listed.firstOrNull { it.id == selectedId } ?: listed.first()
+            // The real yearly saving, against the plans the paywall lists (not the limit offer's product).
+            val yearlySaving = purchases.offers.filter { it.id in learner.paywallProductIds }.yearlySavingPercent
+            Column(Modifier.padding(top = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                plans.subscriptions.forEach { offer ->
+                    PlanRow(offer, yearlySaving, isOn = offer.id == selected.id, onClick = { onSelect(offer.id) })
+                }
+                plans.lifetime?.let { lifetime ->
+                    PayOnceDivider()
+                    PlanRow(lifetime, null, isOn = lifetime.id == selected.id, onClick = { onSelect(lifetime.id) })
                 }
             }
         }
 
         purchases.notice?.let { FieldErrorText(it.text(), Modifier.padding(top = Spacing.s)) }
 
-        Column(Modifier.padding(top = Spacing.l), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        Column(Modifier.padding(top = Spacing.m), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
             Text(
-                stringResource(R.string.subscriptions_renew_automatically_google_play),
+                stringResource(
+                    if (plans.lifetime != null) R.string.subscriptions_renew_automatically_google_play_lifetime
+                    else R.string.subscriptions_renew_automatically_google_play,
+                ),
                 style = Typography.caption,
                 color = SyllColors.mutedInk,
                 textAlign = TextAlign.Center,
             )
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterHorizontally)) {
-                LegalLink(stringResource(R.string.restore_purchases), enabled = purchases.activity == PurchaseStore.Activity.Idle) {
-                    appScope.launch { purchases.restore() }
-                }
-                if (learner.canRedeem) LegalLink(stringResource(R.string.have_a_code), onClick = onRedeem)
-                PremiumLinks.terms?.let { url -> LegalLink(stringResource(R.string.terms_of_use)) { context.openUrl(url) } }
-                PremiumLinks.privacy?.let { url -> LegalLink(stringResource(R.string.privacy_policy)) { context.openUrl(url) } }
-            }
+            PaywallLinks(onRedeem)
         }
     }
 }
 
+/** Restore, redeem (while the server allows it), Terms and Privacy. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PaywallLinks(onRedeem: (() -> Unit)?) {
+    val purchases = LocalPurchaseStore.current
+    val learner = LocalLearnerStore.current
+    val appScope = LocalAppScope.current
+    val context = LocalContext.current
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterHorizontally)) {
+        LegalLink(stringResource(R.string.restore_purchases), enabled = purchases.activity == PurchaseStore.Activity.Idle) {
+            appScope.launch { purchases.restore() }
+        }
+        if (learner.canRedeem && onRedeem != null) LegalLink(stringResource(R.string.have_a_code), onClick = onRedeem)
+        PremiumLinks.terms?.let { url -> LegalLink(stringResource(R.string.terms_of_use)) { context.openUrl(url) } }
+        PremiumLinks.privacy?.let { url -> LegalLink(stringResource(R.string.privacy_policy)) { context.openUrl(url) } }
+    }
+}
+
+@Composable
+private fun PayOnceDivider() {
+    Row(Modifier.padding(top = Spacing.xxs), horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically) {
+        CardDivider(Modifier.weight(1f))
+        Text(stringResource(R.string.or_pay_once), style = Typography.caption.copy(fontWeight = FontWeight.SemiBold), color = SyllColors.mutedInk, maxLines = 1)
+        CardDivider(Modifier.weight(1f))
+    }
+}
+
 /** "Choose your Premium plan" with "Premium" in the signature gradient. */
-private fun choosePlanTitle(template: String): AnnotatedString {
+private fun premiumTitle(template: String): AnnotatedString {
     val parts = template.split("%1\$s", limit = 2)
     return buildAnnotatedString {
         append(parts[0])
@@ -580,10 +653,15 @@ private fun choosePlanTitle(template: String): AnnotatedString {
 }
 
 @Composable
-private fun LegalLink(title: String, enabled: Boolean = true, onClick: () -> Unit) {
+private fun LegalLink(
+    title: String,
+    enabled: Boolean = true,
+    style: androidx.compose.ui.text.TextStyle = Typography.caption.copy(fontWeight = FontWeight.SemiBold),
+    onClick: () -> Unit,
+) {
     Text(
         title,
-        style = Typography.caption.copy(fontWeight = FontWeight.SemiBold),
+        style = style,
         color = SyllColors.link,
         modifier = Modifier
             .defaultMinSize(minHeight = Spacing.minTouchTarget)
@@ -596,130 +674,263 @@ fun android.content.Context.openUrl(url: String) {
     runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
 }
 
-/** The yearly and monthly cards while Google Play answers. */
+/** The plan rows while Google Play answers. */
 @Composable
-private fun PlanCardsSkeleton(modifier: Modifier = Modifier) {
-    Column(modifier.skeletonAccessibility(), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-        repeat(2) {
-            Column(
-                Modifier.cardSurface().skeletonSweep().padding(Spacing.m),
-                verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
+private fun PlanRowsSkeleton(modifier: Modifier = Modifier) {
+    Column(modifier.skeletonAccessibility(), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        repeat(3) {
+            Row(
+                Modifier.fillMaxWidth().cardSurface().skeletonSweep().padding(horizontal = Spacing.m, vertical = Spacing.s),
+                horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.weight(1f)) { SkeletonLine(Typography.wordClass, 80.dp) }
-                    SkeletonBlock(28.dp, width = 28.dp, radius = 14.dp)
+                SkeletonBlock(28.dp, width = 28.dp, radius = 14.dp)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
+                    SkeletonLine(Typography.wordClass, 96.dp)
+                    SkeletonLine(Typography.caption, 128.dp)
                 }
-                SkeletonLine(Typography.stat, 152.dp)
-                SkeletonLine(Typography.secondary, 184.dp)
+                SkeletonLine(Typography.stat, 88.dp)
             }
         }
     }
 }
 
 /**
- * The chosen plan: Grape 50 with a 2 dp Grape 500 border and a Grape check. The other: white, Stroke, an empty ring.
- * The yearly card carries the real saving as a Coral pill over its top edge.
+ * One plan per row so four fit without scrolling: the tick leading, name and one detail line, the price per month
+ * trailing. Chosen: Grape 50 with a 2 dp Grape 500 border and a Grape check; the others white, Stroke, an empty ring.
+ * Only the yearly row carries a Coral saving pill over its top edge (the offer's row: its first-year discount).
  */
 @Composable
-private fun PlanCard(offer: PremiumOffer, offers: List<PremiumOffer>, isOn: Boolean, onClick: () -> Unit) {
+private fun PlanRow(offer: PremiumOffer, yearlySaving: Int?, isOn: Boolean, onClick: () -> Unit) {
     val motion = LocalMotion.current
     val locale = LocalConfiguration.current.locales[0]
     val shape = RoundedCornerShape(Radii.card)
-    val monthly = offers.firstOrNull { it.period == PremiumOffer.Period.MONTH }
-    val saving = if (offer.period == PremiumOffer.Period.YEAR) offers.yearlySavingPercent else null
+    val saving = when {
+        offer.period != PremiumOffer.Period.YEAR -> null
+        offer.introPrice != null -> offer.introSavingPercent
+        else -> yearlySaving
+    }
     val fill by androidx.compose.animation.animateColorAsState(
         if (isOn) SyllColors.grape50 else SyllColors.surface,
         motion.animation(MotionTokens.snap),
         label = "planFill",
     )
-    Box {
-        Column(
+    Box(Modifier.padding(top = if (saving == null) 0.dp else Spacing.xs)) {
+        Row(
             Modifier
                 .fillMaxWidth()
                 .background(fill, shape)
                 .border(Borders.card, if (isOn) SyllColors.grape500 else SyllColors.stroke, shape)
                 .selectable(selected = isOn, onClick = onClick)
-                .padding(horizontal = Spacing.m, vertical = Spacing.m),
-            verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
+                .padding(horizontal = Spacing.m, vertical = Spacing.s),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            if (isOn) BenefitMark(true) else Box(Modifier.size(28.dp).border(Borders.card, SyllColors.ink300, CircleShape))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(planName(offer), style = Typography.wordClass.copy(fontWeight = FontWeight.Bold), color = SyllColors.ink)
+                planDetail(offer)?.let {
+                    Text(it, style = Typography.caption.copy(fontFeatureSettings = "tnum"), color = SyllColors.mutedInk)
+                }
+                offer.freeTrialPeriod?.let { PremiumText.trialLength(it, locale) }?.let { trial ->
+                    Text(
+                        stringResource(R.string.x_free_then_x, trial, offer.displayPrice),
+                        style = Typography.micro.copy(fontWeight = FontWeight.Bold),
+                        color = SyllColors.grape800,
+                        modifier = Modifier
+                            .padding(top = Spacing.xxs)
+                            .background(SyllColors.grape100, CircleShape)
+                            .padding(horizontal = Spacing.xs, vertical = Spacing.xxs),
+                    )
+                }
+            }
+            Column(horizontalAlignment = Alignment.End) {
                 Text(
-                    when (offer.period) {
-                        PremiumOffer.Period.YEAR -> stringResource(R.string.yearly)
-                        PremiumOffer.Period.MONTH -> stringResource(R.string.monthly)
-                        PremiumOffer.Period.OTHER -> offer.displayName
-                    },
-                    style = Typography.wordClass.copy(fontWeight = FontWeight.Bold),
+                    PremiumText.introMonthlyPrice(offer, locale) ?: PremiumText.monthlyPrice(offer, locale),
+                    style = Typography.body.copy(fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.5).sp, fontFeatureSettings = "tnum"),
                     color = SyllColors.ink,
-                    modifier = Modifier.weight(1f),
+                    maxLines = 1,
                 )
-                if (isOn) {
-                    BenefitMark(true)
-                } else {
-                    Box(Modifier.size(28.dp).border(Borders.card, SyllColors.ink300, CircleShape))
-                }
-            }
-            when (offer.period) {
-                PremiumOffer.Period.YEAR -> {
-                    PriceLine(PremiumText.monthlyPrice(offer, locale))
-                    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
-                        Text(stringResource(R.string.s_12_months_x, offer.displayPrice), style = Typography.secondary, color = SyllColors.ink)
-                        if (saving != null && monthly != null) {
-                            Text(
-                                PremiumText.price(monthly.priceMicros * 12, monthly.currencyCode, locale),
-                                style = Typography.secondary.copy(textDecoration = TextDecoration.LineThrough),
-                                color = SyllColors.ink400,
-                            )
-                        }
-                    }
-                }
-                PremiumOffer.Period.MONTH -> {
-                    PriceLine(offer.displayPrice)
-                    Text(stringResource(R.string.billed_monthly), style = Typography.secondary, color = SyllColors.mutedInk)
-                }
-                PremiumOffer.Period.OTHER -> Text(offer.displayPrice, style = Typography.body.copy(fontSize = 30.sp, fontWeight = FontWeight.ExtraBold), color = SyllColors.ink)
-            }
-            offer.freeTrialPeriod?.let { PremiumText.trialLength(it, locale) }?.let { trial ->
-                Text(
-                    stringResource(R.string.x_free_then_x, trial, offer.displayPrice),
-                    style = Typography.micro.copy(fontWeight = FontWeight.Bold),
-                    color = SyllColors.grape800,
-                    modifier = Modifier
-                        .padding(top = Spacing.xs)
-                        .background(SyllColors.grape100, CircleShape)
-                        .padding(horizontal = Spacing.xs, vertical = Spacing.xxs),
-                )
+                when (offer.period) {
+                    PremiumOffer.Period.LIFETIME -> stringResource(R.string.one_time)
+                    PremiumOffer.Period.OTHER -> null
+                    else -> stringResource(R.string.month_2)
+                }?.let { Text(it, style = Typography.caption.copy(fontWeight = FontWeight.SemiBold), color = SyllColors.mutedInk) }
             }
         }
-        if (saving != null) {
-            Box(
-                Modifier
-                    .align(Alignment.TopEnd)
-                    .offset(x = -(Spacing.xl + Spacing.l), y = (-14).dp)
-                    .height(28.dp)
-                    .widthIn(min = 28.dp)
-                    .background(SyllColors.coral500, CircleShape)
-                    .padding(horizontal = Spacing.s),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(stringResource(R.string.save_x_x, saving), style = Typography.micro.copy(fontWeight = FontWeight.Bold), color = Color.White)
-            }
-        }
+        if (saving != null) SavingPill(saving, Modifier.align(Alignment.TopEnd).offset(x = -Spacing.m, y = (-14).dp))
     }
 }
 
-/** The price per month, large, with a smaller muted "/ month". */
 @Composable
-private fun PriceLine(price: String) {
-    val template = stringResource(R.string.x_month, "\u0000")
-    val parts = template.split("\u0000", limit = 2)
-    Text(
-        buildAnnotatedString {
-            append(parts[0])
-            withStyle(SpanStyle(fontSize = 30.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-1).sp, color = SyllColors.ink)) { append(price) }
-            if (parts.size > 1) append(parts[1])
-        },
-        style = Typography.body.copy(fontWeight = FontWeight.SemiBold),
-        color = SyllColors.mutedInk,
-    )
+private fun SavingPill(percent: Int, modifier: Modifier) {
+    Box(
+        modifier
+            .height(28.dp)
+            .widthIn(min = 28.dp)
+            .background(SyllColors.coral500, CircleShape)
+            .padding(horizontal = Spacing.s),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(stringResource(R.string.save_x_x, percent), style = Typography.micro.copy(fontWeight = FontWeight.Bold), color = Color.White)
+    }
+}
+
+@Composable
+private fun planName(offer: PremiumOffer): String = when (offer.period) {
+    PremiumOffer.Period.YEAR -> stringResource(R.string.yearly)
+    PremiumOffer.Period.SIX_MONTHS -> stringResource(R.string.s_6_months)
+    PremiumOffer.Period.MONTH -> stringResource(R.string.monthly)
+    PremiumOffer.Period.LIFETIME -> stringResource(R.string.lifetime)
+    PremiumOffer.Period.OTHER -> offer.displayName
+}
+
+@Composable
+private fun planDetail(offer: PremiumOffer): String? {
+    offer.introPrice?.let { return stringResource(R.string.x_first_year_then_x_year, it.displayPrice, offer.displayPrice) }
+    return when (offer.period) {
+        PremiumOffer.Period.YEAR -> stringResource(R.string.x_year, offer.displayPrice)
+        PremiumOffer.Period.SIX_MONTHS -> stringResource(R.string.x_6_months, offer.displayPrice)
+        PremiumOffer.Period.MONTH -> stringResource(R.string.billed_monthly)
+        PremiumOffer.Period.LIFETIME -> stringResource(R.string.no_renewal)
+        PremiumOffer.Period.OTHER -> null
+    }
+}
+
+// The limit offer (6.2b)
+
+/**
+ * Shown once the free words run out, while the server's deadline lasts: one plan, the first year at its introductory
+ * price against the plan's own price, the deadline as a real time (never a ticking countdown), and the way to every
+ * plan. [offer] is null while Google Play answers.
+ */
+@Composable
+private fun OfferStep(offer: PremiumOffer?, expiresAt: java.time.Instant?, onOtherPlans: () -> Unit) {
+    val learner = LocalLearnerStore.current
+    val purchases = LocalPurchaseStore.current
+    val locale = LocalConfiguration.current.locales[0]
+    Column(
+        Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = Spacing.screenGutter)
+            .padding(bottom = Spacing.l),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        PremiumKeyVisual(KeyVisualSize.COMPACT)
+        Text(
+            stringResource(R.string.an_offer_for_you).uppercase(locale),
+            style = Typography.eyebrow.copy(letterSpacing = Typography.eyebrowTracking.sp),
+            color = SyllColors.grape700,
+        )
+        val saving = offer?.introSavingPercent
+        Text(
+            premiumTitle(
+                if (saving != null) stringResource(R.string.your_first_year_of_x_x_x_off, "%1\$s", saving)
+                else stringResource(R.string.your_first_year_of_x_for_less),
+            ),
+            style = Typography.display.copy(letterSpacing = Typography.displayTracking.sp),
+            color = SyllColors.ink,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = Spacing.xs).semantics { heading() },
+        )
+        learner.freeLimits?.maxNewWords?.let { max ->
+            Text(
+                stringResource(R.string.you_ve_learned_your_x_free_words_keep_learning_w, max),
+                style = Typography.body,
+                color = SyllColors.bodyInk,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(top = Spacing.xs),
+            )
+        }
+
+        val intro = offer?.introPrice
+        if (offer != null && intro != null) {
+            OfferCard(offer, intro, Modifier.padding(top = Spacing.l))
+        } else {
+            PlanRowsSkeleton(Modifier.padding(top = Spacing.l))
+        }
+
+        expiresAt?.let { deadline ->
+            Row(
+                Modifier.padding(top = Spacing.m),
+                horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Icons.Outlined.Schedule, null, tint = SyllColors.bodyInk, modifier = Modifier.size(18.dp))
+                Text(
+                    stringResource(R.string.offer_ends_x, offerDeadline(deadline, locale)),
+                    style = Typography.secondary.copy(fontWeight = FontWeight.SemiBold),
+                    color = SyllColors.bodyInk,
+                )
+            }
+        }
+
+        purchases.notice?.let { FieldErrorText(it.text(), Modifier.padding(top = Spacing.s)) }
+
+        LegalLink(stringResource(R.string.see_other_plans), style = Typography.body.copy(fontWeight = FontWeight.SemiBold), onClick = onOtherPlans)
+
+        offer?.let {
+            Text(
+                stringResource(R.string.renews_at_x_a_year_google_play, it.displayPrice),
+                style = Typography.caption,
+                color = SyllColors.mutedInk,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(top = Spacing.xs),
+            )
+        }
+        Box(Modifier.padding(top = Spacing.s)) { PaywallLinks(onRedeem = null) }
+    }
+}
+
+/** The one plan, chosen: Grape 50, 2 dp Grape 500. The struck price is what the learner pays without the offer. */
+@Composable
+private fun OfferCard(offer: PremiumOffer, intro: PremiumOffer.IntroPrice, modifier: Modifier) {
+    val locale = LocalConfiguration.current.locales[0]
+    val shape = RoundedCornerShape(Radii.card)
+    Box(modifier) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .background(SyllColors.grape50, shape)
+                .border(Borders.card, SyllColors.grape500, shape)
+                .padding(Spacing.m)
+                .semantics(mergeDescendants = true) {},
+            verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
+        ) {
+            Text(stringResource(R.string.yearly_first_year), style = Typography.wordClass.copy(fontWeight = FontWeight.Bold), color = SyllColors.ink)
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalAlignment = Alignment.Bottom) {
+                Text(
+                    intro.displayPrice,
+                    style = Typography.body.copy(fontSize = 30.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-1).sp, fontFeatureSettings = "tnum"),
+                    color = SyllColors.ink,
+                    maxLines = 1,
+                )
+                Text(
+                    offer.displayPrice,
+                    style = Typography.body.copy(textDecoration = TextDecoration.LineThrough, fontFeatureSettings = "tnum"),
+                    color = SyllColors.ink400,
+                    maxLines = 1,
+                    modifier = Modifier.padding(bottom = Spacing.xxs),
+                )
+            }
+            PremiumText.introMonthlyPrice(offer, locale)?.let {
+                Text(stringResource(R.string.just_x_month, it), style = Typography.secondary.copy(fontFeatureSettings = "tnum"), color = SyllColors.bodyInk)
+            }
+            CardDivider(Modifier.padding(top = Spacing.xs))
+            Text(
+                stringResource(R.string.from_the_second_year_x_year_cancel_anytime, offer.displayPrice),
+                style = Typography.caption.copy(fontFeatureSettings = "tnum"),
+                color = SyllColors.mutedInk,
+                modifier = Modifier.padding(top = Spacing.xxs),
+            )
+        }
+        offer.introSavingPercent?.let { SavingPill(it, Modifier.align(Alignment.TopEnd).offset(x = -Spacing.m, y = (-14).dp)) }
+    }
+}
+
+/** "21:30, Thursday 10 Dec" in the learner's language and zone. */
+private fun offerDeadline(instant: java.time.Instant, locale: java.util.Locale): String {
+    val pattern = android.text.format.DateFormat.getBestDateTimePattern(locale, "HHmmEEEEdMMM")
+    return java.time.format.DateTimeFormatter.ofPattern(pattern, locale).format(instant.atZone(java.time.ZoneId.systemDefault()))
 }

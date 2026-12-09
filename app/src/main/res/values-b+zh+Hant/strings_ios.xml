@@ -43,6 +43,7 @@
     <string name="already_knew_x">原本就會（%1$d）</string>
     <string name="already_learned">已學會</string>
     <string name="already_on_your_path">已在你的學習路徑中</string>
+    <string name="an_offer_for_you">專屬於你的優惠</string>
     <string name="an_untimed_practice_round_with_example_words_it">不計時的範例單字練習，不會獲得星星。</string>
     <string name="another_challenge_is_still_open">還有另一個挑戰尚未結束</string>
     <string name="answer_four_quick_questions_and_i_ll_put_togethe">回答四個簡單的問題，我就能為你安排合適的每日課程。</string>
@@ -91,6 +92,7 @@
     <string name="busiest_month_x">學最多的月份：%1$s</string>
     <string name="business">商務</string>
     <string name="business_travel">商務旅行</string>
+    <string name="buy_lifetime">購買終身方案</string>
     <string name="by_time">依時間</string>
     <string name="by_words">依單字數</string>
     <string name="can_t_reach_syll_check_your_connection_and_try_a">無法連線到 Syll。請檢查網路連線後再試一次。</string>
@@ -134,6 +136,7 @@
     <string name="choose_your_level">選擇你的程度</string>
     <string name="choose_your_x_plan">選擇你的 %1$s 方案</string>
     <string name="chunk_merge">字塊合併</string>
+    <string name="claim_offer">領取優惠</string>
     <string name="clear_all">全部清除</string>
     <string name="clear_all_three_rounds_to_place_a_piece">通過三關就能拼一片。</string>
     <string name="clear_chapter_x_to_unlock_this_chapter">通關第 %1$d 章即可解鎖本章。</string>
@@ -273,6 +276,7 @@
         <item quantity="other">完成 %1$d 個主題</item>
     </plurals>
     <string name="first_and_latest_word">第一個與最新的單字</string>
+    <string name="first_session_of_the_year_x">這一年的第一堂課：%1$s</string>
     <string name="first_steps">第一步</string>
     <string name="fix_the_spelling">修正拼字</string>
     <string name="flip_letters">翻轉字母</string>
@@ -292,9 +296,9 @@
     <string name="free">免費</string>
     <string name="free_1_collection_x_topics">免費：1 個收藏、%1$d 個主題</string>
     <string name="free_x_words">免費：%1$d 個單字</string>
+    <string name="from_the_second_year_x_year_cancel_anytime">第二年起：%1$s / 年。可隨時取消。</string>
     <string name="from_the_server">從伺服器</string>
     <string name="from_x">出發 · %1$s</string>
-    <string name="first_session_of_the_year_x">這一年的第一堂課：%1$s</string>
     <string name="from_x_x_to_x_x">從 %1$s（%2$s）到 %3$s（%4$s）</string>
     <string name="general_business">一般商務</string>
     <string name="gentle">輕鬆</string>
@@ -355,6 +359,7 @@
     <string name="join_the_leaderboard_to_see_who_s_around_you">加入排行榜，看看你身邊有誰。</string>
     <string name="journey">旅程</string>
     <string name="journey_ticket">旅程票</string>
+    <string name="just_x_month">每月只要 %1$s</string>
     <string name="keep_going">繼續加油</string>
     <string name="keep_going_at_your_own_pace">依照自己的步調繼續前進。</string>
     <string name="keep_it_or_try_for_two">留著，還是挑戰拿兩片？</string>
@@ -408,6 +413,7 @@
     <string name="leave_the_test_2">要離開測驗嗎？</string>
     <string name="leave_this_flow">要離開這個學習流程嗎？</string>
     <string name="leave_without_saving">不儲存直接離開</string>
+    <string name="let_s_see">來看看吧…</string>
     <string name="letter_cascade">字母瀑布</string>
     <string name="letter_wave">字母波浪</string>
     <string name="letter_x_of_x_x">第 %1$d 個字母，共 %2$d 個，%3$s</string>
@@ -419,6 +425,7 @@
     <string name="level_x_is_open">第 %1$d 關已開放。</string>
     <string name="level_x_locked">第 %1$d 關，已鎖定</string>
     <string name="level_x_ready_to_play">第 %1$d 關，可以開始玩了</string>
+    <string name="lifetime">終身</string>
     <string name="listening">聽力</string>
     <string name="listening_tap_to_stop">正在聆聽…點一下即可停止。</string>
     <string name="loading">載入中</string>
@@ -460,6 +467,7 @@
     <string name="min">分鐘</string>
     <string name="mistakes">錯誤</string>
     <string name="month">月</string>
+    <string name="month_2">/ 月</string>
     <string name="monthly">每月</string>
     <string name="moods">心情</string>
     <string name="more_actions">更多操作</string>
@@ -522,12 +530,13 @@
     <string name="no_new_words_yet">還沒有新單字。</string>
     <string name="no_piece_this_turn">這回合沒有拼圖。</string>
     <string name="no_piece_yet_look_at_these_words_again_then_have">還沒拿到拼圖。再看看這些單字，然後再試一次。</string>
+    <string name="no_purchase_found_for_this_apple_id">找不到此 Apple ID 的購買項目。</string>
+    <string name="no_renewal">不會續訂</string>
     <string name="no_reviews_today">今天沒有複習</string>
     <string name="no_sessions_this_month_yet_finish_one_and_your_a">本月還沒有學習。完成一次後，活動就會顯示在這裡。</string>
     <string name="no_sessions_this_week_yet_finish_one_and_your_ac">本週還沒有學習。完成一次後，活動就會顯示在這裡。</string>
     <string name="no_sessions_yet_finish_one_and_your_activity_sho">還沒有學習。完成一次後，活動就會顯示在這裡。</string>
     <string name="no_skills_measured_this_session">這次練習沒有測量到技能</string>
-    <string name="no_subscription_found_for_this_apple_id">找不到此 Apple ID 的訂閱。</string>
     <string name="no_tier_yet">尚無段位</string>
     <string name="no_weak_words_left">沒有弱點單字了</string>
     <string name="no_words_are_waiting_for_review_right_now">目前沒有等待複習的單字。</string>
@@ -570,6 +579,7 @@
     <string name="now_you_remember_it">現在你記住了。</string>
     <string name="off">關閉</string>
     <string name="offensive_name">不當名稱</string>
+    <string name="offer_ends_x">優惠至 %1$s 截止</string>
     <string name="office">辦公室</string>
     <string name="on_x_you_remembered_it">%1$s 那天，你想起來了。</string>
     <string name="on_your_path">在你的學習路徑中</string>
@@ -580,6 +590,7 @@
     <string name="one_more_try_left_with_3_new_hearts">還能再試一次，重新獲得 3 顆愛心</string>
     <string name="one_session_isn_t_mastery_come_back_to_the_words">一次練習還稱不上精通，過一兩天再回來複習下面的單字吧。</string>
     <string name="one_stamp_set_a_year_since_the_year_you_started">從你開始學習的那年起，每年一組郵票。</string>
+    <string name="one_time">一次付清</string>
     <string name="only_shown_on_the_leaderboard_if_you_join_it_you">只有在你加入排行榜時才會顯示，你的電子郵件絕不會公開。</string>
     <string name="only_x_new_words_left_today_in_x">今天在 %2$s 只剩 %1$d 個新單字</string>
     <string name="opens_the_exercise">開啟這道題目。</string>
@@ -588,6 +599,7 @@
     <string name="or">或</string>
     <string name="or_2">或</string>
     <string name="or_choose_it_yourself">或自己選擇</string>
+    <string name="or_pay_once">或一次付清</string>
     <string name="other_meanings">其他詞義</string>
     <string name="other_meanings_of_x">“%1$s”的其他詞義</string>
     <string name="other_meanings_x">其他詞義，%1$d 個</string>
@@ -705,6 +717,7 @@
     <string name="remove_this_word">要移除這個單字嗎？</string>
     <string name="removes_the_letter_from_your_answer">將這個字母從你的答案中移除</string>
     <string name="renews">續訂日期</string>
+    <string name="renews_at_x_a_year_unless_cancelled_at_least_24">除非你在期間結束前至少 24 小時於 App Store 帳號設定中取消，否則將以每年 %1$s 自動續訂。</string>
     <string name="renews_x">%1$s 續訂</string>
     <string name="replace_with">替換成</string>
     <string name="replay">重播</string>
@@ -747,7 +760,6 @@
     <string name="right_with_help_x">靠協助答對（%1$d）</string>
     <string name="routine_updated">學習時段已更新</string>
     <string name="runs_close_after_a_while_start_a_new_one_from_th">一段時間後就會結束。請從地圖開始新的一局。</string>
-    <string name="s_12_months_x">12 個月 · %1$s</string>
     <string name="s_1_of_1_meaning_learned">已學會 1／1 個詞義</string>
     <string name="s_1_wager">1 題加碼</string>
     <string name="s_2027_full_year">2027 · 完整一年</string>
@@ -757,6 +769,7 @@
     <string name="s_3_20_letters_numbers_or_starting_with_a_letter">3–20 個字元，可使用字母、數字、“_”或“.”，且必須以字母開頭。</string>
     <string name="s_3_hearts_each_mistake_costs_one">3 顆愛心，每錯一次少一顆。</string>
     <string name="s_6_digit_code">6 位數驗證碼</string>
+    <string name="s_6_months">6 個月</string>
     <string name="s_continue">繼續</string>
     <string name="s_new">新</string>
     <string name="said_fluently">說得流利</string>
@@ -794,6 +807,7 @@
     <string name="see_details">查看詳情</string>
     <string name="see_meanings">查看意思</string>
     <string name="see_my_level">查看我的程度</string>
+    <string name="see_other_plans">查看其他方案</string>
     <string name="see_plans">查看方案</string>
     <string name="see_results">查看結果</string>
     <string name="see_session_details">查看練習詳情</string>
@@ -885,6 +899,7 @@
     </plurals>
     <string name="subscribe">訂閱</string>
     <string name="subscriptions_renew_automatically_unless_cancell">除非在期間結束前至少 24 小時取消，否則訂閱會自動續訂。可在 App Store 帳號設定中管理或取消。</string>
+    <string name="subscriptions_renew_automatically_unless_cancell_2">訂閱會自動續訂，除非你在期間結束前至少 24 小時於 App Store 帳號設定中取消。終身方案為一次性購買。</string>
     <string name="suspicious_activity">可疑活動</string>
     <string name="swipe_reveal">滑動揭曉</string>
     <string name="syll">Syll</string>
@@ -1065,6 +1080,7 @@
     <string name="workplace">職場</string>
     <string name="workplace_english_that_shows_up_on_the_test">考試會出現的職場英文</string>
     <string name="wrong_email_or_password">電子郵件或密碼錯誤。</string>
+    <string name="x_6_months">%1$s / 6 個月</string>
     <string name="x_after_this_session">本次練習後：%1$s</string>
     <string name="x_already_knew">+%1$d 個原本就會</string>
     <string name="x_and_x_more">%1$s 等另外 %2$d 個</string>
@@ -1081,6 +1097,7 @@
         <item quantity="other">%1$d 個到期單字已計入複習</item>
     </plurals>
     <string name="x_examples">%1$d 個範例</string>
+    <string name="x_first_year_then_x_year">首年 %1$s，之後 %2$s / 年</string>
     <string name="x_free_then_x">免費 %1$s，之後 %2$s</string>
     <string name="x_is_listed_for_review">“%1$s”已列入複習。</string>
     <string name="x_isn_t_the_word_that_means_x_here_x_attempts_le">在這裡，“%1$s”不是「%2$s」的意思。還剩 %3$d 次機會，可以看看提示。</string>
@@ -1233,6 +1250,7 @@
     <string name="x_year">%1$s / 年</string>
     <string name="year_in_review">年度回顧</string>
     <string name="yearly">每年</string>
+    <string name="yearly_first_year">年繳 · 首年</string>
     <string name="you">你</string>
     <string name="you_already_knew_these">這些你原本就會</string>
     <plurals name="you_already_know_these_x_words_now_learn_one_mor">
@@ -1287,6 +1305,7 @@
     <string name="you_ve_learned_every_word_in_x_2">你已學完%1$s的所有單字！</string>
     <string name="you_ve_learned_on_many_different_days_at_your_ow">你在許多不同的日子學習，照自己的步調前進。</string>
     <string name="you_ve_learned_your_x_free_words">你已學完 %1$d 個免費單字</string>
+    <string name="you_ve_learned_your_x_free_words_keep_learning_w">你已學完 %1$d 個免費單字。繼續無限制學習吧。</string>
     <string name="you_ve_learned_your_x_free_words_upgrade_to_keep">你已學完 %1$d 個免費單字。升級即可繼續學習新單字。</string>
     <string name="you_ve_put_in_real_effort_and_keep_building_this">你付出了真正的努力，持續打造這段旅程。</string>
     <string name="you_ve_reached_the_highest_tier_your_lp_keeps_ad">你已達到最高段位，你的 LP 會持續累積。</string>
@@ -1303,6 +1322,8 @@
     <string name="your_effort_has_become_a_lasting_mark_on_your_jo">你的努力，已成為你與 Syll 同行旅程中的永久印記。</string>
     <string name="your_first_lesson_has_x_new_words">你的第一堂課有 %1$d 個新單字。</string>
     <string name="your_first_lesson_takes_about_x_minutes">第一堂課大約 %1$d 分鐘。</string>
+    <string name="your_first_year_of_x_for_less">%1$s 首年優惠價</string>
+    <string name="your_first_year_of_x_x_x_off">%1$s 首年省 %2$d%%</string>
     <string name="your_focus">你的重點</string>
     <string name="your_journey">你的學習歷程</string>
     <string name="your_journey_starts_with_one_word">你的學習歷程從一個單字開始</string>

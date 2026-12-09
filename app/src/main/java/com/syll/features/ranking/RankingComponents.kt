@@ -223,68 +223,6 @@ fun TierBadgeIcon(badge: TierBadge) {
     )
 }
 
-/**
- * iOS `ResultEffortCard`: "+N LP" with the lifetime total, one chip per source, and the Tier this session unlocked.
- * Never a rank change.
- */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-fun ResultEffortCard(effort: SessionEffort, modifier: Modifier = Modifier) {
-    val motion = LocalMotion.current
-    Column(
-        modifier.cardSurface().padding(Spacing.m).semantics(mergeDescendants = true) {},
-        verticalArrangement = Arrangement.spacedBy(Spacing.m),
-    ) {
-        Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    Icons.Filled.Bolt, null, tint = SyllColors.reward,
-                    modifier = Modifier.size(26.dp).symbolBounceOnce(MotionTokens.resultSymbolBounce, enabled = effort.earned > 0),
-                )
-                Text(
-                    "+${effort.earned} LP",
-                    style = Typography.screenTitle.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = Typography.tightTracking.sp, fontFeatureSettings = "tnum"),
-                    color = SyllColors.ink,
-                    modifier = Modifier.weight(1f),
-                )
-                Text(stringResource(R.string.x_lp_in_total, effort.lifetimeLP), style = Typography.micro, color = SyllColors.mutedInk)
-            }
-            if (effort.earned == 0) {
-                Text(stringResource(R.string.each_word_earns_lp_a_limited_number_of_times_a_d), style = Typography.micro, color = SyllColors.mutedInk)
-            } else {
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                    val parts = effort.breakdown
-                    if (parts.newMeaningLP > 0) SourceChip(stringResource(R.string.new_words_x, parts.newMeaningLP))
-                    if (parts.dueReviewLP > 0) SourceChip(stringResource(R.string.reviews_x, parts.dueReviewLP))
-                    if (parts.extraPracticeLP > 0) SourceChip(stringResource(R.string.extra_practice_x, parts.extraPracticeLP))
-                }
-            }
-        }
-        val key = effort.celebratedTierUp?.key
-        if (key != null) {
-            CardDivider()
-            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.Top) {
-                SyllieReactionView(if (motion.reduceMotion) SyllieMood.IDLE else key.mood, Modifier.size(64.dp, 56.dp).clearAndSetSemantics { })
-                Column(verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
-                    Text(stringResource(R.string.you_unlocked_x, stringResource(key.nameRes)), style = Typography.emphasis, color = SyllColors.ink)
-                    Text(stringResource(key.storyRes), style = Typography.secondary, color = SyllColors.mutedInk)
-                }
-            }
-        }
-    }
-}
-
-/** A source chip: Ink 100 pill, Ink 700 bold caption. */
-@Composable
-private fun SourceChip(text: String) {
-    Box(
-        Modifier.defaultMinSize(minHeight = 24.dp).background(SyllColors.neutralSurface, CircleShape).padding(horizontal = Spacing.xs),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(text, style = Typography.caption.copy(fontWeight = FontWeight.Bold), color = SyllColors.ink700, maxLines = 1, overflow = TextOverflow.Ellipsis)
-    }
-}
-
 /** iOS Home `lpPill`: the learner's lifetime LP, the only number at the top of Home. */
 @Composable
 fun LifetimeLPPill(lp: Int, modifier: Modifier = Modifier) {

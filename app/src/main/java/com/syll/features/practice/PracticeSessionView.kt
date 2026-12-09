@@ -1,17 +1,14 @@
 package com.syll.features.practice
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.WorkspacePremium
 import kotlinx.coroutines.CancellationException
 import androidx.compose.animation.AnimatedVisibility
 import com.syll.features.words.OtherMeaningsSheet
 import com.syll.features.words.OtherMeaningsLink
 import com.syll.app.LocalLearnerStore
 import com.syll.network.WordDetail
-import androidx.compose.runtime.saveable.rememberSaveable
 import com.syll.app.LocalAppScope
-import com.syll.features.practice.results.SessionCelebrationView
-import com.syll.features.practice.results.SessionCelebration
 import com.syll.features.practice.results.PracticeResultsView
 import com.syll.domain.practice.CommitSummary
 import com.syll.designsystem.motion.MotionTokens
@@ -166,7 +163,8 @@ private fun EmptyScreen() {
             PrimaryButton(
                 stringResource(R.string.get_premium),
                 onClick = { store.close(PracticeSessionStore.FollowUp.UPGRADE) },
-                icon = Icons.Filled.AutoAwesome,
+                icon = Icons.Filled.WorkspacePremium,
+                kind = ActionButtonKind.PREMIUM,
             )
             SecondaryButton(stringResource(R.string.practise), onClick = { store.close(PracticeSessionStore.FollowUp.RANDOM_PRACTICE) })
             closeButton()
@@ -405,41 +403,24 @@ private fun LearnCardStep(card: LearnCard, offersKnownCheck: Boolean = false) {
     }
 }
 
-/** iOS `SessionFinishView`: the end of a session in two beats, the celebration first, then the numbers. */
+/** iOS `SessionFinishView`: the end of a session, one screen, Syllie's celebration with the results under it. */
 @Composable
 private fun SessionFinishView(summary: CommitSummary) {
     val store = LocalPracticeSessionStore.current
     val plan = LocalLearningPlanStore.current
     val appScope = LocalAppScope.current
-    val motion = LocalMotion.current
-    var showsSummary by rememberSaveable { mutableStateOf(false) }
     val result = remember(summary) { store.result(summary) }
     // The collection this session finished; a finished topic alone is not called out.
     val finishedScopeName = if (store.scopeEvents?.collectionCompleted == true) plan.current.collection?.displayName() else null
-    AnimatedContent(
-        showsSummary,
-        Modifier.fillMaxSize(),
-        transitionSpec = { motion.stepTransition(isMovingBack = false) },
-        label = "sessionFinish",
-    ) { summaryShown ->
-        if (summaryShown) {
-            Box(Modifier.fillMaxSize()) {
-                PracticeResultsView(
-                    result = result,
-                    scopeEvents = store.scopeEvents,
-                    onChooseTopics = { store.close(PracticeSessionStore.FollowUp.CHOOSE_TOPICS) },
-                    firstTryCount = store.firstTryCount,
-                    // Planning swaps this screen out, so it runs in the app's scope.
-                    onPracticeAgain = if (store.canPracticeAgain) ({ appScope.launch { store.practiceAgain() } }) else null,
-                    onDone = { store.close() },
-                    effort = store.effort,
-                )
-            }
-        } else {
-            SessionCelebrationView(
-                SessionCelebration.of(result, store.effort, store.scopeEvents, finishedScopeName),
-                onContinue = { showsSummary = true },
-            )
-        }
-    }
+    PracticeResultsView(
+        result = result,
+        scopeEvents = store.scopeEvents,
+        onChooseTopics = { store.close(PracticeSessionStore.FollowUp.CHOOSE_TOPICS) },
+        firstTryCount = store.firstTryCount,
+        // Planning swaps this screen out, so it runs in the app's scope.
+        onPracticeAgain = if (store.canPracticeAgain) ({ appScope.launch { store.practiceAgain() } }) else null,
+        onDone = { store.close() },
+        effort = store.effort,
+        finishedScopeName = finishedScopeName,
+    )
 }

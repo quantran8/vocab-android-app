@@ -50,6 +50,8 @@ data class ReviewPause(val collectionId: String)
 data class PremiumPlan(
     @Serializable(with = TierSerializer::class) val tier: Tier,
     @Serializable(with = com.syll.domain.Iso8601InstantSerializer::class) val premiumUntil: java.time.Instant? = null,
+    /** Premium for life (a one-time purchase): [premiumUntil] is then a far date, never shown. */
+    val lifetime: Boolean? = null,
     @Serializable(with = SourceSerializer::class) val source: Source? = null,
     val productId: String? = null,
     val autoRenew: Boolean? = null,
@@ -67,6 +69,7 @@ data class PremiumPlan(
     }
 
     val isPremium: Boolean get() = tier == Tier.PREMIUM
+    val isLifetime: Boolean get() = lifetime == true
 
     object TierSerializer : LenientEnumSerializer<Tier>("Tier", Tier.entries.toTypedArray(), { it.raw }, Tier.FREE)
     object SourceSerializer : LenientEnumSerializer<Source>("Source", Source.entries.toTypedArray(), { it.raw }, Source.UNKNOWN)
@@ -114,7 +117,23 @@ data class AppFeatures(
     val redeemEnabled: Boolean? = null,
     /** Free learners see an interstitial after every this many finished sessions; 0 or null means no ads. */
     val adEverySessions: Int? = null,
+    /** The App Store products the iOS paywall lists. */
+    val appStorePaywall: List<String>? = null,
+    /** The Play products the Android paywall lists, in order. Null from an older backend: `PremiumProduct.paywall`. */
+    val playStorePaywall: List<String>? = null,
 )
+
+/**
+ * `GET /me` `limitOffer` (FRONTEND_FLOW §16.1): the discounted first year offered once the free words run out, until
+ * a real deadline the server set. Null once it has passed.
+ */
+@Serializable
+data class LimitOffer(
+    val productId: String,
+    @Serializable(with = com.syll.domain.Iso8601InstantSerializer::class) val expiresAt: java.time.Instant,
+) {
+    fun isOpen(now: java.time.Instant): Boolean = now < expiresAt
+}
 
 /** `GET /me`. */
 @Serializable
@@ -134,6 +153,7 @@ data class UserProfile(
     val rankingIntroSeen: Boolean? = null,
     val tierSummary: com.syll.domain.ranking.TierSummary? = null,
     val plan: PremiumPlan? = null,
+    val limitOffer: LimitOffer? = null,
     val speechAllowance: SpeechAllowance? = null,
     val features: AppFeatures? = null,
 ) {
