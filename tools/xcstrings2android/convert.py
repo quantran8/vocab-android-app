@@ -53,6 +53,11 @@ LOCALES = {
 
 SPEC = re.compile(r"%(?:(\d+)\$)?([-+ 0#]*)(\d+)?(?:\.(\d+))?(lld|llu|ld|lu|hhd|hd|d|i|u|@|f|s|%)")
 PLURAL_ORDER = ["zero", "one", "two", "few", "many", "other"]
+# CLDR categories Android lint requires per locale (MissingQuantity); the ones iOS leaves out reuse `other`.
+REQUIRED_PLURALS = {
+    "en": ["one"], "hi": ["one"], "es": ["one", "many"], "pt-BR": ["one", "many"],
+    "ar": ["zero", "one", "two", "few", "many"],
+}
 
 
 # Resource names become Java fields in R.string, so a keyword can't be one.
@@ -199,6 +204,8 @@ def main() -> int:
                 items = value if kind == "plural" else {"other": value}
                 if "other" not in items:
                     items["other"] = next(iter(items.values()))
+                for category in REQUIRED_PLURALS.get(lang, []):
+                    items.setdefault(category, items["other"])
                 lines.append(f'    <plurals name="{name}">')
                 for category in PLURAL_ORDER:
                     if category in items:

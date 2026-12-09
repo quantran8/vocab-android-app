@@ -87,6 +87,7 @@
     <string name="building_up">बढ़ते कदम</string>
     <string name="busiest_day">सबसे ज़्यादा पढ़ाई वाला दिन</string>
     <plurals name="busiest_day_x_sessions">
+        <item quantity="one">सबसे व्यस्त दिन: %1$d सत्र</item>
         <item quantity="other">सबसे व्यस्त दिन: %1$d सत्र</item>
     </plurals>
     <string name="busiest_month_x">सबसे ज़्यादा सीखने वाला महीना: %1$s</string>
@@ -340,6 +341,7 @@
         <item quantity="other">%1$d बार दोहराकर</item>
     </plurals>
     <plurals name="in_x_sessions">
+        <item quantity="one">%1$d सत्रों में</item>
         <item quantity="other">%1$d सत्रों में</item>
     </plurals>
     <string name="incorrect">गलत</string>
@@ -393,6 +395,7 @@
     <string name="learn_without_limits_cancel_anytime">बिना सीमा के सीखें। कभी भी रद्द करें।</string>
     <string name="learn_without_limits_with">बिना सीमा के सीखें</string>
     <plurals name="learn_x_more_words_to_unlock">
+        <item quantity="one">खोलने के लिए %1$d और शब्द सीखें</item>
         <item quantity="other">खोलने के लिए %1$d और शब्द सीखें</item>
     </plurals>
     <string name="learn_x_more_words_to_unlock_chapter_x">अध्याय %2$d खोलने के लिए %1$d और शब्द सीखें।</string>
@@ -745,6 +748,7 @@
     <string name="review_x_words">%1$d शब्द दोहराएँ</string>
     <string name="review_x_words_separately_without_new_words">%1$d शब्द अलग से दोहराएँ, नए शब्दों के बिना</string>
     <plurals name="reviewed_x_words">
+        <item quantity="one">%1$d शब्द दोहराए</item>
         <item quantity="other">%1$d शब्द दोहराए</item>
     </plurals>
     <string name="reviews_per_session">हर सत्र के दोहराव</string>
@@ -805,6 +809,7 @@
     <string name="search_your_words">अपने शब्द खोजें</string>
     <string name="see_all">सभी देखें</string>
     <plurals name="see_all_x_words">
+        <item quantity="one">सभी %1$d शब्द देखें</item>
         <item quantity="other">सभी %1$d शब्द देखें</item>
     </plurals>
     <string name="see_details">ब्योरा देखें</string>
@@ -898,6 +903,7 @@
     <string name="study_time">पढ़ाई का समय</string>
     <string name="study_today_to_play_again">फिर खेलने के लिए आज पढ़ें</string>
     <plurals name="study_x_more_days_to_play_again">
+        <item quantity="one">फिर खेलने के लिए और %1$d दिन पढ़ें</item>
         <item quantity="other">फिर खेलने के लिए और %1$d दिन पढ़ें</item>
     </plurals>
     <string name="subscribe">सदस्यता लें</string>
@@ -1094,6 +1100,7 @@
     </plurals>
     <string name="x_days_a_week">सप्ताह में %1$d दिन</string>
     <plurals name="x_days_learned">
+        <item quantity="one">%1$d दिन पढ़ाई की</item>
         <item quantity="other">%1$d दिन पढ़ाई की</item>
     </plurals>
     <string name="x_doesn_t_fit_this_sentence">“%1$s” इस वाक्य में सही नहीं बैठता।</string>
@@ -1113,6 +1120,7 @@
     <string name="x_month">%1$s / माह</string>
     <string name="x_more">+%1$d और</string>
     <plurals name="x_more_words">
+        <item quantity="one">%1$d और शब्द</item>
         <item quantity="other">%1$d और शब्द</item>
     </plurals>
     <string name="x_more_words_waiting">%1$d और शब्द इंतज़ार में हैं</string>
@@ -1173,6 +1181,7 @@
     <string name="x_pairs_visible_at_once">एक साथ %1$d जोड़े दिखते हैं</string>
     <string name="x_pictures_x_pieces_all_placed_by_you">%1$d चित्र, %2$d टुकड़े, सब आपने जोड़े</string>
     <plurals name="x_pieces">
+        <item quantity="one">टुकड़े: %1$d</item>
         <item quantity="other">टुकड़े: %1$d</item>
     </plurals>
     <plurals name="x_pieces_placed">
@@ -1180,6 +1189,7 @@
         <item quantity="other">%1$d टुकड़े लगाए</item>
     </plurals>
     <plurals name="x_pieces_to_place">
+        <item quantity="one">जोड़ने के लिए टुकड़े: %1$d</item>
         <item quantity="other">जोड़ने के लिए टुकड़े: %1$d</item>
     </plurals>
     <string name="x_points">%1$d अंक</string>
@@ -1196,6 +1206,7 @@
         <item quantity="other">%1$d सेट</item>
     </plurals>
     <plurals name="x_spelling_questions">
+        <item quantity="one">वर्तनी के सवाल: %1$d</item>
         <item quantity="other">वर्तनी के सवाल: %1$d</item>
     </plurals>
     <plurals name="x_spoken_fluently">
@@ -1204,6 +1215,7 @@
     </plurals>
     <string name="x_stars_in_total">कुल %1$d सितारे</string>
     <plurals name="x_stress_questions">
+        <item quantity="one">बलाघात के सवाल: %1$d</item>
         <item quantity="other">बलाघात के सवाल: %1$d</item>
     </plurals>
     <string name="x_studied_on_x">%1$s, %2$s को पढ़ाई की</string>
@@ -1230,10 +1242,12 @@
         <item quantity="other">पढ़ाई वाले %1$d हफ़्ते</item>
     </plurals>
     <plurals name="x_word_pairs">
+        <item quantity="one">शब्द जोड़े: %1$d</item>
         <item quantity="other">शब्द जोड़े: %1$d</item>
     </plurals>
     <string name="x_words">%1$d शब्द</string>
     <plurals name="x_words_2">
+        <item quantity="one">+%1$d शब्द</item>
         <item quantity="other">+%1$d शब्द</item>
     </plurals>
     <plurals name="x_words_3">
@@ -1277,6 +1291,7 @@
     <string name="you">आप</string>
     <string name="you_already_knew_these">ये शब्द आपको पहले से आते थे</string>
     <plurals name="you_already_know_these_x_words_now_learn_one_mor">
+        <item quantity="one">आप ये %1$d शब्द पहले से जानते हैं। अब हर शब्द का एक और अर्थ सीखें।</item>
         <item quantity="other">आप ये %1$d शब्द पहले से जानते हैं। अब हर शब्द का एक और अर्थ सीखें।</item>
     </plurals>
     <string name="you_already_know_this_word_now_learn_one_more_me">आप यह शब्द पहले से जानते हैं। अब इसका एक और अर्थ सीखें।</string>
@@ -1309,6 +1324,7 @@
     <string name="you_mostly_study_in_the_morning">आप ज़्यादातर सुबह पढ़ते हैं</string>
     <string name="you_mostly_study_late_at_night">आप ज़्यादातर देर रात पढ़ते हैं</string>
     <plurals name="you_placed_x_pieces">
+        <item quantity="one">आपने %1$d टुकड़े जोड़े</item>
         <item quantity="other">आपने %1$d टुकड़े जोड़े</item>
     </plurals>
     <string name="you_re_not_on_the_leaderboard">आप लीडरबोर्ड पर नहीं हैं</string>

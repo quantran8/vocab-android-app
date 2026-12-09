@@ -1296,6 +1296,7 @@
     <string name="you">You</string>
     <string name="you_already_knew_these">You already knew these</string>
     <plurals name="you_already_know_these_x_words_now_learn_one_mor">
+        <item quantity="one">You already know these %1$d words. Now learn one more meaning for each.</item>
         <item quantity="other">You already know these %1$d words. Now learn one more meaning for each.</item>
     </plurals>
     <string name="you_already_know_this_word_now_learn_one_more_me">You already know this word. Now learn one more meaning.</string>

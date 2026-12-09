@@ -87,6 +87,11 @@
     <string name="building_up">بناء تدريجي</string>
     <string name="busiest_day">أكثر يوم دراسة</string>
     <plurals name="busiest_day_x_sessions">
+        <item quantity="zero">أكثر يوم نشاطًا: %1$d جلسات</item>
+        <item quantity="one">أكثر يوم نشاطًا: %1$d جلسات</item>
+        <item quantity="two">أكثر يوم نشاطًا: %1$d جلسات</item>
+        <item quantity="few">أكثر يوم نشاطًا: %1$d جلسات</item>
+        <item quantity="many">أكثر يوم نشاطًا: %1$d جلسات</item>
         <item quantity="other">أكثر يوم نشاطًا: %1$d جلسات</item>
     </plurals>
     <string name="busiest_month_x">أكثر شهر تعلّمًا: %1$s</string>
@@ -352,6 +357,11 @@
         <item quantity="other">في %1$d مراجعة</item>
     </plurals>
     <plurals name="in_x_sessions">
+        <item quantity="zero">عدد الجلسات: %1$d</item>
+        <item quantity="one">عدد الجلسات: %1$d</item>
+        <item quantity="two">عدد الجلسات: %1$d</item>
+        <item quantity="few">عدد الجلسات: %1$d</item>
+        <item quantity="many">عدد الجلسات: %1$d</item>
         <item quantity="other">عدد الجلسات: %1$d</item>
     </plurals>
     <string name="incorrect">خطأ</string>
@@ -405,6 +415,11 @@
     <string name="learn_without_limits_cancel_anytime">تعلّم بلا حدود. ألغِ في أي وقت.</string>
     <string name="learn_without_limits_with">تعلّم بلا حدود مع</string>
     <plurals name="learn_x_more_words_to_unlock">
+        <item quantity="zero">كلمات متبقية لفتحه: %1$d</item>
+        <item quantity="one">كلمات متبقية لفتحه: %1$d</item>
+        <item quantity="two">كلمات متبقية لفتحه: %1$d</item>
+        <item quantity="few">كلمات متبقية لفتحه: %1$d</item>
+        <item quantity="many">كلمات متبقية لفتحه: %1$d</item>
         <item quantity="other">كلمات متبقية لفتحه: %1$d</item>
     </plurals>
     <string name="learn_x_more_words_to_unlock_chapter_x">تعلّم %1$d كلمات أخرى لفتح الفصل %2$d.</string>
@@ -757,6 +772,11 @@
     <string name="review_x_words">مراجعة الكلمات: %1$d</string>
     <string name="review_x_words_separately_without_new_words">مراجعة %1$d كلمة منفصلة بدون كلمات جديدة</string>
     <plurals name="reviewed_x_words">
+        <item quantity="zero">الكلمات المراجَعة: %1$d</item>
+        <item quantity="one">الكلمات المراجَعة: %1$d</item>
+        <item quantity="two">الكلمات المراجَعة: %1$d</item>
+        <item quantity="few">الكلمات المراجَعة: %1$d</item>
+        <item quantity="many">الكلمات المراجَعة: %1$d</item>
         <item quantity="other">الكلمات المراجَعة: %1$d</item>
     </plurals>
     <string name="reviews_per_session">المراجعات في كل جلسة</string>
@@ -817,6 +837,11 @@
     <string name="search_your_words">ابحث في كلماتك</string>
     <string name="see_all">عرض الكل</string>
     <plurals name="see_all_x_words">
+        <item quantity="zero">عرض كل الكلمات: %1$d</item>
+        <item quantity="one">عرض كل الكلمات: %1$d</item>
+        <item quantity="two">عرض كل الكلمات: %1$d</item>
+        <item quantity="few">عرض كل الكلمات: %1$d</item>
+        <item quantity="many">عرض كل الكلمات: %1$d</item>
         <item quantity="other">عرض كل الكلمات: %1$d</item>
     </plurals>
     <string name="see_details">عرض التفاصيل</string>
@@ -910,6 +935,11 @@
     <string name="study_time">وقت الدراسة</string>
     <string name="study_today_to_play_again">تعلّم اليوم لتلعب مجددًا</string>
     <plurals name="study_x_more_days_to_play_again">
+        <item quantity="zero">أيام التعلّم المتبقية للعب مجددًا: %1$d</item>
+        <item quantity="one">أيام التعلّم المتبقية للعب مجددًا: %1$d</item>
+        <item quantity="two">أيام التعلّم المتبقية للعب مجددًا: %1$d</item>
+        <item quantity="few">أيام التعلّم المتبقية للعب مجددًا: %1$d</item>
+        <item quantity="many">أيام التعلّم المتبقية للعب مجددًا: %1$d</item>
         <item quantity="other">أيام التعلّم المتبقية للعب مجددًا: %1$d</item>
     </plurals>
     <string name="subscribe">اشترك</string>
@@ -1110,6 +1140,11 @@
     </plurals>
     <string name="x_days_a_week">%1$d أيام في الأسبوع</string>
     <plurals name="x_days_learned">
+        <item quantity="zero">أيام التعلّم: %1$d</item>
+        <item quantity="one">أيام التعلّم: %1$d</item>
+        <item quantity="two">أيام التعلّم: %1$d</item>
+        <item quantity="few">أيام التعلّم: %1$d</item>
+        <item quantity="many">أيام التعلّم: %1$d</item>
         <item quantity="other">أيام التعلّم: %1$d</item>
     </plurals>
     <string name="x_doesn_t_fit_this_sentence">“%1$s” لا تناسب هذه الجملة.</string>
@@ -1133,6 +1168,11 @@
     <string name="x_month">%1$s / شهر</string>
     <string name="x_more">+%1$d أخرى</string>
     <plurals name="x_more_words">
+        <item quantity="zero">كلمات أخرى: %1$d</item>
+        <item quantity="one">كلمات أخرى: %1$d</item>
+        <item quantity="two">كلمات أخرى: %1$d</item>
+        <item quantity="few">كلمات أخرى: %1$d</item>
+        <item quantity="many">كلمات أخرى: %1$d</item>
         <item quantity="other">كلمات أخرى: %1$d</item>
     </plurals>
     <string name="x_more_words_waiting">كلمات أخرى بالانتظار: %1$d</string>
@@ -1217,6 +1257,11 @@
     <string name="x_pairs_visible_at_once">الأزواج الظاهرة معًا: %1$d</string>
     <string name="x_pictures_x_pieces_all_placed_by_you">الصور: %1$d، القطع: %2$d، وكلها من تركيبك</string>
     <plurals name="x_pieces">
+        <item quantity="zero">القطع: %1$d</item>
+        <item quantity="one">القطع: %1$d</item>
+        <item quantity="two">القطع: %1$d</item>
+        <item quantity="few">القطع: %1$d</item>
+        <item quantity="many">القطع: %1$d</item>
         <item quantity="other">القطع: %1$d</item>
     </plurals>
     <plurals name="x_pieces_placed">
@@ -1228,6 +1273,11 @@
         <item quantity="other">%1$d قطعة موضوعة</item>
     </plurals>
     <plurals name="x_pieces_to_place">
+        <item quantity="zero">قطع للتركيب: %1$d</item>
+        <item quantity="one">قطع للتركيب: %1$d</item>
+        <item quantity="two">قطع للتركيب: %1$d</item>
+        <item quantity="few">قطع للتركيب: %1$d</item>
+        <item quantity="many">قطع للتركيب: %1$d</item>
         <item quantity="other">قطع للتركيب: %1$d</item>
     </plurals>
     <string name="x_points">النقاط: %1$d</string>
@@ -1252,6 +1302,11 @@
         <item quantity="other">%1$d مجموعة</item>
     </plurals>
     <plurals name="x_spelling_questions">
+        <item quantity="zero">أسئلة الإملاء: %1$d</item>
+        <item quantity="one">أسئلة الإملاء: %1$d</item>
+        <item quantity="two">أسئلة الإملاء: %1$d</item>
+        <item quantity="few">أسئلة الإملاء: %1$d</item>
+        <item quantity="many">أسئلة الإملاء: %1$d</item>
         <item quantity="other">أسئلة الإملاء: %1$d</item>
     </plurals>
     <plurals name="x_spoken_fluently">
@@ -1264,6 +1319,11 @@
     </plurals>
     <string name="x_stars_in_total">مجموع النجوم: %1$d</string>
     <plurals name="x_stress_questions">
+        <item quantity="zero">أسئلة النبر: %1$d</item>
+        <item quantity="one">أسئلة النبر: %1$d</item>
+        <item quantity="two">أسئلة النبر: %1$d</item>
+        <item quantity="few">أسئلة النبر: %1$d</item>
+        <item quantity="many">أسئلة النبر: %1$d</item>
         <item quantity="other">أسئلة النبر: %1$d</item>
     </plurals>
     <string name="x_studied_on_x">%1$s، تمت الدراسة يوم %2$s</string>
@@ -1306,10 +1366,20 @@
         <item quantity="other">%1$d أسبوع فيه دراسة</item>
     </plurals>
     <plurals name="x_word_pairs">
+        <item quantity="zero">أزواج الكلمات: %1$d</item>
+        <item quantity="one">أزواج الكلمات: %1$d</item>
+        <item quantity="two">أزواج الكلمات: %1$d</item>
+        <item quantity="few">أزواج الكلمات: %1$d</item>
+        <item quantity="many">أزواج الكلمات: %1$d</item>
         <item quantity="other">أزواج الكلمات: %1$d</item>
     </plurals>
     <string name="x_words">الكلمات: %1$d</string>
     <plurals name="x_words_2">
+        <item quantity="zero">الكلمات: +%1$d</item>
+        <item quantity="one">الكلمات: +%1$d</item>
+        <item quantity="two">الكلمات: +%1$d</item>
+        <item quantity="few">الكلمات: +%1$d</item>
+        <item quantity="many">الكلمات: +%1$d</item>
         <item quantity="other">الكلمات: +%1$d</item>
     </plurals>
     <plurals name="x_words_3">
@@ -1410,6 +1480,11 @@
     <string name="you_mostly_study_in_the_morning">تدرس غالبًا في الصباح</string>
     <string name="you_mostly_study_late_at_night">تدرس غالبًا في وقت متأخر من الليل</string>
     <plurals name="you_placed_x_pieces">
+        <item quantity="zero">القطع التي ركّبتها: %1$d</item>
+        <item quantity="one">القطع التي ركّبتها: %1$d</item>
+        <item quantity="two">القطع التي ركّبتها: %1$d</item>
+        <item quantity="few">القطع التي ركّبتها: %1$d</item>
+        <item quantity="many">القطع التي ركّبتها: %1$d</item>
         <item quantity="other">القطع التي ركّبتها: %1$d</item>
     </plurals>
     <string name="you_re_not_on_the_leaderboard">أنت لست في لوحة الصدارة</string>

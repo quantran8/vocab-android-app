@@ -3,6 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Haptics (iOS UIFeedbackGenerator); without it vibrate() throws and Feedback swallows it. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
     <!-- Read-aloud tasks (iOS NSMicrophoneUsageDescription). -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />

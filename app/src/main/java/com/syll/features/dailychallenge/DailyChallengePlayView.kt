@@ -1,5 +1,6 @@
 package com.syll.features.dailychallenge
 
+import android.annotation.SuppressLint
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -201,6 +202,7 @@ private fun Announce(phase: Phase) {
     }
 }
 
+@SuppressLint("UnusedContentLambdaTargetStateParameter")
 @Composable
 private fun Play(run: DailyChallengeRun, onLeave: () -> Unit) {
     val store = LocalDailyChallengeStore.current
