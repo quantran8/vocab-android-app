@@ -111,8 +111,6 @@ import kotlinx.coroutines.launch
 /** iOS `PaywallReason`: why the paywall opened; it picks the subtitle, so the learner sees the limit they just met. */
 sealed interface PaywallReason {
     data object General : PaywallReason
-    /** Tried to choose more topics than the free plan allows. */
-    data class Topics(val max: Int) : PaywallReason
     /** Tried to switch collection: the free plan keeps the first one saved (`FREE_COLLECTION_LOCKED`). */
     data object Collection : PaywallReason
     /** The free plan's new words are used up. */
@@ -426,7 +424,7 @@ private fun CompareStep(reason: PaywallReason) {
                 modifier = Modifier.padding(top = Spacing.xs),
             )
         }
-        BenefitTable(rows(reason, learner.freeLimits?.maxNewWords, learner.freeLimits?.maxTopics, learner.profile?.features?.adEverySessions ?: 0), Modifier.padding(top = Spacing.m))
+        BenefitTable(rows(reason, learner.freeLimits, learner.profile?.features?.adEverySessions ?: 0), Modifier.padding(top = Spacing.m))
         purchases.notice?.let { FieldErrorText(it.text(), Modifier.padding(top = Spacing.s)) }
     }
 }
@@ -435,7 +433,6 @@ private fun CompareStep(reason: PaywallReason) {
 @Composable
 private fun reasonLine(reason: PaywallReason): String? = when (reason) {
     PaywallReason.General -> null
-    is PaywallReason.Topics -> stringResource(R.string.the_free_plan_includes_x_topics_upgrade_to_learn, reason.max)
     PaywallReason.Collection -> stringResource(R.string.the_free_plan_keeps_the_first_collection_you_cho_2)
     is PaywallReason.Words -> stringResource(R.string.you_ve_learned_your_x_free_words_upgrade_to_keep, reason.max)
     PaywallReason.Speaking -> stringResource(R.string.upgrade_to_get_a_pronunciation_score_and_see_how)
@@ -443,7 +440,8 @@ private fun reasonLine(reason: PaywallReason): String? = when (reason) {
 
 /** From what Free has to what it doesn't (✓ before ✕); among the ✕ rows the limit just met leads, in bold with its free amount. */
 @Composable
-private fun rows(reason: PaywallReason, maxNewWords: Int?, maxTopics: Int?, adEverySessions: Int): List<BenefitRow> {
+private fun rows(reason: PaywallReason, limits: com.syll.network.PremiumPlan.Limits?, adEverySessions: Int): List<BenefitRow> {
+    val maxNewWords = limits?.maxNewWords
     val rows = buildList {
         add(BenefitRow(stringResource(R.string.daily_lessons_and_reviews), null, free = true))
         add(
@@ -454,13 +452,13 @@ private fun rows(reason: PaywallReason, maxNewWords: Int?, maxTopics: Int?, adEv
                 isReason = reason is PaywallReason.Words,
             ),
         )
-        // Scope: the free plan keeps one collection and `maxTopics` of its topics.
+        // Scope: the free plan keeps the one collection it started with.
         add(
             BenefitRow(
-                stringResource(R.string.every_collection_and_topic),
-                maxTopics?.let { stringResource(R.string.free_1_collection_x_topics, it) },
+                stringResource(R.string.every_collection),
+                limits?.let { stringResource(R.string.free_1_collection) },
                 free = false,
-                isReason = reason is PaywallReason.Topics || reason == PaywallReason.Collection,
+                isReason = reason == PaywallReason.Collection,
             ),
         )
         add(BenefitRow(stringResource(R.string.pronunciation_score), stringResource(R.string.for_every_syllable), free = false, isReason = reason == PaywallReason.Speaking))

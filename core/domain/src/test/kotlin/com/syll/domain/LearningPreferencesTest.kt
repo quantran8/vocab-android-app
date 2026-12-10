@@ -38,7 +38,7 @@ class LearningPreferencesTest {
 
     @Test
     fun topicsOutsideTheCollectionAreIgnored() {
-        assertEquals(LearningPreferences.DEFAULT.topicIds, LearningPreferences.DEFAULT.toggleTopic("ielts-science")?.topicIds)
+        assertEquals(LearningPreferences.DEFAULT.topicIds, LearningPreferences.DEFAULT.toggleTopic("ielts-science").topicIds)
     }
 
     @Test
@@ -50,13 +50,62 @@ class LearningPreferencesTest {
         assertTrue(all.toggleAllTopics().topicIds.isEmpty())
     }
 
+    // iOS `PremiumTests` "No topic limit" and `OnboardingStoreTests` priority topics.
+
     @Test
-    fun topicLimitStopsAddingButNotRemoving() {
-        val two = LearningPreferences.DEFAULT
-        assertNull(two.toggleTopic("health", limit = 2))
-        assertEquals(setOf("travel"), two.toggleTopic("everyday-english", limit = 1)?.topicIds)
-        assertTrue(two.limitsTopics(2))
-        assertTrue(two.toggleAllTopics(limit = 2).topicIds.isEmpty())
+    fun anyNumberOfTopicsCanBeChosen() {
+        var prefs = LearningPreferences.DEFAULT.selectCollection("business")
+        TopicCatalog.collection("business")!!.topicIds.forEach { prefs = prefs.toggleTopic(it) }
+        assertTrue(prefs.hasAllTopics)
+        assertTrue(prefs.toggleAllTopics().topicIds.isEmpty())
+    }
+
+    @Test
+    fun aLevelCollectionIsLearnedWholeAndATopicOneStartsEmpty() {
+        val topics = LearningPreferences.DEFAULT.selectCollection("business")
+        assertTrue(topics.topicIds.isEmpty())
+        val level = topics.selectCollection("everyday")
+        assertTrue(level.isByLevel)
+        assertEquals(TopicCatalog.collection("everyday")!!.topicIds, level.topicIds)
+    }
+
+    @Test
+    fun priorityTopicsOrderTheLevelCollectionAndNeverFilterIt() {
+        val prefs = LearningPreferences.DEFAULT.togglePriorityTopic("travel")
+        assertEquals(setOf("travel"), prefs.priorityTopicIds)
+        assertTrue(prefs.togglePriorityTopic("travel").priorityTopicIds.isEmpty())
+        val business = prefs.selectCollection("business").togglePriorityTopic("finance")
+        assertTrue("Only a level collection has priorities", business.priorityTopicIds.isEmpty())
+    }
+
+    @Test
+    fun learningOneByOneKeepsTheOrderAndNeedsTwoTopics() {
+        var prefs = LearningPreferences.DEFAULT.selectCollection("business").toggleTopic("finance")
+        assertFalse(prefs.canLearnSequentially)
+        prefs = prefs.toggleTopic("marketing")
+        assertTrue(prefs.canLearnSequentially)
+        assertEquals("Catalog order until reordered", listOf("marketing", "finance"), prefs.orderedTopicIds)
+        prefs = prefs.copy(sequentialTopics = true, topicOrder = prefs.orderedTopicIds).moveTopic(1, 0)
+        assertEquals(listOf("finance", "marketing"), prefs.orderedTopicIds)
+        prefs = prefs.toggleTopic("interviews")
+        assertEquals("A new topic comes last", "interviews", prefs.orderedTopicIds.last())
+        prefs = prefs.toggleTopic("marketing")
+        assertEquals(listOf("finance", "interviews"), prefs.orderedTopicIds)
+        prefs = prefs.toggleTopic("interviews")
+        assertFalse("One topic has nothing to order", prefs.sequentialTopics)
+    }
+
+    @Test
+    fun theScopeTopicsFollowTheLearningOrder() {
+        val prefs = LearningPreferences.DEFAULT.selectCollection("business").toggleTopic("finance").toggleTopic("marketing")
+            .copy(sequentialTopics = true, topicOrder = listOf("marketing", "finance"))
+        assertEquals(listOf("marketing", "finance"), prefs.scopeTopicIds)
+    }
+
+    @Test
+    fun levelTopicsSortPriorityFirstThenByWords() {
+        val items = listOf(LevelTopicProgress("a", 10), LevelTopicProgress("b", 50), LevelTopicProgress("c", 10))
+        assertEquals(listOf("c", "b", "a"), LevelTopicOrder.sorted(items, setOf("c")).map { it.topicId })
     }
 
     @Test
@@ -83,7 +132,7 @@ class LearningPreferencesTest {
 
     @Test
     fun roundTripsThroughJson() {
-        val prefs = LearningPreferences.DEFAULT.selectCollection("ielts").toggleTopic("ielts-education")!!
+        val prefs = LearningPreferences.DEFAULT.selectCollection("ielts").toggleTopic("ielts-education")
         val json = Json.encodeToString(LearningPreferences.serializer(), prefs)
         assertEquals(prefs, Json.decodeFromString(LearningPreferences.serializer(), json))
     }

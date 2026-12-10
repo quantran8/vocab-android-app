@@ -231,12 +231,15 @@ fun OtherMeaningsSheet(lemma: String, meanings: List<WordDetail.Meaning>, onDism
                                     .fillMaxWidth()
                                     .defaultMinSize(minHeight = Spacing.minTouchTarget + Spacing.xs)
                                     .pressScaleClickable { if (isOpen) expanded.remove(item.meaningId) else expanded.add(item.meaningId) }
-                                    .semantics(mergeDescendants = true) { stateDescription = state },
+                                    .semantics(mergeDescendants = true) { stateDescription = state }
+                                    .padding(vertical = Spacing.s),
                                 horizontalArrangement = Arrangement.spacedBy(Spacing.s),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                Text(item.meaning.text, style = Typography.tile, color = SyllColors.ink, modifier = Modifier.weight(1f))
-                                MeaningStatusPill(item)
+                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                                    Text(item.meaning.text, style = Typography.tile, color = SyllColors.ink)
+                                    MeaningStatusPill(item)
+                                }
                                 SymbolReplace(isOpen) { open ->
                                     Icon(if (open) Icons.Outlined.KeyboardArrowUp else Icons.Outlined.KeyboardArrowDown, null, tint = SyllColors.mutedInk)
                                 }

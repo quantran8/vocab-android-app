@@ -9,10 +9,10 @@ import com.syll.features.plan.InMemoryPreferencesStore
 import com.syll.features.plan.LearningPlanStore
 import com.syll.features.plan.NoReminders
 import com.syll.features.plan.PendingOnboarding
-import com.syll.network.ApiError
 import com.syll.network.CatalogCollection
+import com.syll.network.CatalogTopic
+import com.syll.network.LearningScope
 import com.syll.network.PlacementResult
-import com.syll.network.PublicCatalog
 import com.syll.network.UserSettings
 import com.syll.platform.NoOpFeedback
 import kotlinx.coroutines.runBlocking
@@ -41,33 +41,53 @@ class OnboardingStoreTest {
         return OnboardingStore(plan, api, NoOpFeedback) to plan
     }
 
-    /** iOS `makeStore(api:)`: a one-collection catalog. */
+    /** iOS `makeStore(api:)`: a one-collection catalog, divided by level. */
     private fun storeWithSmallCatalog(api: StubVocabApi): OnboardingStore {
-        api.catalogCollections = listOf(CatalogCollection("c", "c", "C", null, emptyList()))
+        api.catalogCollections = listOf(
+            CatalogCollection("c", "c", "C", null, listOf(CatalogTopic("ct", "ct", "CT")), organizedBy = "level"),
+        )
         return makeStore(api = api).first
     }
 
     @Test
-    fun walksForwardAndBack() = runBlocking {
+    fun walksForwardAndBackByLevel() = runBlocking {
         val (store, _) = makeStore()
         assertEquals(OnboardingStore.Step.WELCOME, store.step)
         store.begin()
-        assertEquals(OnboardingStore.Step.LEVEL, store.step)
-        store.selectLevel(CefrLevel.B1)
-        store.continueToCollection()
         assertEquals(OnboardingStore.Step.COLLECTION, store.step)
-        store.continueToTopics()
-        assertEquals(OnboardingStore.Step.TOPICS, store.step)
+        store.loadCatalog()
+        assertTrue(store.canContinueFromCollection)
+        // Everyday is divided by level: a level question follows, never topics.
+        store.continueFromCollection()
+        assertEquals(OnboardingStore.Step.LEVEL, store.step)
+        assertFalse(store.canContinueFromLevel)
+        store.selectLevel(CefrLevel.B1)
+        store.continueFromLevel()
+        assertEquals(OnboardingStore.Step.ROUTINE, store.step)
+        store.back()
+        assertEquals(OnboardingStore.Step.LEVEL, store.step)
+        store.back()
+        assertEquals(OnboardingStore.Step.COLLECTION, store.step)
+        store.back()
+        assertEquals(OnboardingStore.Step.WELCOME, store.step)
+    }
+
+    @Test
+    fun walksForwardAndBackByTopic() = runBlocking {
+        val (store, _) = makeStore()
+        store.begin()
+        store.loadCatalog()
+        store.selectCollection("toeic")
+        store.continueFromCollection()
+        assertEquals("A topic collection has no level", OnboardingStore.Step.TOPICS, store.step)
+        assertFalse(store.asksLevel)
+        store.toggleTopic("toeic-office")
         store.continueToRoutine()
         assertEquals(OnboardingStore.Step.ROUTINE, store.step)
         store.back()
         assertEquals(OnboardingStore.Step.TOPICS, store.step)
         store.back()
         assertEquals(OnboardingStore.Step.COLLECTION, store.step)
-        store.back()
-        assertEquals(OnboardingStore.Step.LEVEL, store.step)
-        store.back()
-        assertEquals(OnboardingStore.Step.WELCOME, store.step)
     }
 
     @Test
@@ -75,31 +95,51 @@ class OnboardingStoreTest {
         val api = StubVocabApi()
         val store = storeWithSmallCatalog(api)
         store.begin()
+        store.loadCatalog()
         store.openPlacementTest()
         assertEquals(OnboardingStore.Step.PLACEMENT, store.step)
         store.acceptPlacement(placed)
-        assertEquals(OnboardingStore.Step.COLLECTION, store.step)
+        assertEquals(OnboardingStore.Step.ROUTINE, store.step)
         assertEquals(CefrLevel.B1, store.level)
         assertEquals(emptyList<CefrLevel>(), api.levelUpdates)
         assertEquals(listOf(AppLanguage.ENGLISH.uiLocale), api.publicCatalogLocales)
     }
 
     @Test
-    fun theFreeTopicCapComesFromThePublicCatalog() = runBlocking {
-        val api = StubVocabApi().apply { freeLimits = PublicCatalog.FreeLimits(maxTopics = 3) }
-        val store = storeWithSmallCatalog(api)
+    fun theCatalogLoadsWhenTheCollectionStepOpens() = runBlocking {
+        val store = storeWithSmallCatalog(StubVocabApi())
         store.begin()
-        store.selectLevel(CefrLevel.A2)
-        store.continueToCollection()
-        assertEquals(3, store.freeMaxTopics)
+        assertFalse("Only the backend's collections can be chosen", store.isCatalogReady)
+        assertFalse(store.canContinueFromCollection)
+        store.loadCatalog()
+        assertTrue(store.isCatalogReady)
+        assertEquals("c", store.draft.collectionId)
     }
 
     @Test
-    fun backFromCollectionSkipsThePlacementTest() = runBlocking {
+    fun theCollectionDecidesWhetherALevelIsAsked() = runBlocking {
+        val api = StubVocabApi().apply {
+            catalogCollections = listOf(
+                CatalogCollection("topics", "ielts", "IELTS", null, listOf(CatalogTopic("t", "t", "T"))),
+                CatalogCollection("levels", "plain", "Plain", null, listOf(CatalogTopic("l", "l", "L")), organizedBy = "level"),
+            )
+        }
+        val (store, _) = makeStore(api = api)
+        store.loadCatalog()
+        assertEquals("The level collection leads and starts chosen", "levels", store.draft.collectionId)
+        assertTrue(store.asksLevel)
+        assertEquals("A level collection is learned whole", setOf("l"), store.draft.topicIds)
+        store.selectCollection("topics")
+        assertFalse(store.asksLevel)
+        assertTrue("Topics start unchosen", store.draft.topicIds.isEmpty())
+    }
+
+    @Test
+    fun backFromTheLevelStepAfterTheTestReturnsToLevel() = runBlocking {
         val store = storeWithSmallCatalog(StubVocabApi())
         store.begin()
+        store.loadCatalog()
         store.openPlacementTest()
-        store.acceptPlacement(placed)
         store.back()
         assertEquals(OnboardingStore.Step.LEVEL, store.step)
     }
@@ -118,15 +158,6 @@ class OnboardingStoreTest {
     }
 
     @Test
-    fun leavingThePlacementTestReturnsToLevel() {
-        val store = storeWithSmallCatalog(StubVocabApi())
-        store.begin()
-        store.openPlacementTest()
-        store.back()
-        assertEquals(OnboardingStore.Step.LEVEL, store.step)
-    }
-
-    @Test
     fun disagreeingWithAPlacementKeepsTheNewLevel() {
         val store = storeWithSmallCatalog(StubVocabApi())
         store.begin()
@@ -139,21 +170,31 @@ class OnboardingStoreTest {
     }
 
     @Test
+    fun cannotLeaveCollectionBeforeTheCatalogLoads() {
+        val (store, _) = makeStore()
+        store.begin()
+        store.continueFromCollection()
+        assertEquals(OnboardingStore.Step.COLLECTION, store.step)
+    }
+
+    @Test
     fun cannotLeaveLevelWithoutAChoice() = runBlocking {
         val (store, _) = makeStore()
         store.begin()
-        store.continueToCollection()
+        store.loadCatalog()
+        store.continueFromCollection()
+        store.continueFromLevel()
         assertEquals(OnboardingStore.Step.LEVEL, store.step)
     }
 
     @Test
-    fun anEmptyCatalogKeepsTheLevelStepWithAnError() = runBlocking {
+    fun anEmptyCatalogKeepsTheCollectionStepWithAnError() = runBlocking {
         val api = StubVocabApi().apply { catalogCollections = emptyList() }
         val (store, _) = makeStore(api = api)
         store.begin()
-        store.selectLevel(CefrLevel.A2)
-        store.continueToCollection()
-        assertEquals(OnboardingStore.Step.LEVEL, store.step)
+        store.loadCatalog()
+        assertEquals(OnboardingStore.Step.COLLECTION, store.step)
+        assertTrue(store.catalogFailed)
         assertTrue(store.errorMessage != null)
     }
 
@@ -161,22 +202,22 @@ class OnboardingStoreTest {
     fun cannotLeaveTopicsWithoutASelection() = runBlocking {
         val (store, _) = makeStore()
         store.begin()
-        store.selectLevel(CefrLevel.A2)
-        store.continueToCollection()
-        store.continueToTopics()
-        store.draft.topicIds.toList().forEach { store.toggleTopic(it) }
+        store.loadCatalog()
+        store.selectCollection("business")
+        store.continueFromCollection()
+        assertEquals(OnboardingStore.Step.TOPICS, store.step)
         assertFalse(store.canContinueFromTopics)
         store.continueToRoutine()
         assertEquals(OnboardingStore.Step.TOPICS, store.step)
     }
 
-    /** Level, catalog, topics and routine on the bundled catalog. */
+    /** Collection, level and routine on the bundled catalog, whose Everyday is divided by level. */
     private suspend fun walkToRoutine(store: OnboardingStore) {
         store.begin()
+        store.loadCatalog()
+        store.continueFromCollection()
         store.selectLevel(CefrLevel.B2)
-        store.continueToCollection()
-        store.continueToTopics()
-        store.continueToRoutine()
+        store.continueFromLevel()
         store.toggleDay(1)
     }
 
@@ -247,16 +288,15 @@ class OnboardingStoreTest {
     }
 
     @Test
-    fun aFreeTopicLimitReturnsToTopicsAndKeepsThePendingPlan() = runBlocking {
-        val api = StubVocabApi().apply {
-            scopeError = ApiError.Server(status = 403, code = "FREE_TOPIC_LIMIT", message = "", retryable = false, requestId = null)
-        }
-        val (store, plan) = pendingStore(api)
-        assertFalse(store.submitPlan())
-        assertEquals(OnboardingStore.Step.TOPICS, store.step)
-        assertTrue(store.errorMessage != null)
-        assertTrue(plan.pendingOnboarding != null)
-        assertTrue(api.settingsUpdates.isEmpty())
+    fun aTopicCollectionSendsNoLevel() = runBlocking {
+        val api = StubVocabApi()
+        val storage = InMemoryPreferencesStore()
+        val topics = LearningPreferences.DEFAULT.selectCollection("toeic").toggleTopic("toeic-office")
+        storage.pendingOnboarding = PendingOnboarding(null, topics)
+        val (store, _) = makeStore(storage, api)
+        assertTrue(store.submitPlan())
+        assertEquals(emptyList<CefrLevel>(), api.levelUpdates)
+        assertEquals(listOf("toeic"), api.scopeUpdates.map { it.collectionId })
     }
 
     @Test
@@ -280,7 +320,7 @@ class OnboardingStoreTest {
     @Test
     fun anAccountWithAPlanReplacesThePendingOne() {
         val (_, plan) = pendingStore(StubVocabApi())
-        plan.adopt("ielts", listOf("ielts-science"), UserSettings("vi", "en-US", "UTC", dailyNewWordGoal = 5))
+        plan.adopt(LearningScope("ielts", topicIds = listOf("ielts-science")), UserSettings("vi", "en-US", "UTC", dailyNewWordGoal = 5))
         assertNull(plan.pendingOnboarding)
         assertTrue(plan.hasCompletedOnboarding)
     }
@@ -300,7 +340,7 @@ class OnboardingStoreTest {
 
     @Test
     fun resumesFromSavedPreferences() {
-        val saved = LearningPreferences.DEFAULT.selectCollection("ielts").toggleTopic("ielts-science")!!
+        val saved = LearningPreferences.DEFAULT.selectCollection("ielts").toggleTopic("ielts-science")
         val (store, _) = makeStore(InMemoryPreferencesStore(preferences = saved))
         assertEquals("ielts", store.draft.collectionId)
         assertEquals(setOf("ielts-science"), store.draft.topicIds)

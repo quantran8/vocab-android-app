@@ -1,5 +1,6 @@
 package com.syll.network
 
+import com.syll.domain.CefrLevel
 import com.syll.domain.Iso8601InstantSerializer
 import com.syll.domain.practice.AudioClip
 import com.syll.domain.practice.LearnCard
@@ -25,6 +26,8 @@ data class WordMeaning(
         val definition: String? = null,
         val audio: AudioClip? = null,
         val examples: List<LearnCard.Example>? = null,
+        /** A string, so a level this build doesn't know never fails the word. */
+        val cefrLevel: String? = null,
     )
 }
 
@@ -95,7 +98,10 @@ data class WordDetail(val wordId: String, val lemma: String, val meanings: List<
         val needsPractice: Boolean? = null,
         /** Shows the learner's own edit, which can't be reported. Null from an older backend. */
         val edited: Boolean? = null,
-    )
+    ) {
+        /** The meaning's CEFR level; null when the data has none. */
+        val level: CefrLevel? get() = CefrLevel.entries.firstOrNull { it.code == meaning.cefrLevel }
+    }
 }
 
 @Serializable

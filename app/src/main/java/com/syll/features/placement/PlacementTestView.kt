@@ -174,6 +174,13 @@ private fun PlacementResultScreen(result: PlacementResult, actions: @Composable 
                 modifier = Modifier.padding(top = Spacing.xs),
             )
             Text(
+                stringResource(R.string.new_words_will_start_near_x, level.code),
+                style = Typography.secondary,
+                color = SyllColors.bodyInk,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(top = Spacing.xxs),
+            )
+            Text(
                 stringResource(R.string.x_x_correct, result.correctCount, result.totalCount),
                 style = Typography.secondary.copy(fontWeight = FontWeight.Bold),
                 color = SyllColors.ink700,

@@ -14,4 +14,8 @@
     <!-- Learning journey: new words by topic (iOS adds these in parallel; drop them here once the converter brings them). -->
     <!-- Dropped from the iOS catalog; Android Home still uses it. -->
     <string name="without_limits">không giới hạn</string>
+    <!-- Learning order list (iOS gets these from List.onMove). -->
+    <string name="move_up">Đưa lên</string>
+    <string name="move_down">Đưa xuống</string>
+    <string name="drag_to_reorder">Kéo để sắp xếp</string>
 </resources>

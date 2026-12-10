@@ -44,7 +44,18 @@ data class ScopeState(
     val pendingCustomMeanings: Int,
     val sessionsLeftEstimate: Int? = null,
     val topics: List<TopicRemaining> = emptyList(),
+    /** Null from a backend that predates scope-and-level. */
+    val organizedBy: String? = null,
+    val priorityTopicIds: List<String>? = null,
+    val sequential: Boolean? = null,
+    /** "Learn one by one": the topic being learned and the next one; null otherwise. */
+    val sequence: Sequence? = null,
+    /** Priority (or sequential) topics the latest Daily finished; stays until the next Daily is planned. */
+    val justCompletedTopicIds: List<String>? = null,
 ) {
+    @Serializable
+    data class Sequence(val currentTopicId: String? = null, val nextTopicId: String? = null)
+
     @Serializable
     data class TopicRemaining(val topicId: String, val remainingNewMeanings: Int, val totalMeanings: Int)
 }

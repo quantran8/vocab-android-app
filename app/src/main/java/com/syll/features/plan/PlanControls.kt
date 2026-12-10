@@ -83,7 +83,10 @@ import com.syll.designsystem.tokens.Typography
 import com.syll.domain.AppLanguage
 import com.syll.domain.CefrLevel
 import com.syll.domain.LearningPreferences
+import com.syll.domain.LevelSummary
+import com.syll.domain.TopicCatalog
 import com.syll.domain.VocabCollection
+import androidx.compose.ui.res.pluralStringResource
 import java.time.DayOfWeek
 import java.time.LocalTime
 import java.time.format.TextStyle
@@ -113,9 +116,12 @@ val CefrLevel.example: Int
         CefrLevel.C2 -> R.string.close_to_a_native_speaker
     }
 
-/** iOS `LevelList`: the six levels as rows in one card: code, name and an example of what it covers. */
+/**
+ * iOS `LevelList`: the six levels as rows in one card: code, name and an example of what it covers. In a level
+ * [collection] each level names its main topics instead of the generic example.
+ */
 @Composable
-fun LevelList(selected: CefrLevel?, onSelect: (CefrLevel) -> Unit) {
+fun LevelList(selected: CefrLevel?, collection: VocabCollection? = null, onSelect: (CefrLevel) -> Unit) {
     ChoiceCard(CefrLevel.entries) { level ->
         val isSelected = level == selected
         ChoiceRow(isSelected, onClick = { onSelect(level) }) {
@@ -137,16 +143,81 @@ fun LevelList(selected: CefrLevel?, onSelect: (CefrLevel) -> Unit) {
                     style = Typography.secondary.copy(fontWeight = FontWeight.Bold),
                     color = if (isSelected) SyllColors.selectedInk else SyllColors.ink,
                 )
-                Text(stringResource(level.example), style = Typography.micro, color = SyllColors.mutedInk)
+                Text(
+                    collection?.levelSummary(level)?.featuredLine() ?: stringResource(level.example),
+                    style = Typography.micro,
+                    color = SyllColors.mutedInk,
+                )
             }
         }
     }
 }
 
-/** iOS `CollectionList`: one row per collection: mark dot, name, summary and topic count. Exactly one is selected. */
+/**
+ * iOS `LevelSummary.featuredLine`: "Shopping, Travel, Food and 8 other topics". Null without any (an older backend),
+ * so the row falls back to its example.
+ */
+@Composable
+fun LevelSummary.featuredLine(): String? {
+    if (featuredTopics.isEmpty()) return null
+    val isArabic = LocalConfiguration.current.locales[0].language == "ar"
+    val list = featuredTopics.joinToString(if (isArabic) "، " else ", ")
+    if (otherTopicCount <= 0) return list
+    val others = pluralStringResource(R.plurals.x_other_topics, otherTopicCount, otherTopicCount)
+    return stringResource(R.string.x_and_x, list, others)
+}
+
+/** iOS `VocabCollection.organizationLabel`: the one way this collection is divided, in words the learner uses. */
+@Composable
+fun VocabCollection.organizationLabel(): String = stringResource(if (isByLevel) R.string.by_level else R.string.by_topic)
+
+/** iOS `factsLine`: "By level · A1–C2 · 3,480 words" or "By topic · 19 topics · 11,950 words". */
+@Composable
+fun VocabCollection.factsLine(): String {
+    val parts = mutableListOf(organizationLabel())
+    if (isByLevel) {
+        levelRange?.let { parts += it }
+    } else {
+        parts += stringResource(R.string.x_topics, topics.size)
+    }
+    totalWords?.let { parts += wordsText(it) }
+    return parts.joinToString(" · ")
+}
+
+/** iOS `VocabCollection.wordsText`: "3,480 words", grouped for the display language. */
+@Composable
+fun wordsText(count: Int): String {
+    val locale = LocalConfiguration.current.locales[0]
+    return stringResource(R.string.x_words_4, java.text.NumberFormat.getIntegerInstance(locale).format(count))
+}
+
+/**
+ * iOS `TopicSelectionTotal`: "3 topics · 3,030 words" for the topics chosen so far; null while none is chosen. A word
+ * can sit in several topics, so a sum is shown only when [words] (the server's distinct count) is missing and it is
+ * the whole collection's total or every topic sent its count (docs/scope-and-level-proposal.md 5.1.2).
+ */
+@Composable
+fun topicSelectionTotal(preferences: LearningPreferences, words: Int? = null): String? {
+    val chosen = TopicCatalog.topics(preferences.topicIds)
+    if (chosen.isEmpty()) return null
+    val parts = mutableListOf(stringResource(R.string.x_topics, chosen.size))
+    val collectionTotal = preferences.collection?.totalWords
+    when {
+        words != null -> parts += wordsText(words)
+        preferences.hasAllTopics && collectionTotal != null -> parts += wordsText(collectionTotal)
+        chosen.all { it.totalWords != null } -> parts += wordsText(chosen.sumOf { it.totalWords ?: 0 })
+    }
+    return parts.joinToString(" · ")
+}
+
+/**
+ * iOS `CollectionList`: one row per collection: mark dot, name, summary and how it is divided. Exactly one is
+ * selected. The level-organised collection leads: it is where someone new starts.
+ */
 @Composable
 fun CollectionList(selectedId: String, onSelect: (String) -> Unit) {
-    ChoiceCard(CatalogState.collections) { collection ->
+    val collections = CatalogState.collections
+    ChoiceCard(collections.filter { it.isByLevel } + collections.filter { !it.isByLevel }) { collection ->
         val isSelected = collection.id == selectedId
         ChoiceRow(isSelected, onClick = { onSelect(collection.id) }, alignTop = true) {
             Box(Modifier.padding(top = 6.dp)) { CollectionMarkDot(CollectionMarkColor.color(collection)) }
@@ -155,7 +226,7 @@ fun CollectionList(selectedId: String, onSelect: (String) -> Unit) {
                 val summary = collection.displaySummary()
                 if (summary.isNotEmpty()) Text(summary, style = Typography.micro, color = SyllColors.mutedInk)
                 Text(
-                    stringResource(R.string.x_topics, collection.topics.size),
+                    collection.factsLine(),
                     style = Typography.caption.copy(fontWeight = FontWeight.SemiBold),
                     color = SyllColors.mutedInk,
                     modifier = Modifier.padding(top = 2.dp),
@@ -186,10 +257,7 @@ fun PlacementTestCard(onClick: () -> Unit) {
     }
 }
 
-/**
- * iOS `TopicPicker`: the topics of one collection, with a "Select all / Clear all" shortcut. Under a free topic
- * limit the unselected chips dim once the limit is reached but stay tappable.
- */
+/** iOS `TopicPicker`: the topics of one collection, with a "Select all / Clear all" shortcut. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun TopicPicker(
@@ -199,42 +267,34 @@ fun TopicPicker(
     onToggleAll: () -> Unit,
     countsSelection: Boolean = false,
     showsProgress: Boolean = true,
-    maxTopics: Int? = null,
+    /** Words per topic on each chip. */
+    showsWordCounts: Boolean = false,
+    /** Topic id → position, while learning one by one. */
+    order: Map<String, Int> = emptyMap(),
 ) {
     val hasAll = selectedIds == collection.topicIds
     val selected = selectedIds.intersect(collection.topicIds).size
-    val limit = maxTopics?.takeIf { it < collection.topics.size }
-    val atLimit = maxTopics?.let { selectedIds.size >= it } ?: false
     val name = collection.displayName()
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Eyebrow(
-                when {
-                    limit != null -> stringResource(R.string.x_x_x_free_topics, name, selected, limit)
-                    countsSelection -> stringResource(R.string.x_x_x_topics, name, selected, collection.topics.size)
-                    else -> name
-                },
+                if (countsSelection) stringResource(R.string.x_x_x_topics, name, selected, collection.topics.size) else name,
                 Modifier.weight(1f),
             )
-            if (limit == null || selected > 0) {
-                TextLink(
-                    stringResource(if (hasAll || limit != null) R.string.clear_all else R.string.select_all),
-                    onClick = onToggleAll,
-                )
-            }
+            TextLink(stringResource(if (hasAll) R.string.clear_all else R.string.select_all), onClick = onToggleAll)
         }
         // Topics with new words left first; finished ones last but still selectable.
         FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             (collection.topics.filter { !it.isFinished } + collection.topics.filter { it.isFinished }).forEach { topic ->
-                val isSelected = topic.id in selectedIds
                 TopicChip(
                     title = topic.displayName(collection),
-                    isSelected = isSelected,
+                    isSelected = topic.id in selectedIds,
                     onClick = { onToggleTopic(topic.id) },
                     icon = SymbolIcons.icon(topic.icon),
                     progress = if (showsProgress) topic.total?.let { (topic.learned ?: 0) to it } else null,
+                    wordCount = if (showsWordCounts) topic.totalWords else null,
+                    number = order[topic.id],
                     isFinished = showsProgress && topic.isFinished,
-                    isLocked = atLimit && !isSelected,
                 )
             }
         }

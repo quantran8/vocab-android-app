@@ -27,7 +27,7 @@ class OnboardingStore(
     private val language: () -> AppLanguage = { AppLanguage.ENGLISH },
 ) {
     /** [ACCOUNT] follows Ready for a learner not signed in yet, and is skipped otherwise (FRONTEND_FLOW §3.1). */
-    enum class Step { WELCOME, LEVEL, PLACEMENT, COLLECTION, TOPICS, ROUTINE, READY, ACCOUNT }
+    enum class Step { WELCOME, COLLECTION, LEVEL, PLACEMENT, TOPICS, ROUTINE, READY, ACCOUNT }
 
     var step by mutableStateOf(Step.WELCOME)
         private set
@@ -38,8 +38,15 @@ class OnboardingStore(
     var draft by mutableStateOf(plan.current)
     var level by mutableStateOf<CefrLevel?>(null)
         private set
-    /** The free plan's topic cap from the public catalog, for a learner without an account yet. */
-    var freeMaxTopics by mutableStateOf<Int?>(null)
+    /** The public catalog is loading or failed; the collection step shows a skeleton or a retry. */
+    var isLoadingCatalog by mutableStateOf(false)
+        private set
+    var catalogFailed by mutableStateOf(false)
+        private set
+    /** The backend's collections are in (the bundled ones carry other ids, so they can't be chosen). */
+    private var hasLoadedCatalog by mutableStateOf(false)
+    /** Words in the topics chosen, counted once each by the server; null until it answers (or when it can't). */
+    var chosenWordCount by mutableStateOf<Int?>(null)
         private set
     /** Welcome's "I already have an account": the log-in screen replaces onboarding until it goes back. */
     var isSigningIn by mutableStateOf(false)
@@ -54,7 +61,11 @@ class OnboardingStore(
         resumePending()
     }
 
-    val canContinueFromCollection: Boolean get() = draft.collection != null
+    val isCatalogReady: Boolean get() = hasLoadedCatalog && TopicCatalog.collections.isNotEmpty()
+    val canContinueFromCollection: Boolean get() = isCatalogReady && draft.collection != null
+    /** The chosen collection is divided by level: a level question follows, never a topic one. */
+    val asksLevel: Boolean get() = draft.isByLevel
+    val canContinueFromLevel: Boolean get() = level != null && !isSaving
     val canContinueFromTopics: Boolean get() = draft.topicIds.isNotEmpty()
 
     private fun go(next: Step) {
@@ -64,7 +75,28 @@ class OnboardingStore(
 
     // Navigation
 
-    fun begin() = go(Step.LEVEL)
+    /** The collection step loads the catalog when it appears ([loadCatalog]). */
+    fun begin() = go(Step.COLLECTION)
+
+    /**
+     * Asks for the distinct words of the chosen topics, so the total never double-counts a shared word.
+     * A cancelled or failed answer leaves the client's own sum on screen.
+     */
+    suspend fun refreshWordCount() {
+        val ids = draft.topicIds.sorted()
+        chosenWordCount = null
+        if (ids.isEmpty() || draft.hasAllTopics) return
+        val collectionId = draft.collectionId
+        val count = try {
+            api.publicWordCount(collectionId, ids, language().uiLocale)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            null
+        }
+        // The learner may have chosen again while this was in flight.
+        if (draft.collectionId == collectionId && draft.topicIds.sorted() == ids) chosenWordCount = count
+    }
 
     fun openSignIn() {
         isSigningIn = true
@@ -80,7 +112,6 @@ class OnboardingStore(
         go(Step.WELCOME)
         isSigningIn = false
         level = null
-        freeMaxTopics = null
         errorMessage = null
         draft = plan.current
     }
@@ -94,17 +125,14 @@ class OnboardingStore(
     }
 
     fun back() {
-        // The placement test is a detour off the level step, not a stop on the way back.
-        if (step == Step.COLLECTION) {
-            go(Step.LEVEL)
-            return
+        when {
+            // Topics and level are alternatives after the collection; the routine follows whichever was asked.
+            step == Step.TOPICS -> go(Step.COLLECTION)
+            step == Step.ROUTINE -> go(if (asksLevel) Step.LEVEL else Step.TOPICS)
+            // Resumed after a relaunch, the catalog isn't loaded; the collection step loads it.
+            step == Step.ACCOUNT && draft.collection == null -> go(Step.COLLECTION)
+            else -> Step.entries.getOrNull(step.ordinal - 1)?.let(::go)
         }
-        // Resumed after a relaunch, the catalog isn't loaded; the level step's Continue loads it.
-        if (step == Step.ACCOUNT && draft.collection == null) {
-            go(Step.LEVEL)
-            return
-        }
-        Step.entries.getOrNull(step.ordinal - 1)?.let(::go)
     }
 
     fun openPlacementTest() {
@@ -115,7 +143,7 @@ class OnboardingStore(
 
     suspend fun acceptPlacement(result: PlacementResult) {
         adoptPlacement(result)
-        continueToCollection()
+        continueToRoutine()
     }
 
     /** Back to the level list: the test had no content or failed, or the learner disagrees with its result. */
@@ -130,24 +158,39 @@ class OnboardingStore(
     }
 
     /** Loads the catalog from the public route, which works with or without an account. Nothing is saved yet. */
-    suspend fun continueToCollection() {
-        if (level == null) return
-        save {
+    suspend fun loadCatalog() {
+        if (isLoadingCatalog) return
+        isLoadingCatalog = true
+        catalogFailed = false
+        try {
             val catalog = api.publicCatalog(language().uiLocale)
             if (catalog.collections.isEmpty()) throw ApiError.InvalidResponse
             TopicCatalog.update(catalog.collections.map { it.toEntry() })
-            freeMaxTopics = catalog.freeLimits?.maxTopics
+            hasLoadedCatalog = true
+            // The first collection (the one divided by level, when there is one) starts chosen.
             if (draft.collection == null) {
-                TopicCatalog.collections.firstOrNull()?.let { first ->
-                    draft = draft.copy(collectionId = first.id, topicIds = emptySet())
-                }
+                val first = TopicCatalog.collections.firstOrNull { it.isByLevel } ?: TopicCatalog.collections.first()
+                draft = draft.selectCollection(first.id)
             }
-            go(Step.COLLECTION)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            catalogFailed = true
+            errorMessage = UserMessage.Api(e.asApiError)
+        } finally {
+            isLoadingCatalog = false
         }
     }
 
-    fun continueToTopics() {
-        if (canContinueFromCollection) go(Step.TOPICS)
+    /** Collection → level (by-level collections) or topics (by-topic ones). */
+    fun continueFromCollection() {
+        if (!canContinueFromCollection) return
+        errorMessage = null
+        go(if (asksLevel) Step.LEVEL else Step.TOPICS)
+    }
+
+    fun continueFromLevel() {
+        if (canContinueFromLevel) continueToRoutine()
     }
 
     fun continueToRoutine() {
@@ -158,9 +201,8 @@ class OnboardingStore(
 
     /** Keeps the choices on the device and shows the summary. Signed in already, the plan is sent first. */
     suspend fun createFlow(isSignedIn: Boolean) {
-        val level = level ?: return
-        if (!draft.isComplete) return
-        plan.savePending(PendingOnboarding(level, draft))
+        if (!draft.isComplete || (asksLevel && level == null)) return
+        plan.savePending(PendingOnboarding(if (asksLevel) level else null, draft))
         if (isSignedIn) {
             if (submitPlan()) go(Step.READY)
         } else {
@@ -177,19 +219,14 @@ class OnboardingStore(
 
     /** Sends level, scope and settings in that order, then saves the choices and schedules reminders. */
     suspend fun submitPlan(): Boolean {
-        val level = level ?: return false
         val draft = draft
-        if (!draft.isComplete) return false
+        if (!draft.isComplete || (draft.isByLevel && this.level == null)) return false
+        // A topic-organised collection has no level to send.
+        val level = if (draft.isByLevel) this.level else null
         var sent = false
         save {
-            api.updateLevels(level)
-            try {
-                api.updateScope(LearningScope(draft.collectionId, draft.topicIds.toList()))
-            } catch (e: ApiError.Server) {
-                // The cap changed between choosing and sending: the topics need choosing again.
-                if (e.code == "FREE_TOPIC_LIMIT") go(Step.TOPICS)
-                throw e
-            }
+            level?.let { api.updateLevels(it) }
+            api.updateScope(LearningScope.of(draft))
             var settings = SettingsUpdate.sessionSize(draft)
             // Left out while it follows the new-word goal, so a backend without the field never sees it.
             draft.reviewsPerSession?.let { settings = settings.copy(sendsReviewsPerSession = true, reviewsPerSession = it) }
@@ -247,16 +284,13 @@ class OnboardingStore(
         haptics.selectionChanged()
     }
 
-    /** False when the free plan's [limit] stopped the topic being added. */
-    fun toggleTopic(id: String, limit: Int? = null): Boolean {
-        val next = draft.toggleTopic(id, limit) ?: return false
-        draft = next
+    fun toggleTopic(id: String) {
+        draft = draft.toggleTopic(id)
         haptics.selectionChanged()
-        return true
     }
 
-    fun toggleAllTopics(limit: Int? = null) {
-        draft = draft.toggleAllTopics(limit)
+    fun toggleAllTopics() {
+        draft = draft.toggleAllTopics()
         haptics.selectionChanged()
     }
 

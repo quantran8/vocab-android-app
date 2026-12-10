@@ -46,7 +46,7 @@
     <string name="an_offer_for_you">ข้อเสนอสำหรับคุณ</string>
     <string name="an_untimed_practice_round_with_example_words_it">รอบฝึกแบบไม่จับเวลาด้วยคำศัพท์ตัวอย่าง รอบนี้ไม่ได้ดาว</string>
     <string name="another_challenge_is_still_open">ยังมีอีกชาเลนจ์ที่เปิดอยู่</string>
-    <string name="answer_four_quick_questions_and_i_ll_put_togethe">ตอบคำถามสั้น ๆ สี่ข้อ แล้วเราจะจัดบทเรียนประจำวันที่เหมาะกับคุณ</string>
+    <string name="answer_a_few_quick_questions_and_i_ll_put_togeth">ตอบคำถามสั้น ๆ ไม่กี่ข้อ แล้วเราจะจัดบทเรียนประจำวันที่เหมาะกับคุณ</string>
     <string name="answer_slot_in_x">ช่องคำตอบใน: %1$s</string>
     <string name="answers">คำตอบ</string>
     <string name="app">แอป</string>
@@ -93,7 +93,9 @@
     <string name="business">ธุรกิจ</string>
     <string name="business_travel">เดินทางเพื่องาน</string>
     <string name="buy_lifetime">ซื้อแบบตลอดชีพ</string>
+    <string name="by_level">ตามระดับ</string>
     <string name="by_time">ตามเวลา</string>
+    <string name="by_topic">ตามหัวข้อ</string>
     <string name="by_words">ตามจำนวนคำ</string>
     <string name="can_t_reach_syll_check_your_connection_and_try_a">เชื่อมต่อ Syll ไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
     <string name="can_t_speak_now">พูดไม่ได้ตอนนี้</string>
@@ -121,7 +123,10 @@
     <string name="check_your_email">ตรวจสอบอีเมลของคุณ</string>
     <string name="choose_a_collection_or_topics_to_practice">เลือกคอลเลกชันหรือหัวข้อที่จะฝึก</string>
     <string name="choose_a_different_level">เลือกระดับอื่น</string>
+    <string name="choose_a_level">เลือกระดับ</string>
+    <string name="choose_a_level_to_save">เลือกระดับเพื่อบันทึก</string>
     <string name="choose_another_collection">เลือกคอลเลกชันอื่น</string>
+    <string name="choose_at_least_2_topics_to_set_an_order">เลือกอย่างน้อย 2 หัวข้อเพื่อจัดลำดับ</string>
     <string name="choose_at_least_one_day">เลือกอย่างน้อยหนึ่งวัน</string>
     <string name="choose_at_least_one_learning_day">เลือกวันเรียนอย่างน้อยหนึ่งวัน</string>
     <string name="choose_at_least_one_topic">เลือกอย่างน้อยหนึ่งหัวข้อ</string>
@@ -129,6 +134,7 @@
     <string name="choose_more_topics">เลือกหัวข้อเพิ่ม</string>
     <string name="choose_my_level">เลือกระดับเอง</string>
     <string name="choose_the_level_that_feels_closest_you_can_chan">เลือกระดับที่ใกล้เคียงกับคุณที่สุด เปลี่ยนได้ทุกเมื่อ</string>
+    <string name="choose_the_topics_you_need_to_review">เลือกหัวข้อที่คุณต้องทบทวน</string>
     <string name="choose_the_word_that_fits_naturally">เลือกคำที่เข้ากับประโยคได้เป็นธรรมชาติ</string>
     <string name="choose_topics">เลือกหัวข้อ</string>
     <string name="choose_what_s_wrong">เลือกสิ่งที่ผิดพลาด</string>
@@ -156,6 +162,7 @@
     <string name="comeback_word">คำที่กลับมาจำได้</string>
     <string name="coming_back_for_review">จะกลับมาทบทวน</string>
     <string name="committed">มุ่งมั่น</string>
+    <string name="common_words_first">คำที่ใช้บ่อยก่อน</string>
     <string name="communication">การสื่อสาร</string>
     <string name="compare_the_lp_you_earn_this_week_with_other_lea">เปรียบเทียบ LP ที่คุณได้ในสัปดาห์นี้กับผู้เรียนคนอื่น เริ่มนับใหม่ทุกวันจันทร์</string>
     <string name="complete">เสร็จสิ้น</string>
@@ -217,6 +224,7 @@
     <string name="distance">ระยะทาง</string>
     <string name="done">เสร็จ</string>
     <string name="double_tap_to_wake_him_up">แตะสองครั้งเพื่อปลุก Syllie</string>
+    <string name="drag_to_change_the_order_it_takes_effect_from_th">ลากเพื่อเปลี่ยนลำดับ มีผลตั้งแต่รอบถัดไป</string>
     <string name="duration">ระยะเวลา</string>
     <string name="each_session">แต่ละรอบ</string>
     <string name="each_session_adds_up_to_3_more_meanings_of_words">แต่ละรอบจะเพิ่มความหมายอื่นของคำที่คุณจำได้แม่นสูงสุด 3 ความหมาย</string>
@@ -239,12 +247,11 @@
     <string name="elementary">ระดับพื้นฐาน</string>
     <string name="email">อีเมล</string>
     <string name="empty">ว่าง</string>
-    <string name="english_level">ระดับภาษาอังกฤษ</string>
     <string name="enter_the_code_you_received_to_unlock_syll_premi">ใส่รหัสที่ได้รับเพื่อปลดล็อก Syll Premium</string>
     <string name="enter_the_email_you_signed_up_with_we_ll_send_yo">กรอกอีเมลที่คุณใช้สมัคร เราจะส่งรหัสให้เพื่อตั้งรหัสผ่านใหม่</string>
     <string name="environment">สิ่งแวดล้อม</string>
     <string name="estimated">ประมาณการ</string>
-    <string name="every_collection_and_topic">ทุกคอลเลกชันและหัวข้อ</string>
+    <string name="every_collection">ทุกคอลเลกชัน</string>
     <string name="every_day">ทุกวัน</string>
     <string name="everyday">ชีวิตประจำวัน</string>
     <string name="everyday_english">อังกฤษในชีวิตประจำวัน</string>
@@ -269,15 +276,20 @@
     <string name="find_another_meaning">ค้นหาความหมายอื่น</string>
     <string name="find_meaning">ค้นหาความหมาย</string>
     <string name="finish_it_where_you_started_it_or_try_again_in_a">ทำให้เสร็จที่เดิมที่คุณเริ่มไว้ หรือลองอีกครั้งในอีกสักครู่</string>
+    <string name="finish_one_topic_before_the_next">เรียนจบหัวข้อหนึ่งก่อนไปหัวข้อถัดไป</string>
     <string name="finish_today_s_flow_and_your_words_will_collect">ทำ flow ของวันนี้ให้เสร็จ แล้วคำศัพท์ของคุณจะมารวมกันที่นี่</string>
     <string name="finish_your_first_session_to_begin">เรียนครั้งแรกให้จบเพื่อเริ่มต้น</string>
     <string name="finished">เรียนจบแล้ว</string>
+    <string name="finished_topics">หัวข้อที่เรียนจบ</string>
+    <string name="finished_x_new_words_now_come_from_other_topics">เรียน %1$s จบแล้ว คำใหม่จะมาจากหัวข้ออื่นต่อไป</string>
+    <string name="finished_x_now_on_to_x">เรียน %1$s จบแล้ว ต่อไปเป็น %2$s</string>
     <plurals name="finished_x_topics">
         <item quantity="other">เรียนจบ %1$d หัวข้อ</item>
     </plurals>
     <string name="first_and_latest_word">คำแรกและคำล่าสุด</string>
     <string name="first_session_of_the_year_x">บทเรียนแรกของปี: %1$s</string>
     <string name="first_steps">ก้าวแรก</string>
+    <string name="first_x">เริ่มที่: %1$s</string>
     <string name="fix_the_spelling">แก้คำสะกด</string>
     <string name="flip_letters">พลิกตัวอักษร</string>
     <string name="flow_complete">flow เสร็จสมบูรณ์</string>
@@ -294,7 +306,7 @@
         <item quantity="other">ลืมไป %1$d ครั้ง</item>
     </plurals>
     <string name="free">ฟรี</string>
-    <string name="free_1_collection_x_topics">ฟรี: 1 คอลเลกชัน, %1$d หัวข้อ</string>
+    <string name="free_1_collection">ฟรี: 1 คอลเลกชัน</string>
     <string name="free_x_words">ฟรี: %1$d คำ</string>
     <string name="from_the_second_year_x_year_cancel_anytime">ตั้งแต่ปีที่สอง: %1$s / ปี ยกเลิกได้ทุกเมื่อ</string>
     <string name="from_the_server">จากเซิร์ฟเวอร์</string>
@@ -321,9 +333,9 @@
     <string name="hiring">การจ้างงาน</string>
     <string name="home">หน้าหลัก</string>
     <string name="how_long_do_you_want_each_session_to_be">อยากให้แต่ละรอบนานแค่ไหน?</string>
+    <string name="how_strong_is_your_vocabulary">คลังคำศัพท์ของคุณอยู่ระดับไหน?</string>
     <string name="how_the_words_are_picked">วิธีเลือกคำ</string>
     <string name="i_know_this_meaning">ฉันรู้ความหมายนี้แล้ว</string>
-    <string name="i_know_this_word">ฉันรู้คำนี้แล้ว</string>
     <string name="ielts">IELTS</string>
     <string name="if_you_join_your_name_avatar_tier_and_lp_this_we">หากเข้าร่วม ชื่อ อวตาร Tier และ LP ของคุณในสัปดาห์นี้จะเป็นสาธารณะ</string>
     <string name="if_you_join_your_name_avatar_tier_and_lp_this_we_2">หากเข้าร่วม ชื่อ อวตาร Tier และ LP ของคุณในสัปดาห์นี้จะเป็นสาธารณะ อีเมล ระดับ และคำศัพท์ของคุณจะไม่ถูกแสดงเลย</string>
@@ -401,6 +413,10 @@
     <string name="learning">กำลังเรียน</string>
     <string name="learning_days">วันเรียน</string>
     <string name="learning_journey">เส้นทางการเรียน</string>
+    <string name="learning_now">กำลังเรียน</string>
+    <string name="learning_order">ลำดับการเรียน</string>
+    <string name="learning_x">กำลังเรียน %1$s</string>
+    <string name="learning_x_next_x">กำลังเรียน %1$s · ถัดไป %2$s</string>
     <string name="leave">ออก</string>
     <string name="leave_and_reset">ออกและรีเซ็ต</string>
     <string name="leave_for_now">ออกไปก่อนไหม</string>
@@ -417,10 +433,10 @@
     <string name="letter_cascade">ตัวอักษรร่วงหล่น</string>
     <string name="letter_wave">คลื่นตัวอักษร</string>
     <string name="letter_x_of_x_x">ตัวอักษรที่ %1$d จาก %2$d, %3$s</string>
-    <string name="level">ระดับ</string>
     <string name="level_cleared">ผ่านระดับแล้ว</string>
     <string name="level_complete">ระดับเสร็จสมบูรณ์</string>
     <string name="level_updated">อัปเดตระดับแล้ว</string>
+    <string name="level_x">ระดับ %1$s</string>
     <string name="level_x_cleared_x_of_3_stars">ระดับ %1$d ผ่านแล้ว ได้ %2$d จาก 3 ดาว</string>
     <string name="level_x_is_open">เปิดระดับ %1$d แล้ว</string>
     <string name="level_x_locked">ระดับ %1$d ล็อกอยู่</string>
@@ -466,6 +482,7 @@
     <string name="microphone_access_is_off_you_can_turn_it_on_in_s">การเข้าถึงไมโครโฟนปิดอยู่ เปิดได้ในการตั้งค่า</string>
     <string name="min">นาที</string>
     <string name="mistakes">ข้อผิดพลาด</string>
+    <string name="mix_topics">สลับหัวข้อ</string>
     <string name="month">เดือน</string>
     <string name="month_2">/ เดือน</string>
     <string name="monthly">รายเดือน</string>
@@ -497,7 +514,6 @@
     <string name="new_words">คำใหม่</string>
     <string name="new_words_2">คำใหม่</string>
     <string name="new_words_can_take_up_to_a_minute">คำใหม่อาจใช้เวลาเตรียมนานถึงหนึ่งนาที</string>
-    <string name="new_words_come_from_the_topics_you_choose">คำใหม่มาจากหัวข้อที่คุณเลือก</string>
     <string name="new_words_complete">เรียนคำใหม่เสร็จแล้ว</string>
     <string name="new_words_per_day">จำนวนคำใหม่ต่อวัน</string>
     <string name="new_words_per_month">คำใหม่รายเดือน</string>
@@ -507,6 +523,7 @@
     <string name="new_words_this_month">คำใหม่เดือนนี้</string>
     <string name="new_words_this_week">คำใหม่สัปดาห์นี้</string>
     <string name="new_words_this_year">คำใหม่ปีนี้</string>
+    <string name="new_words_will_start_near_x">คำใหม่จะเริ่มจากช่วงระดับ %1$s</string>
     <string name="new_words_x">คำใหม่ +%1$d</string>
     <string name="next">ถัดไป</string>
     <string name="next_level">ระดับถัดไป</string>
@@ -538,6 +555,7 @@
     <string name="no_sessions_yet_finish_one_and_your_activity_sho">ยังไม่ได้เรียน เรียนจบหนึ่งครั้งแล้วกิจกรรมจะแสดงที่นี่</string>
     <string name="no_skills_measured_this_session">เซสชันนี้ไม่ได้วัดทักษะ</string>
     <string name="no_tier_yet">ยังไม่มี Tier</string>
+    <string name="no_topic_details_yet">ยังไม่มีรายละเอียดหัวข้อ</string>
     <string name="no_weak_words_left">ไม่เหลือคำที่ยังอ่อนแล้ว</string>
     <string name="no_words_are_waiting_for_review_right_now">ตอนนี้ไม่มีคำที่รอทบทวน</string>
     <string name="no_words_match_x">ไม่มีคำที่ตรงกับ “%1$s”</string>
@@ -577,6 +595,7 @@
     <string name="noun">คำนาม</string>
     <string name="now_fluent_x">พูดคล่องแล้ว (%1$d)</string>
     <string name="now_you_remember_it">ตอนนี้คุณจำได้แล้ว</string>
+    <string name="number_x_in_the_learning_order">ลำดับที่ %1$d ในลำดับการเรียน</string>
     <string name="off">ปิด</string>
     <string name="offensive_name">ชื่อที่ไม่เหมาะสม</string>
     <string name="offer_ends_x">ข้อเสนอสิ้นสุด %1$s</string>
@@ -591,11 +610,13 @@
     <string name="one_session_isn_t_mastery_come_back_to_the_words">เซสชันเดียวยังไม่ทำให้เชี่ยวชาญ — กลับมาทบทวนคำด้านล่างอีกครั้งในอีกวันสองวัน</string>
     <string name="one_stamp_set_a_year_since_the_year_you_started">ปีละหนึ่งชุดแสตมป์ ตั้งแต่ปีที่คุณเริ่มเรียน</string>
     <string name="one_time">จ่ายครั้งเดียว</string>
+    <string name="one_topic_at_a_time">ทีละหัวข้อ</string>
     <string name="only_shown_on_the_leaderboard_if_you_join_it_you">แสดงบนอันดับเฉพาะเมื่อคุณเข้าร่วม อีเมลของคุณจะไม่ถูกแสดงเลย</string>
     <string name="only_x_new_words_left_today_in_x">วันนี้เหลือคำใหม่ใน %2$s เพียง %1$d คำ</string>
     <string name="opens_the_exercise">เปิดแบบฝึกหัด</string>
     <string name="opens_the_word">เปิดหน้าคำศัพท์</string>
     <string name="opens_your_learning_history">เปิดประวัติการเรียนของคุณ</string>
+    <string name="optional_the_topics_you_choose_come_first_then_o">ไม่บังคับ หัวข้อที่เลือกจะมาก่อน แล้วค่อยเป็นคำอื่น</string>
     <string name="or">หรือ</string>
     <string name="or_2">หรือ</string>
     <string name="or_choose_it_yourself">หรือเลือกเอง</string>
@@ -655,6 +676,11 @@
     <string name="pretending_to_be_someone_else">แอบอ้างเป็นคนอื่น</string>
     <string name="previous_page">หน้าก่อนหน้า</string>
     <string name="price">ราคา</string>
+    <string name="prioritise_topics">ให้ความสำคัญกับหัวข้อ</string>
+    <plurals name="prioritising_all_x_topics_same_order_as_no_prior">
+        <item quantity="other">ให้ความสำคัญกับทั้ง %1$d หัวข้อ: ลำดับเหมือนไม่ได้เลือก</item>
+    </plurals>
+    <string name="prioritising_x">ให้ความสำคัญกับ %1$s</string>
     <string name="privacy_policy">นโยบายความเป็นส่วนตัว</string>
     <string name="private_to_you">เห็นได้เฉพาะคุณ</string>
     <string name="problem_with_the_audio_or_pronunciation">เสียงหรือการออกเสียงมีปัญหา</string>
@@ -801,6 +827,7 @@
     <string name="scoring">กำลังให้คะแนน…</string>
     <string name="search_your_words">ค้นหาคำศัพท์ของคุณ</string>
     <string name="see_all">ดูทั้งหมด</string>
+    <string name="see_all_x_topics_of_x">ดูทั้ง %1$d หัวข้อของ %2$s</string>
     <plurals name="see_all_x_words">
         <item quantity="other">ดูทั้งหมด %1$d คำ</item>
     </plurals>
@@ -903,6 +930,7 @@
     <string name="suspicious_activity">กิจกรรมน่าสงสัย</string>
     <string name="swipe_reveal">ปัดเพื่อเปิดเผย</string>
     <string name="syll">Syll</string>
+    <string name="syll_brings_words_at_this_level_and_above_first">Syll จะให้คำศัพท์ในระดับนี้และสูงกว่าก่อน แล้วค่อยเป็นคำที่ง่ายกว่า</string>
     <string name="syll_scores_it_and_picks_your_level">Syll จะตรวจคะแนนและเลือกระดับให้คุณ</string>
     <string name="syll_splits_the_time_between_reviews_and_new_wor">Syll จะแบ่งเวลาให้การทบทวนและคำใหม่</string>
     <string name="syll_x_stamp_set">Syll · ชุดแสตมป์ปี %1$s</string>
@@ -939,9 +967,6 @@
     <string name="the_definition_is_wrong">คำจำกัดความไม่ถูกต้อง</string>
     <string name="the_example_is_wrong_or_unnatural">ตัวอย่างไม่ถูกต้องหรือไม่เป็นธรรมชาติ</string>
     <string name="the_example_must_contain_x">ประโยคตัวอย่างต้องมีคำว่า “%1$s”</string>
-    <string name="the_free_plan_has_a_limit_on_topics_upgrade_to_p">แพ็กเกจฟรีจำกัดจำนวนหัวข้อ อัปเกรดเป็น Premium เพื่อเลือกเพิ่ม</string>
-    <string name="the_free_plan_includes_x_topics_remove_some_to_s">แพ็กเกจฟรีมี %1$d หัวข้อ เอาออกบางหัวข้อเพื่อบันทึก หรืออัปเกรดเพื่อเก็บไว้ทั้งหมด</string>
-    <string name="the_free_plan_includes_x_topics_upgrade_to_learn">แพ็กเกจฟรีมี %1$d หัวข้อ อัปเกรดเพื่อเรียนทุกหัวข้อที่ชอบ</string>
     <string name="the_free_plan_keeps_the_first_collection_you_cho">แพ็กเกจฟรีจะใช้คอลเลกชันแรกที่คุณเลือกไว้ อัปเกรดเป็น Premium เพื่อเปลี่ยน</string>
     <string name="the_free_plan_keeps_the_first_collection_you_cho_2">แพ็กเกจฟรีจะใช้คอลเลกชันแรกที่คุณเลือกไว้ อัปเกรดเพื่อเปลี่ยนไปใช้คอลเลกชันใดก็ได้</string>
     <string name="the_image_couldn_t_be_saved_check_photo_access_f">บันทึกภาพไม่ได้ ตรวจสอบสิทธิ์เข้าถึงรูปภาพของ Syll ในแอปการตั้งค่า</string>
@@ -984,6 +1009,7 @@
     <string name="too_many_tries_please_wait_a_minute_and_try_agai">ลองหลายครั้งเกินไป โปรดรอหนึ่งนาทีแล้วลองอีกครั้ง</string>
     <string name="top_topic">หัวข้ออันดับ 1</string>
     <string name="topics">หัวข้อ</string>
+    <string name="topics_in_x">หัวข้อใน %1$s</string>
     <string name="topics_x_x">หัวข้อ · %1$d/%2$d</string>
     <string name="total_attempts">จำนวนครั้งที่ลองทั้งหมด</string>
     <string name="tracking_since_x">บันทึกตั้งแต่ %1$s</string>
@@ -1023,6 +1049,8 @@
     <string name="verb">คำกริยา</string>
     <string name="vietnamese_meaning_x">ความหมายภาษาเวียดนาม: %1$s</string>
     <string name="vocabulary">คำศัพท์</string>
+    <string name="vocabulary_level">ระดับคำศัพท์</string>
+    <string name="vocabulary_level_x">ระดับคำศัพท์ %1$s</string>
     <string name="watch_an_ad_to_play_again">ดูโฆษณาเพื่อเล่นอีกครั้ง</string>
     <string name="we_couldn_t_check_this_run">เราตรวจสอบรอบเล่นนี้ไม่ได้</string>
     <string name="we_couldn_t_confirm_this_purchase_please_try_aga">ยืนยันการซื้อนี้ไม่ได้ โปรดลองอีกครั้ง</string>
@@ -1041,11 +1069,10 @@
     <string name="weekly_ranking">อันดับประจำสัปดาห์</string>
     <string name="weeks_on_goal_x_x">สัปดาห์ที่ถึงเป้า: %1$d/%2$d</string>
     <string name="what_s_wrong">มีอะไรผิดพลาด</string>
-    <string name="what_s_your_english_level">ระดับภาษาอังกฤษของคุณอยู่ตรงไหน</string>
     <string name="where_you_started">จุดเริ่มต้นของคุณ</string>
     <string name="where_you_started_and_where_you_are">จุดเริ่มต้นและจุดหมาย</string>
     <string name="which_collection_do_you_want_to_learn">อยากเรียนคอลเลกชันไหน</string>
-    <string name="which_topics_interest_you">สนใจหัวข้อไหนบ้าง</string>
+    <string name="which_topics_do_you_need_to_review">คุณต้องทบทวนหัวข้อไหน?</string>
     <string name="which_word_do_you_want_to_learn">อยากเรียนคำไหน</string>
     <string name="while_x">ขณะ %1$s</string>
     <string name="with_hints">ใช้คำใบ้</string>
@@ -1064,6 +1091,7 @@
     <string name="words_mastered">คำที่เชี่ยวชาญแล้ว</string>
     <string name="words_reviewed">คำที่ทบทวนแล้ว</string>
     <string name="words_spoken">คำที่ฝึกพูด</string>
+    <string name="words_to_learn">คำศัพท์ที่จะเรียน</string>
     <string name="words_to_look_at_again">คำที่ควรดูอีกครั้ง</string>
     <string name="words_to_practise">คำที่ต้องฝึก</string>
     <string name="words_to_review">คำที่ต้องทบทวน</string>
@@ -1083,6 +1111,7 @@
     <string name="x_6_months">%1$s / 6 เดือน</string>
     <string name="x_after_this_session">%1$s หลังจบเซสชันนี้</string>
     <string name="x_already_knew">+%1$d รู้อยู่แล้ว</string>
+    <string name="x_and_x">%1$s และ%2$s</string>
     <string name="x_and_x_more">%1$s และอีก %2$d คำ</string>
     <string name="x_answers_weren_t_scored_x">%1$d คำตอบไม่ได้ถูกให้คะแนน: %2$s</string>
     <plurals name="x_days">
@@ -1203,7 +1232,6 @@
     <string name="x_to_relearn">%1$d ต้องเรียนซ้ำ</string>
     <string name="x_to_review">ทบทวน %1$d</string>
     <string name="x_topics">%1$d หัวข้อ</string>
-    <string name="x_topics_selected">เลือกแล้ว %1$d หัวข้อ</string>
     <plurals name="x_weeks">
         <item quantity="other">%1$d สัปดาห์</item>
     </plurals>
@@ -1220,6 +1248,7 @@
     <plurals name="x_words_3">
         <item quantity="other">= %1$d คำ</item>
     </plurals>
+    <string name="x_words_4">%1$s คำ</string>
     <string name="x_words_learned">เรียนแล้ว %1$d คำ</string>
     <plurals name="x_words_need_practice">
         <item quantity="other">%1$d คำที่ต้องฝึกเพิ่ม</item>
@@ -1240,12 +1269,12 @@
     <string name="x_x_likely_to_remember_now">มีโอกาสจำได้ตอนนี้ %1$d%%</string>
     <string name="x_x_lp">%1$d / %2$d LP</string>
     <string name="x_x_new_words">%1$d / %2$d คำใหม่</string>
+    <string name="x_x_of_x_words_learned">%1$s เรียนแล้ว %2$d จาก %3$d คำ</string>
     <string name="x_x_placed">ต่อแล้ว %1$d/%2$d</string>
     <string name="x_x_stars_in_this_chapter">%1$d / %2$d ดาวในบทนี้</string>
     <string name="x_x_topics">%1$s · %2$d หัวข้อ</string>
     <string name="x_x_weeks_on_goal">บรรลุเป้าหมาย %1$d/%2$d สัปดาห์</string>
     <string name="x_x_words">%1$d / %2$d คำ</string>
-    <string name="x_x_x_free_topics">%1$s · หัวข้อฟรี %2$d/%3$d</string>
     <string name="x_x_x_topics">%1$s · %2$d/%3$d หัวข้อ</string>
     <string name="x_year">%1$s / ปี</string>
     <string name="year_in_review">สรุปปี</string>
@@ -1274,10 +1303,6 @@
     <string name="you_have_1_puzzle_piece">คุณมีชิ้นส่วน 1 ชิ้นแล้ว</string>
     <string name="you_have_x_learned_words_waiting_for_review">คุณมี %1$d คำที่เรียนแล้วรอทบทวนอยู่</string>
     <string name="you_haven_t_learned_any_words_from_this_source_y">คุณยังไม่ได้เรียนคำใดจากแหล่งนี้</string>
-    <string name="you_learned_x_new_meanings">คุณเรียนความหมายใหม่ %1$d ความหมาย</string>
-    <string name="you_learned_x_new_meanings_and_reviewed_x_words">คุณเรียนความหมายใหม่ %1$d ความหมาย และทบทวน %2$d คำ</string>
-    <string name="you_learned_x_new_words_and_x_new_meanings">คุณเรียนคำใหม่ %1$d คำ และความหมายใหม่ %2$d ความหมาย</string>
-    <string name="you_learned_x_new_words_x_new_meanings_and_revie">คุณเรียนคำใหม่ %1$d คำ ความหมายใหม่ %2$d ความหมาย และทบทวน %3$d คำ</string>
     <string name="you_ll_learn_this_meaning_in_your_next_session">คุณจะได้เรียนความหมายนี้ในรอบถัดไป</string>
     <string name="you_lose_this_piece">เสียชิ้นนี้ไป</string>
     <string name="you_mostly_study_in_the_afternoon">คุณมักเรียนตอนบ่าย</string>
@@ -1302,7 +1327,6 @@
     <string name="you_ve_learned_every_new_word_in_x_you_can_still">คุณเรียนคำใหม่ใน %1$s ครบแล้ว ยังทบทวนและฝึกได้อยู่ เลือกคอลเลกชันอื่นเพื่อเรียนคำใหม่</string>
     <string name="you_ve_learned_every_new_word_in_x_you_can_still_2">คุณเรียนคำใหม่ใน %1$s ครบแล้ว ยังทบทวนและฝึกได้อยู่ เลือกหัวข้อหรือคอลเลกชันอื่นเพื่อเรียนคำใหม่</string>
     <string name="you_ve_learned_every_word_in_x">คุณเรียนทุกคำใน %1$s แล้ว</string>
-    <string name="you_ve_learned_every_word_in_x_2">คุณเรียนทุกคำใน %1$s แล้ว!</string>
     <string name="you_ve_learned_on_many_different_days_at_your_ow">คุณเรียนมาหลายวัน ตามจังหวะของตัวเอง</string>
     <string name="you_ve_learned_your_x_free_words">คุณเรียนคำฟรีครบ %1$d คำแล้ว</string>
     <string name="you_ve_learned_your_x_free_words_keep_learning_w">คุณเรียนคำฟรีครบ %1$d คำแล้ว เรียนต่อได้แบบไม่จำกัด</string>

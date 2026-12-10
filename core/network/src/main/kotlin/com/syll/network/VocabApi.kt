@@ -78,6 +78,11 @@ interface VocabApi {
     suspend fun publicPlacementTest(): List<PlacementQuestion>
     suspend fun scorePlacementTest(answers: List<PlacementAnswer>): PlacementResult
     suspend fun publicCatalog(locale: String): PublicCatalog
+    /**
+     * The distinct words of the chosen topics (a word can sit in several, so chip counts can add up to more).
+     * Null when this API can't count them.
+     */
+    suspend fun publicWordCount(collectionId: String, topicIds: List<String>, locale: String): Int? = null
 
     suspend fun learnHome(): LearnHome
     /** Records that the review-load choice was shown, so other devices don't ask again. */
@@ -259,7 +264,7 @@ class LiveVocabApi(private val client: ApiClient) : VocabApi {
     }
 
     override suspend fun updateScope(scope: LearningScope) {
-        client.sendRaw(post("me/scope", scope, LearningScope.serializer()).copy(method = ApiRequest.Method.PUT))
+        client.sendRaw(postJson("me/scope", scope.toJson()).copy(method = ApiRequest.Method.PUT))
     }
 
     override suspend fun catalog(): List<CatalogCollection> =
@@ -273,6 +278,13 @@ class LiveVocabApi(private val client: ApiClient) : VocabApi {
 
     override suspend fun publicCatalog(locale: String): PublicCatalog =
         client.send(get("public/catalog/collections", requiresAuth = false).copy(query = listOf("locale" to locale)), PublicCatalog.serializer())
+
+    override suspend fun publicWordCount(collectionId: String, topicIds: List<String>, locale: String): Int? =
+        client.send(
+            get("public/catalog/collections/$collectionId/word-count", requiresAuth = false)
+                .copy(query = listOf("topicIds" to topicIds.joinToString(","), "locale" to locale)),
+            WordCountResponse.serializer(),
+        ).totalWords
 
     override suspend fun learnHome(): LearnHome = client.send(get("me/learn-home"), LearnHome.serializer())
 

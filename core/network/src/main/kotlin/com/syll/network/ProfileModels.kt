@@ -4,6 +4,7 @@ import com.syll.domain.LenientEnumSerializer
 
 import com.syll.domain.CatalogEntry
 import com.syll.domain.CefrLevel
+import com.syll.domain.LevelTopicProgress
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.descriptors.PrimitiveKind
@@ -12,6 +13,7 @@ import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
@@ -39,8 +41,38 @@ data class UserSettings(
     val dailySpeaking: Boolean? = null,
 )
 
+/**
+ * iOS `LearningScope`: the scope as `GET /me` returns it and as `PUT /me/scope` takes it (FRONTEND_FLOW §3.2).
+ * A level collection sends only [priorityTopicIds]; a topic collection sends [topicIds] (in learning order) and
+ * [sequential]. The endpoint is strict: send it with [toJson], which leaves out nulls and [organizedBy].
+ */
 @Serializable
-data class LearningScope(val collectionId: String, val topicIds: List<String>)
+data class LearningScope(
+    val collectionId: String,
+    /** `level` or `topic`. Read only; null from an older backend. */
+    val organizedBy: String? = null,
+    /** Topic collections: the chosen topics in learning order. A level collection's server value is `[]`. */
+    val topicIds: List<String>? = null,
+    val priorityTopicIds: List<String>? = null,
+    val sequential: Boolean? = null,
+) {
+    fun toJson(): JsonObject = buildJsonObject {
+        put("collectionId", collectionId)
+        topicIds?.let { ids -> put("topicIds", buildJsonArray { ids.forEach { add(JsonPrimitive(it)) } }) }
+        priorityTopicIds?.let { ids -> put("priorityTopicIds", buildJsonArray { ids.forEach { add(JsonPrimitive(it)) } }) }
+        sequential?.let { put("sequential", it) }
+    }
+
+    companion object {
+        /** What the app sends for a plan (iOS `LearningScope(plan:)`). */
+        fun of(preferences: com.syll.domain.LearningPreferences): LearningScope =
+            if (preferences.isByLevel) {
+                LearningScope(preferences.collectionId, priorityTopicIds = preferences.priorityTopicIds.sorted())
+            } else {
+                LearningScope(preferences.collectionId, topicIds = preferences.scopeTopicIds, sequential = preferences.sequentialTopics)
+            }
+    }
+}
 
 @Serializable
 data class ReviewPause(val collectionId: String)
@@ -64,7 +96,7 @@ data class PremiumPlan(
 
     /** What the free tier still allows. Null whenever nothing limits the learner. */
     @Serializable
-    data class Limits(val maxTopics: Int, val maxNewWords: Int, val newWordsUsed: Int) {
+    data class Limits(val maxNewWords: Int, val newWordsUsed: Int) {
         val newWordsLeft: Int get() = maxOf(maxNewWords - newWordsUsed, 0)
     }
 
@@ -157,7 +189,8 @@ data class UserProfile(
     val speechAllowance: SpeechAllowance? = null,
     val features: AppFeatures? = null,
 ) {
-    val hasFinishedOnboarding: Boolean get() = proficiencyLevel != null && scope != null
+    /** A topic-organised collection has no level, so the scope alone settles it. */
+    val hasFinishedOnboarding: Boolean get() = scope != null
 }
 
 /**
@@ -264,7 +297,26 @@ data class CatalogTopic(
     val iosIcon: String? = null,
     /** `#RRGGBB` set by an admin. */
     val color: String? = null,
+    /** Distinct words (not meanings) in the topic; null from a backend that predates scope-and-level. */
+    val totalWords: Int? = null,
 )
+
+/** One CEFR level of a level-organised collection: its size and the topics that set it apart. */
+@Serializable
+data class CatalogLevel(
+    val level: CefrLevel,
+    val totalWords: Int? = null,
+    val learnedWords: Int? = null,
+    /** How many topics have words at this level. */
+    val topicCount: Int? = null,
+    /** The topics that characterise this level (at most three), by id. */
+    val featuredTopicIds: List<String>? = null,
+    /** Words and progress per topic at this level. */
+    val topics: List<CatalogLevelTopic>? = null,
+)
+
+@Serializable
+data class CatalogLevelTopic(val topicId: String, val totalWords: Int? = null, val learnedWords: Int? = null)
 
 @Serializable
 data class CatalogCollection(
@@ -277,13 +329,35 @@ data class CatalogCollection(
     val totalMeanings: Int? = null,
     /** `#RRGGBB` set by an admin. */
     val color: String? = null,
+    /** `level` or `topic`: how the collection is divided. Null from an older backend. */
+    val organizedBy: String? = null,
+    val totalWords: Int? = null,
+    val learnedWords: Int? = null,
+    /** Level-organised collections only. */
+    val levels: List<CatalogLevel>? = null,
+    val levelRange: LevelRange? = null,
 ) {
+    @Serializable
+    data class LevelRange(val from: CefrLevel, val to: CefrLevel)
+
     fun toEntry() = CatalogEntry(
         id = id, slug = slug, title = title, description = description,
         topics = topics.map {
-            CatalogEntry.TopicEntry(it.id, it.slug, it.title, it.learnedMeanings, it.totalMeanings, it.iosIcon, it.color)
+            CatalogEntry.TopicEntry(it.id, it.slug, it.title, it.learnedMeanings, it.totalMeanings, it.iosIcon, it.color, it.totalWords)
         },
         learnedMeanings = learnedMeanings, totalMeanings = totalMeanings, color = color,
+        organizedBy = organizedBy, totalWords = totalWords, learnedWords = learnedWords,
+        levels = levels.orEmpty().map { level ->
+            CatalogEntry.LevelEntry(
+                level = level.level,
+                totalWords = level.totalWords,
+                learnedWords = level.learnedWords,
+                topicCount = level.topicCount,
+                featuredTopicIds = level.featuredTopicIds.orEmpty(),
+                topics = level.topics.orEmpty().map { LevelTopicProgress(it.topicId, it.totalWords ?: 0, it.learnedWords ?: 0) },
+            )
+        },
+        levelRange = levelRange?.let { it.from to it.to },
     )
 }
 
@@ -292,14 +366,10 @@ internal data class CatalogResponse(val collections: List<CatalogCollection>)
 
 /** The catalog served before sign-up (FRONTEND_FLOW §3.1): no progress counts. */
 @Serializable
-data class PublicCatalog(
-    val collections: List<CatalogCollection>,
-    /** Null when the free plan caps nothing. */
-    val freeLimits: FreeLimits? = null,
-) {
-    @Serializable
-    data class FreeLimits(val maxTopics: Int)
-}
+data class PublicCatalog(val collections: List<CatalogCollection>)
+
+@Serializable
+internal data class WordCountResponse(val totalWords: Int)
 
 @Serializable
 internal data class PlacementTestResponse(val questions: List<PlacementQuestion>)

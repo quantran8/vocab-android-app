@@ -34,7 +34,6 @@ private val serverMessages = mapOf(
     "REPORT_LIMIT_REACHED" to R.string.you_ve_sent_the_most_reports_for_today,
     "RANKING_DISABLED" to R.string.the_leaderboard_isn_t_open_yet,
     "FREE_COLLECTION_LOCKED" to R.string.the_free_plan_keeps_the_first_collection_you_cho,
-    "FREE_TOPIC_LIMIT" to R.string.the_free_plan_has_a_limit_on_topics_upgrade_to_p,
     "PREMIUM_REQUIRED" to R.string.this_needs_syll_premium,
     "RATE_LIMITED" to R.string.too_many_tries_please_wait_a_minute_and_try_agai,
     "REDEEM_INVALID" to R.string.that_code_isn_t_valid_check_it_and_try_again,

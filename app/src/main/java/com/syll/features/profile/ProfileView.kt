@@ -189,7 +189,10 @@ fun ProfileView(
             com.syll.features.yearreview.YearAlbumShelf(onOpenYearAlbum, { albumYear = it }, Modifier.padding(top = Spacing.xl))
         }
 
-        LevelSection(learner.profile?.proficiencyLevel?.name, onEditLevel, Modifier.padding(top = Spacing.xl))
+        // Only a collection divided by level has a level; topic collections don't use one.
+        if (preferences.isByLevel) {
+            LevelSection(learner.profile?.proficiencyLevel?.name, onEditLevel, Modifier.padding(top = Spacing.xl))
+        }
         FocusSection(preferences, onEditFocus, Modifier.padding(top = Spacing.xl))
         RoutineSection(
             preferences,
@@ -272,7 +275,7 @@ private fun LevelSection(level: String?, onEdit: () -> Unit, modifier: Modifier)
     Column(modifier) {
         SectionTitle(stringResource(R.string.your_level)) { EditLink(stringResource(R.string.edit_level), onEdit) }
         Column(Modifier.fillMaxWidth().cardSurface()) {
-            DataRow(stringResource(R.string.english_level), level ?: stringResource(R.string.not_set))
+            DataRow(stringResource(R.string.vocabulary_level), level ?: stringResource(R.string.not_set))
         }
     }
 }

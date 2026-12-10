@@ -190,7 +190,18 @@ fun HomeView(actions: HomeActions, modifier: Modifier = Modifier) {
                 com.syll.features.dailychallenge.PuzzleEntryCard(actions.onOpenPuzzle, Modifier.padding(top = Spacing.m))
             }
             CatalogState.collection(plan.current.collectionId)?.let { collection ->
-                LearningSection(collection, actions.onChooseTopics, Modifier.padding(top = Spacing.xl))
+                // A level collection reads by level, once the backend has described its levels.
+                if (collection.isByLevel && collection.levels.isNotEmpty()) {
+                    LevelLearningSection(
+                        collection = collection,
+                        level = learner.profile?.proficiencyLevel,
+                        priorityTopics = plan.current.priorityTopics,
+                        onChange = actions.onChooseTopics,
+                        modifier = Modifier.padding(top = Spacing.xl),
+                    )
+                } else {
+                    LearningSection(collection, actions.onChooseTopics, Modifier.padding(top = Spacing.xl))
+                }
             }
             // History comes after what to learn today; a failure here never blocks the lesson above.
             com.syll.features.journey.LearningJourneyCard(actions.onOpenJourney, Modifier.padding(top = Spacing.xl))
@@ -404,6 +415,17 @@ private fun DailyLessonCard(status: DailyLessonStatus, due: Int, actions: HomeAc
                 }
             }
 
+            if (!isLoading) {
+                completionNotice()?.let {
+                    Text(
+                        it,
+                        style = Typography.secondary.copy(fontWeight = FontWeight.SemiBold),
+                        color = SyllColors.success,
+                        modifier = Modifier.padding(top = Spacing.xs),
+                    )
+                }
+            }
+
             val freeMax = status.freeWordsUsedUp
             when {
                 isLoading -> SessionPartsSkeleton(Modifier.padding(top = Spacing.m))
@@ -558,9 +580,32 @@ private fun DailyLessonCard(status: DailyLessonStatus, due: Int, actions: HomeAc
 @Composable
 private fun appLocale(): Locale = ConfigurationCompat.getLocales(LocalConfiguration.current)[0] ?: Locale.getDefault()
 
+/** "Finished Travel. New words now come from other topics." until the next Daily is planned (the server clears it). */
+@Composable
+private fun completionNotice(): String? {
+    val scope = LocalLearnerStore.current.home?.scope ?: return null
+    val names = scope.justCompletedTopicIds.orEmpty().mapNotNull { topicName(it) }
+    if (names.isEmpty()) return null
+    val list = ListFormatter.getInstance(appLocale()).format(names)
+    val next = scope.sequence?.currentTopicId?.let { topicName(it) }
+    return if (next != null) {
+        stringResource(R.string.finished_x_now_on_to_x, list, next)
+    } else {
+        stringResource(R.string.finished_x_new_words_now_come_from_other_topics, list)
+    }
+}
+
+@Composable
+private fun topicName(id: String): String? {
+    val collection = CatalogState.collections.firstOrNull { c -> c.topics.any { it.id == id } } ?: return null
+    return collection.topics.first { it.id == id }.displayName(collection)
+}
+
 @Composable
 private fun topicNames(): String {
     val plan = LocalLearningPlanStore.current
+    // A level collection is learned whole: naming its dozen topics would say nothing.
+    plan.current.collection?.takeIf { it.isByLevel }?.let { return it.displayName() }
     val names = CatalogState.collections.flatMap { c -> c.topics.map { c to it } }
         .filter { (_, topic) -> topic.id in plan.current.topicIds }
         .map { (c, topic) -> topic.displayName(c) }
@@ -664,9 +709,23 @@ private const val COLLAPSED_TOPIC_LIMIT = 3
 @Composable
 private fun LearningSection(collection: VocabCollection, onChooseTopics: () -> Unit, modifier: Modifier = Modifier) {
     val plan = LocalLearningPlanStore.current
+    val learner = LocalLearnerStore.current
     var showsAllTopics by rememberSaveable { mutableStateOf(false) }
     val mark = CollectionMarkColor.color(collection)
-    val topics = collection.topics.filter { it.id in plan.current.topicIds }
+    val preferences = plan.current
+    // Learning one by one: the topics in their learning order, the current one and the next named under the name.
+    val topics = if (preferences.sequentialTopics) {
+        preferences.orderedTopicIds.mapNotNull { id -> collection.topics.firstOrNull { it.id == id } }
+    } else {
+        collection.topics.filter { it.id in preferences.topicIds }
+    }
+    // The server knows which topics still have words, so its sequence wins over this device's order.
+    val sequence = learner.home?.scope?.sequence
+    val open = run {
+        val current = sequence?.currentTopicId?.let { id -> collection.topics.firstOrNull { it.id == id } }
+        val next = sequence?.nextTopicId?.let { id -> collection.topics.firstOrNull { it.id == id } }
+        if (current != null) listOfNotNull(current, next) else topics.filter { !it.isFinished }
+    }
 
     Column(modifier) {
         Row(Modifier.padding(bottom = Spacing.s), verticalAlignment = Alignment.CenterVertically) {
@@ -689,6 +748,18 @@ private fun LearningSection(collection: VocabCollection, onChooseTopics: () -> U
                         color = SyllColors.ink,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                val current = open.firstOrNull()
+                if (preferences.sequentialTopics && current != null) {
+                    Text(
+                        open.getOrNull(1)?.let { stringResource(R.string.learning_x_next_x, current.displayName(collection), it.displayName(collection)) }
+                            ?: stringResource(R.string.learning_x, current.displayName(collection)),
+                        style = Typography.secondary,
+                        color = SyllColors.mutedInk,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(top = Spacing.xxs),
                     )
                 }
                 val total = collection.total

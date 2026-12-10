@@ -125,7 +125,6 @@ class StubVocabApi(var storedSession: Boolean = true) : VocabApi {
     override suspend fun catalog() = catalogCollections
 
     var scopeError: Exception? = null
-    var freeLimits: PublicCatalog.FreeLimits? = null
     val publicCatalogLocales = mutableListOf<String>()
     var publicPlacementCalls = 0
         private set
@@ -141,7 +140,7 @@ class StubVocabApi(var storedSession: Boolean = true) : VocabApi {
     }
     override suspend fun publicCatalog(locale: String): PublicCatalog {
         publicCatalogLocales += locale
-        return PublicCatalog(catalogCollections, freeLimits)
+        return PublicCatalog(catalogCollections)
     }
 
     override suspend fun learnHome(): LearnHome = learnHomeResult.getOrThrow()

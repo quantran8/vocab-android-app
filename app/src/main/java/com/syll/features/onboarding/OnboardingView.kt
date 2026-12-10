@@ -1,11 +1,13 @@
 package com.syll.features.onboarding
 
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
-import com.syll.features.premium.PaywallReason
-import com.syll.features.premium.PaywallView
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.material.icons.outlined.Refresh
+import com.syll.designsystem.components.SkeletonLine
+import com.syll.designsystem.components.TextLink
+import com.syll.designsystem.components.skeletonAccessibility
+import com.syll.designsystem.components.skeletonSweep
+import com.syll.features.plan.topicSelectionTotal
+import com.syll.features.plan.wordsText
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
@@ -88,9 +90,10 @@ import kotlinx.coroutines.launch
 import java.time.LocalTime
 
 /**
- * iOS `OnboardingView`: Welcome → Level (optionally through the placement test) → Collection → Topics → Routine →
- * Ready → Account (docs/ui-mockup.html, flow 0b). It runs before sign-up: nothing is saved until the account
- * step. Welcome, the test, Ready and Account are whole screens; the four questions share [SetupFlow]'s frame.
+ * iOS `OnboardingView`: Welcome → Collection → Level (optionally through the placement test) or Topics → Routine →
+ * Ready → Account (ios_app docs/scope-and-level-proposal.md 3.2, 3.3). A collection is divided by level or by topic,
+ * so only one of the two follows it. It runs before sign-up: nothing is saved until the account step. Welcome, the
+ * test, Ready and Account are whole screens; the questions share [SetupFlow]'s frame.
  */
 @Composable
 fun OnboardingView() {
@@ -149,7 +152,7 @@ private fun WelcomeScreen() {
             SyllieView(SyllieMood.HAPPY, Modifier.size(267.dp, 220.dp))
             ScreenTitle(stringResource(R.string.hi_i_m_syllie), Modifier.padding(top = Spacing.l))
             Text(
-                stringResource(R.string.answer_four_quick_questions_and_i_ll_put_togethe),
+                stringResource(R.string.answer_a_few_quick_questions_and_i_ll_put_togeth),
                 style = Typography.body,
                 color = SyllColors.bodyInk,
                 textAlign = TextAlign.Center,
@@ -191,10 +194,10 @@ fun OnboardingTitle(title: String, subtitle: String? = null) {
 
 // Setup flow
 
-/** Steps counted by the header: Level, Collection, Topics, Routine. */
-private const val SETUP_STEP_COUNT = 4
+/** Steps counted by the header: Collection, then Level or Topics (whichever the collection is divided by), Routine. */
+private const val SETUP_STEP_COUNT = 3
 
-/** One persistent frame for the four questions. The header and pinned action stay; only the content slides. */
+/** One persistent frame for the questions. The header and pinned action stay; only the content slides. */
 @Composable
 private fun SetupFlow() {
     val store = LocalOnboardingStore.current
@@ -202,14 +205,13 @@ private fun SetupFlow() {
     val motion = LocalMotion.current
     val scope = rememberCoroutineScope()
     val stepNumber = when (store.step) {
-        OnboardingStore.Step.COLLECTION -> 2
-        OnboardingStore.Step.TOPICS -> 3
-        OnboardingStore.Step.ROUTINE -> 4
+        OnboardingStore.Step.LEVEL, OnboardingStore.Step.TOPICS -> 2
+        OnboardingStore.Step.ROUTINE -> 3
         else -> 1
     }
     val canAct = when (store.step) {
-        OnboardingStore.Step.LEVEL -> store.level != null && !store.isSaving
         OnboardingStore.Step.COLLECTION -> store.canContinueFromCollection
+        OnboardingStore.Step.LEVEL -> store.canContinueFromLevel
         OnboardingStore.Step.TOPICS -> store.canContinueFromTopics
         OnboardingStore.Step.ROUTINE -> store.draft.isComplete && !store.isSaving
         else -> false
@@ -226,21 +228,33 @@ private fun SetupFlow() {
             contentAlignment = Alignment.TopStart,
         ) { step ->
             when (step) {
-                OnboardingStore.Step.COLLECTION -> CollectionStep()
+                OnboardingStore.Step.LEVEL -> LevelStep()
                 OnboardingStore.Step.TOPICS -> TopicsStep()
                 OnboardingStore.Step.ROUTINE -> RoutineStep()
-                else -> LevelStep()
+                else -> CollectionStep()
             }
         }
 
         PinnedActionBar {
+            // The topics step says what the choice adds up to, and what's missing while nothing is chosen.
+            if (store.step == OnboardingStore.Step.TOPICS) {
+                topicSelectionTotal(store.draft, store.chosenWordCount)?.let {
+                    Text(
+                        it,
+                        style = Typography.micro.copy(fontWeight = FontWeight.SemiBold),
+                        color = SyllColors.mutedInk,
+                        modifier = Modifier.align(Alignment.CenterHorizontally),
+                    )
+                }
+            }
             PrimaryButton(
                 title = stringResource(if (store.step == OnboardingStore.Step.ROUTINE) R.string.create_my_study_plan else R.string.s_continue),
+                requirement = if (store.step == OnboardingStore.Step.TOPICS) stringResource(R.string.choose_at_least_one_topic) else null,
                 enabled = canAct,
                 onClick = {
                     when (store.step) {
-                        OnboardingStore.Step.LEVEL -> scope.launch { store.continueToCollection() }
-                        OnboardingStore.Step.COLLECTION -> store.continueToTopics()
+                        OnboardingStore.Step.COLLECTION -> store.continueFromCollection()
+                        OnboardingStore.Step.LEVEL -> store.continueFromLevel()
                         OnboardingStore.Step.TOPICS -> store.continueToRoutine()
                         OnboardingStore.Step.ROUTINE -> scope.launch { store.createFlow(isSignedIn = auth.phase == AuthStore.Phase.SIGNED_IN) }
                         else -> Unit
@@ -305,7 +319,10 @@ private fun LevelStep() {
     val store = LocalOnboardingStore.current
     val placement = LocalPlacementTestStore.current
     StepPage {
-        OnboardingTitle(stringResource(R.string.what_s_your_english_level))
+        OnboardingTitle(
+            stringResource(R.string.how_strong_is_your_vocabulary),
+            stringResource(R.string.syll_brings_words_at_this_level_and_above_first),
+        )
         Box(Modifier.padding(top = Spacing.l)) {
             PlacementTestCard(onClick = {
                 placement.start(savesLevel = false)
@@ -313,7 +330,7 @@ private fun LevelStep() {
             })
         }
         Eyebrow(stringResource(R.string.or_choose_it_yourself), Modifier.padding(top = Spacing.l, bottom = Spacing.xs))
-        LevelList(store.level, onSelect = store::selectLevel)
+        LevelList(store.level, store.draft.collection, onSelect = store::selectLevel)
         SaveErrorText(store.errorMessage)
     }
 }
@@ -337,45 +354,65 @@ private fun PlacementScreen() {
 @Composable
 private fun CollectionStep() {
     val store = LocalOnboardingStore.current
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(Unit) {
+        if (!store.isCatalogReady) store.loadCatalog()
+    }
     StepPage {
         OnboardingTitle(
             stringResource(R.string.which_collection_do_you_want_to_learn),
             stringResource(R.string.pick_one_you_can_change_it_any_time),
         )
         Box(Modifier.padding(top = Spacing.l)) {
-            CollectionList(store.draft.collectionId, onSelect = store::selectCollection)
+            when {
+                store.isCatalogReady -> CollectionList(store.draft.collectionId, onSelect = store::selectCollection)
+                store.catalogFailed -> Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                    SaveErrorText(store.errorMessage)
+                    TextLink(stringResource(R.string.try_again_2), onClick = { scope.launch { store.loadCatalog() } }, icon = Icons.Outlined.Refresh)
+                }
+                else -> CollectionListSkeleton()
+            }
+        }
+    }
+}
+
+/** Three rows the size of a collection row: name, one line of description, one of facts. */
+@Composable
+private fun CollectionListSkeleton() {
+    Column(Modifier.fillMaxWidth().cardSurface().skeletonSweep().skeletonAccessibility()) {
+        repeat(3) { index ->
+            if (index > 0) CardDivider()
+            Column(Modifier.fillMaxWidth().padding(Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
+                SkeletonLine(Typography.emphasis, width = 120.dp)
+                SkeletonLine(Typography.micro)
+                SkeletonLine(Typography.caption, width = 180.dp)
+            }
         }
     }
 }
 
 // Topics
 
+/** Only for a collection divided by topic: nothing is chosen yet, and every chip says how many words it holds. */
 @Composable
 private fun TopicsStep() {
     val store = LocalOnboardingStore.current
-    val learner = LocalLearnerStore.current
-    // The account's own cap once there is one (a Premium learner has none), else the free plan's.
-    val maxTopics = if (learner.profile == null) store.freeMaxTopics else learner.maxTopics
-    var paywallReason by remember { mutableStateOf<PaywallReason?>(null) }
-    paywallReason?.let { PaywallView(it, onDismiss = { paywallReason = null }) }
+    LaunchedEffect(store.draft.topicIds) { store.refreshWordCount() }
     StepPage {
         OnboardingTitle(
-            stringResource(R.string.which_topics_interest_you),
-            stringResource(R.string.new_words_come_from_the_topics_you_choose),
+            stringResource(R.string.which_topics_do_you_need_to_review),
+            stringResource(R.string.choose_the_topics_you_need_to_review),
         )
         store.draft.collection?.let { collection ->
             Box(Modifier.padding(top = Spacing.l)) {
                 TopicPicker(
                     collection = collection,
                     selectedIds = store.draft.topicIds,
-                    // Past the free limit nothing is added; Premium is offered instead.
-                    onToggleTopic = {
-                        if (!store.toggleTopic(it, maxTopics) && maxTopics != null) paywallReason = PaywallReason.Topics(maxTopics)
-                    },
-                    onToggleAll = { store.toggleAllTopics(maxTopics) },
+                    onToggleTopic = store::toggleTopic,
+                    onToggleAll = store::toggleAllTopics,
                     countsSelection = true,
                     showsProgress = false,
-                    maxTopics = maxTopics,
+                    showsWordCounts = true,
                 )
             }
         }
@@ -437,18 +474,25 @@ private fun ReadyScreen() {
             )
 
             Column(Modifier.padding(top = Spacing.xl).cardSurface()) {
-                store.level?.let {
-                    SummaryRow(stringResource(R.string.level)) { Text(it.code) }
+                store.level?.takeIf { store.asksLevel }?.let {
+                    SummaryRow(stringResource(R.string.vocabulary_level)) { Text(it.code) }
                     CardDivider()
                 }
                 draft.collection?.let { collection ->
                     SummaryRow(stringResource(R.string.collection)) {
                         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
                             CollectionMarkDot(CollectionMarkColor.color(collection))
-                            Text(stringResource(R.string.x_x_topics, collection.displayName(), draft.topicIds.size), textAlign = TextAlign.End)
+                            Text(
+                                if (collection.isByLevel) collection.displayName() else stringResource(R.string.x_x_topics, collection.displayName(), draft.topicIds.size),
+                                textAlign = TextAlign.End,
+                            )
                         }
                     }
                     CardDivider()
+                    learnableWords(draft)?.let { words ->
+                        SummaryRow(stringResource(R.string.words_to_learn)) { Text(wordsText(words)) }
+                        CardDivider()
+                    }
                 }
                 SummaryRow(stringResource(R.string.each_session)) { Text(sessionSizeText(draft)) }
                 CardDivider()
@@ -489,6 +533,15 @@ private fun ReadyScreen() {
             )
         }
     }
+}
+
+/** The whole collection, or for a topic collection the chosen topics' words (null when a count is missing). */
+private fun learnableWords(draft: com.syll.domain.LearningPreferences): Int? {
+    val collection = draft.collection ?: return null
+    if (collection.isByLevel || draft.hasAllTopics) return collection.totalWords
+    val chosen = com.syll.domain.TopicCatalog.topics(draft.topicIds)
+    if (chosen.isEmpty() || chosen.any { it.totalWords == null }) return null
+    return chosen.sumOf { it.totalWords ?: 0 }
 }
 
 @Composable

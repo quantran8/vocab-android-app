@@ -6,6 +6,8 @@ import androidx.compose.runtime.setValue
 import com.syll.data.KeyValueStore
 import com.syll.domain.CefrLevel
 import com.syll.domain.LearningPreferences
+import com.syll.domain.TopicCatalog
+import com.syll.network.LearningScope
 import com.syll.network.UserSettings
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -19,7 +21,11 @@ interface PreferencesStoring {
 
 /** iOS `PendingOnboarding`: choices made before the account existed, sent once it does (FRONTEND_FLOW §3.1). */
 @Serializable
-data class PendingOnboarding(val level: CefrLevel, val preferences: LearningPreferences)
+data class PendingOnboarding(
+    /** Null for a topic-organised collection, which has no level. */
+    val level: CefrLevel? = null,
+    val preferences: LearningPreferences,
+)
 
 /** iOS `UserDefaultsPreferencesStore`, on [KeyValueStore]. */
 class KeyValuePreferencesStore(private val storage: KeyValueStore) : PreferencesStoring {
@@ -103,10 +109,28 @@ class LearningPlanStore(private val storage: PreferencesStoring, private val rem
      * The account already has a plan (new device, or back after sign-out). The server owns the scope and daily goal;
      * learning days and reminders stay on this device.
      */
-    fun adopt(collectionId: String, topicIds: List<String>, settings: UserSettings) {
-        val next = current.copy(
-            collectionId = collectionId,
-            topicIds = topicIds.toSet(),
+    fun adopt(scope: LearningScope, settings: UserSettings) {
+        val collection = TopicCatalog.collection(scope.collectionId)
+        // A level collection is learned whole and the server sends no topics for it.
+        val scoped = if (collection != null && collection.isByLevel) {
+            current.copy(
+                collectionId = scope.collectionId,
+                topicIds = collection.topicIds,
+                priorityTopicIds = scope.priorityTopicIds.orEmpty().toSet() intersect collection.topicIds,
+                sequentialTopics = false,
+                topicOrder = emptyList(),
+            )
+        } else {
+            val sequential = scope.sequential ?: false
+            current.copy(
+                collectionId = scope.collectionId,
+                topicIds = scope.topicIds.orEmpty().toSet(),
+                priorityTopicIds = emptySet(),
+                sequentialTopics = sequential,
+                topicOrder = if (sequential) scope.topicIds.orEmpty() else emptyList(),
+            )
+        }
+        val next = scoped.copy(
             sessionMinutes = settings.sessionMinutes,
             // Auto mode has no goal on the server: keep this device's last fixed goal for switching back.
             wordsPerDay = settings.dailyNewWordGoal?.let { minOf(it, LearningPreferences.WORDS_PER_DAY_RANGE.last) } ?: current.wordsPerDay,

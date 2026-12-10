@@ -6,6 +6,9 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -200,9 +203,9 @@ fun WordDetailSheet(
                     groupByPartOfSpeech(loaded.meanings) { it.meaning.partOfSpeech }.forEach { (partOfSpeech, items) ->
                         Column(Modifier.padding(top = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                             PartOfSpeechEyebrow(partOfSpeech)
-                            items.forEachIndexed { index, item ->
+                            items.forEach { item ->
                                 MeaningCard(
-                                    lemma, item, number = index + 1,
+                                    lemma, item,
                                     isExpanded = item.meaningId in expanded,
                                     pronunciationsDiffer = pronunciationsDiffer,
                                     isPlaying = playingMeaningId == item.meaningId && practice.audio.isPlaying,
@@ -320,7 +323,6 @@ private fun MeaningCardSkeleton(isExpanded: Boolean, textWidth: Dp) {
 private fun MeaningCard(
     lemma: String,
     item: WordDetail.Meaning,
-    number: Int,
     isExpanded: Boolean,
     pronunciationsDiffer: Boolean,
     isPlaying: Boolean,
@@ -335,24 +337,25 @@ private fun MeaningCard(
     val motion = LocalMotion.current
     val state = stringResource(if (isExpanded) R.string.expanded else R.string.collapsed)
     Column(Modifier.fillMaxWidth().cardSurface()) {
+        // Only the chevron sits beside the meaning, so no label length squeezes it (DESIGN_SYSTEM, word detail).
         Row(
             Modifier
                 .fillMaxWidth()
                 .defaultMinSize(minHeight = Spacing.rowMinHeight)
                 .pressScaleClickable(onClick = onToggle)
                 .semantics(mergeDescendants = true) { stateDescription = state }
-                .padding(horizontal = Spacing.m),
+                .padding(horizontal = Spacing.m, vertical = Spacing.s),
             horizontalArrangement = Arrangement.spacedBy(Spacing.s),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                "$number",
-                style = Typography.body.copy(fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum"),
-                color = SyllColors.ink400,
-                modifier = Modifier.width(Spacing.m),
-            )
-            Text(item.meaning.text, style = Typography.emphasis, color = SyllColors.ink, modifier = Modifier.weight(1f))
-            MeaningStatusPill(item, isQueued)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                Text(item.meaning.text, style = Typography.emphasis, color = SyllColors.ink)
+                if (pronunciationsDiffer) MeaningPronunciation(lemma, item.meaning.ipa, onPlay, isPlaying)
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
+                    MeaningStatusPill(item, isQueued)
+                    item.level?.let { LevelPill(it) }
+                }
+            }
             SymbolReplace(isExpanded) { open ->
                 Icon(
                     if (open) Icons.Outlined.KeyboardArrowUp else Icons.Outlined.KeyboardArrowDown,
@@ -362,18 +365,13 @@ private fun MeaningCard(
                 )
             }
         }
-        if (pronunciationsDiffer) {
-            Box(Modifier.padding(start = Spacing.xl + Spacing.s, bottom = Spacing.xs)) {
-                MeaningPronunciation(lemma, item.meaning.ipa, onPlay, isPlaying)
-            }
-        }
         // Opens with the `snap` spring; the content fades in place.
         AnimatedVisibility(
             isExpanded,
             enter = expandVertically(motion.animation(MotionTokens.snap), expandFrom = Alignment.Top) + fadeIn(motion.animation(MotionTokens.snap)),
             exit = shrinkVertically(motion.animation(MotionTokens.snap), shrinkTowards = Alignment.Top) + fadeOut(motion.animation(MotionTokens.snap)),
         ) {
-            Column(Modifier.padding(start = Spacing.xl + Spacing.s, end = Spacing.m, bottom = Spacing.s)) {
+            Column(Modifier.padding(horizontal = Spacing.m).padding(bottom = Spacing.m)) {
                 ExpandedMeaning(lemma, item, Modifier, isQueued, onLearnMeaning, queueError, onReport)
             }
         }
@@ -514,9 +512,27 @@ private fun SpeakingCell(speaking: MeaningSpeaking) {
 }
 
 /**
+ * iOS `LevelPill`: the meaning's CEFR level, on the word page only (never on the Learn card). One neutral colour for
+ * every level: it says where the meaning sits, not whether it is easy or hard for this learner.
+ */
+@Composable
+internal fun LevelPill(level: com.syll.domain.CefrLevel) {
+    val label = stringResource(R.string.level_x, level.code)
+    Text(
+        level.code,
+        style = Typography.micro.copy(fontWeight = FontWeight.Bold),
+        color = SyllColors.ink700,
+        modifier = Modifier
+            .background(SyllColors.neutralSurface, CircleShape)
+            .padding(horizontal = Spacing.xs, vertical = Spacing.xxs)
+            .clearAndSetSemantics { contentDescription = label },
+    )
+}
+
+/**
  * iOS `MeaningStatusPill`: a meaning's one status pill: Not learned · Learned · Needs practice (latest answer missed,
- * the Weak Words definition), or Next session once picked with "Learn this meaning". Sits on the meaning's row so it
- * shows on a closed card too; plain text, not a button.
+ * the Weak Words definition), or Next session once picked with "Learn this meaning". Sits under the meaning, before the
+ * level, so it shows on a closed card too; plain text, not a button.
  */
 @Composable
 internal fun MeaningStatusPill(item: WordDetail.Meaning, isQueued: Boolean = false) {

@@ -46,7 +46,7 @@
     <string name="an_offer_for_you">あなたへの特別オファー</string>
     <string name="an_untimed_practice_round_with_example_words_it">例の単語で行う時間無制限の練習ラウンドです。星は獲得できません。</string>
     <string name="another_challenge_is_still_open">別のチャレンジがまだ進行中です</string>
-    <string name="answer_four_quick_questions_and_i_ll_put_togethe">4つの簡単な質問に答えてください。あなたに合った毎日のレッスンを用意します。</string>
+    <string name="answer_a_few_quick_questions_and_i_ll_put_togeth">いくつかの簡単な質問に答えてください。あなたに合った毎日のレッスンを用意します。</string>
     <string name="answer_slot_in_x">回答欄の場所: %1$s</string>
     <string name="answers">回答</string>
     <string name="app">アプリ</string>
@@ -93,7 +93,9 @@
     <string name="business">ビジネス</string>
     <string name="business_travel">出張</string>
     <string name="buy_lifetime">買い切りで購入</string>
+    <string name="by_level">レベル別</string>
     <string name="by_time">時間で</string>
+    <string name="by_topic">トピック別</string>
     <string name="by_words">単語数で</string>
     <string name="can_t_reach_syll_check_your_connection_and_try_a">Syllに接続できません。通信状況を確認して、もう一度お試しください。</string>
     <string name="can_t_speak_now">今は話せません</string>
@@ -121,7 +123,10 @@
     <string name="check_your_email">メールをご確認ください</string>
     <string name="choose_a_collection_or_topics_to_practice">練習するコレクションやトピックを選ぶ</string>
     <string name="choose_a_different_level">別のレベルを選ぶ</string>
+    <string name="choose_a_level">レベルを選ぶ</string>
+    <string name="choose_a_level_to_save">保存するにはレベルを選んでください</string>
     <string name="choose_another_collection">別のコレクションを選ぶ</string>
+    <string name="choose_at_least_2_topics_to_set_an_order">順番を決めるには2つ以上のトピックを選んでください</string>
     <string name="choose_at_least_one_day">1日以上選んでください</string>
     <string name="choose_at_least_one_learning_day">学習する日を1日以上選んでください</string>
     <string name="choose_at_least_one_topic">トピックを1つ以上選んでください</string>
@@ -129,6 +134,7 @@
     <string name="choose_more_topics">トピックをさらに選ぶ</string>
     <string name="choose_my_level">レベルを自分で選ぶ</string>
     <string name="choose_the_level_that_feels_closest_you_can_chan">いちばん近いと感じるレベルを選んでください。いつでも変更できます。</string>
+    <string name="choose_the_topics_you_need_to_review">復習したいトピックを選んでください。</string>
     <string name="choose_the_word_that_fits_naturally">自然に合う単語を選んでください。</string>
     <string name="choose_topics">トピックを選択</string>
     <string name="choose_what_s_wrong">問題を選んでください</string>
@@ -156,6 +162,7 @@
     <string name="comeback_word">逆転した単語</string>
     <string name="coming_back_for_review">復習で再登場します</string>
     <string name="committed">コツコツ型</string>
+    <string name="common_words_first">よく使う単語から</string>
     <string name="communication">コミュニケーション</string>
     <string name="compare_the_lp_you_earn_this_week_with_other_lea">今週獲得したLPをほかの学習者と比べましょう。毎週月曜日にリセットされます。</string>
     <string name="complete">完了</string>
@@ -217,6 +224,7 @@
     <string name="distance">距離</string>
     <string name="done">完了</string>
     <string name="double_tap_to_wake_him_up">ダブルタップして起こします</string>
+    <string name="drag_to_change_the_order_it_takes_effect_from_th">ドラッグして順番を変えられます。次のセッションから反映されます。</string>
     <string name="duration">期間</string>
     <string name="each_session">1回の学習</string>
     <string name="each_session_adds_up_to_3_more_meanings_of_words">毎回、よく覚えた単語のほかの意味を最大3つ追加します。</string>
@@ -239,12 +247,11 @@
     <string name="elementary">初級</string>
     <string name="email">メールアドレス</string>
     <string name="empty">空</string>
-    <string name="english_level">英語レベル</string>
     <string name="enter_the_code_you_received_to_unlock_syll_premi">受け取ったコードを入力して Syll Premium を利用できるようにします。</string>
     <string name="enter_the_email_you_signed_up_with_we_ll_send_yo">登録したメールアドレスを入力してください。新しいパスワードを設定するためのコードをお送りします。</string>
     <string name="environment">環境</string>
     <string name="estimated">推定</string>
-    <string name="every_collection_and_topic">すべてのコレクションとトピック</string>
+    <string name="every_collection">すべてのコレクション</string>
     <string name="every_day">毎日</string>
     <string name="everyday">日常</string>
     <string name="everyday_english">日常英語</string>
@@ -269,15 +276,20 @@
     <string name="find_another_meaning">別の意味を探す</string>
     <string name="find_meaning">意味を探す</string>
     <string name="finish_it_where_you_started_it_or_try_again_in_a">開始した場所で最後まで進めるか、数分後にもう一度お試しください。</string>
+    <string name="finish_one_topic_before_the_next">1つのトピックを終えてから次へ</string>
     <string name="finish_today_s_flow_and_your_words_will_collect">今日のフローを終えると、単語がここにたまります。</string>
     <string name="finish_your_first_session_to_begin">最初のセッションを終えると始まります。</string>
     <string name="finished">学習完了</string>
+    <string name="finished_topics">学び終えたトピック</string>
+    <string name="finished_x_new_words_now_come_from_other_topics">%1$sを学び終えました。新しい単語は他のトピックから出ます。</string>
+    <string name="finished_x_now_on_to_x">%1$sを学び終えました。次は%2$sです。</string>
     <plurals name="finished_x_topics">
         <item quantity="other">%1$dトピックを修了</item>
     </plurals>
     <string name="first_and_latest_word">最初の単語と最新の単語</string>
     <string name="first_session_of_the_year_x">この1年の最初のレッスン：%1$s</string>
     <string name="first_steps">はじめの一歩</string>
+    <string name="first_x">最初: %1$s</string>
     <string name="fix_the_spelling">スペルを直す</string>
     <string name="flip_letters">フリップレターズ</string>
     <string name="flow_complete">フロー完了</string>
@@ -294,7 +306,7 @@
         <item quantity="other">%1$d回忘れた。</item>
     </plurals>
     <string name="free">無料</string>
-    <string name="free_1_collection_x_topics">無料：1 コレクション、%1$d トピック</string>
+    <string name="free_1_collection">無料：1コレクション</string>
     <string name="free_x_words">無料：%1$d 語</string>
     <string name="from_the_second_year_x_year_cancel_anytime">2年目以降: %1$s / 年。いつでも解約できます。</string>
     <string name="from_the_server">サーバーから</string>
@@ -321,9 +333,9 @@
     <string name="hiring">採用</string>
     <string name="home">ホーム</string>
     <string name="how_long_do_you_want_each_session_to_be">1回の学習時間はどれくらいにしますか？</string>
+    <string name="how_strong_is_your_vocabulary">あなたの語彙力はどのくらいですか？</string>
     <string name="how_the_words_are_picked">単語の選ばれ方</string>
     <string name="i_know_this_meaning">この意味は知っています</string>
-    <string name="i_know_this_word">この単語は知っています</string>
     <string name="ielts">IELTS</string>
     <string name="if_you_join_your_name_avatar_tier_and_lp_this_we">参加すると、あなたの名前、アバター、ティア、今週のLPが公開されます。</string>
     <string name="if_you_join_your_name_avatar_tier_and_lp_this_we_2">参加すると、あなたの名前、アバター、ティア、今週のLPが公開されます。メールアドレス、レベル、学習した単語は表示されません。</string>
@@ -401,6 +413,10 @@
     <string name="learning">学習中</string>
     <string name="learning_days">学習する日</string>
     <string name="learning_journey">学習の歩み</string>
+    <string name="learning_now">学習中</string>
+    <string name="learning_order">学ぶ順番</string>
+    <string name="learning_x">学習中：%1$s</string>
+    <string name="learning_x_next_x">学習中：%1$s ・次は%2$s</string>
     <string name="leave">退出</string>
     <string name="leave_and_reset">退出してリセット</string>
     <string name="leave_for_now">いったん終了しますか？</string>
@@ -417,10 +433,10 @@
     <string name="letter_cascade">レターカスケード</string>
     <string name="letter_wave">レターウェーブ</string>
     <string name="letter_x_of_x_x">%2$d文字中%1$d文字目、%3$s</string>
-    <string name="level">レベル</string>
     <string name="level_cleared">レベルをクリア</string>
     <string name="level_complete">レベル完了</string>
     <string name="level_updated">レベルを更新しました</string>
+    <string name="level_x">レベル %1$s</string>
     <string name="level_x_cleared_x_of_3_stars">レベル%1$d、クリア済み、星3つ中%2$d個</string>
     <string name="level_x_is_open">レベル%1$dが解放されました。</string>
     <string name="level_x_locked">レベル%1$d、ロック中</string>
@@ -466,6 +482,7 @@
     <string name="microphone_access_is_off_you_can_turn_it_on_in_s">マイクへのアクセスがオフです。設定でオンにできます。</string>
     <string name="min">分</string>
     <string name="mistakes">ミス</string>
+    <string name="mix_topics">トピックを混ぜて</string>
     <string name="month">月</string>
     <string name="month_2">/ 月</string>
     <string name="monthly">月額</string>
@@ -497,7 +514,6 @@
     <string name="new_words">新しい単語</string>
     <string name="new_words_2">新しい単語</string>
     <string name="new_words_can_take_up_to_a_minute">新しい単語の準備には最大1分かかることがあります。</string>
-    <string name="new_words_come_from_the_topics_you_choose">新しい単語は、選んだトピックから出題されます。</string>
     <string name="new_words_complete">新しい単語 完了</string>
     <string name="new_words_per_day">1日の新しい単語数</string>
     <string name="new_words_per_month">月ごとの新しい単語</string>
@@ -507,6 +523,7 @@
     <string name="new_words_this_month">今月の新しい単語</string>
     <string name="new_words_this_week">今週の新しい単語</string>
     <string name="new_words_this_year">今年覚えた新しい単語</string>
+    <string name="new_words_will_start_near_x">新しい単語は%1$sあたりから始まります。</string>
     <string name="new_words_x">新しい単語 +%1$d</string>
     <string name="next">次へ</string>
     <string name="next_level">次のレベル</string>
@@ -538,6 +555,7 @@
     <string name="no_sessions_yet_finish_one_and_your_activity_sho">まだ学習していません。1回終えると、ここに記録が表示されます。</string>
     <string name="no_skills_measured_this_session">このセッションで測定したスキルはありません</string>
     <string name="no_tier_yet">ティアなし</string>
+    <string name="no_topic_details_yet">トピックの詳細はまだありません</string>
     <string name="no_weak_words_left">苦手な単語はありません</string>
     <string name="no_words_are_waiting_for_review_right_now">現在、復習待ちの単語はありません。</string>
     <string name="no_words_match_x">“%1$s” に一致する単語はありません</string>
@@ -577,6 +595,7 @@
     <string name="noun">名詞</string>
     <string name="now_fluent_x">すらすら言えるように (%1$d)</string>
     <string name="now_you_remember_it">今では覚えています。</string>
+    <string name="number_x_in_the_learning_order">学ぶ順番の%1$d番目</string>
     <string name="off">オフ</string>
     <string name="offensive_name">不快な名前</string>
     <string name="offer_ends_x">特典は%1$sまで</string>
@@ -591,11 +610,13 @@
     <string name="one_session_isn_t_mastery_come_back_to_the_words">1回のセッションで習得できるわけではありません。下の単語は、1〜2日後にもう一度見直しましょう。</string>
     <string name="one_stamp_set_a_year_since_the_year_you_started">学び始めた年から、1年に1つの切手セット。</string>
     <string name="one_time">1回のみ</string>
+    <string name="one_topic_at_a_time">1つずつ順番に</string>
     <string name="only_shown_on_the_leaderboard_if_you_join_it_you">リーダーボードに参加した場合のみ表示されます。メールアドレスは表示されません。</string>
     <string name="only_x_new_words_left_today_in_x">今日の%2$sの新しい単語は、あと%1$d語です</string>
     <string name="opens_the_exercise">問題を開きます。</string>
     <string name="opens_the_word">単語を開きます。</string>
     <string name="opens_your_learning_history">学習の記録を開きます</string>
+    <string name="optional_the_topics_you_choose_come_first_then_o">任意です。選んだトピックが先に出て、そのあとほかの単語が出ます。</string>
     <string name="or">または</string>
     <string name="or_2">または</string>
     <string name="or_choose_it_yourself">または自分で選ぶ</string>
@@ -655,6 +676,11 @@
     <string name="pretending_to_be_someone_else">他人へのなりすまし</string>
     <string name="previous_page">前のページ</string>
     <string name="price">価格</string>
+    <string name="prioritise_topics">優先するトピック</string>
+    <plurals name="prioritising_all_x_topics_same_order_as_no_prior">
+        <item quantity="other">%1$d件すべてを優先：優先なしと同じ順番です。</item>
+    </plurals>
+    <string name="prioritising_x">優先：%1$s</string>
     <string name="privacy_policy">プライバシーポリシー</string>
     <string name="private_to_you">あなただけに表示</string>
     <string name="problem_with_the_audio_or_pronunciation">音声や発音に問題がある</string>
@@ -801,6 +827,7 @@
     <string name="scoring">採点中…</string>
     <string name="search_your_words">単語を検索</string>
     <string name="see_all">すべて見る</string>
+    <string name="see_all_x_topics_of_x">%2$sの全%1$d件のトピックを見る</string>
     <plurals name="see_all_x_words">
         <item quantity="other">%1$d語をすべて見る</item>
     </plurals>
@@ -903,6 +930,7 @@
     <string name="suspicious_activity">不審な行為</string>
     <string name="swipe_reveal">スワイプリビール</string>
     <string name="syll">Syll</string>
+    <string name="syll_brings_words_at_this_level_and_above_first">Syllはこのレベル以上の単語を先に出し、そのあとでやさしい単語を出します。</string>
     <string name="syll_scores_it_and_picks_your_level">Syllが採点して、あなたのレベルを決めます</string>
     <string name="syll_splits_the_time_between_reviews_and_new_wor">Syllが復習と新しい単語に時間を割り振ります。</string>
     <string name="syll_x_stamp_set">Syll・%1$s年の切手セット</string>
@@ -939,9 +967,6 @@
     <string name="the_definition_is_wrong">定義が正しくない</string>
     <string name="the_example_is_wrong_or_unnatural">例文が正しくない、または不自然</string>
     <string name="the_example_must_contain_x">例文には “%1$s” を含めてください。</string>
-    <string name="the_free_plan_has_a_limit_on_topics_upgrade_to_p">無料プランではトピック数に上限があります。もっと選ぶには Premium にアップグレードしてください。</string>
-    <string name="the_free_plan_includes_x_topics_remove_some_to_s">無料プランは %1$d 個のトピックまでです。保存するにはいくつか外すか、アップグレードしてすべて残してください。</string>
-    <string name="the_free_plan_includes_x_topics_upgrade_to_learn">無料プランでは %1$d 個のトピックまで選べます。アップグレードすると好きなトピックをすべて学べます。</string>
     <string name="the_free_plan_keeps_the_first_collection_you_cho">無料プランでは最初に選んだコレクションが固定されます。切り替えるには Premium にアップグレードしてください。</string>
     <string name="the_free_plan_keeps_the_first_collection_you_cho_2">無料プランでは最初に選んだコレクションが固定されます。アップグレードすると、どのコレクションにも切り替えられます。</string>
     <string name="the_image_couldn_t_be_saved_check_photo_access_f">画像を保存できませんでした。設定アプリでSyllの写真へのアクセスを確認してください。</string>
@@ -984,6 +1009,7 @@
     <string name="too_many_tries_please_wait_a_minute_and_try_agai">試行回数が多すぎます。1分ほど待ってからもう一度お試しください。</string>
     <string name="top_topic">トップのトピック</string>
     <string name="topics">トピック</string>
+    <string name="topics_in_x">%1$sのトピック</string>
     <string name="topics_x_x">トピック · %1$d/%2$d</string>
     <string name="total_attempts">挑戦回数の合計</string>
     <string name="tracking_since_x">%1$sから記録</string>
@@ -1023,6 +1049,8 @@
     <string name="verb">動詞</string>
     <string name="vietnamese_meaning_x">ベトナム語の意味: %1$s</string>
     <string name="vocabulary">語彙</string>
+    <string name="vocabulary_level">語彙レベル</string>
+    <string name="vocabulary_level_x">語彙レベル %1$s</string>
     <string name="watch_an_ad_to_play_again">広告を見てもう一度遊ぶ</string>
     <string name="we_couldn_t_check_this_run">このプレイを確認できませんでした</string>
     <string name="we_couldn_t_confirm_this_purchase_please_try_aga">購入を確認できませんでした。もう一度お試しください。</string>
@@ -1041,11 +1069,10 @@
     <string name="weekly_ranking">週間ランキング</string>
     <string name="weeks_on_goal_x_x">目標達成した週：%1$d/%2$d</string>
     <string name="what_s_wrong">どこに問題がありますか？</string>
-    <string name="what_s_your_english_level">あなたの英語レベルは？</string>
     <string name="where_you_started">あなたの出発点</string>
     <string name="where_you_started_and_where_you_are">出発点と今いる場所</string>
     <string name="which_collection_do_you_want_to_learn">どのコレクションを学びますか？</string>
-    <string name="which_topics_interest_you">どのトピックに興味がありますか？</string>
+    <string name="which_topics_do_you_need_to_review">復習したいトピックはどれですか？</string>
     <string name="which_word_do_you_want_to_learn">どの単語を学びたいですか？</string>
     <string name="while_x">%1$sのとき</string>
     <string name="with_hints">ヒントあり</string>
@@ -1064,6 +1091,7 @@
     <string name="words_mastered">習得した単語</string>
     <string name="words_reviewed">復習した単語</string>
     <string name="words_spoken">発音した単語</string>
+    <string name="words_to_learn">学ぶ単語</string>
     <string name="words_to_look_at_again">もう一度見たい単語</string>
     <string name="words_to_practise">練習する単語</string>
     <string name="words_to_review">復習する単語</string>
@@ -1083,6 +1111,7 @@
     <string name="x_6_months">%1$s / 6か月</string>
     <string name="x_after_this_session">このセッション後は%1$s</string>
     <string name="x_already_knew">+%1$d語は既知</string>
+    <string name="x_and_x">%1$s、%2$s</string>
     <string name="x_and_x_more">%1$s ほか%2$d語</string>
     <string name="x_answers_weren_t_scored_x">採点されなかった回答 %1$d 件: %2$s</string>
     <plurals name="x_days">
@@ -1203,7 +1232,6 @@
     <string name="x_to_relearn">学び直し: %1$d件</string>
     <string name="x_to_review">復習 %1$d語</string>
     <string name="x_topics">%1$d件のトピック</string>
-    <string name="x_topics_selected">%1$d件のトピックを選択中</string>
     <plurals name="x_weeks">
         <item quantity="other">%1$d週</item>
     </plurals>
@@ -1220,6 +1248,7 @@
     <plurals name="x_words_3">
         <item quantity="other">= %1$d語</item>
     </plurals>
+    <string name="x_words_4">%1$s語</string>
     <string name="x_words_learned">学習済み %1$d語</string>
     <plurals name="x_words_need_practice">
         <item quantity="other">練習が必要な単語が%1$d語</item>
@@ -1240,12 +1269,12 @@
     <string name="x_x_likely_to_remember_now">今覚えている可能性 %1$d%%</string>
     <string name="x_x_lp">%1$d / %2$d LP</string>
     <string name="x_x_new_words">新しい単語 %1$d / %2$d</string>
+    <string name="x_x_of_x_words_learned">%1$s：%3$d語中%2$d語を学習済み</string>
     <string name="x_x_placed">%1$d/%2$d 配置済み</string>
     <string name="x_x_stars_in_this_chapter">このチャプターの星 %1$d / %2$d</string>
     <string name="x_x_topics">%1$s · %2$d件のトピック</string>
     <string name="x_x_weeks_on_goal">目標達成 %1$d/%2$d週</string>
     <string name="x_x_words">%1$d / %2$d語</string>
-    <string name="x_x_x_free_topics">%1$s · 無料トピック %2$d/%3$d</string>
     <string name="x_x_x_topics">%1$s · %2$d/%3$d件のトピック</string>
     <string name="x_year">%1$s / 年</string>
     <string name="year_in_review">1年のふりかえり</string>
@@ -1274,10 +1303,6 @@
     <string name="you_have_1_puzzle_piece">ピースを1つ獲得しました</string>
     <string name="you_have_x_learned_words_waiting_for_review">復習待ちの学習済み単語が%1$d語あります。</string>
     <string name="you_haven_t_learned_any_words_from_this_source_y">この出典の単語はまだ学習していません。</string>
-    <string name="you_learned_x_new_meanings">新しい意味を%1$d個学びました。</string>
-    <string name="you_learned_x_new_meanings_and_reviewed_x_words">新しい意味を%1$d個学び、%2$d語を復習しました。</string>
-    <string name="you_learned_x_new_words_and_x_new_meanings">新しい単語を%1$d語、新しい意味を%2$d個学びました。</string>
-    <string name="you_learned_x_new_words_x_new_meanings_and_revie">新しい単語を%1$d語、新しい意味を%2$d個学び、%3$d語を復習しました。</string>
     <string name="you_ll_learn_this_meaning_in_your_next_session">この意味は次回の学習で学びます。</string>
     <string name="you_lose_this_piece">このピースを失います</string>
     <string name="you_mostly_study_in_the_afternoon">午後に学ぶことが多いです</string>
@@ -1302,7 +1327,6 @@
     <string name="you_ve_learned_every_new_word_in_x_you_can_still">%1$sの新しい単語をすべて学習しました。復習や練習は引き続きできます。新しい単語を学ぶには、別のコレクションを選んでください。</string>
     <string name="you_ve_learned_every_new_word_in_x_you_can_still_2">%1$sの新しい単語をすべて学習しました。復習や練習は引き続きできます。新しい単語を学ぶには、別のトピックかコレクションを選んでください。</string>
     <string name="you_ve_learned_every_word_in_x">%1$sの単語をすべて学習しました</string>
-    <string name="you_ve_learned_every_word_in_x_2">%1$sの単語をすべて学習しました！</string>
     <string name="you_ve_learned_on_many_different_days_at_your_ow">自分のペースで、たくさんの日に学習してきました。</string>
     <string name="you_ve_learned_your_x_free_words">無料の %1$d 語をすべて学びました</string>
     <string name="you_ve_learned_your_x_free_words_keep_learning_w">無料の%1$d語を学び終えました。制限なしで学び続けましょう。</string>

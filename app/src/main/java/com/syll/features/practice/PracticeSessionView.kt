@@ -392,7 +392,7 @@ private fun LearnCardStep(card: LearnCard, offersKnownCheck: Boolean = false) {
             if (offersKnownCheck) {
                 PrimaryButton(stringResource(R.string.s_continue), onClick = store::declineKnownCheck)
                 SecondaryButton(
-                    stringResource(if (card.isExpansion) R.string.i_know_this_meaning else R.string.i_know_this_word),
+                    stringResource(R.string.i_know_this_meaning),
                     onClick = store::markKnown,
                     kind = ActionButtonKind.PLAIN,
                 )

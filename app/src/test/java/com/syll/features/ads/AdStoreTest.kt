@@ -25,7 +25,7 @@ class AdStoreTest {
     private suspend fun learner(free: Boolean, every: Int?): LearnerStore {
         api.profileResult = Result.success(
             StubVocabApi.profile().copy(
-                plan = if (free) PremiumPlan(PremiumPlan.Tier.FREE, limits = PremiumPlan.Limits(3, 150, 0)) else PremiumPlan(PremiumPlan.Tier.PREMIUM),
+                plan = if (free) PremiumPlan(PremiumPlan.Tier.FREE, limits = PremiumPlan.Limits(maxNewWords = 150, newWordsUsed = 0)) else PremiumPlan(PremiumPlan.Tier.PREMIUM),
                 features = AppFeatures(freemiumEnabled = true, redeemEnabled = false, adEverySessions = every),
             ),
         )

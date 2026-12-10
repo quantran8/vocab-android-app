@@ -95,7 +95,7 @@ class LearnerStore(
             val scope = profile.scope
             if (scope != null && profile.hasFinishedOnboarding) {
                 TopicCatalog.update(api.catalog().map { it.toEntry() })
-                plan.adopt(scope.collectionId, scope.topicIds, profile.settings)
+                plan.adopt(scope, profile.settings)
             } else {
                 plan.resetOnboarding()
             }
@@ -128,7 +128,7 @@ class LearnerStore(
 
     /** Scope and goal go to the server first, so a failed save leaves the local plan unchanged. */
     suspend fun savePlan(preferences: LearningPreferences) {
-        api.updateScope(LearningScope(preferences.collectionId, preferences.topicIds.toList()))
+        api.updateScope(LearningScope.of(preferences))
         val current = profile?.settings
         var update = SettingsUpdate.sessionSize(preferences)
         // Sent only when changed, so a backend without the field never sees it.
@@ -264,9 +264,6 @@ class LearnerStore(
     suspend fun redeem(code: String) {
         adoptPlan(api.redeem(code))
     }
-    /** The most topics the learner may choose; null means no limit. */
-    val maxTopics: Int? get() = freeLimits?.maxTopics
-
     /** Free learners are scored on the device; Premium by the backend until its scoring minutes run out. */
     fun recordingScoring(now: java.time.Instant = java.time.Instant.now()): RecordingScoring {
         if (freeLimits != null) return RecordingScoring.OnDeviceOnly

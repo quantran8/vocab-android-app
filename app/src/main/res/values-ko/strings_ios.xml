@@ -46,7 +46,7 @@
     <string name="an_offer_for_you">회원님을 위한 혜택</string>
     <string name="an_untimed_practice_round_with_example_words_it">예시 단어로 하는 시간 제한 없는 연습 라운드예요. 별은 얻을 수 없어요.</string>
     <string name="another_challenge_is_still_open">다른 챌린지가 아직 진행 중이에요</string>
-    <string name="answer_four_quick_questions_and_i_ll_put_togethe">간단한 질문 네 가지에 답하면 나에게 맞는 일일 학습을 만들어 줄게요.</string>
+    <string name="answer_a_few_quick_questions_and_i_ll_put_togeth">간단한 질문 몇 가지에 답하면 나에게 맞는 일일 학습을 만들어 줄게요.</string>
     <string name="answer_slot_in_x">답 칸에 놓음: %1$s</string>
     <string name="answers">답</string>
     <string name="app">앱</string>
@@ -93,7 +93,9 @@
     <string name="business">비즈니스</string>
     <string name="business_travel">출장</string>
     <string name="buy_lifetime">평생 이용권 구매</string>
+    <string name="by_level">레벨별</string>
     <string name="by_time">시간 기준</string>
+    <string name="by_topic">주제별</string>
     <string name="by_words">단어 수 기준</string>
     <string name="can_t_reach_syll_check_your_connection_and_try_a">Syll에 연결할 수 없어요. 연결 상태를 확인하고 다시 시도해 주세요.</string>
     <string name="can_t_speak_now">지금은 말할 수 없어요</string>
@@ -121,7 +123,10 @@
     <string name="check_your_email">이메일을 확인해 주세요</string>
     <string name="choose_a_collection_or_topics_to_practice">연습할 컬렉션이나 주제를 고르세요</string>
     <string name="choose_a_different_level">다른 레벨 선택</string>
+    <string name="choose_a_level">레벨 선택</string>
+    <string name="choose_a_level_to_save">저장하려면 레벨을 선택하세요</string>
     <string name="choose_another_collection">다른 컬렉션 선택</string>
+    <string name="choose_at_least_2_topics_to_set_an_order">순서를 정하려면 주제를 2개 이상 고르세요</string>
     <string name="choose_at_least_one_day">요일을 하나 이상 선택해 주세요</string>
     <string name="choose_at_least_one_learning_day">학습 요일을 하나 이상 선택해 주세요</string>
     <string name="choose_at_least_one_topic">주제를 하나 이상 선택해 주세요</string>
@@ -129,6 +134,7 @@
     <string name="choose_more_topics">주제 더 선택</string>
     <string name="choose_my_level">내 레벨 선택</string>
     <string name="choose_the_level_that_feels_closest_you_can_chan">가장 가깝다고 느껴지는 레벨을 선택하세요. 언제든 바꿀 수 있어요.</string>
+    <string name="choose_the_topics_you_need_to_review">복습해야 할 주제를 선택하세요.</string>
     <string name="choose_the_word_that_fits_naturally">자연스럽게 어울리는 단어를 고르세요.</string>
     <string name="choose_topics">주제 선택</string>
     <string name="choose_what_s_wrong">문제를 선택하세요</string>
@@ -156,6 +162,7 @@
     <string name="comeback_word">역전한 단어</string>
     <string name="coming_back_for_review">복습하러 다시 나와요</string>
     <string name="committed">꾸준히 하는 중</string>
+    <string name="common_words_first">자주 쓰는 단어부터</string>
     <string name="communication">소통</string>
     <string name="compare_the_lp_you_earn_this_week_with_other_lea">이번 주에 얻은 LP를 다른 학습자와 비교해 보세요. 매주 월요일에 다시 시작해요.</string>
     <string name="complete">완료</string>
@@ -217,6 +224,7 @@
     <string name="distance">거리</string>
     <string name="done">완료</string>
     <string name="double_tap_to_wake_him_up">두 번 탭해서 깨우기</string>
+    <string name="drag_to_change_the_order_it_takes_effect_from_th">끌어서 순서를 바꿔 보세요. 다음 세션부터 적용돼요.</string>
     <string name="duration">기간</string>
     <string name="each_session">세션마다</string>
     <string name="each_session_adds_up_to_3_more_meanings_of_words">세션마다 잘 아는 단어의 다른 뜻을 최대 3개 더합니다.</string>
@@ -239,12 +247,11 @@
     <string name="elementary">초급 이하</string>
     <string name="email">이메일</string>
     <string name="empty">비어 있음</string>
-    <string name="english_level">영어 레벨</string>
     <string name="enter_the_code_you_received_to_unlock_syll_premi">받은 코드를 입력해 Syll Premium을 열어 보세요.</string>
     <string name="enter_the_email_you_signed_up_with_we_ll_send_yo">가입할 때 사용한 이메일을 입력하세요. 새 비밀번호를 설정할 수 있는 코드를 보내 드릴게요.</string>
     <string name="environment">환경</string>
     <string name="estimated">예상</string>
-    <string name="every_collection_and_topic">모든 컬렉션과 주제</string>
+    <string name="every_collection">모든 컬렉션</string>
     <string name="every_day">매일</string>
     <string name="everyday">일상</string>
     <string name="everyday_english">일상 영어</string>
@@ -269,15 +276,20 @@
     <string name="find_another_meaning">다른 뜻 찾기</string>
     <string name="find_meaning">뜻 찾기</string>
     <string name="finish_it_where_you_started_it_or_try_again_in_a">시작한 곳에서 마무리하거나 몇 분 뒤에 다시 시도해 주세요.</string>
+    <string name="finish_one_topic_before_the_next">한 주제를 끝내고 다음 주제로</string>
     <string name="finish_today_s_flow_and_your_words_will_collect">오늘의 학습을 마치면 단어가 여기에 모여요.</string>
     <string name="finish_your_first_session_to_begin">첫 학습을 마치면 시작돼요.</string>
     <string name="finished">완료</string>
+    <string name="finished_topics">완료한 주제</string>
+    <string name="finished_x_new_words_now_come_from_other_topics">%1$s을(를) 모두 학습했어요. 이제 새 단어는 다른 주제에서 나와요.</string>
+    <string name="finished_x_now_on_to_x">%1$s을(를) 모두 학습했어요. 이제 %2$s로 넘어가요.</string>
     <plurals name="finished_x_topics">
         <item quantity="other">주제 %1$d개 완료</item>
     </plurals>
     <string name="first_and_latest_word">첫 단어와 최근 단어</string>
     <string name="first_session_of_the_year_x">올해 첫 수업: %1$s</string>
     <string name="first_steps">첫걸음</string>
+    <string name="first_x">먼저: %1$s</string>
     <string name="fix_the_spelling">철자 고치기</string>
     <string name="flip_letters">글자 뒤집기</string>
     <string name="flow_complete">학습 완료</string>
@@ -294,7 +306,7 @@
         <item quantity="other">%1$d번 잊어버렸어요.</item>
     </plurals>
     <string name="free">무료</string>
-    <string name="free_1_collection_x_topics">무료: 컬렉션 1개, 주제 %1$d개</string>
+    <string name="free_1_collection">무료: 컬렉션 1개</string>
     <string name="free_x_words">무료: %1$d개 단어</string>
     <string name="from_the_second_year_x_year_cancel_anytime">2년 차부터: %1$s / 년. 언제든 해지할 수 있어요.</string>
     <string name="from_the_server">서버에서</string>
@@ -321,9 +333,9 @@
     <string name="hiring">채용</string>
     <string name="home">홈</string>
     <string name="how_long_do_you_want_each_session_to_be">한 번에 얼마나 공부할까요?</string>
+    <string name="how_strong_is_your_vocabulary">어휘력은 어느 정도인가요?</string>
     <string name="how_the_words_are_picked">단어를 고르는 방법</string>
     <string name="i_know_this_meaning">이 뜻은 알아요</string>
-    <string name="i_know_this_word">이 단어 알아요</string>
     <string name="ielts">IELTS</string>
     <string name="if_you_join_your_name_avatar_tier_and_lp_this_we">참여하면 내 이름, 아바타, 티어, 이번 주 LP가 공개돼요.</string>
     <string name="if_you_join_your_name_avatar_tier_and_lp_this_we_2">참여하면 내 이름, 아바타, 티어, 이번 주 LP가 공개돼요. 이메일, 레벨, 단어는 절대 공개되지 않아요.</string>
@@ -401,6 +413,10 @@
     <string name="learning">학습 중</string>
     <string name="learning_days">학습 요일</string>
     <string name="learning_journey">학습 여정</string>
+    <string name="learning_now">학습 중</string>
+    <string name="learning_order">학습 순서</string>
+    <string name="learning_x">%1$s 학습 중</string>
+    <string name="learning_x_next_x">%1$s 학습 중 · 다음은 %2$s</string>
     <string name="leave">나가기</string>
     <string name="leave_and_reset">나가고 초기화</string>
     <string name="leave_for_now">잠시 나갈까요?</string>
@@ -417,10 +433,10 @@
     <string name="letter_cascade">글자 캐스케이드</string>
     <string name="letter_wave">글자 웨이브</string>
     <string name="letter_x_of_x_x">%2$d개 중 %1$d번째 글자, %3$s</string>
-    <string name="level">레벨</string>
     <string name="level_cleared">레벨 클리어</string>
     <string name="level_complete">레벨 완료</string>
     <string name="level_updated">레벨을 업데이트했어요</string>
+    <string name="level_x">레벨 %1$s</string>
     <string name="level_x_cleared_x_of_3_stars">레벨 %1$d, 클리어, 별 3개 중 %2$d개</string>
     <string name="level_x_is_open">레벨 %1$d이(가) 열렸어요.</string>
     <string name="level_x_locked">레벨 %1$d, 잠김</string>
@@ -466,6 +482,7 @@
     <string name="microphone_access_is_off_you_can_turn_it_on_in_s">마이크 접근이 꺼져 있어요. 설정에서 켤 수 있어요.</string>
     <string name="min">분</string>
     <string name="mistakes">실수</string>
+    <string name="mix_topics">주제를 섞어서</string>
     <string name="month">월</string>
     <string name="month_2">/ 월</string>
     <string name="monthly">월간</string>
@@ -497,7 +514,6 @@
     <string name="new_words">새 단어</string>
     <string name="new_words_2">새 단어</string>
     <string name="new_words_can_take_up_to_a_minute">새 단어는 최대 1분 정도 걸릴 수 있어요.</string>
-    <string name="new_words_come_from_the_topics_you_choose">새 단어는 선택한 주제에서 나와요.</string>
     <string name="new_words_complete">새 단어 완료</string>
     <string name="new_words_per_day">하루 새 단어 수</string>
     <string name="new_words_per_month">월별 새 단어</string>
@@ -507,6 +523,7 @@
     <string name="new_words_this_month">이번 달 새 단어</string>
     <string name="new_words_this_week">이번 주 새 단어</string>
     <string name="new_words_this_year">올해의 새 단어</string>
+    <string name="new_words_will_start_near_x">새 단어는 %1$s 근처에서 시작돼요.</string>
     <string name="new_words_x">새 단어 +%1$d</string>
     <string name="next">다음</string>
     <string name="next_level">다음 레벨</string>
@@ -538,6 +555,7 @@
     <string name="no_sessions_yet_finish_one_and_your_activity_sho">아직 학습이 없어요. 한 번 마치면 여기에 활동이 표시돼요.</string>
     <string name="no_skills_measured_this_session">이번 세션에서 측정된 스킬 없음</string>
     <string name="no_tier_yet">아직 티어 없음</string>
+    <string name="no_topic_details_yet">아직 주제별 정보가 없어요</string>
     <string name="no_weak_words_left">남은 취약 단어 없음</string>
     <string name="no_words_are_waiting_for_review_right_now">지금은 복습 대기 중인 단어가 없어요.</string>
     <string name="no_words_match_x">“%1$s”와(과) 일치하는 단어가 없어요</string>
@@ -577,6 +595,7 @@
     <string name="noun">명사</string>
     <string name="now_fluent_x">이제 유창함 (%1$d)</string>
     <string name="now_you_remember_it">이제는 기억해요.</string>
+    <string name="number_x_in_the_learning_order">학습 순서 %1$d번</string>
     <string name="off">끔</string>
     <string name="offensive_name">부적절한 이름</string>
     <string name="offer_ends_x">%1$s까지 혜택 제공</string>
@@ -591,11 +610,13 @@
     <string name="one_session_isn_t_mastery_come_back_to_the_words">한 번의 세션으로 완벽해지진 않아요. 아래 단어는 하루나 이틀 뒤에 다시 살펴보세요.</string>
     <string name="one_stamp_set_a_year_since_the_year_you_started">학습을 시작한 해부터 해마다 우표 세트 하나.</string>
     <string name="one_time">1회 결제</string>
+    <string name="one_topic_at_a_time">한 주제씩</string>
     <string name="only_shown_on_the_leaderboard_if_you_join_it_you">순위표에 참여한 경우에만 표시돼요. 이메일은 절대 표시되지 않아요.</string>
     <string name="only_x_new_words_left_today_in_x">오늘 %2$s에 남은 새 단어는 %1$d개뿐이에요</string>
     <string name="opens_the_exercise">문제를 열어요.</string>
     <string name="opens_the_word">단어를 열어요.</string>
     <string name="opens_your_learning_history">학습 기록을 엽니다</string>
+    <string name="optional_the_topics_you_choose_come_first_then_o">선택 사항이에요. 고른 주제가 먼저 나오고, 그다음 다른 단어가 나와요.</string>
     <string name="or">또는</string>
     <string name="or_2">또는</string>
     <string name="or_choose_it_yourself">또는 직접 선택하기</string>
@@ -655,6 +676,11 @@
     <string name="pretending_to_be_someone_else">다른 사람인 척함</string>
     <string name="previous_page">이전 페이지</string>
     <string name="price">가격</string>
+    <string name="prioritise_topics">우선할 주제</string>
+    <plurals name="prioritising_all_x_topics_same_order_as_no_prior">
+        <item quantity="other">주제 %1$d개를 모두 우선: 우선 설정이 없을 때와 같은 순서예요.</item>
+    </plurals>
+    <string name="prioritising_x">%1$s 우선</string>
     <string name="privacy_policy">개인정보 처리방침</string>
     <string name="private_to_you">나만 볼 수 있어요</string>
     <string name="problem_with_the_audio_or_pronunciation">오디오나 발음에 문제가 있어요</string>
@@ -801,6 +827,7 @@
     <string name="scoring">채점 중…</string>
     <string name="search_your_words">내 단어 검색</string>
     <string name="see_all">모두 보기</string>
+    <string name="see_all_x_topics_of_x">%2$s의 주제 %1$d개 모두 보기</string>
     <plurals name="see_all_x_words">
         <item quantity="other">단어 %1$d개 모두 보기</item>
     </plurals>
@@ -903,6 +930,7 @@
     <string name="suspicious_activity">의심스러운 활동</string>
     <string name="swipe_reveal">스와이프 공개</string>
     <string name="syll">Syll</string>
+    <string name="syll_brings_words_at_this_level_and_above_first">Syll은 이 레벨 이상의 단어를 먼저 보여 주고, 그다음에 더 쉬운 단어를 보여 줘요.</string>
     <string name="syll_scores_it_and_picks_your_level">Syll이 점수를 매기고 레벨을 정해 줘요</string>
     <string name="syll_splits_the_time_between_reviews_and_new_wor">Syll이 복습과 새 단어에 시간을 나눠요.</string>
     <string name="syll_x_stamp_set">Syll · %1$s년 우표 세트</string>
@@ -939,9 +967,6 @@
     <string name="the_definition_is_wrong">정의가 틀렸어요</string>
     <string name="the_example_is_wrong_or_unnatural">예문이 틀렸거나 어색해요</string>
     <string name="the_example_must_contain_x">예문에 “%1$s”이(가) 들어 있어야 해요.</string>
-    <string name="the_free_plan_has_a_limit_on_topics_upgrade_to_p">무료 플랜은 주제 수에 제한이 있어요. 더 고르려면 Premium으로 업그레이드하세요.</string>
-    <string name="the_free_plan_includes_x_topics_remove_some_to_s">무료 플랜은 주제 %1$d개까지예요. 저장하려면 일부를 빼거나, 업그레이드해 모두 유지하세요.</string>
-    <string name="the_free_plan_includes_x_topics_upgrade_to_learn">무료 플랜은 주제 %1$d개까지예요. 업그레이드하면 원하는 주제를 모두 배울 수 있어요.</string>
     <string name="the_free_plan_keeps_the_first_collection_you_cho">무료 플랜은 처음 고른 컬렉션을 유지해요. 바꾸려면 Premium으로 업그레이드하세요.</string>
     <string name="the_free_plan_keeps_the_first_collection_you_cho_2">무료 플랜은 처음 고른 컬렉션을 유지해요. 업그레이드하면 어떤 컬렉션으로든 바꿀 수 있어요.</string>
     <string name="the_image_couldn_t_be_saved_check_photo_access_f">이미지를 저장하지 못했어요. 설정 앱에서 Syll의 사진 접근 권한을 확인하세요.</string>
@@ -984,6 +1009,7 @@
     <string name="too_many_tries_please_wait_a_minute_and_try_agai">시도 횟수가 너무 많아요. 1분 후에 다시 시도해 주세요.</string>
     <string name="top_topic">1위 주제</string>
     <string name="topics">주제</string>
+    <string name="topics_in_x">%1$s의 주제</string>
     <string name="topics_x_x">주제 · %1$d/%2$d</string>
     <string name="total_attempts">총 시도 횟수</string>
     <string name="tracking_since_x">%1$s부터 기록</string>
@@ -1023,6 +1049,8 @@
     <string name="verb">동사</string>
     <string name="vietnamese_meaning_x">베트남어 뜻: %1$s</string>
     <string name="vocabulary">어휘</string>
+    <string name="vocabulary_level">어휘 레벨</string>
+    <string name="vocabulary_level_x">어휘 레벨 %1$s</string>
     <string name="watch_an_ad_to_play_again">광고 보고 다시 하기</string>
     <string name="we_couldn_t_check_this_run">이번 도전을 확인하지 못했어요</string>
     <string name="we_couldn_t_confirm_this_purchase_please_try_aga">구매를 확인하지 못했어요. 다시 시도하세요.</string>
@@ -1041,11 +1069,10 @@
     <string name="weekly_ranking">주간 랭킹</string>
     <string name="weeks_on_goal_x_x">목표 달성 주: %1$d/%2$d</string>
     <string name="what_s_wrong">어떤 문제인가요?</string>
-    <string name="what_s_your_english_level">영어 레벨이 어느 정도인가요?</string>
     <string name="where_you_started">당신의 시작점</string>
     <string name="where_you_started_and_where_you_are">시작한 곳과 지금 있는 곳</string>
     <string name="which_collection_do_you_want_to_learn">어떤 컬렉션을 학습하고 싶나요?</string>
-    <string name="which_topics_interest_you">어떤 주제에 관심이 있나요?</string>
+    <string name="which_topics_do_you_need_to_review">어떤 주제를 복습해야 하나요?</string>
     <string name="which_word_do_you_want_to_learn">어떤 단어를 학습하고 싶나요?</string>
     <string name="while_x">%1$s 중</string>
     <string name="with_hints">힌트 사용</string>
@@ -1064,6 +1091,7 @@
     <string name="words_mastered">완전히 익힌 단어</string>
     <string name="words_reviewed">복습한 단어</string>
     <string name="words_spoken">말한 단어</string>
+    <string name="words_to_learn">학습할 단어</string>
     <string name="words_to_look_at_again">다시 볼 단어</string>
     <string name="words_to_practise">연습할 단어</string>
     <string name="words_to_review">복습할 단어</string>
@@ -1083,6 +1111,7 @@
     <string name="x_6_months">%1$s / 6개월</string>
     <string name="x_after_this_session">이 세션 후 %1$s</string>
     <string name="x_already_knew">+%1$d개 이미 알고 있음</string>
+    <string name="x_and_x">%1$s 외 %2$s</string>
     <string name="x_and_x_more">%1$s 외 %2$d개</string>
     <string name="x_answers_weren_t_scored_x">채점되지 않은 답 %1$d개: %2$s</string>
     <plurals name="x_days">
@@ -1203,7 +1232,6 @@
     <string name="x_to_relearn">다시 학습할 것 %1$d개</string>
     <string name="x_to_review">복습 %1$d개</string>
     <string name="x_topics">주제 %1$d개</string>
-    <string name="x_topics_selected">주제 %1$d개 선택됨</string>
     <plurals name="x_weeks">
         <item quantity="other">%1$d주</item>
     </plurals>
@@ -1220,6 +1248,7 @@
     <plurals name="x_words_3">
         <item quantity="other">= %1$d단어</item>
     </plurals>
+    <string name="x_words_4">단어 %1$s개</string>
     <string name="x_words_learned">학습한 단어 %1$d개</string>
     <plurals name="x_words_need_practice">
         <item quantity="other">연습이 필요한 단어 %1$d개</item>
@@ -1240,12 +1269,12 @@
     <string name="x_x_likely_to_remember_now">지금 기억할 확률 %1$d%%</string>
     <string name="x_x_lp">%1$d / %2$d LP</string>
     <string name="x_x_new_words">새 단어 %1$d / %2$d개</string>
+    <string name="x_x_of_x_words_learned">%1$s, 단어 %3$d개 중 %2$d개 학습</string>
     <string name="x_x_placed">%1$d/%2$d 맞춤</string>
     <string name="x_x_stars_in_this_chapter">이 챕터의 별 %1$d / %2$d개</string>
     <string name="x_x_topics">%1$s · 주제 %2$d개</string>
     <string name="x_x_weeks_on_goal">목표 달성 %1$d/%2$d주</string>
     <string name="x_x_words">단어 %1$d / %2$d개</string>
-    <string name="x_x_x_free_topics">%1$s · 무료 주제 %2$d/%3$d</string>
     <string name="x_x_x_topics">%1$s · 주제 %2$d/%3$d개</string>
     <string name="x_year">%1$s / 년</string>
     <string name="year_in_review">올해 돌아보기</string>
@@ -1274,10 +1303,6 @@
     <string name="you_have_1_puzzle_piece">퍼즐 조각 1개를 얻었어요</string>
     <string name="you_have_x_learned_words_waiting_for_review">복습을 기다리는 학습한 단어가 %1$d개 있어요.</string>
     <string name="you_haven_t_learned_any_words_from_this_source_y">이 출처에서 학습한 단어가 아직 없어요.</string>
-    <string name="you_learned_x_new_meanings">새 뜻 %1$d개를 배웠어요.</string>
-    <string name="you_learned_x_new_meanings_and_reviewed_x_words">새 뜻 %1$d개를 배우고 %2$d단어를 복습했어요.</string>
-    <string name="you_learned_x_new_words_and_x_new_meanings">새 단어 %1$d개와 새 뜻 %2$d개를 배웠어요.</string>
-    <string name="you_learned_x_new_words_x_new_meanings_and_revie">새 단어 %1$d개, 새 뜻 %2$d개를 배우고 %3$d단어를 복습했어요.</string>
     <string name="you_ll_learn_this_meaning_in_your_next_session">다음 세션에서 이 뜻을 배워요.</string>
     <string name="you_lose_this_piece">이 조각을 잃어요</string>
     <string name="you_mostly_study_in_the_afternoon">주로 오후에 공부해요</string>
@@ -1302,7 +1327,6 @@
     <string name="you_ve_learned_every_new_word_in_x_you_can_still">%1$s의 새 단어를 모두 학습했어요. 복습과 연습은 계속할 수 있어요. 새 단어를 학습하려면 다른 컬렉션을 선택하세요.</string>
     <string name="you_ve_learned_every_new_word_in_x_you_can_still_2">%1$s의 새 단어를 모두 학습했어요. 복습과 연습은 계속할 수 있어요. 새 단어를 학습하려면 다른 주제나 컬렉션을 선택하세요.</string>
     <string name="you_ve_learned_every_word_in_x">%1$s의 단어를 모두 학습했어요</string>
-    <string name="you_ve_learned_every_word_in_x_2">%1$s의 단어를 모두 학습했어요!</string>
     <string name="you_ve_learned_on_many_different_days_at_your_ow">여러 날에 걸쳐 내 속도대로 학습했어요.</string>
     <string name="you_ve_learned_your_x_free_words">무료 단어 %1$d개를 모두 배웠어요</string>
     <string name="you_ve_learned_your_x_free_words_keep_learning_w">무료 단어 %1$d개를 모두 배웠어요. 제한 없이 계속 배워 보세요.</string>

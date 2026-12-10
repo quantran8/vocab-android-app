@@ -285,6 +285,7 @@ fun MainShellView(
     when (planSheet) {
         PlanSheet.LEVEL -> EditLevelSheet(
             initial = learner.profile?.proficiencyLevel,
+            collection = plan.current.collection,
             onSave = {
                 learner.updateLevel(it)
                 saved(levelUpdated)
@@ -292,8 +293,9 @@ fun MainShellView(
             onPlaced = { saved(levelUpdated) },
             onDismiss = { planSheet = null },
         )
-        PlanSheet.FOCUS -> EditFocusSheet(plan.current, onSave = {
-            learner.savePlan(it)
+        PlanSheet.FOCUS -> EditFocusSheet(plan.current, learner.profile?.proficiencyLevel, onSave = { preferences, level ->
+            level?.let { learner.updateLevel(it) }
+            learner.savePlan(preferences)
             saved(focusUpdated)
         }, onDismiss = { planSheet = null })
         PlanSheet.ROUTINE -> EditRoutineSheet(plan.current, onSave = {

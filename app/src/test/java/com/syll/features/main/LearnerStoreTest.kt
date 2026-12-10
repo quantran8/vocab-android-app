@@ -44,7 +44,7 @@ class LearnerStoreTest {
         api.profileResult = Result.success(
             StubVocabApi.profile(
                 level = CefrLevel.B1,
-                scope = LearningScope("ielts", listOf("ielts-science")),
+                scope = LearningScope("ielts", topicIds = listOf("ielts-science")),
                 settings = UserSettings("vi", "en-US", "UTC", dailyNewWordGoal = 40, reviewsPerSession = 12, dailySpeaking = true),
             ),
         )

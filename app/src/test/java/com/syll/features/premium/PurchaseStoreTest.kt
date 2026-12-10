@@ -33,7 +33,7 @@ class PurchaseStoreTest {
         api.profileResult = Result.success(
             StubVocabApi.profile().copy(
                 id = "0193f0a0-0000-7000-8000-000000000001",
-                plan = PremiumPlan(PremiumPlan.Tier.FREE, limits = PremiumPlan.Limits(3, 150, 0)),
+                plan = PremiumPlan(PremiumPlan.Tier.FREE, limits = PremiumPlan.Limits(maxNewWords = 150, newWordsUsed = 0)),
                 limitOffer = limitOffer,
                 features = features,
             ),

@@ -14,4 +14,8 @@
     <!-- Learning journey: new words by topic (iOS adds these in parallel; drop them here once the converter brings them). -->
     <!-- Dropped from the iOS catalog; Android Home still uses it. -->
     <string name="without_limits">ilimitado</string>
+    <!-- Learning order list (iOS gets these from List.onMove). -->
+    <string name="move_up">Mover para cima</string>
+    <string name="move_down">Mover para baixo</string>
+    <string name="drag_to_reorder">Arraste para reordenar</string>
 </resources>

@@ -260,6 +260,10 @@ fun TopicChip(
     icon: ImageVector? = null,
     mark: Color? = null,
     progress: Pair<Int, Int>? = null,
+    /** How many words the topic holds, after the title; null hides it. Ignored while [progress] shows. */
+    wordCount: Int? = null,
+    /** Position in the learning order ("learn one by one"); replaces the icon. */
+    number: Int? = null,
     isFinished: Boolean = false,
     isLocked: Boolean = false,
     /** iOS `selectedFill`: Random Practice's tinted topic panel selects on white. */
@@ -269,6 +273,8 @@ fun TopicChip(
     val foreground by animateColorAsState(if (isSelected) SyllColors.selectedInk else SyllColors.ink, motion.animation(MotionTokens.press), label = "chipInk")
     val lockAlpha by animateFloatAsState(if (isLocked) 0.4f else 1f, motion.animation(MotionTokens.press), label = "chipLock")
     val progressLabel = progress?.let { stringResource(R.string.x_of_x_words_learned, it.first, it.second) }
+    val wordCountLabel = wordCount?.let { stringResource(R.string.x_words, it) }
+    val numberLabel = number?.let { stringResource(R.string.number_x_in_the_learning_order, it) }
     Box(
         Modifier
             .defaultMinSize(minHeight = Spacing.minTouchTarget)
@@ -283,6 +289,12 @@ fun TopicChip(
         ) {
             when {
                 isFinished -> Icon(Icons.Outlined.Verified, null, tint = foreground, modifier = Modifier.size(16.dp))
+                number != null -> Box(
+                    Modifier.size(20.dp).background(SyllColors.interactive, CircleShape).semantics { contentDescription = numberLabel.orEmpty() },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text("$number", style = Typography.micro.copy(fontWeight = FontWeight.ExtraBold, fontSize = 11.sp), color = Color.White)
+                }
                 mark != null -> CollectionMarkDot(mark)
                 icon != null -> Icon(icon, null, tint = foreground, modifier = Modifier.size(16.dp))
             }
@@ -302,6 +314,14 @@ fun TopicChip(
                     style = Typography.micro,
                     color = SyllColors.mutedInk,
                     modifier = Modifier.semantics { contentDescription = progressLabel.orEmpty() },
+                )
+            } else if (wordCount != null) {
+                val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
+                Text(
+                    java.text.NumberFormat.getIntegerInstance(locale).format(wordCount),
+                    style = Typography.micro,
+                    color = if (isSelected) SyllColors.interactive else SyllColors.ink400,
+                    modifier = Modifier.semantics { contentDescription = wordCountLabel.orEmpty() },
                 )
             }
         }

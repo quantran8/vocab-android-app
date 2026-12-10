@@ -67,7 +67,7 @@ class LiveVocabApiProfileTest {
     fun scopeAndLevelArePuts() = runBlocking {
         enqueue()
         enqueue()
-        api.updateScope(LearningScope("c", listOf("t1", "t2")))
+        api.updateScope(LearningScope("c", topicIds = listOf("t1", "t2")))
         api.updateLevels(CefrLevel.C1)
         val scope = server.takeRequest()
         assertEquals("PUT /v1/me/scope", "${scope.method} ${scope.path}")
