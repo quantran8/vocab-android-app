@@ -76,8 +76,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.syll.BuildConfig
 import com.syll.R
+import com.syll.features.legal.LegalLinks
 import com.syll.app.LocalAppScope
 import com.syll.app.LocalLearnerStore
 import com.syll.app.LocalPurchaseStore
@@ -119,11 +119,8 @@ sealed interface PaywallReason {
     data object Speaking : PaywallReason
 }
 
-/** iOS `PremiumLinks`: the subscription's terms and privacy policy (`-PtermsUrl`, `-PprivacyPolicyUrl`); empty leaves a link out. */
+/** iOS `PremiumLinks`; terms and privacy are shared with the rest of the app in [LegalLinks]. */
 object PremiumLinks {
-    val terms: String? = BuildConfig.TERMS_URL.ifEmpty { null }
-    val privacy: String? = BuildConfig.PRIVACY_POLICY_URL.ifEmpty { null }
-
     /** Google Play's subscription centre, on [productId]'s page when there is one. */
     fun manage(productId: String?, packageName: String): String =
         "https://play.google.com/store/account/subscriptions" + (productId?.let { "?sku=$it&package=$packageName" } ?: "")
@@ -626,8 +623,8 @@ private fun PaywallLinks(onRedeem: (() -> Unit)?) {
             appScope.launch { purchases.restore() }
         }
         if (learner.canRedeem && onRedeem != null) LegalLink(stringResource(R.string.have_a_code), onClick = onRedeem)
-        PremiumLinks.terms?.let { url -> LegalLink(stringResource(R.string.terms_of_use)) { context.openUrl(url) } }
-        PremiumLinks.privacy?.let { url -> LegalLink(stringResource(R.string.privacy_policy)) { context.openUrl(url) } }
+        LegalLinks.terms?.let { url -> LegalLink(stringResource(R.string.terms_of_use)) { context.openUrl(url) } }
+        LegalLinks.privacy?.let { url -> LegalLink(stringResource(R.string.privacy_policy)) { context.openUrl(url) } }
     }
 }
 

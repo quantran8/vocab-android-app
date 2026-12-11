@@ -5,6 +5,7 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
@@ -37,6 +38,7 @@ import com.syll.features.auth.LogInPage
 import com.syll.features.auth.ResetPasswordView
 import com.syll.features.auth.SignUpView
 import com.syll.features.auth.SocialSignInButtons
+import com.syll.features.legal.LegalConsentNote
 import kotlinx.coroutines.launch
 
 /**
@@ -98,6 +100,7 @@ private fun CreateAccountScreen() {
                     SocialSignInButtons(auth, appScope)
                 }
                 auth.errorMessage?.let { FieldErrorText(it.text(), Modifier.padding(top = Spacing.s)) }
+                LegalConsentNote(Modifier.fillMaxWidth().padding(top = Spacing.m))
             }
             AuthPage.SIGN_UP -> SignUpView(email, { email = it }, onBack = { open(null) }, onLogIn = { open(AuthPage.LOG_IN) })
             AuthPage.LOG_IN -> LogInPage(email, { email = it }, onOpen = ::open, onBack = { open(null) })

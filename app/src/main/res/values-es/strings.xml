@@ -18,4 +18,5 @@
     <string name="move_up">Subir</string>
     <string name="move_down">Bajar</string>
     <string name="drag_to_reorder">Arrastra para reordenar</string>
+    <string name="legal_consent">Al continuar, aceptas nuestras %1$s y nuestra %2$s.</string>
 </resources>

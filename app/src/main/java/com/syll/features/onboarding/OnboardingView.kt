@@ -86,6 +86,7 @@ import com.syll.features.plan.TopicPicker
 import com.syll.features.plan.displayName
 import com.syll.features.plan.learningDaysSummary
 import com.syll.features.plan.reminderTimeText
+import com.syll.features.legal.LegalConsentNote
 import kotlinx.coroutines.launch
 import java.time.LocalTime
 
@@ -168,6 +169,7 @@ private fun WelcomeScreen() {
                 auth.clearError()
                 store.begin()
             })
+            LegalConsentNote(Modifier.fillMaxWidth())
         }
         // Signed in already (an account that hasn't finished onboarding), there is nothing to log in to.
         if (auth.phase == AuthStore.Phase.SIGNED_OUT) {

@@ -70,4 +70,4 @@ python3 tools/xcstrings2android/convert.py [--strict]        # regenerate string
 
 ## Backend
 
-Debug: `http://10.0.2.2:3000/` (emulator → host; cleartext allowed in debug only). Release: `https://moneytogether.dpdns.org/service/vocab/`. Override with `-PvocabflowApiUrl`.
+Debug: `http://10.0.2.2:3000/` (emulator → host; cleartext allowed in debug only). Release: `https://api.syll.me/`. Override with `-PvocabflowApiUrl`.

@@ -38,6 +38,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.syll.R
+import com.syll.features.legal.LegalConsentNote
 import com.syll.app.LocalAuthStore
 import com.syll.app.text
 import com.syll.designsystem.components.FieldErrorText
@@ -156,6 +157,7 @@ private fun SignUpForm(email: String, onEmailChange: (String) -> Unit, onBack: (
         )
 
         if (auth.isSubmitting) BusyIndicator()
+        LegalConsentNote(Modifier.fillMaxWidth().padding(top = Spacing.m))
     }
 }
 

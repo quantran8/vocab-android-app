@@ -27,7 +27,7 @@ The Android app sells Syll Premium only through Google Play Billing; the backend
 | `-PadmobAppId=…` | AdMob app ID (manifest). Default: Google's **test** app ID |
 | `-PadmobInterstitialUnitId=…` | Interstitial unit. Default: Google's **test** unit |
 | `-PadmobRewardedUnitId=…` | Rewarded unit (Puzzle Challenge replay). Default: Google's **test** unit |
-| `-PtermsUrl=…`, `-PprivacyPolicyUrl=…` | Links under the plans; empty leaves the link out |
+| `-PtermsUrl=…`, `-PprivacyPolicyUrl=…` | Terms of Use and Privacy Policy (paywall, sign-up consent, Settings). Default: `https://syll.me/terms.html`, `https://syll.me/privacy.html`; empty leaves the link out |
 
 Replace the AdMob test IDs before release. In AdMob, create a GDPR message under Privacy & messaging (the app shows it through UMP before any ad request) and publish `app-ads.txt`. Play Console → App content: declare ads and the advertising ID (the SDK adds `AD_ID`).
 

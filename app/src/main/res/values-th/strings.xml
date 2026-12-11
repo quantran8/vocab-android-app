@@ -18,4 +18,5 @@
     <string name="move_up">เลื่อนขึ้น</string>
     <string name="move_down">เลื่อนลง</string>
     <string name="drag_to_reorder">ลากเพื่อจัดลำดับ</string>
+    <string name="legal_consent">การดำเนินการต่อถือว่าคุณยอมรับ%1$sและ%2$sของเรา</string>
 </resources>

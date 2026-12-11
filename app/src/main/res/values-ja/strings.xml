@@ -18,4 +18,5 @@
     <string name="move_up">上へ移動</string>
     <string name="move_down">下へ移動</string>
     <string name="drag_to_reorder">ドラッグして並べ替え</string>
+    <string name="legal_consent">続行すると、%1$sと%2$sに同意したものとみなされます。</string>
 </resources>

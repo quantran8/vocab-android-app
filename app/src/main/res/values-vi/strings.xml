@@ -18,4 +18,5 @@
     <string name="move_up">Đưa lên</string>
     <string name="move_down">Đưa xuống</string>
     <string name="drag_to_reorder">Kéo để sắp xếp</string>
+    <string name="legal_consent">Khi tiếp tục, bạn đồng ý với %1$s và %2$s của chúng tôi.</string>
 </resources>

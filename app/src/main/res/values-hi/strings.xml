@@ -18,4 +18,5 @@
     <string name="move_up">ऊपर ले जाएँ</string>
     <string name="move_down">नीचे ले जाएँ</string>
     <string name="drag_to_reorder">क्रम बदलने के लिए खींचें</string>
+    <string name="legal_consent">जारी रखकर, आप हमारी %1$s और %2$s से सहमत होते हैं।</string>
 </resources>

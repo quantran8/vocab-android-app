@@ -21,7 +21,7 @@ val googleServerClientId: String = providers.gradleProperty("googleServerClientI
  */
 val appleServiceId: String = providers.gradleProperty("appleServiceId").orNull.orEmpty()
 val appleRedirectUri: String = providers.gradleProperty("appleRedirectUri").orNull
-    ?: "https://moneytogether.dpdns.org/service/vocab/v1/auth/apple/callback"
+    ?: "https://api.syll.me/v1/auth/apple/callback"
 
 /**
  * AdMob (iOS `GADApplicationIdentifier` / `AdMobInterstitialUnitID`): `-PadmobAppId=…` and `-PadmobInterstitialUnitId=…`.
@@ -34,9 +34,9 @@ val admobInterstitialUnitId: String = providers.gradleProperty("admobInterstitia
 val admobRewardedUnitId: String = providers.gradleProperty("admobRewardedUnitId").orNull
     ?: "ca-app-pub-3940256099942544/5224354917"
 
-/** Links next to the subscription (iOS `PremiumLinks`): `-PtermsUrl=…`, `-PprivacyPolicyUrl=…`; empty leaves a link out. */
-val termsUrl: String = providers.gradleProperty("termsUrl").orNull.orEmpty()
-val privacyPolicyUrl: String = providers.gradleProperty("privacyPolicyUrl").orNull.orEmpty()
+/** Terms of Use and Privacy Policy (paywall, consent notes, Settings): `-PtermsUrl=…`, `-PprivacyPolicyUrl=…`; empty leaves a link out. */
+val termsUrl: String = providers.gradleProperty("termsUrl").orNull ?: "https://syll.me/terms.html"
+val privacyPolicyUrl: String = providers.gradleProperty("privacyPolicyUrl").orNull ?: "https://syll.me/privacy.html"
 
 android {
     namespace = "com.syll"
@@ -70,7 +70,7 @@ android {
             buildConfigField(
                 "String",
                 "API_URL",
-                "\"${apiUrlOverride ?: "https://moneytogether.dpdns.org/service/vocab/"}\"",
+                "\"${apiUrlOverride ?: "https://api.syll.me/"}\"",
             )
         }
     }

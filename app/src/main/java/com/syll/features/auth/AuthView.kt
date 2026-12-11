@@ -42,6 +42,7 @@ import com.syll.designsystem.tokens.Spacing
 import com.syll.designsystem.tokens.SyllColors
 import com.syll.designsystem.tokens.Typography
 import com.syll.domain.PasswordPolicy
+import com.syll.features.legal.LegalConsentNote
 import kotlinx.coroutines.launch
 
 /** The log-in screen and the two pages it pushes (iOS `NavigationStack` destinations). */
@@ -180,6 +181,7 @@ internal fun LogInPage(
         Box(Modifier.padding(top = Spacing.l)) {
             SocialSignInButtons(auth, scope)
         }
+        LegalConsentNote(Modifier.fillMaxWidth().padding(top = Spacing.m))
 
         if (BuildConfig.DEBUG) {
             TextLink(

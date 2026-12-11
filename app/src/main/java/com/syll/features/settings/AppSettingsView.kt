@@ -26,6 +26,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Verified
 import androidx.compose.material.icons.outlined.Key
@@ -76,6 +78,8 @@ import com.syll.app.LocalAppSettingsStore
 import com.syll.app.LocalAuthStore
 import com.syll.app.LocalLearnerStore
 import com.syll.app.text
+import com.syll.features.legal.LegalLinks
+import com.syll.features.premium.openUrl
 import com.syll.designsystem.components.CardDivider
 import com.syll.designsystem.components.ConfirmSheet
 import com.syll.designsystem.components.ConfirmSheetStyle
@@ -215,6 +219,18 @@ fun AppSettingsView(onBack: () -> Unit) {
             CardDivider()
             SettingRow(Icons.Outlined.Info, stringResource(R.string.about_syll), Modifier.semantics(mergeDescendants = true) {}) {
                 Text("v$version", style = Typography.secondary, color = SyllColors.mutedInk)
+            }
+            LegalLinks.terms?.let { url ->
+                CardDivider()
+                SettingRow(Icons.Outlined.Description, stringResource(R.string.terms_of_use), Modifier.pressScaleClickable { context.openUrl(url) }) {
+                    Chevron(null)
+                }
+            }
+            LegalLinks.privacy?.let { url ->
+                CardDivider()
+                SettingRow(Icons.Outlined.PrivacyTip, stringResource(R.string.privacy_policy), Modifier.pressScaleClickable { context.openUrl(url) }) {
+                    Chevron(null)
+                }
             }
         }
 
