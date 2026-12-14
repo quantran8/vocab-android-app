@@ -1,5 +1,7 @@
 package com.syll.domain.practice
 
+import com.syll.domain.ranking.TierKey
+import com.syll.domain.ranking.TierUp
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -412,23 +414,93 @@ data class CelebrationCounts(
     }
 }
 
-/** iOS `CelebrationKind`: a finished collection adds the trophy and the turning rays. */
-enum class CelebrationKind { SESSION, COLLECTION }
+/**
+ * iOS `CelebrationMilestone`: what a milestone celebrates. Each has its own scene, the same every time (ios_app
+ * docs/celebration-milestones.md).
+ */
+sealed interface CelebrationMilestone {
+    val variant: CelebrationVariant
 
-/** iOS `CelebrationVariant`, with when Syllie lands (the copy appears then) and its soundtrack. */
-enum class CelebrationVariant(val raw: String, val landingSeconds: Double) {
-    PUFF("puff", 2.8), FIREWORKS("fireworks", 3.0), FLIP("flip", 2.3), LOOP("loop", 2.6), BOUNCE("bounce", 2.8);
+    /** So many words learned in all: the number counts up with the fireworks. */
+    data class Words(val count: Int) : CelebrationMilestone {
+        override val variant get() = CelebrationVariant.COUNT
+    }
 
-    /**
-     * The sound in `res/raw` for the whole animation, scored to its frames in `syllie.riv`
-     * (ios_app design/sounds/README.md).
-     */
-    val soundtrack: String get() = "celebrate_$raw"
+    /** A collection learned to the last word: its words gather into a trophy. */
+    data object Collection : CelebrationMilestone {
+        override val variant get() = CelebrationVariant.COMPLETE
+    }
+
+    /** A Tier unlocked: light gathers and bursts into its badge. */
+    data class Tier(val level: Int, val key: TierKey) : CelebrationMilestone {
+        override val variant get() = CelebrationVariant.UNLOCK
+
+        /** Tints the light of `CelebrateUnlock` (ARGB): the rim of the Tier's badge, `TIER` in the illustrations' `gen.py`. */
+        val accent: Long
+            get() = when (key) {
+                TierKey.FIRST_STEPS -> 0xFFC27A52
+                TierKey.IN_MOTION -> 0xFFEE7A1C
+                TierKey.BUILDING_UP -> 0xFF1FA396
+                TierKey.STEADY_EFFORT, TierKey.UNKNOWN -> 0xFF3894D4
+                TierKey.COMMITTED -> 0xFFDB4F92
+                TierKey.DEDICATED -> 0xFF4F5ED3
+                TierKey.LASTING_MARK -> 0xFFFFB800
+            }
+    }
 
     companion object {
-        /** A random variant, never the one shown last time. */
+        /** A session that reaches several celebrates the rarest; the others get a card under the result tiles. */
+        fun of(finishedCollection: Boolean, tierUp: TierUp?, wordMilestone: WordMilestone?): CelebrationMilestone? {
+            val key = tierUp?.key
+            return when {
+                finishedCollection -> Collection
+                tierUp != null && key != null -> Tier(tierUp.level, key)
+                wordMilestone != null -> Words(wordMilestone.words)
+                else -> null
+            }
+        }
+    }
+}
+
+/**
+ * iOS `CelebrationVariant`: what Syllie plays, with when the title and the rest come in. The short ones share an
+ * artboard; each milestone has its own.
+ */
+enum class CelebrationVariant(
+    val raw: String,
+    val artboard: String,
+    /** When the title pops in. A short variant's comes at once, as Syllie clears its place. */
+    val titleCueSeconds: Double,
+    /** When Syllie is back in his place; the LP, the tiles and the actions come in then. */
+    val landingSeconds: Double,
+) {
+    /** Short (ios_app docs/syllie-short-celebration.md): what most sessions end with, picked at random. */
+    RISE("rise", "CelebrateShort", 0.21, 1.57),
+    CLOSEUP("closeup", "CelebrateShort", 0.21, 1.57),
+    SWOOP("swoop", "CelebrateShort", 0.21, 1.57),
+    DROP_SOFT("dropSoft", "CelebrateShort", 0.21, 1.57),
+    SWOOP_WIND("swoopWind", "CelebrateShort", 0.21, 1.57),
+
+    /** Milestones (ios_app docs/celebration-milestones.md), never random. */
+    COUNT("count", "CelebrateCount", 2.5, 2.8),
+    COMPLETE("complete", "CelebrateComplete", 2.43, 2.9),
+    UNLOCK("unlock", "CelebrateUnlock", 2.27, 2.7),
+    ;
+
+    val isShort: Boolean get() = artboard == "CelebrateShort"
+
+    /**
+     * The sound in `res/raw` for the whole animation, scored to its frames in `syllie.riv` (ios_app
+     * design/sounds/README.md). Lower case, unlike iOS: Android resource names allow nothing else.
+     */
+    val soundtrack: String get() = "celebrate_${raw.lowercase()}"
+
+    companion object {
+        val short: List<CelebrationVariant> = entries.filter { it.isShort }
+
+        /** A random short variant, never the one it gave last time. */
         fun pick(after: CelebrationVariant?, random: Random = Random.Default): CelebrationVariant =
-            entries.filter { it != after }.random(random)
+            short.filter { it != after }.random(random)
 
         fun of(raw: String?): CelebrationVariant? = entries.firstOrNull { it.raw == raw }
     }

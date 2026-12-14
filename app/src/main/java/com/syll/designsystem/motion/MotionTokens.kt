@@ -82,8 +82,14 @@ object MotionTokens {
     val progress = iosEaseOut(0.4)
     val entrance = iosSpring(0.5, 0.62)
     val reducedCrossfade = iosEaseInOut(0.15)
-    /** Shortest time the launch splash stays up, so it reads as a splash rather than a flicker. */
+    /** How long the still splash stays up (reduced motion), so it reads as a splash rather than a flicker. */
     const val splashHold = 1.4
+    /** The `Launch` artboard's timelines in `syllie.riv`; keep in sync. `intro`: */
+    const val splashIntro = 0.9
+    /** The shorter of the two exits. Only a floor: the first screen appears once Rive reports the end of the exit. */
+    const val splashExit = 0.43
+    /** The first screen appears at the latest this long after the exit was asked for, should Rive never report its end. */
+    const val splashExitLimit = 2.0
     /** Time for the shimmer band to cross a button. */
     const val shimmerSweep = 1.4
     /** Time from one shimmer sweep to the next, including the pause between them. */
@@ -108,6 +114,26 @@ object MotionTokens {
     /** The last tile starts at most this long after the first, however many words there are. */
     const val partTileStaggerLimit = 0.5
     const val partTileScale = 0.85f
+    /** The rest of the opening screen coming in under the finished line, after a count. */
+    val partArrival = iosEaseOut(0.3)
+
+    // Counting the finished part's words before the next part opens (tapping skips it)
+    /** The words rest this long once the screen has slid in, then fly into the count. */
+    const val partCountRest = 0.2
+    const val partCountFlightDuration = 0.3
+    val partCountFlight: Easing = CubicBezierEasing(0.45f, 0f, 0.6f, 1f)
+    const val partCountStagger = 0.09
+    /** The last word leaves at most this long after the first, however many there are. */
+    const val partCountStaggerLimit = 0.6
+    const val partCountTileScale = 0.3f
+    const val partCountBumpScale = 1.08f
+    val partCountBumpUp = iosLinear(0.05)
+    val partCountBumpDown = iosLinear(0.12)
+    /** The full count stays this long; a short count stays longer, until `partCountLeast` after the words left. */
+    const val partCountSettle = 0.25
+    const val partCountLeast = 0.9
+    /** The count shrinking into the "done" line at the top. */
+    val partCountShrink = MotionSpec.Tween(0.26, CubicBezierEasing(0.4f, 0f, 0.2f, 1f))
 
     // Scored read-aloud (visual only)
     const val scoreRingFillDuration = 0.9
@@ -122,6 +148,17 @@ object MotionTokens {
     // End-of-session results (visual only)
     const val celebrationStatsDelay = 0.25
     const val celebrationStagger = 0.08
+    /** The title sliding up as Syllie shrinks into his place in a short celebration. */
+    val celebrationTitleSettle = MotionSpec.Tween(0.28, CubicBezierEasing(0.35f, 0f, 0.3f, 1f))
+    /** The counted words swelling with the big firework, before `entrance` brings them back. */
+    val milestoneNumberSwell = iosEaseOut(0.14)
+    const val milestoneNumberScale = 1.28f
+    /** A Tier's badge spinning out of the burst, then floating up and down. */
+    val milestoneBadge = iosSpring(0.5, 0.6)
+    const val milestoneBadgeSettle = 0.7
+    val milestoneBadgeFloat = iosEaseInOut(1.3)
+    /** dp */
+    const val milestoneBadgeRise = 6f
 
     const val pressedScale = 0.97f
     const val liftedScale = 1.04f

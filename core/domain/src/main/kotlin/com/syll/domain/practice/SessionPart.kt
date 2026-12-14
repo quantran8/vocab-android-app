@@ -47,10 +47,19 @@ data class SessionPart(val kind: Kind, val range: IntRange) {
 /** iOS `ReviewWord`: one word the session reviews. */
 data class ReviewWord(val id: String, val lemma: String, val topic: String? = null)
 
+/** iOS `FinishedPart`: a part just gone through, counted on the next part's opening screen. It says "done", never "right". */
+data class FinishedPart(
+    val kind: SessionPart.Kind,
+    /** Reviewed or learned in it; empty when they aren't known (older backend, failed lookup) or all were passed. */
+    val words: List<String> = emptyList(),
+    /** New words passed with "I know this meaning", so not learned here. */
+    val knownCount: Int = 0,
+)
+
 /** iOS `PartOpening`: what a part's opening screen shows. */
 data class PartOpening(
     /** The part just finished, in this plan or in the one saved right before it. */
-    val finished: SessionPart.Kind?,
+    val finished: FinishedPart?,
     /** One group, except in an older backend's plan that mixes new words and new meanings. */
     val groups: List<Group>,
 ) {
@@ -61,7 +70,7 @@ data class PartOpening(
 
     companion object {
         /** Null when there is nothing to list, so the part starts straight away. */
-        fun of(part: SessionPart, finished: SessionPart.Kind?, steps: List<PlanStep>, reviewWords: List<ReviewWord>): PartOpening? {
+        fun of(part: SessionPart, finished: FinishedPart?, steps: List<PlanStep>, reviewWords: List<ReviewWord>): PartOpening? {
             val cards = steps.slice(part.range).mapNotNull { (it as? PlanStep.Learn)?.card }
             val groups = when (part.kind) {
                 SessionPart.Kind.REVIEW -> listOf(Group(part.kind, reviewWords.map { Word(it.lemma, it.topic) }))

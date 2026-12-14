@@ -93,6 +93,7 @@
     <string name="business">ビジネス</string>
     <string name="business_travel">出張</string>
     <string name="buy_lifetime">買い切りで購入</string>
+    <string name="by_continuing_you_agree_to_our_x_and_x">続行すると、%1$sと%2$sに同意したことになります。</string>
     <string name="by_level">レベル別</string>
     <string name="by_time">時間で</string>
     <string name="by_topic">トピック別</string>
@@ -247,6 +248,7 @@
     <string name="elementary">初級</string>
     <string name="email">メールアドレス</string>
     <string name="empty">空</string>
+    <string name="end_of_session">セッションの終わり</string>
     <string name="enter_the_code_you_received_to_unlock_syll_premi">受け取ったコードを入力して Syll Premium を利用できるようにします。</string>
     <string name="enter_the_email_you_signed_up_with_we_ll_send_yo">登録したメールアドレスを入力してください。新しいパスワードを設定するためのコードをお送りします。</string>
     <string name="environment">環境</string>
@@ -480,6 +482,7 @@
     <string name="meetings">会議</string>
     <string name="memory">記憶</string>
     <string name="microphone_access_is_off_you_can_turn_it_on_in_s">マイクへのアクセスがオフです。設定でオンにできます。</string>
+    <string name="milestones">マイルストーン</string>
     <string name="min">分</string>
     <string name="mistakes">ミス</string>
     <string name="mix_topics">トピックを混ぜて</string>
@@ -488,6 +491,7 @@
     <string name="monthly">月額</string>
     <string name="moods">ムード</string>
     <string name="more_actions">その他の操作</string>
+    <string name="most_sessions">通常のセッション</string>
     <string name="most_sessions_start_at_x">いちばん多い開始時刻：%1$s</string>
     <string name="my_answer_should_be_accepted">私の答えも正解のはず</string>
     <string name="my_pronunciation_was_marked_wrong">発音が誤って不正解とされた</string>
@@ -629,6 +633,7 @@
     <string name="passed_on_the_first_try">1回目で合格</string>
     <string name="password">パスワード</string>
     <string name="perfect_recall_first_try_no_hints">完璧に思い出せました — 1回目で、ヒントなし。</string>
+    <string name="perfect_session">パーフェクトなセッション</string>
     <string name="phrasal_verb">句動詞</string>
     <string name="pick_a_piece_then_drag_it_to_the_place_it_fits">ピースを選び、形の合う場所へドラッグしましょう。</string>
     <string name="pick_one_you_can_change_it_any_time">1つ選んでください。いつでも変更できます。</string>
@@ -652,12 +657,14 @@
     <string name="play">プレイ</string>
     <string name="play_a_turn">1ターン遊ぶ</string>
     <string name="play_again">もう一度プレイ</string>
+    <string name="play_animation">アニメーションを再生</string>
     <string name="play_another_round">もう1ラウンドプレイ</string>
     <string name="play_as_premium">Premiumとして遊ぶ</string>
     <string name="play_on">続ける</string>
     <string name="play_pronunciation">発音を再生</string>
     <string name="play_the_x_round_again_with_3_new_hearts_rounds">「%1$s」のラウンドをハート3つでもう一度。クリアしたラウンドはそのままです。</string>
     <string name="playing">再生中</string>
+    <string name="plays_the_real_end_screen_with_example_results_a">サンプルの結果で実際の終了画面を再生します。通常のセッションは短いものがランダムに、マイルストーンはそれぞれ専用のものが流れます。</string>
     <string name="practice">練習</string>
     <string name="practice_again">もう一度練習</string>
     <string name="practice_lab">Practice Lab</string>
@@ -997,6 +1004,7 @@
     <string name="this_turn_x">今回：%1$s</string>
     <string name="this_word_is_no_longer_on_your_learning_path">この単語は学習プランから外れています。</string>
     <string name="this_word_is_right">この単語で正しい</string>
+    <string name="tier">ティア</string>
     <string name="time_for_your_flow">フローの時間です</string>
     <string name="time_left">残り時間</string>
     <string name="time_s">時間（秒）</string>
@@ -1088,6 +1096,7 @@
     <string name="words_due_for_review_wait_for_the_next_session">期限の来た単語は、次のセッションで復習します。</string>
     <string name="words_for_daily_conversations_and_life">日常会話と生活のための単語</string>
     <string name="words_learned">学習した単語</string>
+    <string name="words_learned_2">語を学習しました</string>
     <string name="words_mastered">習得した単語</string>
     <string name="words_reviewed">復習した単語</string>
     <string name="words_spoken">発音した単語</string>
@@ -1155,6 +1164,9 @@
         <item quantity="other">新しい単語 **%1$d**</item>
     </plurals>
     <string name="x_new_words_are_waiting">新しい単語が%1$d語待っています。</string>
+    <plurals name="x_new_words_learned">
+        <item quantity="other">新しい単語を%1$d語学びました</item>
+    </plurals>
     <string name="x_new_words_left_about_x_sessions">新しい単語はあと%1$d語、約%2$dセッション</string>
     <plurals name="x_new_words_since_you_started">
         <item quantity="other">始めてからの新しい単語 +%1$d語</item>
@@ -1253,6 +1265,9 @@
     <plurals name="x_words_need_practice">
         <item quantity="other">練習が必要な単語が%1$d語</item>
     </plurals>
+    <plurals name="x_words_reviewed">
+        <item quantity="other">%1$d語を復習しました</item>
+    </plurals>
     <string name="x_words_waiting_for_review">復習待ちの単語 %1$d語</string>
     <plurals name="x_words_you_haven_t_learned_yet">
         <item quantity="other">まだ学習していない単語が%1$d語あります。</item>
@@ -1282,9 +1297,13 @@
     <string name="yearly_first_year">年額 · 初年度</string>
     <string name="you">あなた</string>
     <string name="you_already_knew_these">これらはすでに知っていました</string>
+    <plurals name="you_already_know_all_x_words">
+        <item quantity="other">%1$d語すべてもう知っています</item>
+    </plurals>
     <plurals name="you_already_know_these_x_words_now_learn_one_mor">
         <item quantity="other">この%1$d語はもう知っています。それぞれもう1つの意味を学びましょう。</item>
     </plurals>
+    <string name="you_already_know_this_word">この単語はもう知っています</string>
     <string name="you_already_know_this_word_now_learn_one_more_me">この単語はもう知っています。もう1つの意味を学びましょう。</string>
     <string name="you_can_change_this_in_profile">プロフィールで変更できます。</string>
     <string name="you_can_change_your_name_again_on_x">%1$sに名前を再度変更できます</string>

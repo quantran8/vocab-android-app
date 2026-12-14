@@ -241,7 +241,12 @@ private fun PracticeFlowView(opening: PartOpening?) {
             ),
             stageCurrent = progress.current,
             stageTotal = progress.total,
-            step = if (opening != null) 0 else progress.current,
+            // The finished part's bar stays full while its words are counted.
+            step = when {
+                store.isCountingFinishedPart -> progress.total
+                opening != null -> 0
+                else -> progress.current
+            },
             totalSteps = progress.total,
             closeLabel = stringResource(R.string.exit_flow),
             onClose = leave,
@@ -267,7 +272,13 @@ private fun PracticeFlowView(opening: PartOpening?) {
                 ) { page ->
                     CompositionLocalProvider(LocalStepIndex provides page.order, LocalContentReportAction provides reportAction) {
                         if (page.opening != null) {
-                            PartOpeningView(page.opening, onStart = store::startPart)
+                            PartOpeningView(
+                                page.opening,
+                                isCounting = store.isCountingFinishedPart,
+                                onCounted = store::finishedPartCounted,
+                                onCountEnded = store::endFinishedPartCount,
+                                onStart = store::startPart,
+                            )
                         } else {
                             store.steps.getOrNull(page.index)?.let { StepView(it) }
                         }
@@ -421,6 +432,7 @@ private fun SessionFinishView(summary: CommitSummary) {
         onPracticeAgain = if (store.canPracticeAgain) ({ appScope.launch { store.practiceAgain() } }) else null,
         onDone = { store.close() },
         effort = store.effort,
+        wordMilestone = store.wordMilestone,
         finishedScopeName = finishedScopeName,
     )
 }

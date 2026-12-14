@@ -652,7 +652,7 @@ private fun SenseCard(sense: ReviewSense, state: ReviewState, pronunciationsDiff
                     Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                         Eyebrow(stringResource(R.string.example).uppercase())
                         Text(highlightedSentence(example.text, draft.locator(example)), style = Typography.secondary, color = SyllColors.ink)
-                        if (example.translation.isNotEmpty()) ExampleTranslation(example.translation)
+                        ExampleTranslation(example.translation, example.text)
                     }
                 }
                 if (canSelect) TextLink(stringResource(R.string.edit_this_meaning), onClick = onEdit)

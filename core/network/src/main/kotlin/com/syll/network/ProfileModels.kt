@@ -242,15 +242,22 @@ data class SettingsUpdate(
 
 // Placement test
 
-/**
- * Always a text `select`. Option ids are UUID strings and there is no answer key: only the backend scores it.
- * Questions and options keep the backend's order.
- */
+/** The app grades the test itself (FRONTEND_FLOW §3). Questions and options keep the backend's order, easiest level first. */
+@Serializable
+data class PlacementTest(
+    /** The share of a level's questions needed to pass it. */
+    val minCorrectRatio: Double,
+    val questions: List<PlacementQuestion>,
+)
+
+/** Always a text `select`. Option ids are UUID strings. */
 @Serializable
 data class PlacementQuestion(
     val id: String,
     val prompt: Prompt,
     val question: String? = null,
+    val level: CefrLevel,
+    val correctOptionId: String,
     val options: List<Option>,
 ) {
     @Serializable
@@ -260,27 +267,7 @@ data class PlacementQuestion(
     data class Option(val id: String, val text: String)
 }
 
-/** [optionId] null means "don't know"; it goes up as an explicit `null`. */
-data class PlacementAnswer(val questionId: String, val optionId: String?)
-
-internal fun List<PlacementAnswer>.submissionJson(): JsonObject = buildJsonObject {
-    put(
-        "answers",
-        buildJsonArray {
-            forEach { answer ->
-                add(
-                    buildJsonObject {
-                        put("questionId", answer.questionId)
-                        put("optionId", answer.optionId)
-                    },
-                )
-            }
-        },
-    )
-}
-
-/** From `me/placement-test` the backend has already saved this level; from the public scoring route it hasn't. */
-@Serializable
+/** The counts cover the questions asked, which stop at the first level failed. */
 data class PlacementResult(val proficiencyLevel: CefrLevel, val correctCount: Int, val totalCount: Int)
 
 // Catalog
@@ -370,9 +357,6 @@ data class PublicCatalog(val collections: List<CatalogCollection>)
 
 @Serializable
 internal data class WordCountResponse(val totalWords: Int)
-
-@Serializable
-internal data class PlacementTestResponse(val questions: List<PlacementQuestion>)
 
 @Serializable
 internal data class Levels(val proficiencyLevel: CefrLevel)

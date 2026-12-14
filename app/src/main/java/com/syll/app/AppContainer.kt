@@ -83,7 +83,7 @@ class AppContainer(context: Context) {
     val plan = LearningPlanStore(KeyValuePreferencesStore(storage), AlarmReminderScheduler(context, notifications, appScope))
     val learner = LearnerStore(api, plan, language = { settings.language })
     val onboarding = OnboardingStore(plan, api, haptics, language = { settings.language })
-    val placement = PlacementTestStore(api, haptics, appScope)
+    val placement = PlacementTestStore(api, haptics, appScope, language = { settings.language })
     /** Attached by `MainActivity`, which hosts the system permission dialog. */
     val microphone = MicrophonePermission(context, storage)
     val sounds: SoundEffectsPlaying = settings.sounds

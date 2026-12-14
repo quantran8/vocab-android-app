@@ -78,27 +78,28 @@ class LiveVocabApiProfileTest {
     }
 
     @Test
-    fun decodesPlacementQuestionsWithStringOptionIdsAndNoAnswerKey() = runBlocking {
+    fun decodesThePlacementTestWithItsAnswerKey() = runBlocking {
         enqueue(
-            """{"questions":[{"id":"q1","template":"select","variant":"gloss","prompt":{"type":"text","text":"clarify"},
-               "question":"Từ này có nghĩa là gì?","options":[{"id":"0190-a","text":"làm rõ"},{"id":"0190-b","text":"x"}]}]}""",
+            """{"minCorrectRatio":0.75,"questions":[{"id":"q1","template":"select","variant":"gloss","prompt":{"type":"text","text":"clarify"},
+               "question":"Từ này có nghĩa là gì?","level":"B2","correctOptionId":"0190-a",
+               "options":[{"id":"0190-a","text":"làm rõ"},{"id":"0190-b","text":"x"}]}]}""",
         )
-        val question = api.placementTest().single()
+        val test = api.placementTest()
+        val question = test.questions.single()
+        assertEquals(0.75, test.minCorrectRatio, 0.0)
         assertEquals("clarify", question.prompt.text)
+        assertEquals(CefrLevel.B2, question.level)
+        assertEquals("0190-a", question.correctOptionId)
         assertEquals(listOf("0190-a", "0190-b"), question.options.map { it.id })
     }
 
     @Test
-    fun aSkippedQuestionIsSentAsAnExplicitNull() = runBlocking {
-        enqueue("""{"proficiencyLevel":"A2","correctCount":1,"totalCount":2}""")
-        val result = api.submitPlacementTest(listOf(PlacementAnswer("q1", "a"), PlacementAnswer("q2", null)))
-        assertEquals(CefrLevel.A2, result.proficiencyLevel)
+    fun thePublicPlacementTestAsksForTheAppsLanguage() = runBlocking {
+        enqueue("""{"minCorrectRatio":0.75,"questions":[]}""")
+        api.publicPlacementTest("zh-CN")
         val request = server.takeRequest()
-        assertEquals("POST /v1/me/placement-test", "${request.method} ${request.path}")
-        assertEquals(
-            """{"answers":[{"questionId":"q1","optionId":"a"},{"questionId":"q2","optionId":null}]}""",
-            request.body.readUtf8(),
-        )
+        assertEquals("/v1/public/placement-test?explanationLocale=zh-CN", request.path)
+        assertEquals(null, request.getHeader("Authorization"))
     }
 
     @Test

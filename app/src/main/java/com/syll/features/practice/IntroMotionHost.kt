@@ -36,6 +36,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.syll.R
+import com.syll.designsystem.components.EnglishReadingOrder
 import com.syll.designsystem.motion.LocalMotion
 import com.syll.designsystem.motion.MotionSpec
 import com.syll.designsystem.motion.MotionTokens
@@ -114,18 +115,20 @@ fun IntroMotionHost(word: String, presentation: IntroductionPresentation, animat
         val natural = remember(word, density) { measurer.measure(word, HERO_STYLE, softWrap = false, maxLines = 1).size.width }
         val available = constraints.maxWidth
         val fit = if (natural > 0 && available > 0) minOf(1f, available.toFloat() / natural) else 1f
-        Box(
-            Modifier
-                .wrapContentWidth(unbounded = true)
-                .graphicsLayer { scaleX = fit; scaleY = fit },
-            contentAlignment = Alignment.Center,
-        ) {
-            // A static, hidden copy of the word sizes the stage; the animation draws on top of it.
-            Text(word, style = HERO_STYLE.copy(color = SyllColors.ink.copy(alpha = 0f)), softWrap = false, maxLines = 1)
-            when {
-                isStill || state == IntroMotionState.SKIPPED -> Text(word, style = HERO_STYLE, softWrap = false, maxLines = 1)
-                state != IntroMotionState.WAITING -> androidx.compose.runtime.key(generation) {
-                    AnimatedWord(word, presentation)
+        EnglishReadingOrder {
+            Box(
+                Modifier
+                    .wrapContentWidth(unbounded = true)
+                    .graphicsLayer { scaleX = fit; scaleY = fit },
+                contentAlignment = Alignment.Center,
+            ) {
+                // A static, hidden copy of the word sizes the stage; the animation draws on top of it.
+                Text(word, style = HERO_STYLE.copy(color = SyllColors.ink.copy(alpha = 0f)), softWrap = false, maxLines = 1)
+                when {
+                    isStill || state == IntroMotionState.SKIPPED -> Text(word, style = HERO_STYLE, softWrap = false, maxLines = 1)
+                    state != IntroMotionState.WAITING -> androidx.compose.runtime.key(generation) {
+                        AnimatedWord(word, presentation, wordWidth = natural.toFloat(), maxWidth = available / fit)
+                    }
                 }
             }
         }
@@ -133,7 +136,7 @@ fun IntroMotionHost(word: String, presentation: IntroductionPresentation, animat
 }
 
 @Composable
-private fun AnimatedWord(word: String, presentation: IntroductionPresentation) {
+private fun AnimatedWord(word: String, presentation: IntroductionPresentation, wordWidth: Float, maxWidth: Float) {
     when (presentation.templateId) {
         // Letters rise one by one into place.
         IntroductionTemplateID.LETTER_CASCADE -> GlyphRow(
@@ -172,7 +175,7 @@ private fun AnimatedWord(word: String, presentation: IntroductionPresentation) {
             delayOf = { it * 0.06 },
         )
         IntroductionTemplateID.SWIPE_REVEAL -> SwipeReveal(word)
-        IntroductionTemplateID.CHUNK_MERGE -> ChunkMerge(presentation.introChunks ?: listOf(word))
+        IntroductionTemplateID.CHUNK_MERGE -> ChunkMerge(presentation.introChunks ?: listOf(word), wordWidth, maxWidth)
     }
 }
 
@@ -248,9 +251,12 @@ private fun SwipeReveal(word: String) {
     )
 }
 
-/** iOS `ChunkMergeView`: curated spelling groups arrive one by one, then join into one word. */
+/**
+ * iOS `ChunkMergeView`: spelling groups (a live word's syllables) arrive one by one, then join into one word. Apart, the
+ * groups are wider than the word the stage was fitted to ([wordWidth]), so they shrink to [maxWidth] until they join.
+ */
 @Composable
-private fun ChunkMerge(chunks: List<String>) {
+private fun ChunkMerge(chunks: List<String>, wordWidth: Float, maxWidth: Float) {
     val arrivals = remember(chunks) { chunks.map { Animatable(0f) } }
     val merge = remember(chunks) { Animatable(0f) }
     LaunchedEffect(chunks) {
@@ -265,7 +271,18 @@ private fun ChunkMerge(chunks: List<String>) {
         merge.animateTo(1f, MotionTokens.introLetter.spec())
     }
     val apart = 1 - merge.value
-    Row(horizontalArrangement = Arrangement.spacedBy((Spacing.s.value * apart).coerceAtLeast(0f).dp)) {
+    val spreadScale = with(LocalDensity.current) {
+        val spread = wordWidth + chunks.size * 2 * Spacing.xs.toPx() + (chunks.size - 1) * Spacing.s.toPx()
+        if (wordWidth > 0 && maxWidth > 0) minOf(1f, maxWidth / spread) else 1f
+    }
+    Row(
+        Modifier.graphicsLayer {
+            val scale = 1 - (1 - spreadScale) * apart
+            scaleX = scale
+            scaleY = scale
+        },
+        horizontalArrangement = Arrangement.spacedBy((Spacing.s.value * apart).coerceAtLeast(0f).dp),
+    ) {
         chunks.forEachIndexed { index, chunk ->
             val t = arrivals[index].value
             Text(

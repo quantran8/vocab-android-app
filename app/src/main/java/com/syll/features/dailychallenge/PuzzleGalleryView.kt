@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
@@ -345,7 +346,8 @@ private fun Dots(board: PuzzleBoard, current: Int) {
 
 // region Frame and label
 
-private val GALLERY_LABEL_WIDTH = 208.dp
+/** Grows with a long title, up to the frame above it. */
+private val GALLERY_LABEL_MIN_WIDTH = 208.dp
 /** Two lines at the largest allowed text size, plus the padding. */
 private val GALLERY_LABEL_HEIGHT = 72.dp
 private val MOULDING = 10.dp
@@ -501,7 +503,7 @@ fun GalleryLabel(board: PuzzleBoard, index: Int, modifier: Modifier = Modifier) 
     CompositionLocalProvider(LocalDensity provides Density(density.density, minOf(density.fontScale, 1.3f))) {
         Column(
             modifier
-                .width(GALLERY_LABEL_WIDTH)
+                .widthIn(min = GALLERY_LABEL_MIN_WIDTH)
                 .height(GALLERY_LABEL_HEIGHT)
                 .shadow(1.dp, RoundedCornerShape(2.dp), ambientColor = SyllColors.galleryShadow, spotColor = SyllColors.galleryShadow)
                 .clip(RoundedCornerShape(2.dp))
@@ -580,19 +582,19 @@ private fun renderShareCard(
             frame.drawIntoFrame(side) { drawWindowRecess(window) }
         }
         // The label under the frame's end edge.
-        val labelWidth = GALLERY_LABEL_WIDTH.toPx()
+        val inner = (side - 2 * Spacing.m.toPx()).toInt()
+        val firstLayout = measurer.measure(first, Typography.body, maxLines = 1, overflow = TextOverflow.Ellipsis, constraints = Constraints(maxWidth = inner), density = density)
+        val secondLayout = measurer.measure(
+            second, Typography.micro.copy(color = SyllColors.bodyInk), maxLines = 1, overflow = TextOverflow.Ellipsis,
+            constraints = Constraints(maxWidth = inner), density = density,
+        )
+        val labelWidth = maxOf(GALLERY_LABEL_MIN_WIDTH.toPx(), maxOf(firstLayout.size.width, secondLayout.size.width) + 2 * Spacing.m.toPx())
         val labelHeight = GALLERY_LABEL_HEIGHT.toPx()
         val labelLeft = left + side - labelWidth
         val labelTop = top + side + Spacing.l.toPx()
         translate(labelLeft, labelTop + 1.dp.toPx()) { drawRect(SyllColors.galleryShadow.copy(alpha = 0.22f), size = Size(labelWidth, labelHeight)) }
         translate(labelLeft, labelTop) {
             drawRect(SyllColors.galleryLabel, size = Size(labelWidth, labelHeight))
-            val inner = (labelWidth - 2 * Spacing.m.toPx()).toInt()
-            val firstLayout = measurer.measure(first, Typography.body, maxLines = 1, overflow = TextOverflow.Ellipsis, constraints = Constraints(maxWidth = inner), density = density)
-            val secondLayout = measurer.measure(
-                second, Typography.micro.copy(color = SyllColors.bodyInk), maxLines = 1, overflow = TextOverflow.Ellipsis,
-                constraints = Constraints(maxWidth = inner), density = density,
-            )
             drawText(firstLayout, topLeft = Offset(Spacing.m.toPx(), Spacing.s.toPx()))
             drawText(secondLayout, topLeft = Offset(Spacing.m.toPx(), Spacing.s.toPx() + firstLayout.size.height + Spacing.xxs.toPx()))
         }

@@ -1,5 +1,6 @@
 package com.syll.features.practice
 
+import com.syll.designsystem.components.EnglishReadingOrder
 import com.syll.designsystem.motion.MotionTokens
 import com.syll.designsystem.motion.LocalMotion
 import androidx.compose.ui.unit.round
@@ -108,48 +109,50 @@ fun ClozeTaskView(attempt: TaskAttempt) {
     TaskScaffold(
         attempt,
         content = {
-            Box(Modifier.fillMaxWidth().onGloballyPositioned { frames.container = it }) {
-                Column(verticalArrangement = Arrangement.spacedBy(Spacing.xl)) {
-                    ClozeSentence(sentence.let(ClozeLine::of), sentence.before, sentence.after, filled, frames)
-                    FlowRow(
-                        Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(CLOZE_GAP, Alignment.CenterHorizontally),
-                        verticalArrangement = Arrangement.spacedBy(CLOZE_GAP),
-                    ) {
-                        body.options.forEach { option ->
-                            // Holds the word's place so the bank doesn't reflow. The gray stand-in shows whenever the
-                            // word is away (its tile flies above it).
-                            Box(Modifier.onGloballyPositioned { frames.place(ClozeTarget.Slot(option.id), it) }) {
-                                ClozeTile(option.text, WordTileState.IDLE, Modifier.alpha(0f).clearAndSetSemantics { })
-                                Box(
-                                    Modifier
-                                        .matchParentSize()
-                                        .padding(bottom = Spacing.tileDepth)
-                                        .background(SyllColors.neutralSurface, RoundedCornerShape(Radii.chip)),
-                                )
+            EnglishReadingOrder {
+                Box(Modifier.fillMaxWidth().onGloballyPositioned { frames.container = it }) {
+                    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xl)) {
+                        ClozeSentence(sentence.let(ClozeLine::of), sentence.before, sentence.after, filled, frames)
+                        FlowRow(
+                            Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(CLOZE_GAP, Alignment.CenterHorizontally),
+                            verticalArrangement = Arrangement.spacedBy(CLOZE_GAP),
+                        ) {
+                            body.options.forEach { option ->
+                                // Holds the word's place so the bank doesn't reflow. The gray stand-in shows whenever the
+                                // word is away (its tile flies above it).
+                                Box(Modifier.onGloballyPositioned { frames.place(ClozeTarget.Slot(option.id), it) }) {
+                                    ClozeTile(option.text, WordTileState.IDLE, Modifier.alpha(0f).clearAndSetSemantics { })
+                                    Box(
+                                        Modifier
+                                            .matchParentSize()
+                                            .padding(bottom = Spacing.tileDepth)
+                                            .background(SyllColors.neutralSurface, RoundedCornerShape(Radii.chip)),
+                                    )
+                                }
                             }
                         }
                     }
-                }
-                // Above both the sentence and the bank, so a flying word is never drawn under either.
-                Box(Modifier.matchParentSize()) {
-                    body.options.forEach { option ->
-                        key(option.id) {
-                            val isFilled = option.id == filledId
-                            val target = frames[if (isFilled) ClozeTarget.Blank else ClozeTarget.Slot(option.id)]?.topLeft
-                            val spec = if (isReturning) MotionTokens.returnToOrigin else MotionTokens.wordFlight
-                            val position = rememberFlightPosition(target, motion.travel(spec))
-                            val label = stringResource(R.string.x_option, option.text)
-                            ClozeTile(
-                                option.text,
-                                if (isFilled) filledState else if (attempt.isFinished) WordTileState.DISABLED else WordTileState.IDLE,
-                                Modifier
-                                    .offset { position?.round() ?: IntOffset.Zero }
-                                    .alpha(if (position == null) 0f else 1f)
-                                    .pressScaleClickable(enabled = attempt.status == TaskAttempt.Status.ANSWERING) { tap(option, isFilled) }
-                                    // The sentence reads the filled word.
-                                    .then(if (isFilled) Modifier.clearAndSetSemantics { } else Modifier.semantics { contentDescription = label }),
-                            )
+                    // Above both the sentence and the bank, so a flying word is never drawn under either.
+                    Box(Modifier.matchParentSize()) {
+                        body.options.forEach { option ->
+                            key(option.id) {
+                                val isFilled = option.id == filledId
+                                val target = frames[if (isFilled) ClozeTarget.Blank else ClozeTarget.Slot(option.id)]?.topLeft
+                                val spec = if (isReturning) MotionTokens.returnToOrigin else MotionTokens.wordFlight
+                                val position = rememberFlightPosition(target, motion.travel(spec))
+                                val label = stringResource(R.string.x_option, option.text)
+                                ClozeTile(
+                                    option.text,
+                                    if (isFilled) filledState else if (attempt.isFinished) WordTileState.DISABLED else WordTileState.IDLE,
+                                    Modifier
+                                        .offset { position?.round() ?: IntOffset.Zero }
+                                        .alpha(if (position == null) 0f else 1f)
+                                        .pressScaleClickable(enabled = attempt.status == TaskAttempt.Status.ANSWERING) { tap(option, isFilled) }
+                                        // The sentence reads the filled word.
+                                        .then(if (isFilled) Modifier.clearAndSetSemantics { } else Modifier.semantics { contentDescription = label }),
+                                )
+                            }
                         }
                     }
                 }

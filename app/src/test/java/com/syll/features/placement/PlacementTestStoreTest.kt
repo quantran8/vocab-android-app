@@ -1,10 +1,10 @@
 package com.syll.features.placement
 
 import com.syll.app.UserMessage
+import com.syll.domain.AppLanguage
 import com.syll.domain.CefrLevel
 import com.syll.features.auth.StubVocabApi
 import com.syll.network.ApiError
-import com.syll.network.PlacementAnswer
 import com.syll.network.PlacementQuestion
 import com.syll.network.PlacementResult
 import com.syll.platform.NoOpFeedback
@@ -17,48 +17,47 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Port of iOS `PlacementTestStoreTests` (decoding and the explicit null are in core/network). */
+/** Port of iOS `PlacementTestStoreTests` (decoding is in core/network). */
 class PlacementTestStoreTest {
     private val api = StubVocabApi()
-    private val result = PlacementResult(CefrLevel.B1, correctCount = 1, totalCount = 2)
 
-    private fun question(id: String) = PlacementQuestion(
+    /** Option "a" is the right one. */
+    private fun question(id: String, level: CefrLevel) = PlacementQuestion(
         id = id,
         prompt = PlacementQuestion.Prompt("word-$id"),
         question = "?",
+        level = level,
+        correctOptionId = "$id-a",
         options = listOf(PlacementQuestion.Option("$id-a", "a"), PlacementQuestion.Option("$id-b", "b")),
     )
 
-    private fun CoroutineScope.makeStore() = PlacementTestStore(api, NoOpFeedback, this)
+    private fun level(level: CefrLevel) = (1..4).map { question("${level.name}-$it", level) }
 
-    private suspend fun answerAll(store: PlacementTestStore) {
-        store.select("q1-b")
-        store.confirmAnswer()
-        store.skipQuestion()
-    }
+    private fun CoroutineScope.makeStore() = PlacementTestStore(api, NoOpFeedback, this, language = { AppLanguage.JAPANESE })
 
-    private suspend fun CoroutineScope.startedStore(): PlacementTestStore {
-        api.placementQuestions = Result.success(listOf(question("q1"), question("q2")))
+    private suspend fun CoroutineScope.startedStore(savesLevel: Boolean = true): PlacementTestStore {
+        api.placementQuestions = Result.success(listOf(CefrLevel.A1, CefrLevel.A2, CefrLevel.B1).flatMap(::level))
         val store = makeStore()
-        store.start().join()
+        store.start(savesLevel).join()
         return store
     }
+
+    private suspend fun answer(store: PlacementTestStore, vararg answers: Boolean) {
+        for (isRight in answers) {
+            val question = store.currentQuestion ?: return
+            store.select(if (isRight) question.correctOptionId else "${question.id}-b")
+            store.confirmAnswer()
+        }
+    }
+
+    private fun finished(level: CefrLevel, correct: Int, total: Int) =
+        PlacementTestStore.Stage.Finished(PlacementResult(level, correct, total))
 
     @Test
     fun startShowsLoadingRightAway() = runBlocking {
         val store = makeStore()
         store.start()
         assertEquals(PlacementTestStore.Stage.Loading, store.stage)
-    }
-
-    @Test
-    fun keepsQuestionOrder() = runBlocking {
-        api.placementQuestions = Result.success(listOf(question("q2"), question("q1")))
-        val store = makeStore()
-        store.start().join()
-        assertEquals(PlacementTestStore.Stage.Answering, store.stage)
-        assertEquals(listOf("q2", "q1"), store.questions.map { it.id })
-        assertEquals("q2", store.currentQuestion?.id)
     }
 
     @Test
@@ -77,6 +76,19 @@ class PlacementTestStoreTest {
     }
 
     @Test
+    fun retryingAFailedLoadInOnboardingStaysOnThePublicRoute() = runBlocking {
+        api.placementQuestions = Result.failure(ApiError.Transport)
+        val store = makeStore()
+        store.start(savesLevel = false).join()
+        api.placementQuestions = Result.success(level(CefrLevel.A1))
+        store.retryLoad().join()
+        assertEquals(PlacementTestStore.Stage.Answering, store.stage)
+        assertEquals(2, api.publicPlacementCalls)
+        answer(store, false, false)
+        assertTrue(api.levelUpdates.isEmpty())
+    }
+
+    @Test
     fun cannotConfirmWithoutAChoice() = runBlocking {
         val store = startedStore()
         store.confirmAnswer()
@@ -87,7 +99,7 @@ class PlacementTestStoreTest {
     @Test
     fun aSecondConfirmDoesNotAnswerTheNextQuestion() = runBlocking {
         val store = startedStore()
-        store.select("q1-a")
+        store.select("A1-1-a")
         store.confirmAnswer()
         store.confirmAnswer()
         assertEquals(1, store.index)
@@ -95,92 +107,99 @@ class PlacementTestStoreTest {
     }
 
     @Test
-    fun skippingDiscardsTheSelection() = runBlocking {
-        api.placementResults += Result.success(result)
+    fun theSecondMissInALevelEndsTheTest() = runBlocking {
         val store = startedStore()
-        store.select("q1-a")
-        store.skipQuestion()
-        assertEquals(1, store.index)
-        assertNull(store.selectedOptionId)
-        store.skipQuestion()
-        assertEquals(listOf(PlacementAnswer("q1", null), PlacementAnswer("q2", null)), api.placementSubmissions.first())
+        answer(store, true, true, true, true)
+        answer(store, false)
+        assertEquals(PlacementTestStore.Stage.Answering, store.stage)
+        answer(store, false)
+        assertEquals(finished(CefrLevel.A1, 4, total = 6), store.stage)
     }
 
     @Test
-    fun submitsEveryQuestionInOrderOnce() = runBlocking {
-        api.placementResults += Result.success(result)
+    fun oneMissStillPassesALevel() = runBlocking {
         val store = startedStore()
-        answerAll(store)
-        assertEquals(listOf(listOf(PlacementAnswer("q1", "q1-b"), PlacementAnswer("q2", null))), api.placementSubmissions)
-        assertEquals(PlacementTestStore.Stage.Finished(result), store.stage)
+        answer(store, true, true, true, false)
+        answer(store, false, false)
+        assertEquals(finished(CefrLevel.A1, 3, total = 6), store.stage)
+    }
+
+    @Test
+    fun skippingCountsAsAMiss() = runBlocking {
+        val store = startedStore()
+        store.select("A1-1-a")
+        store.skipQuestion()
+        assertNull(store.selectedOptionId)
+        store.skipQuestion()
+        assertEquals(finished(CefrLevel.A1, 0, total = 2), store.stage)
+    }
+
+    @Test
+    fun passingEveryLevelGivesTheTopOne() = runBlocking {
+        val store = startedStore()
+        answer(store, *BooleanArray(12) { true })
+        assertEquals(finished(CefrLevel.B1, 12, total = 12), store.stage)
+        assertEquals(listOf(CefrLevel.B1), api.levelUpdates)
     }
 
     @Test
     fun finishingTellsTheAppALevelWasSaved() = runBlocking {
-        api.placementResults += Result.success(result)
         val store = startedStore()
         var notified = false
         store.onPlaced = { notified = true }
-        answerAll(store)
+        answer(store, false, false)
         assertTrue(notified)
     }
 
     @Test
-    fun onboardingRunsOnThePublicRoutesAndSavesNothing() = runBlocking {
-        api.placementQuestions = Result.success(listOf(question("q1"), question("q2")))
-        api.placementResults += Result.success(result)
-        val store = makeStore()
+    fun onboardingRunsOnThePublicRouteAndSavesNothing() = runBlocking {
+        val store = startedStore(savesLevel = false)
         var notified = false
         store.onPlaced = { notified = true }
-        store.start(savesLevel = false).join()
-        answerAll(store)
-        assertEquals(PlacementTestStore.Stage.Finished(result), store.stage)
-        assertEquals(1, api.publicPlacementCalls)
-        assertEquals(1, api.scoredSubmissions.size)
-        assertTrue(api.placementSubmissions.isEmpty())
+        answer(store, false, false)
+        assertEquals(finished(CefrLevel.A1, 0, total = 2), store.stage)
+        assertEquals(listOf("ja-JP"), api.publicPlacementLocales)
+        assertTrue(api.levelUpdates.isEmpty())
         assertFalse("Nothing was saved, so nothing has to catch up", notified)
     }
 
     @Test
-    fun aRetriedSubmitResendsTheSameAnswers() = runBlocking {
-        api.placementResults += Result.failure(ApiError.Transport)
-        api.placementResults += Result.success(result)
+    fun aFailedSaveCanBeRetried() = runBlocking {
+        api.levelError = ApiError.Transport
         val store = startedStore()
-        answerAll(store)
-        assertEquals(PlacementTestStore.Stage.SubmitFailed(UserMessage.Api(ApiError.Transport), canRetry = true), store.stage)
-        store.retrySubmit()
-        assertEquals(PlacementTestStore.Stage.Finished(result), store.stage)
-        assertEquals(2, api.placementSubmissions.size)
-        assertEquals(api.placementSubmissions[0], api.placementSubmissions[1])
+        answer(store, false, false)
+        assertEquals(PlacementTestStore.Stage.SaveFailed(UserMessage.Api(ApiError.Transport), canRetry = true), store.stage)
+        api.levelError = null
+        store.retrySave()
+        assertEquals(finished(CefrLevel.A1, 0, total = 2), store.stage)
+        assertEquals(listOf(CefrLevel.A1), api.levelUpdates)
     }
 
     @Test
-    fun aRejectedSubmitCannotBeRetried() = runBlocking {
-        val rejected = ApiError.Server(400, "VALIDATION_FAILED", "No valid question", retryable = false, requestId = null)
-        api.placementResults += Result.failure(rejected)
+    fun aRejectedSaveCannotBeRetried() = runBlocking {
+        val rejected = ApiError.Server(400, "VALIDATION_FAILED", "No", retryable = false, requestId = null)
+        api.levelError = rejected
         val store = startedStore()
-        answerAll(store)
-        assertEquals(PlacementTestStore.Stage.SubmitFailed(UserMessage.Api(rejected), canRetry = false), store.stage)
-        store.retrySubmit()
-        assertEquals(1, api.placementSubmissions.size)
+        answer(store, false, false)
+        assertEquals(PlacementTestStore.Stage.SaveFailed(UserMessage.Api(rejected), canRetry = false), store.stage)
+        api.levelError = null
+        store.retrySave()
+        assertTrue(api.levelUpdates.isEmpty())
     }
 
     @Test
     fun retakingStartsFresh() = runBlocking {
-        api.placementResults += Result.success(result)
-        api.placementResults += Result.success(result)
         val store = startedStore()
-        answerAll(store)
+        answer(store, true, true, true, true, false, false)
         store.start().join()
-        assertEquals(PlacementTestStore.Stage.Answering, store.stage)
         assertEquals(0, store.index)
-        answerAll(store)
-        assertEquals("The first run's answers are gone", 2, api.placementSubmissions[1].size)
+        answer(store, false, false)
+        assertEquals(finished(CefrLevel.A1, 0, total = 2), store.stage)
     }
 
     @Test
     fun anAnswerForACancelledTestIsIgnored() = runBlocking {
-        api.placementQuestions = Result.success(listOf(question("q1")))
+        api.placementQuestions = Result.success(level(CefrLevel.A1))
         val release = CompletableDeferred<Unit>()
         api.onPlacementTest = { release.await() }
         val store = makeStore()

@@ -420,7 +420,7 @@ private fun ExpandedMeaning(
             Field(stringResource(R.string.example)) {
                 Column(verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
                     Text(highlighted(example.text, lemma), style = Typography.secondary, color = SyllColors.ink)
-                    example.translation?.takeIf { it.isNotEmpty() }?.let { ExampleTranslation(it) }
+                    ExampleTranslation(example.translation, example.text)
                 }
             }
         }

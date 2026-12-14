@@ -3,6 +3,7 @@ package com.syll.features.practice
 import kotlin.math.abs
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
+import com.syll.designsystem.components.EnglishReadingOrder
 import com.syll.designsystem.motion.MotionTokens
 import com.syll.designsystem.motion.LocalMotion
 import androidx.compose.ui.unit.round
@@ -164,173 +165,175 @@ fun ReorderTaskView(attempt: TaskAttempt) {
     TaskScaffold(
         attempt,
         content = {
-            BoxWithConstraints(Modifier.fillMaxWidth()) {
-                // Tile width shrinks so every letter of a single word fits one line, in the row and in the bank.
-                val tileWidth = if (isSingleWord) {
-                    val count = tiles.size
-                    ((maxWidth - TILE_SPACING * (count - 1)) / count - 1.dp).coerceIn(20.dp, TILE_WIDTH_MAX)
-                } else {
-                    TILE_WIDTH_MAX
-                }
-                Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .onGloballyPositioned { frames.container = it }
-                        // One gesture for both intents, so a drag can never also fire a tap: a short touch is a
-                        // tap, movement is a drag.
-                        .pointerInput(attempt.task.id, canAnswer) {
-                            if (!canAnswer) return@pointerInput
-                            awaitEachGesture {
-                                val down = awaitFirstDown(requireUnconsumed = false)
-                                val (id, fromBank) = tileAt(down.position) ?: return@awaitEachGesture
-                                val start = frames[if (fromBank) ReorderSlot.Bank(id) else ReorderSlot.Row(id)] ?: return@awaitEachGesture
-                                val grab = start.topLeft - down.position
-                                val grabToCenter = start.center - down.position
-                                val dragSlop = 6.dp.toPx()
-                                val tapSlop = 10.dp.toPx()
-                                var dragging = false
-                                while (true) {
-                                    val event = awaitPointerEvent()
-                                    val change = event.changes.firstOrNull { it.id == down.id } ?: break
-                                    val moved = (change.position - down.position).getDistance()
-                                    if (!change.pressed) {
+            EnglishReadingOrder {
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    // Tile width shrinks so every letter of a single word fits one line, in the row and in the bank.
+                    val tileWidth = if (isSingleWord) {
+                        val count = tiles.size
+                        ((maxWidth - TILE_SPACING * (count - 1)) / count - 1.dp).coerceIn(20.dp, TILE_WIDTH_MAX)
+                    } else {
+                        TILE_WIDTH_MAX
+                    }
+                    Box(
+                        Modifier
+                            .fillMaxWidth()
+                            .onGloballyPositioned { frames.container = it }
+                            // One gesture for both intents, so a drag can never also fire a tap: a short touch is a
+                            // tap, movement is a drag.
+                            .pointerInput(attempt.task.id, canAnswer) {
+                                if (!canAnswer) return@pointerInput
+                                awaitEachGesture {
+                                    val down = awaitFirstDown(requireUnconsumed = false)
+                                    val (id, fromBank) = tileAt(down.position) ?: return@awaitEachGesture
+                                    val start = frames[if (fromBank) ReorderSlot.Bank(id) else ReorderSlot.Row(id)] ?: return@awaitEachGesture
+                                    val grab = start.topLeft - down.position
+                                    val grabToCenter = start.center - down.position
+                                    val dragSlop = 6.dp.toPx()
+                                    val tapSlop = 10.dp.toPx()
+                                    var dragging = false
+                                    while (true) {
+                                        val event = awaitPointerEvent()
+                                        val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                                        val moved = (change.position - down.position).getDistance()
+                                        if (!change.pressed) {
+                                            if (dragging) {
+                                                val target = insertIndex
+                                                if (target != null) place(id, target)
+                                                dragId = null
+                                                insertIndex = null
+                                            } else if (moved < tapSlop) {
+                                                fly(id) { if (fromBank) store.tapTile(id) else store.removeTile(id) }
+                                            }
+                                            break
+                                        }
+                                        if (!dragging && moved >= dragSlop && id !in flyingIds) {
+                                            dragging = true
+                                            dragId = id
+                                            dragFromBank = fromBank
+                                            store.haptics.selectionChanged()
+                                        }
                                         if (dragging) {
-                                            val target = insertIndex
-                                            if (target != null) place(id, target)
-                                            dragId = null
-                                            insertIndex = null
-                                        } else if (moved < tapSlop) {
-                                            fly(id) { if (fromBank) store.tapTile(id) else store.removeTile(id) }
-                                        }
-                                        break
-                                    }
-                                    if (!dragging && moved >= dragSlop && id !in flyingIds) {
-                                        dragging = true
-                                        dragId = id
-                                        dragFromBank = fromBank
-                                        store.haptics.selectionChanged()
-                                    }
-                                    if (dragging) {
-                                        change.consume()
-                                        dragTopLeft = change.position + grab
-                                        val index = slotIndex(change.position + grabToCenter)
-                                        if (index != insertIndex) {
-                                            insertIndex = index
-                                            if (index != null) store.haptics.selectionChanged()
-                                        }
-                                    }
-                                }
-                                // A cancelled gesture (scroll took over) puts the tile back where it was.
-                                if (dragId == id) {
-                                    dragId = null
-                                    insertIndex = null
-                                }
-                            }
-                        },
-                ) {
-                    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xl)) {
-                        // The answer row on notebook lines: places only, the tiles are drawn above. The lines live on
-                        // a wrapper: an empty FlowRow measures 0×0, so lines drawn on it vanish until a tile is placed.
-                        Box(
-                            Modifier
-                                .fillMaxWidth()
-                                .heightIn(min = RULED_ROW_HEIGHT * minimumLines)
-                                .onGloballyPositioned { frames.place(ReorderSlot.Panel, it) }
-                                .drawBehind {
-                                    val row = RULED_ROW_HEIGHT.toPx()
-                                    val lines = maxOf(minimumLines, Math.round(size.height / row))
-                                    for (line in 1..lines) {
-                                        val y = row * line - 1
-                                        drawRect(SyllColors.stroke, topLeft = Offset(0f, y - Borders.card.toPx()), size = size.copy(height = Borders.card.toPx()))
-                                    }
-                                },
-                        ) {
-                            FlowRow(
-                                Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(TILE_SPACING),
-                            ) {
-                                panelTiles.forEach { tile ->
-                                    key(tile.id) {
-                                        Box(Modifier.height(RULED_ROW_HEIGHT).padding(bottom = RULED_LINE_GAP), contentAlignment = Alignment.BottomCenter) {
-                                            // The drop preview: a gray stand-in where the dragged tile would land.
-                                            Box {
-                                                LetterTile(
-                                                    tile, tileWidth, attempt, isPlaced = true,
-                                                    Modifier
-                                                        .alpha(0f)
-                                                        .clearAndSetSemantics { }
-                                                        .onGloballyPositioned { frames.place(ReorderSlot.Row(tile.id), it) },
-                                                )
-                                                if (tile.id == dragId) SlotPlaceholder(Modifier.matchParentSize())
+                                            change.consume()
+                                            dragTopLeft = change.position + grab
+                                            val index = slotIndex(change.position + grabToCenter)
+                                            if (index != insertIndex) {
+                                                insertIndex = index
+                                                if (index != null) store.haptics.selectionChanged()
                                             }
                                         }
                                     }
+                                    // A cancelled gesture (scroll took over) puts the tile back where it was.
+                                    if (dragId == id) {
+                                        dragId = null
+                                        insertIndex = null
+                                    }
                                 }
-                            }
-                        }
-                        // The bank: every tile keeps its slot, so the bank doesn't reflow as tiles leave it. The gray
-                        // slot sits under the tile, so it stays until a returning tile lands.
-                        FlowRow(
-                            Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(TILE_SPACING, Alignment.CenterHorizontally),
-                            verticalArrangement = Arrangement.spacedBy(TILE_SPACING),
-                        ) {
-                            tiles.forEach { tile ->
-                                Box {
-                                    SlotPlaceholder(Modifier.matchParentSize())
-                                    LetterTile(
-                                        tile, tileWidth, attempt, isPlaced = false,
-                                        Modifier
-                                            .alpha(0f)
-                                            .clearAndSetSemantics { }
-                                            .onGloballyPositioned { frames.place(ReorderSlot.Bank(tile.id), it) },
-                                    )
-                                }
-                            }
-                        }
-                    }
-
-                    // The tiles themselves, above the row and the bank; the dragged one last, so it is on top.
-                    Box(Modifier.matchParentSize()) {
-                        val removeLabel = stringResource(R.string.remove_answer)
-                        tiles.sortedBy { it.id == dragId }.forEach { tile ->
-                            key(tile.id) {
-                                val isDragged = tile.id == dragId
-                                val inRow = tile.id in panelIds
-                                val target = frames[if (inRow) ReorderSlot.Row(tile.id) else ReorderSlot.Bank(tile.id)]?.topLeft
-                                val position = rememberFlightPosition(
-                                    target,
-                                    motion.travel(MotionTokens.snap),
-                                    held = if (isDragged) dragTopLeft else null,
-                                )
-                                val lift by animateFloatAsState(
-                                    if (isDragged) motion.liftedScale else 1f,
-                                    motion.animation(MotionTokens.lift),
-                                    label = "tileLift",
-                                )
-                                val isPlaced = tile.id in attempt.placedTileIds
-                                LetterTile(
-                                    tile, tileWidth, attempt, isPlaced = if (isDragged) !dragFromBank else isPlaced,
-                                    Modifier
-                                        .offset { position?.round() ?: IntOffset.Zero }
-                                        .graphicsLayer {
-                                            alpha = if (position == null) 0f else 1f
-                                            scaleX = lift
-                                            scaleY = lift
-                                            shadowElevation = if (isDragged) 8.dp.toPx() else 0f
-                                            shape = RoundedCornerShape(Radii.chip)
+                            },
+                    ) {
+                        Column(verticalArrangement = Arrangement.spacedBy(Spacing.xl)) {
+                            // The answer row on notebook lines: places only, the tiles are drawn above. The lines live on
+                            // a wrapper: an empty FlowRow measures 0×0, so lines drawn on it vanish until a tile is placed.
+                            Box(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(min = RULED_ROW_HEIGHT * minimumLines)
+                                    .onGloballyPositioned { frames.place(ReorderSlot.Panel, it) }
+                                    .drawBehind {
+                                        val row = RULED_ROW_HEIGHT.toPx()
+                                        val lines = maxOf(minimumLines, Math.round(size.height / row))
+                                        for (line in 1..lines) {
+                                            val y = row * line - 1
+                                            drawRect(SyllColors.stroke, topLeft = Offset(0f, y - Borders.card.toPx()), size = size.copy(height = Borders.card.toPx()))
                                         }
-                                        .semantics {
-                                            contentDescription = if (isPlaced) "${tile.text}. $removeLabel" else tile.text
-                                            role = Role.Button
-                                            if (canAnswer) {
-                                                onClick {
-                                                    if (isPlaced) store.removeTile(tile.id) else store.tapTile(tile.id)
-                                                    true
+                                    },
+                            ) {
+                                FlowRow(
+                                    Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(TILE_SPACING),
+                                ) {
+                                    panelTiles.forEach { tile ->
+                                        key(tile.id) {
+                                            Box(Modifier.height(RULED_ROW_HEIGHT).padding(bottom = RULED_LINE_GAP), contentAlignment = Alignment.BottomCenter) {
+                                                // The drop preview: a gray stand-in where the dragged tile would land.
+                                                Box {
+                                                    LetterTile(
+                                                        tile, tileWidth, attempt, isPlaced = true,
+                                                        Modifier
+                                                            .alpha(0f)
+                                                            .clearAndSetSemantics { }
+                                                            .onGloballyPositioned { frames.place(ReorderSlot.Row(tile.id), it) },
+                                                    )
+                                                    if (tile.id == dragId) SlotPlaceholder(Modifier.matchParentSize())
                                                 }
                                             }
-                                        },
-                                )
+                                        }
+                                    }
+                                }
+                            }
+                            // The bank: every tile keeps its slot, so the bank doesn't reflow as tiles leave it. The gray
+                            // slot sits under the tile, so it stays until a returning tile lands.
+                            FlowRow(
+                                Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(TILE_SPACING, Alignment.CenterHorizontally),
+                                verticalArrangement = Arrangement.spacedBy(TILE_SPACING),
+                            ) {
+                                tiles.forEach { tile ->
+                                    Box {
+                                        SlotPlaceholder(Modifier.matchParentSize())
+                                        LetterTile(
+                                            tile, tileWidth, attempt, isPlaced = false,
+                                            Modifier
+                                                .alpha(0f)
+                                                .clearAndSetSemantics { }
+                                                .onGloballyPositioned { frames.place(ReorderSlot.Bank(tile.id), it) },
+                                        )
+                                    }
+                                }
+                            }
+                        }
+
+                        // The tiles themselves, above the row and the bank; the dragged one last, so it is on top.
+                        Box(Modifier.matchParentSize()) {
+                            val removeLabel = stringResource(R.string.remove_answer)
+                            tiles.sortedBy { it.id == dragId }.forEach { tile ->
+                                key(tile.id) {
+                                    val isDragged = tile.id == dragId
+                                    val inRow = tile.id in panelIds
+                                    val target = frames[if (inRow) ReorderSlot.Row(tile.id) else ReorderSlot.Bank(tile.id)]?.topLeft
+                                    val position = rememberFlightPosition(
+                                        target,
+                                        motion.travel(MotionTokens.snap),
+                                        held = if (isDragged) dragTopLeft else null,
+                                    )
+                                    val lift by animateFloatAsState(
+                                        if (isDragged) motion.liftedScale else 1f,
+                                        motion.animation(MotionTokens.lift),
+                                        label = "tileLift",
+                                    )
+                                    val isPlaced = tile.id in attempt.placedTileIds
+                                    LetterTile(
+                                        tile, tileWidth, attempt, isPlaced = if (isDragged) !dragFromBank else isPlaced,
+                                        Modifier
+                                            .offset { position?.round() ?: IntOffset.Zero }
+                                            .graphicsLayer {
+                                                alpha = if (position == null) 0f else 1f
+                                                scaleX = lift
+                                                scaleY = lift
+                                                shadowElevation = if (isDragged) 8.dp.toPx() else 0f
+                                                shape = RoundedCornerShape(Radii.chip)
+                                            }
+                                            .semantics {
+                                                contentDescription = if (isPlaced) "${tile.text}. $removeLabel" else tile.text
+                                                role = Role.Button
+                                                if (canAnswer) {
+                                                    onClick {
+                                                        if (isPlaced) store.removeTile(tile.id) else store.tapTile(tile.id)
+                                                        true
+                                                    }
+                                                }
+                                            },
+                                    )
+                                }
                             }
                         }
                     }

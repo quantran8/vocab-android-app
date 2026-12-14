@@ -93,6 +93,7 @@
     <string name="business">商務</string>
     <string name="business_travel">商務旅行</string>
     <string name="buy_lifetime">購買終身方案</string>
+    <string name="by_continuing_you_agree_to_our_x_and_x">繼續即表示你同意我們的%1$s和%2$s。</string>
     <string name="by_level">依程度</string>
     <string name="by_time">依時間</string>
     <string name="by_topic">依主題</string>
@@ -247,11 +248,12 @@
     <string name="elementary">基礎</string>
     <string name="email">電子郵件</string>
     <string name="empty">空白</string>
+    <string name="end_of_session">學習結束畫面</string>
     <string name="enter_the_code_you_received_to_unlock_syll_premi">輸入你收到的代碼以解鎖 Syll Premium。</string>
     <string name="enter_the_email_you_signed_up_with_we_ll_send_yo">請輸入你註冊時使用的電子郵件，我們會寄給你驗證碼，讓你設定新密碼。</string>
     <string name="environment">環境</string>
     <string name="estimated">預估</string>
-    <string name="every_collection">所有收藏</string>
+    <string name="every_collection">所有單字集</string>
     <string name="every_day">每天</string>
     <string name="everyday">日常</string>
     <string name="everyday_english">日常英文</string>
@@ -306,7 +308,7 @@
         <item quantity="other">忘了 %1$d 次。</item>
     </plurals>
     <string name="free">免費</string>
-    <string name="free_1_collection">免費：1 個收藏</string>
+    <string name="free_1_collection">免費：1 個單字集</string>
     <string name="free_x_words">免費：%1$d 個單字</string>
     <string name="from_the_second_year_x_year_cancel_anytime">第二年起：%1$s / 年。可隨時取消。</string>
     <string name="from_the_server">從伺服器</string>
@@ -480,6 +482,7 @@
     <string name="meetings">會議</string>
     <string name="memory">記憶</string>
     <string name="microphone_access_is_off_you_can_turn_it_on_in_s">麥克風存取已關閉，你可以在「設定」中開啟。</string>
+    <string name="milestones">里程碑</string>
     <string name="min">分鐘</string>
     <string name="mistakes">錯誤</string>
     <string name="mix_topics">混合主題</string>
@@ -488,6 +491,7 @@
     <string name="monthly">每月</string>
     <string name="moods">心情</string>
     <string name="more_actions">更多操作</string>
+    <string name="most_sessions">大多數學習</string>
     <string name="most_sessions_start_at_x">最常開始的時間：%1$s</string>
     <string name="my_answer_should_be_accepted">我的答案應該算對</string>
     <string name="my_pronunciation_was_marked_wrong">我的發音被誤判為錯誤</string>
@@ -629,6 +633,7 @@
     <string name="passed_on_the_first_try">第一次就通過</string>
     <string name="password">密碼</string>
     <string name="perfect_recall_first_try_no_hints">完美回想：第一次就答對，沒用提示。</string>
+    <string name="perfect_session">完美的一次學習</string>
     <string name="phrasal_verb">片語動詞</string>
     <string name="pick_a_piece_then_drag_it_to_the_place_it_fits">選一片，拖到形狀吻合的位置。</string>
     <string name="pick_one_you_can_change_it_any_time">選一個，之後隨時都能更改。</string>
@@ -652,12 +657,14 @@
     <string name="play">播放</string>
     <string name="play_a_turn">玩一回合</string>
     <string name="play_again">再玩一次</string>
+    <string name="play_animation">播放動畫</string>
     <string name="play_another_round">再玩一輪</string>
     <string name="play_as_premium">以 Premium 身分遊玩</string>
     <string name="play_on">繼續玩</string>
     <string name="play_pronunciation">播放發音</string>
     <string name="play_the_x_round_again_with_3_new_hearts_rounds">用 3 顆新愛心重玩「%1$s」關卡。已通過的關卡會保留。</string>
     <string name="playing">播放中</string>
+    <string name="plays_the_real_end_screen_with_example_results_a">使用範例結果播放真實的結束畫面。一般學習會隨機播放一個簡短慶祝，每個里程碑都有專屬慶祝。</string>
     <string name="practice">練習</string>
     <string name="practice_again">再練習一次</string>
     <string name="practice_lab">Practice Lab</string>
@@ -967,8 +974,8 @@
     <string name="the_definition_is_wrong">定義不正確</string>
     <string name="the_example_is_wrong_or_unnatural">例句不正確或不自然</string>
     <string name="the_example_must_contain_x">例句必須包含“%1$s”。</string>
-    <string name="the_free_plan_keeps_the_first_collection_you_cho">免費方案會保留你最先選擇的收藏。升級至 Premium 即可切換。</string>
-    <string name="the_free_plan_keeps_the_first_collection_you_cho_2">免費方案會保留你最先選擇的收藏。升級即可切換到任何收藏。</string>
+    <string name="the_free_plan_keeps_the_first_collection_you_cho">免費方案會保留你最先選擇的單字集。升級至 Premium 即可切換。</string>
+    <string name="the_free_plan_keeps_the_first_collection_you_cho_2">免費方案會保留你最先選擇的單字集。升級即可切換到任何單字集。</string>
     <string name="the_image_couldn_t_be_saved_check_photo_access_f">無法儲存圖片。請在「設定」App 檢查 Syll 的照片權限。</string>
     <string name="the_leaderboard_isn_t_open_yet">排行榜尚未開放。</string>
     <string name="the_leaderboard_opens_soon_your_lp_and_tier_alre">排行榜即將開放，你的 LP 和段位已經開始累計。</string>
@@ -997,6 +1004,7 @@
     <string name="this_turn_x">這回合：%1$s</string>
     <string name="this_word_is_no_longer_on_your_learning_path">這個單字已不在你的學習路徑中。</string>
     <string name="this_word_is_right">這個字對了</string>
+    <string name="tier">段位</string>
     <string name="time_for_your_flow">該開始學習了</string>
     <string name="time_left">剩餘時間</string>
     <string name="time_s">時間（秒）</string>
@@ -1088,6 +1096,7 @@
     <string name="words_due_for_review_wait_for_the_next_session">到期要複習的單字會等到下次練習。</string>
     <string name="words_for_daily_conversations_and_life">日常對話與生活用語</string>
     <string name="words_learned">已學會的單字</string>
+    <string name="words_learned_2">個單字已學會</string>
     <string name="words_mastered">已熟練的單字</string>
     <string name="words_reviewed">已複習的單字</string>
     <string name="words_spoken">說過的單字</string>
@@ -1155,6 +1164,9 @@
         <item quantity="other">**%1$d** 個新單字</item>
     </plurals>
     <string name="x_new_words_are_waiting">有 %1$d 個新單字等你學。</string>
+    <plurals name="x_new_words_learned">
+        <item quantity="other">已學 %1$d 個新單字</item>
+    </plurals>
     <string name="x_new_words_left_about_x_sessions">還剩 %1$d 個新單字，約 %2$d 次練習</string>
     <plurals name="x_new_words_since_you_started">
         <item quantity="other">開始至今新增 %1$d 個單字</item>
@@ -1253,6 +1265,9 @@
     <plurals name="x_words_need_practice">
         <item quantity="other">%1$d 個單字需要練習</item>
     </plurals>
+    <plurals name="x_words_reviewed">
+        <item quantity="other">已複習 %1$d 個單字</item>
+    </plurals>
     <string name="x_words_waiting_for_review">%1$d 個單字等待複習</string>
     <plurals name="x_words_you_haven_t_learned_yet">
         <item quantity="other">%1$d 個你還沒學過的單字。</item>
@@ -1282,9 +1297,13 @@
     <string name="yearly_first_year">年繳 · 首年</string>
     <string name="you">你</string>
     <string name="you_already_knew_these">這些你原本就會</string>
+    <plurals name="you_already_know_all_x_words">
+        <item quantity="other">這 %1$d 個單字你都認識了</item>
+    </plurals>
     <plurals name="you_already_know_these_x_words_now_learn_one_mor">
         <item quantity="other">你已經認識這 %1$d 個單字，現在每個再學一個詞義。</item>
     </plurals>
+    <string name="you_already_know_this_word">你已經認識這個單字</string>
     <string name="you_already_know_this_word_now_learn_one_more_me">你已經認識這個單字，現在再學一個詞義。</string>
     <string name="you_can_change_this_in_profile">你可以在「個人檔案」中更改。</string>
     <string name="you_can_change_your_name_again_on_x">你可以在 %1$s 再次更改名稱</string>

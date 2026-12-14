@@ -21,7 +21,6 @@ import com.syll.designsystem.components.PrimaryButton
 import com.syll.designsystem.components.StatusScreen
 import com.syll.designsystem.motion.LocalMotion
 import com.syll.designsystem.motion.Motion
-import com.syll.designsystem.motion.MotionTokens
 import com.syll.designsystem.motion.rememberEnterOffsetPx
 import com.syll.designsystem.motion.rememberSystemReducesMotion
 import com.syll.designsystem.tokens.SyllColors
@@ -46,7 +45,6 @@ import com.syll.designsystem.components.SecondaryButton
 import com.syll.features.debug.DesignGallery
 import com.syll.features.debug.OfflineOnboarding
 import com.syll.features.launch.SplashView
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
@@ -89,9 +87,7 @@ fun AppRoot() {
     val motion = Motion(reduceMotion = rememberSystemReducesMotion() || settings.reduceMotion)
     val enterOffsetPx = rememberEnterOffsetPx()
 
-    // Set once the splash has been up for `splashHold`.
-    var splashHeld by remember { mutableStateOf(false) }
-    // Set once the splash is gone; it doesn't come back for the rest of the launch (a language change recreates
+    // Set once the splash is over (Syllie has flown off); it doesn't come back for the rest of the launch (a language change recreates
     // the activity, so this survives it).
     var launched by rememberSaveable { mutableStateOf(false) }
     var showsGallery by rememberSaveable { mutableStateOf(false) }
@@ -112,10 +108,6 @@ fun AppRoot() {
     LaunchedEffect(Unit) {
         if (auth.phase == AuthStore.Phase.LAUNCHING) auth.restore()
     }
-    LaunchedEffect(Unit) {
-        delay((MotionTokens.splashHold * 1000).toLong())
-        splashHeld = true
-    }
     val canLoadLearner = auth.phase == AuthStore.Phase.SIGNED_IN
     LaunchedEffect(canLoadLearner) {
         if (canLoadLearner) learner.load()
@@ -132,9 +124,6 @@ fun AppRoot() {
     // The account is still loading, which would otherwise show the loading screen.
     val isLaunchLoading = auth.phase == AuthStore.Phase.LAUNCHING ||
         (canLoadLearner && learner.phase == LearnerStore.Phase.Loading)
-    LaunchedEffect(splashHeld, isLaunchLoading) {
-        if (!launched && splashHeld && !isLaunchLoading) launched = true
-    }
 
     val route: RouteID = when {
         !launched -> RouteID.Splash
@@ -162,7 +151,7 @@ fun AppRoot() {
                 label = "route",
             ) { current ->
                 when (current) {
-                    RouteID.Splash -> SplashView()
+                    RouteID.Splash -> SplashView(isReady = !isLaunchLoading, onFinished = { launched = true })
                     RouteID.Loading -> StatusScreen(title = stringResource(R.string.syll), isBusy = true, modifier = Modifier.safeDrawingPadding())
                     // Opened from Welcome it goes back there; a returning learner has nowhere to go back to.
                     RouteID.Auth -> AuthView(

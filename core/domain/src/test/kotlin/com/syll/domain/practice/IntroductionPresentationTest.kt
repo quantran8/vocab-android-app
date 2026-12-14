@@ -15,7 +15,7 @@ class IntroductionPresentationTest {
         assertEquals(IntroductionTemplateID.FLIP_LETTERS, IntroductionPresentation.forTerm("luggage").templateId)
     }
 
-    @Test fun sameWordSameRecipeAndNeverChunkMerge() {
+    @Test fun sameWordSameRecipeAndNeverChunkMergeWithoutSyllables() {
         val words = listOf("clarify", "arrive", "luggage", "appreciate", "a", "ice-cream", "naïve", "über")
         words.forEach { word ->
             val pick = IntroductionPresentation.forTerm(word)
@@ -24,6 +24,26 @@ class IntroductionPresentationTest {
         }
         // Words vary.
         assertTrue(words.map { IntroductionPresentation.forTerm(it).templateId }.toSet().size > 1)
+    }
+
+    @Test fun liveWordsWithSyllablesCanDrawChunkMerge() {
+        val words = listOf(
+            listOf("clar", "i", "fy"), listOf("re", "ceive"), listOf("im", "prove"), listOf("bor", "row"), listOf("gath", "er"),
+            listOf("ex", "pen", "sive"), listOf("con", "sid", "er"), listOf("hap", "py"), listOf("win", "dow"), listOf("gar", "den"),
+            listOf("pa", "per"), listOf("mu", "sic"), listOf("sum", "mer"), listOf("yel", "low"), listOf("doc", "tor"),
+            listOf("trav", "el"), listOf("sim", "ple"), listOf("an", "swer"),
+        )
+        fun pick(syllables: List<String>) = IntroductionPresentation.forTerm(syllables.joinToString(""), syllables)
+        val merged = words.filter { pick(it).templateId == IntroductionTemplateID.CHUNK_MERGE }
+        assertTrue(merged.isNotEmpty())
+        assertTrue(merged.size < words.size)
+        words.forEach { assertEquals(it.takeIf { word -> word in merged }, pick(it).introChunks) }
+        merged.forEach { word ->
+            val term = word.joinToString("")
+            listOf(emptyList(), listOf(term), listOf("x") + word).forEach { unusable ->
+                assertNotEquals(IntroductionTemplateID.CHUNK_MERGE, IntroductionPresentation.forTerm(term, unusable).templateId)
+            }
+        }
     }
 
     @Test fun chunkMergeNeedsChunksThatSpellTheWord() {

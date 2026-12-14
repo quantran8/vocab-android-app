@@ -44,6 +44,7 @@ LOCALES = {
     "ja": "values-ja",
     "pt-BR": "values-pt-rBR",
     "ko": "values-ko",
+    "zh-Hans": "values-b+zh+Hans",
     "zh-Hant": "values-b+zh+Hant",
     "th": "values-th",
     "ar": "values-ar",

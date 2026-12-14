@@ -45,6 +45,7 @@ import com.syll.designsystem.components.CardDivider
 import com.syll.designsystem.components.DestructiveButton
 import com.syll.designsystem.components.LocalActionContext
 import com.syll.designsystem.components.PrimaryButton
+import com.syll.designsystem.components.BoundRiveArtboard
 import com.syll.designsystem.components.RiveArtboard
 import com.syll.designsystem.components.SecondaryButton
 import com.syll.designsystem.components.SmallButton
@@ -63,11 +64,13 @@ import com.syll.domain.AppLanguage
 fun DesignGallery(onClose: () -> Unit, onOpenOfflineOnboarding: () -> Unit = {}, onOpenOfflineChallenge: () -> Unit = {}) {
     val settings = LocalAppSettingsStore.current
     // One artboard at a time: the gallery keeps every section composed, which is too much Rive for a slow device.
-    var showsCelebrateLab by remember { mutableStateOf(false) }
-    if (showsCelebrateLab) {
+    var showsArtboards by remember { mutableStateOf(false) }
+    var showsSessionEnd by remember { mutableStateOf(false) }
+    if (showsSessionEnd) com.syll.features.settings.SessionEndPreview(onDismiss = { showsSessionEnd = false })
+    if (showsArtboards) {
         Column(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = Spacing.screenGutter, vertical = Spacing.m)) {
-            SecondaryButton("Back to gallery", onClick = { showsCelebrateLab = false })
-            CelebrateV2Timelines()
+            SecondaryButton("Back to gallery", onClick = { showsArtboards = false })
+            ArtboardTimelines()
         }
         return
     }
@@ -82,7 +85,8 @@ fun DesignGallery(onClose: () -> Unit, onOpenOfflineOnboarding: () -> Unit = {},
             SecondaryButton("Onboarding → Home", onClick = onOpenOfflineOnboarding)
             // iOS Home has no Challenge entry since the redesign; the map is reachable here.
             SecondaryButton("Challenge map", onClick = onOpenOfflineChallenge)
-            SecondaryButton("CelebrateV2 timelines", onClick = { showsCelebrateLab = true })
+            SecondaryButton("Rive artboards", onClick = { showsArtboards = true })
+            SecondaryButton("End of session", onClick = { showsSessionEnd = true })
         }
 
         Section("Buttons (app context)") {
@@ -197,38 +201,36 @@ private fun Confetti() {
     SmallButton("Play confetti", onClick = { plays += 1 })
 }
 
-/** Debug: plays one `CelebrateV2` timeline at a time (they are combined per variant on the celebration screen). */
+private val LAB_ARTBOARDS = listOf("CelebrateShort", "CelebrateCount", "CelebrateComplete", "CelebrateUnlock", "Launch")
+
+/** Debug: plays one artboard's state machine with its default view model, or its named timelines one at a time. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun CelebrateV2Timelines() {
-    val names = listOf(
-        "v1_puff", "v2_fireworks", "v3_flip", "v4_loop", "v5_bounce", "fx_air", "fx_fireworks", "fx_wind", "fx_sparkle",
-        "fx_dust", "fx_confetti", "fx_idle", "perfect_crown", "crown_wait", "crown_sway", "collection_trophy", "rays_spin", "hold",
-    )
-    var view by remember { mutableStateOf<RiveAnimationView?>(null) }
-    var current by remember { mutableStateOf("") }
+private fun ArtboardTimelines() {
+    var artboard by remember { mutableStateOf(LAB_ARTBOARDS.first()) }
+    var view by remember(artboard) { mutableStateOf<RiveAnimationView?>(null) }
+    var current by remember(artboard) { mutableStateOf("state machine") }
+    val names = remember(view) { runCatching { view?.controller?.activeArtboard?.animationNames }.getOrNull().orEmpty() }
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            names.forEach { name ->
-                SmallButton(name, onClick = {
+            LAB_ARTBOARDS.forEach { name -> SmallButton(name, onClick = { artboard = name }) }
+        }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+            (names.filter { it.isNotEmpty() } + artboard).forEach { name ->
+                SmallButton(if (name == artboard) "▶ $name" else name, onClick = {
                     current = name
                     view?.let {
                         runCatching {
                             it.stop()
-                            it.play(name, Loop.ONESHOT, app.rive.runtime.kotlin.core.Direction.AUTO, false, true)
+                            it.play(name, Loop.AUTO, app.rive.runtime.kotlin.core.Direction.AUTO, name == artboard, true)
                         }
                     }
                 })
             }
         }
         Text("Playing: $current", style = Typography.micro, color = SyllColors.mutedInk)
-        RiveArtboard(
-            "CelebrateV2",
-            modifier = Modifier.fillMaxWidth().height(420.dp),
-            // Autoplay picks the artboard; without it the view stays on the file's default (Syllie).
-            animation = "hold",
-            autoplay = true,
-            onReady = { view = it },
-        )
+        androidx.compose.runtime.key(artboard) {
+            BoundRiveArtboard(artboard, Modifier.fillMaxWidth().height(480.dp), onReady = { riveView, _ -> view = riveView })
+        }
     }
 }

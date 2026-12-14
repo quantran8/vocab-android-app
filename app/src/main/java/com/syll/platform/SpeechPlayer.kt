@@ -13,6 +13,7 @@ import java.util.Locale
 /** iOS `SpeechProviding`: what a store needs to have a word spoken. */
 interface SpeechProviding {
     val isAvailable: Boolean
+    val isSpeaking: Boolean
     /** Returns false when the device can't speak right now. */
     fun speak(text: String): Boolean
     fun stop()
@@ -21,6 +22,7 @@ interface SpeechProviding {
 /** iOS `SilentSpeech`, for tests and previews. */
 object SilentSpeech : SpeechProviding {
     override val isAvailable = false
+    override val isSpeaking = false
     override fun speak(text: String) = false
     override fun stop() {}
 }
@@ -32,7 +34,7 @@ object SilentSpeech : SpeechProviding {
 class SpeechPlayer(context: Context) : SpeechProviding {
     override var isAvailable by mutableStateOf(false)
         private set
-    var isSpeaking by mutableStateOf(false)
+    override var isSpeaking by mutableStateOf(false)
         private set
     /** What is being spoken, so a view can tell its own word from another's. */
     var spokenText by mutableStateOf<String?>(null)

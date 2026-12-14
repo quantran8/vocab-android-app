@@ -38,9 +38,8 @@ import com.syll.network.LearnHome
 import com.syll.network.LearningScope
 import com.syll.network.NewWordOverride
 import com.syll.network.NewWordOverrideMode
-import com.syll.network.PlacementAnswer
 import com.syll.network.PlacementQuestion
-import com.syll.network.PlacementResult
+import com.syll.network.PlacementTest
 import com.syll.network.PublicCatalog
 import com.syll.network.SettingsUpdate
 import com.syll.network.SignupResult
@@ -70,8 +69,7 @@ class StubVocabApi(var storedSession: Boolean = true) : VocabApi {
         )
     }
     var placementQuestions: Result<List<PlacementQuestion>> = Result.success(emptyList())
-    var placementResults = ArrayDeque<Result<PlacementResult>>()
-    val placementSubmissions = mutableListOf<List<PlacementAnswer>>()
+    var levelError: ApiError? = null
     var learnHomeResult: Result<LearnHome> = Result.success(LearnHome(0, 0, 0, 7, 0))
     val acknowledgedBacklogs = mutableListOf<Int>()
     val overrides = mutableListOf<Pair<Int, NewWordOverrideMode>>()
@@ -105,15 +103,12 @@ class StubVocabApi(var storedSession: Boolean = true) : VocabApi {
 
     override suspend fun profile(): UserProfile = profileResult.getOrThrow()
     override suspend fun updateLevels(level: CefrLevel) {
+        levelError?.let { throw it }
         levelUpdates += level
     }
-    override suspend fun placementTest(): List<PlacementQuestion> {
+    override suspend fun placementTest(): PlacementTest {
         onPlacementTest()
-        return placementQuestions.getOrThrow()
-    }
-    override suspend fun submitPlacementTest(answers: List<PlacementAnswer>): PlacementResult {
-        placementSubmissions += answers
-        return placementResults.removeFirst().getOrThrow()
+        return PlacementTest(minCorrectRatio = 0.75, questions = placementQuestions.getOrThrow())
     }
     override suspend fun updateSettings(settings: SettingsUpdate) {
         settingsUpdates += settings
@@ -128,15 +123,12 @@ class StubVocabApi(var storedSession: Boolean = true) : VocabApi {
     val publicCatalogLocales = mutableListOf<String>()
     var publicPlacementCalls = 0
         private set
-    val scoredSubmissions = mutableListOf<List<PlacementAnswer>>()
-    override suspend fun publicPlacementTest(): List<PlacementQuestion> {
+    val publicPlacementLocales = mutableListOf<String>()
+    override suspend fun publicPlacementTest(locale: String): PlacementTest {
+        publicPlacementLocales += locale
         publicPlacementCalls += 1
         onPlacementTest()
-        return placementQuestions.getOrThrow()
-    }
-    override suspend fun scorePlacementTest(answers: List<PlacementAnswer>): PlacementResult {
-        scoredSubmissions += answers
-        return placementResults.removeFirst().getOrThrow()
+        return PlacementTest(minCorrectRatio = 0.75, questions = placementQuestions.getOrThrow())
     }
     override suspend fun publicCatalog(locale: String): PublicCatalog {
         publicCatalogLocales += locale

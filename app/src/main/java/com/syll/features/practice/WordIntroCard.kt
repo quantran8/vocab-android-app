@@ -54,6 +54,7 @@ import com.syll.designsystem.tokens.Spacing
 import com.syll.designsystem.tokens.SyllColors
 import com.syll.designsystem.tokens.Typography
 import com.syll.domain.practice.LearnCard
+import com.syll.features.words.ExampleTranslation
 
 /**
  * iOS `WordIntroContent` (`.card` style): the word hero with its part of speech, IPA and audio, then one card holding
@@ -68,7 +69,7 @@ fun WordIntroCard(card: LearnCard, playAudio: (() -> Unit)?, isPlayingAudio: Boo
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(Spacing.s),
         ) {
-            IntroMotionHost(card.word, remember(card.word) { IntroductionPresentation.forTerm(card.word) })
+            IntroMotionHost(card.word, remember(card) { IntroductionPresentation.forTerm(card.word, card.syllables.orEmpty()) })
             card.partOfSpeech?.let {
                 Text(com.syll.features.words.localizedPartOfSpeech(it), style = Typography.secondary.copy(fontStyle = FontStyle.Italic), color = SyllColors.mutedInk)
             }
@@ -109,9 +110,7 @@ fun WordIntroCard(card: LearnCard, playAudio: (() -> Unit)?, isPlayingAudio: Boo
                 CardDivider()
                 Column(Modifier.fillMaxWidth().padding(vertical = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                     Text(highlighted(example.text, card.word), style = Typography.body, color = SyllColors.ink700)
-                    example.translation?.takeIf { it.isNotEmpty() }?.let {
-                        Text(it, style = Typography.secondary, color = SyllColors.mutedInk)
-                    }
+                    ExampleTranslation(example.translation, example.text)
                 }
             }
             val report = LocalContentReportAction.current

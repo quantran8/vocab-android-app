@@ -94,6 +94,7 @@
     <string name="business">Business</string>
     <string name="business_travel">Business travel</string>
     <string name="buy_lifetime">Buy lifetime</string>
+    <string name="by_continuing_you_agree_to_our_x_and_x">By continuing, you agree to our %1$s and %2$s.</string>
     <string name="by_level">By level</string>
     <string name="by_time">By time</string>
     <string name="by_topic">By topic</string>
@@ -158,7 +159,6 @@
     <string name="code">Code</string>
     <string name="collapsed">Collapsed</string>
     <string name="collection">Collection</string>
-    <string name="collection_finished">Collection finished</string>
     <string name="collections_you_learn_from_will_show_up_here">Collections you learn from will show up here.</string>
     <string name="combo_x">Combo ×%1$d</string>
     <string name="comeback_word">Comeback word</string>
@@ -249,6 +249,7 @@
     <string name="elementary">Elementary</string>
     <string name="email">Email</string>
     <string name="empty">Empty</string>
+    <string name="end_of_session">End of session</string>
     <string name="enter_the_code_you_received_to_unlock_syll_premi">Enter the code you received to unlock Syll Premium.</string>
     <string name="enter_the_email_you_signed_up_with_we_ll_send_yo">Enter the email you signed up with. We’ll send you a code to set a new password.</string>
     <string name="environment">Environment</string>
@@ -487,6 +488,7 @@
     <string name="meetings">Meetings</string>
     <string name="memory">Memory</string>
     <string name="microphone_access_is_off_you_can_turn_it_on_in_s">Microphone access is off. You can turn it on in Settings.</string>
+    <string name="milestones">Milestones</string>
     <string name="min">min</string>
     <string name="mistakes">Mistakes</string>
     <string name="mix_topics">Mix topics</string>
@@ -495,6 +497,7 @@
     <string name="monthly">Monthly</string>
     <string name="moods">Moods</string>
     <string name="more_actions">More actions</string>
+    <string name="most_sessions">Most sessions</string>
     <string name="most_sessions_start_at_x">Most sessions start at %1$s</string>
     <string name="my_answer_should_be_accepted">My answer should be accepted</string>
     <string name="my_pronunciation_was_marked_wrong">My pronunciation was marked wrong</string>
@@ -660,12 +663,14 @@
     <string name="play">Play</string>
     <string name="play_a_turn">Play a turn</string>
     <string name="play_again">Play again</string>
+    <string name="play_animation">Play animation</string>
     <string name="play_another_round">Play another round</string>
     <string name="play_as_premium">Play as Premium</string>
     <string name="play_on">Play on</string>
     <string name="play_pronunciation">Play pronunciation</string>
     <string name="play_the_x_round_again_with_3_new_hearts_rounds">Play the “%1$s” round again with 3 new hearts. Rounds you’ve cleared stay cleared.</string>
     <string name="playing">Playing</string>
+    <string name="plays_the_real_end_screen_with_example_results_a">Plays the real end screen with example results. A session gets a short one at random; each milestone has its own.</string>
     <string name="practice">Practice</string>
     <string name="practice_again">Practice again</string>
     <string name="practice_lab">Practice Lab</string>
@@ -765,7 +770,6 @@
     <string name="resets_x">Resets %1$s</string>
     <string name="restore_original">Restore original</string>
     <string name="restore_purchases">Restore purchases</string>
-    <string name="results">Results</string>
     <string name="results_screens">Results screens</string>
     <string name="retry">Retry</string>
     <string name="reveal_hint_x_x">Reveal hint %1$d/%2$d</string>
@@ -954,7 +958,6 @@
     <string name="tap_a_word_then_its_meaning">Tap a word, then its meaning.</string>
     <string name="tap_a_word_then_its_meaning_in_either_order_wron">Tap a word, then its meaning, in either order. Wrong pairs only reset your combo.</string>
     <string name="tap_a_word_tile_to_place_it_here_then_check">Tap a word tile to place it here, then check.</string>
-    <string name="tap_replay_to_play_it_full_screen_as_after_a_ses">Tap Replay to play it full screen, as after a session.</string>
     <string name="tap_the_microphone_and_read_aloud">Tap the microphone and read aloud.</string>
     <string name="tap_the_stressed_syllable">Tap the stressed syllable</string>
     <string name="tap_the_wrong_letter">Tap the wrong letter</string>
@@ -1011,6 +1014,7 @@
     <string name="this_turn_x">This turn: %1$s</string>
     <string name="this_word_is_no_longer_on_your_learning_path">This word is no longer on your learning path.</string>
     <string name="this_word_is_right">This word is right</string>
+    <string name="tier">Tier</string>
     <string name="time_for_your_flow">Time for your flow</string>
     <string name="time_left">Time left</string>
     <string name="time_s">Time (s)</string>
@@ -1102,6 +1106,7 @@
     <string name="words_due_for_review_wait_for_the_next_session">Words due for review wait for the next session.</string>
     <string name="words_for_daily_conversations_and_life">Words for daily conversations and life</string>
     <string name="words_learned">Words learned</string>
+    <string name="words_learned_2">words learned</string>
     <string name="words_mastered">Words mastered</string>
     <string name="words_reviewed">Words reviewed</string>
     <string name="words_spoken">Words spoken</string>
@@ -1175,6 +1180,10 @@
         <item quantity="other">**%1$d** new words</item>
     </plurals>
     <string name="x_new_words_are_waiting">%1$d new words are waiting.</string>
+    <plurals name="x_new_words_learned">
+        <item quantity="one">%1$d new word learned</item>
+        <item quantity="other">%1$d new words learned</item>
+    </plurals>
     <string name="x_new_words_left_about_x_sessions">%1$d new words left, about %2$d sessions</string>
     <plurals name="x_new_words_since_you_started">
         <item quantity="one">+%1$d new word since you started</item>
@@ -1293,6 +1302,10 @@
         <item quantity="one">%1$d word needs practice</item>
         <item quantity="other">%1$d words need practice</item>
     </plurals>
+    <plurals name="x_words_reviewed">
+        <item quantity="one">%1$d word reviewed</item>
+        <item quantity="other">%1$d words reviewed</item>
+    </plurals>
     <string name="x_words_waiting_for_review">%1$d words waiting for review</string>
     <plurals name="x_words_you_haven_t_learned_yet">
         <item quantity="one">%1$d word you haven’t learned yet.</item>
@@ -1324,10 +1337,15 @@
     <string name="yearly_first_year">Yearly · first year</string>
     <string name="you">You</string>
     <string name="you_already_knew_these">You already knew these</string>
+    <plurals name="you_already_know_all_x_words">
+        <item quantity="one">You already know all %1$d words</item>
+        <item quantity="other">You already know all %1$d words</item>
+    </plurals>
     <plurals name="you_already_know_these_x_words_now_learn_one_mor">
         <item quantity="one">You already know these %1$d words. Now learn one more meaning for each.</item>
         <item quantity="other">You already know these %1$d words. Now learn one more meaning for each.</item>
     </plurals>
+    <string name="you_already_know_this_word">You already know this word</string>
     <string name="you_already_know_this_word_now_learn_one_more_me">You already know this word. Now learn one more meaning.</string>
     <string name="you_can_change_this_in_profile">You can change this in Profile.</string>
     <string name="you_can_change_your_name_again_on_x">You can change your name again on %1$s</string>

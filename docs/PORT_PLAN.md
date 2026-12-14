@@ -19,7 +19,7 @@ The iOS app is the spec. It is a port, not a redesign: same screens, rules, copy
 - [x] Localization converter + generated `strings_ios.xml` for 11 languages, per-app language via AppCompat
 - [x] Debug design gallery: buttons, card, Rive timelines/state machines, Lottie confetti, reduce motion, languages
 - [x] First build + `gradle wrapper` committed (AGP 8.10.1, compileSdk 36, Rive 11 for 16 KB page alignment)
-- [x] Rive: no view models (deprecated in Rive); Syllie moods play timelines by name (`SyllieView`)
+- [x] Rive: Syllie moods play timelines by name (`SyllieView`); artboards driven by a view model use `BoundRiveArtboard` (see "iOS up to `eec8c20`")
 - [ ] Spike on device: on-device speech recognition (implemented in Phase 1 step 5; still to measure on real devices)
 - [ ] Remaining shared services: `FeedbackProviding` (haptics), `SoundEffects`, `SpeechProviding` (TTS) (moved to Phase 1 step 4)
 
@@ -73,6 +73,12 @@ Deviations in Phase 2:
 - [x] Stamp album in Profile (iOS 11.A1–11.A3): shelf of the newest three big stamps then "+N", the album page (one row per year, "New" on the season's year), one year in a full-screen dialog with "Look back at …", Share and Save image.
 - Open: check on a device (TalkBack, large font, RTL, small screens).
 
+### iOS up to `eec8c20` (2026-12-14; done)
+- [x] Placement test graded on the device, stopping at the first failed level (`PlacementTest.minCorrectRatio`, `correctOptionId`); the result is saved with `PUT /me/levels`, never in onboarding. Simplified Chinese. `explanationLocale` = `uiLocale` = the app's language, on the public placement test too.
+- [x] Finished part counted on the next opening (`FinishedPartCountView`), five short celebrations and three milestone scenes instead of `CelebrateV2`, word milestones, Settings → End of session, the `Launch` splash.
+- [x] Puzzle: the main screen after the last piece, the sound button moving with its word, gallery labels that grow with the title. Crowded year labels on the journey's bars. `EnglishReadingOrder` for tasks in Arabic. An example's translation that repeats the sentence is hidden. Chunk Merge for words with syllables.
+- Not ported: iOS's simulator now calls the live server by default; the Android emulator keeps `10.0.2.2:3000`. `tools/product_film` is iOS only.
+
 Deviation from the table below: settings use SharedPreferences behind `KeyValueStore` (synchronous like `UserDefaults`, which the ported stores assume) instead of DataStore.
 
 ## Stack
@@ -85,7 +91,7 @@ Deviation from the table below: settings use SharedPreferences behind `KeyValueS
 | Keychain | Android Keystore-backed AES key + DataStore (`TokenStore`) |
 | `UserDefaults` | DataStore (Preferences) behind the same interfaces (`PreferencesStoring`, settings, `PendingRun`, ad counter) with in-memory fakes |
 | `MotionCoordinator` | `Motion` object in a CompositionLocal: respects system "remove animations" (`Settings.Global.ANIMATOR_DURATION_SCALE` / `AccessibilityManager`) + in-app setting; `motion.perform/travel/stepTransition` equivalents |
-| RiveRuntime (`syllie.riv`) | `app.rive:rive-android` — same `.riv`, same artboard / state machine / timeline names (Syllie, Loading, CelebrateV2, HomeSyllie). No view models: moods/variants are timelines or state machine inputs |
+| RiveRuntime (`syllie.riv`) | `app.rive:rive-android` — same `.riv`, same artboard / state machine / timeline names (Syllie, Loading, CelebrateV2, HomeSyllie). Moods are timelines; `Celebrate…` (session end) and `Launch` use their view models (data binding) |
 | Lottie | `lottie-compose` (same `Confetti.lottie`) |
 | AVAudioRecorder 16 kHz mono PCM | `AudioRecord` → WAV 16 kHz/16-bit mono (same upload, multipart) + level metering |
 | SFSpeechRecognizer on-device (free plan) | `SpeechRecognizer.createOnDeviceSpeechRecognizer` (API 31+) fed the recorded file via `EXTRA_AUDIO_SOURCE` (API 33+); otherwise result `unavailable` (same path as `onDeviceRecognitionUnavailable`) |
@@ -154,7 +160,7 @@ Web flow: Apple "Services ID" + redirect via Custom Tab, returning an ID token s
 
 ## Risks / open items
 - On-device speech recognition on Android varies by device; without API 33 file input or an offline en-US model, free takes show `unavailable`. Acceptable per the iOS design, but measure on target devices early (Phase 0 spike).
-- Rive without view models: `CelebrateV2` variants and `HomeSyllie` scenes must be reachable by timeline or state machine input; check when porting those screens.
+- Rive: timelines lose their names in some exports (`CelebrateShort`, `Launch`), so those artboards can only be driven by their view models. Keep the property names (`variant`, `perfect`, `accent`, `ready`) when re-exporting.
 - Play Store policy: subscriptions must be bought via Play Billing; redeem codes are allowed only if not sold outside Play — check before phase 4.
 - Keeping two clients in sync: add a "parity checklist" to both CLAUDE.md files; any contract change in `FRONTEND_FLOW.md` lists iOS + Android tasks.
 

@@ -162,12 +162,13 @@ class LearnerStore(
     }
 
     /**
-     * The server holds the catalog's language, and scheduled reminders hold their text. A failed save is retried
-     * by the next [load], which compares `uiLocale` with the server's.
+     * The server holds the language of the catalog and of the words' meanings (both follow the app's), and scheduled
+     * reminders hold their text. A failed save is retried by the next [load], which compares both locales.
      */
     suspend fun languageDidChange() {
         plan.rescheduleReminders()
-        runCatchingApi { api.updateSettings(SettingsUpdate(uiLocale = language().uiLocale)) }
+        val locale = language().uiLocale
+        runCatchingApi { api.updateSettings(SettingsUpdate(explanationLocale = locale, uiLocale = locale)) }
         refresh()
     }
 
@@ -362,15 +363,19 @@ class LearnerStore(
     }
 
     /**
-     * `timeZone` defines the learner's "day" for the daily goal; `uiLocale` localizes the catalog. The learning
-     * days only live on the device, so their count goes up here too. A device without a saved plan sends nothing.
+     * `timeZone` defines the learner's "day" for the daily goal; `uiLocale` localizes the catalog and the
+     * task questions, `explanationLocale` the meanings; both are the app's language. The learning days only live on
+     * the device, so their count goes up here too. A device without a saved plan sends nothing.
      */
     private suspend fun syncDeviceSettings(settings: UserSettings, weeklySessionGoal: Int?) {
         val timeZone = timeZone()
         val uiLocale = language().uiLocale
         val goal = weeklySessionGoal?.takeIf { settings.weeklySessionGoal != it }
-        if (settings.timeZone == timeZone && settings.uiLocale == uiLocale && goal == null) return
-        runCatchingApi { api.updateSettings(SettingsUpdate(uiLocale = uiLocale, timeZone = timeZone, weeklySessionGoal = goal)) }
+        val hasSameLocales = settings.uiLocale == uiLocale && settings.explanationLocale == uiLocale
+        if (settings.timeZone == timeZone && hasSameLocales && goal == null) return
+        runCatchingApi {
+            api.updateSettings(SettingsUpdate(explanationLocale = uiLocale, uiLocale = uiLocale, timeZone = timeZone, weeklySessionGoal = goal))
+        }
     }
 
     /** iOS `try?`: a failure is dropped, cancellation still propagates. */

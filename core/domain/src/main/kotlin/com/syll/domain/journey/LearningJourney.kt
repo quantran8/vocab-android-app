@@ -9,6 +9,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.time.temporal.TemporalAdjusters
 import java.util.Locale
+import kotlin.math.ceil
 
 /** iOS `JourneyPeriod`: the period the journey detail shows. Home always shows the current week. */
 enum class JourneyPeriod(val raw: String) { WEEK("week"), MONTH("month"), ALL("all") }
@@ -275,8 +276,24 @@ data class JourneyBar(
                         )
                         from = to
                     }
-                }
+                }.let { if (it.size > 8) dropCrowdedLabels(it) else it }
             }
+        }
+
+        /**
+         * A year label is wider than its bar: one too close to the next year's goes, so the latest year always keeps its
+         * own (a first year of one month would otherwise print "2025" over "2026").
+         */
+        private fun dropCrowdedLabels(bars: List<JourneyBar>): List<JourneyBar> {
+            val gap = ceil(bars.size * 0.12).toInt()
+            var kept: Int? = null
+            return bars.withIndex().reversed().map { (index, bar) ->
+                if (bar.label.isEmpty()) return@map bar
+                val next = kept
+                if (next != null && next - index < gap) return@map bar.copy(label = "")
+                kept = index
+                bar
+            }.reversed()
         }
 
         private fun title(from: LocalDate, through: LocalDate, granularity: String, locale: Locale): String = when (granularity) {

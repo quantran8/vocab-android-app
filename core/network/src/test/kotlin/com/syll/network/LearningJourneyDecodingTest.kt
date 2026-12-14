@@ -204,6 +204,21 @@ class LearningJourneyDecodingTest {
     }
 
     @Test
+    fun allDropsAYearLabelThatWouldTouchTheNextOne() {
+        // December 2025 to December 2026, one bar per month: "2025" would sit right beside "2026".
+        val ends = listOf(
+            "2025-12-31", "2026-01-31", "2026-02-28", "2026-03-31", "2026-04-30", "2026-05-31", "2026-06-30",
+            "2026-07-31", "2026-08-31", "2026-09-30", "2026-10-31", "2026-11-30", "2026-12-13",
+        )
+        val points = ends.withIndex().joinToString(",") { (index, date) -> """{"date":"$date","cumulativeWords":${(index + 1) * 10}}""" }
+        val period = ApiJson.decodeFromString(
+            LearningJourney.Period.serializer(),
+            """{"kind":"all","startDate":"2025-12-14","endDateExclusive":"2026-12-14","bucketGranularity":"month","wordsAtStart":0,"wordsAtEnd":130,"newWords":130,"points":[$points]}""",
+        )
+        assertEquals(listOf("", "2026") + List(11) { "" }, JourneyBar.make(period, JourneyPeriod.ALL, Locale.US).map { it.label })
+    }
+
+    @Test
     fun wordsGroupByWeekInAMonthAndByMonthInAll() {
         fun word(id: String, day: String) = JourneyWord(id, id, emptyList(), day)
         val words = listOf(word("a", "2026-11-26"), word("b", "2026-11-23"), word("c", "2026-11-22"), word("d", "2026-10-31"))

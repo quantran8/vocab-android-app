@@ -68,15 +68,13 @@ interface VocabApi {
     suspend fun profile(): UserProfile
     suspend fun updateLevels(level: CefrLevel)
     /** Empty when there isn't enough content yet; the learner then picks a level by hand. */
-    suspend fun placementTest(): List<PlacementQuestion>
-    suspend fun submitPlacementTest(answers: List<PlacementAnswer>): PlacementResult
+    suspend fun placementTest(): PlacementTest
     suspend fun updateSettings(settings: SettingsUpdate)
     suspend fun updateScope(scope: LearningScope)
     suspend fun catalog(): List<CatalogCollection>
 
     // Onboarding before sign-up (FRONTEND_FLOW §3.1): no token, nothing saved.
-    suspend fun publicPlacementTest(): List<PlacementQuestion>
-    suspend fun scorePlacementTest(answers: List<PlacementAnswer>): PlacementResult
+    suspend fun publicPlacementTest(locale: String): PlacementTest
     suspend fun publicCatalog(locale: String): PublicCatalog
     /**
      * The distinct words of the chosen topics (a word can sit in several, so chip counts can add up to more).
@@ -253,11 +251,7 @@ class LiveVocabApi(private val client: ApiClient) : VocabApi {
         client.sendRaw(post("me/levels", Levels(level), Levels.serializer()).copy(method = ApiRequest.Method.PUT))
     }
 
-    override suspend fun placementTest(): List<PlacementQuestion> =
-        client.send(get("me/placement-test"), PlacementTestResponse.serializer()).questions
-
-    override suspend fun submitPlacementTest(answers: List<PlacementAnswer>): PlacementResult =
-        client.send(postJson("me/placement-test", answers.submissionJson()), PlacementResult.serializer())
+    override suspend fun placementTest(): PlacementTest = client.send(get("me/placement-test"), PlacementTest.serializer())
 
     override suspend fun updateSettings(settings: SettingsUpdate) {
         client.sendRaw(postJson("me/settings", settings.toJson()).copy(method = ApiRequest.Method.PUT))
@@ -270,11 +264,11 @@ class LiveVocabApi(private val client: ApiClient) : VocabApi {
     override suspend fun catalog(): List<CatalogCollection> =
         client.send(get("catalog/collections"), CatalogResponse.serializer()).collections
 
-    override suspend fun publicPlacementTest(): List<PlacementQuestion> =
-        client.send(get("public/placement-test", requiresAuth = false), PlacementTestResponse.serializer()).questions
-
-    override suspend fun scorePlacementTest(answers: List<PlacementAnswer>): PlacementResult =
-        client.send(postJson("public/placement-test/score", answers.submissionJson()).copy(requiresAuth = false), PlacementResult.serializer())
+    override suspend fun publicPlacementTest(locale: String): PlacementTest =
+        client.send(
+            get("public/placement-test", requiresAuth = false).copy(query = listOf("explanationLocale" to locale)),
+            PlacementTest.serializer(),
+        )
 
     override suspend fun publicCatalog(locale: String): PublicCatalog =
         client.send(get("public/catalog/collections", requiresAuth = false).copy(query = listOf("locale" to locale)), PublicCatalog.serializer())

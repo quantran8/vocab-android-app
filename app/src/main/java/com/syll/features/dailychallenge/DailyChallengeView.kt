@@ -722,7 +722,7 @@ private fun MissedWords(run: DailyChallengeRun) {
                         Text(missed.word, style = Typography.emphasis, color = SyllColors.ink)
                         Text(run.content.answer(missed), style = Typography.secondary, color = SyllColors.bodyInk)
                     }
-                    AudioPlayButton(isSpeaking = false, isAvailable = store.canSpeak, onClick = { store.hear(missed.word) })
+                    AudioPlayButton(isSpeaking = store.isSpeaking(missed.word), isAvailable = store.canSpeak, onClick = { store.hear(missed.word) })
                 }
             }
         }

@@ -1,8 +1,8 @@
 package com.syll.domain
 
 /**
- * The languages the app's interface is translated into (iOS `AppLanguage`). Learning content is not affected:
- * meanings and explanations follow the backend's `explanationLocale`.
+ * The languages the app's interface is translated into (iOS `AppLanguage`). Learning content follows it too: the app
+ * sends the same locale as `uiLocale` and `explanationLocale` (meanings, explanations).
  *
  * [tag] is the BCP 47 tag the Android resources and per-app language use; iOS uses the same codes.
  */
@@ -20,6 +20,7 @@ enum class AppLanguage(
     JAPANESE("ja", "ja-JP", "日本語"),
     PORTUGUESE_BRAZIL("pt-BR", "pt-BR", "Português (Brasil)"),
     KOREAN("ko", "ko-KR", "한국어"),
+    CHINESE_SIMPLIFIED("zh-Hans", "zh-CN", "简体中文"),
     CHINESE_TRADITIONAL("zh-Hant", "zh-TW", "繁體中文"),
     THAI("th", "th-TH", "ไทย"),
     ARABIC("ar", "ar-SA", "العربية"),
@@ -32,8 +33,8 @@ enum class AppLanguage(
         private val traditionalRegions = setOf("TW", "HK", "MO")
 
         /**
-         * Accepts region-qualified tags such as `vi-VN`. Portuguese maps to the Brazilian translation and Chinese
-         * only matches the traditional script or its regions. Android's legacy `in` is Indonesian.
+         * Accepts region-qualified tags such as `vi-VN`. Portuguese maps to the Brazilian translation; Chinese
+         * is traditional for the Hant script or TW/HK/MO, simplified otherwise. Android's legacy `in` is Indonesian.
          */
         fun fromLanguageTag(languageTag: String): AppLanguage? {
             val parts = languageTag.replace('_', '-').split('-').filter { it.isNotEmpty() }
@@ -44,7 +45,7 @@ enum class AppLanguage(
                     val rest = parts.drop(1)
                     val isTraditional = rest.any { it.equals("Hant", ignoreCase = true) } ||
                         rest.any { it.length == 2 && it.uppercase() in traditionalRegions }
-                    if (isTraditional) CHINESE_TRADITIONAL else null
+                    if (isTraditional) CHINESE_TRADITIONAL else CHINESE_SIMPLIFIED
                 }
                 "in" -> INDONESIAN
                 else -> entries.firstOrNull { it.tag == code }

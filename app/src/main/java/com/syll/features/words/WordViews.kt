@@ -97,12 +97,16 @@ fun PartOfSpeechEyebrow(value: String, modifier: Modifier = Modifier) {
 fun <T> groupByPartOfSpeech(items: List<T>, partOfSpeech: (T) -> String): List<Pair<String, List<T>>> =
     items.groupBy(partOfSpeech).toList()
 
-/** iOS `ExampleTranslation`. */
+/** iOS `ExampleTranslation`: nothing when there is none, or when it only repeats the sentence (meanings in English). */
 @Composable
-fun ExampleTranslation(text: String) {
+fun ExampleTranslation(text: String?, sentence: String) {
+    val shown = shownTranslation(text, sentence) ?: return
     val label = stringResource(R.string.translation)
-    Text(text, style = Typography.secondary, color = SyllColors.mutedInk, modifier = Modifier.semantics { contentDescription = "$label: $text" })
+    Text(shown, style = Typography.secondary, color = SyllColors.mutedInk, modifier = Modifier.semantics { contentDescription = "$label: $shown" })
 }
+
+internal fun shownTranslation(translation: String?, sentence: String): String? =
+    translation?.trim()?.takeIf { it.isNotEmpty() && !it.equals(sentence.trim(), ignoreCase = true) }
 
 /**
  * iOS `WordHeroHeader`: the word, centred, over its IPA and a 44 dp pronunciation button. Plays the recorded clip
@@ -294,7 +298,7 @@ fun MeaningFields(lemma: String, sense: WordMeaning.Sense, modifier: Modifier = 
             Column(Modifier.padding(vertical = Spacing.xs), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                 Eyebrow(stringResource(R.string.in_context), Modifier.semantics { heading() })
                 Text(com.syll.features.practice.highlighted(example.text, lemma), style = Typography.body, color = SyllColors.ink)
-                example.translation?.takeIf { it.isNotEmpty() }?.let { ExampleTranslation(it) }
+                ExampleTranslation(example.translation, example.text)
             }
         }
     }

@@ -5,7 +5,8 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.syll.app.UserMessage
-import com.syll.network.PlacementAnswer
+import com.syll.domain.AppLanguage
+import com.syll.domain.CefrLevel
 import com.syll.network.PlacementQuestion
 import com.syll.network.PlacementResult
 import com.syll.network.VocabApi
@@ -17,15 +18,17 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 /**
- * iOS `PlacementTestStore`: runs one placement test. Nothing is scored here and nothing is shown as right or
- * wrong: the answers go up together at the end and the backend works out the level. It saves that level,
- * except in onboarding, which runs before the account exists (`savesLevel = false`).
+ * iOS `PlacementTestStore`: runs one placement test, graded here and never shown as right or wrong. It stops at
+ * the first level failed and saves the result, except in onboarding, which runs before the account exists
+ * (`savesLevel = false`).
  */
 class PlacementTestStore(
     private val api: VocabApi,
     private val haptics: FeedbackProviding,
     /** Where [start] loads the questions (the app's main scope; a test's own scope in tests). */
     private val scope: CoroutineScope,
+    /** The app's interface language, which the public test's meanings follow. */
+    private val language: () -> AppLanguage = { AppLanguage.ENGLISH },
 ) {
     sealed interface Stage {
         data object Idle : Stage
@@ -34,8 +37,8 @@ class PlacementTestStore(
         data object NoContent : Stage
         data class LoadFailed(val message: UserMessage) : Stage
         data object Answering : Stage
-        data object Submitting : Stage
-        data class SubmitFailed(val message: UserMessage, val canRetry: Boolean) : Stage
+        data object Saving : Stage
+        data class SaveFailed(val message: UserMessage, val canRetry: Boolean) : Stage
         data class Finished(val result: PlacementResult) : Stage
     }
 
@@ -51,7 +54,11 @@ class PlacementTestStore(
     var onPlaced: suspend () -> Unit = {}
     private var savesLevel = true
 
-    private val answers = mutableListOf<PlacementAnswer>()
+    private var minCorrectRatio = 1.0
+    private var passedLevel = CefrLevel.A1
+    private var correctCount = 0
+    private var wrongInLevel = 0
+    private var result: PlacementResult? = null
     /** Bumped by every start and cancel, so an answer for an abandoned test is ignored. */
     private var generation = 0
 
@@ -64,16 +71,20 @@ class PlacementTestStore(
         generation += 1
         val generation = generation
         questions = emptyList()
-        answers.clear()
+        passedLevel = CefrLevel.A1
+        correctCount = 0
+        wrongInLevel = 0
+        result = null
         index = 0
         selectedOptionId = null
         stage = Stage.Loading
         return scope.launch {
             try {
-                val loaded = if (savesLevel) api.placementTest() else api.publicPlacementTest()
+                val loaded = if (savesLevel) api.placementTest() else api.publicPlacementTest(language().uiLocale)
                 if (generation != this@PlacementTestStore.generation) return@launch
-                questions = loaded
-                stage = if (loaded.isEmpty()) Stage.NoContent else Stage.Answering
+                questions = loaded.questions
+                minCorrectRatio = loaded.minCorrectRatio
+                stage = if (loaded.questions.isEmpty()) Stage.NoContent else Stage.Answering
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -82,6 +93,9 @@ class PlacementTestStore(
             }
         }
     }
+
+    /** Loads the test again after a failure, on the same route: onboarding has no account to load it with. */
+    fun retryLoad(): Job = start(savesLevel)
 
     /** Leaves the on-screen stage alone: this runs while the test is animating away. */
     fun cancel() {
@@ -100,7 +114,7 @@ class PlacementTestStore(
         record(selected)
     }
 
-    /** Goes up as "don't know", which keeps a guess from placing the learner too high. */
+    /** Counts as wrong, which keeps a guess from placing the learner too high. */
     suspend fun skipQuestion() {
         haptics.selectionChanged()
         record(null)
@@ -109,22 +123,35 @@ class PlacementTestStore(
     private suspend fun record(optionId: String?) {
         val question = currentQuestion
         if (stage != Stage.Answering || question == null) return
-        answers += PlacementAnswer(question.id, optionId)
         selectedOptionId = null
-        if (isOnLastQuestion) submit() else index += 1
+        if (optionId == question.correctOptionId) correctCount += 1 else wrongInLevel += 1
+        val levelSize = questions.count { it.level == question.level }
+        val hasFailed = (levelSize - wrongInLevel).toDouble() / levelSize < minCorrectRatio
+        if (!hasFailed && (isOnLastQuestion || questions[index + 1].level != question.level)) {
+            passedLevel = question.level
+            wrongInLevel = 0
+        }
+        if (hasFailed || isOnLastQuestion) {
+            finish(PlacementResult(passedLevel, correctCount, totalCount = index + 1))
+        } else {
+            index += 1
+        }
     }
 
-    suspend fun retrySubmit() {
-        if ((stage as? Stage.SubmitFailed)?.canRetry != true) return
-        submit()
+    suspend fun retrySave() {
+        if ((stage as? Stage.SaveFailed)?.canRetry != true) return
+        finish(result ?: return)
     }
 
-    private suspend fun submit() {
+    private suspend fun finish(result: PlacementResult) {
+        this.result = result
         val generation = generation
-        stage = Stage.Submitting
         try {
-            val result = if (savesLevel) api.submitPlacementTest(answers.toList()) else api.scorePlacementTest(answers.toList())
-            if (generation != this.generation) return
+            if (savesLevel) {
+                stage = Stage.Saving
+                api.updateLevels(result.proficiencyLevel)
+                if (generation != this.generation) return
+            }
             stage = Stage.Finished(result)
             haptics.success()
             if (savesLevel) onPlaced()
@@ -133,7 +160,7 @@ class PlacementTestStore(
         } catch (e: Exception) {
             if (generation != this.generation) return
             val failure = e.asApiError
-            stage = Stage.SubmitFailed(UserMessage.Api(failure), failure.isRetryable)
+            stage = Stage.SaveFailed(UserMessage.Api(failure), failure.isRetryable)
         }
     }
 }

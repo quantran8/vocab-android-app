@@ -3,6 +3,7 @@ package com.syll.features.practice.results
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -44,11 +46,14 @@ import com.syll.designsystem.motion.MotionTokens
 import com.syll.designsystem.tokens.Spacing
 import com.syll.designsystem.tokens.SyllColors
 import com.syll.designsystem.tokens.Typography
+import com.syll.domain.practice.CelebrationMilestone
+import com.syll.domain.practice.CelebrationVariant
 import com.syll.domain.practice.CommitSummary
 import com.syll.domain.practice.PracticeResult
 import com.syll.domain.practice.ResultSection
 import com.syll.domain.practice.ResultTile
 import com.syll.domain.practice.ScopeEvents
+import com.syll.domain.practice.WordMilestone
 import com.syll.designsystem.components.Illustration
 import com.syll.domain.ranking.TierKey
 import com.syll.features.ranking.nameRes
@@ -59,8 +64,8 @@ import kotlinx.coroutines.launch
 
 /**
  * iOS `PracticeResultsView`: the end of a session, one screen. [SessionCelebrationView] with the result tiles that have
- * something to show under Syllie, and a Tier this session unlocked. LP is only the pill; there is no LP card. Takes
- * plain data so a lab can show it from fixtures.
+ * something to show under Syllie, and a card for each milestone the celebration left out (it plays only the rarest). LP
+ * is only the pill; there is no LP card. Takes plain data so a lab can show it from fixtures.
  */
 @Composable
 fun PracticeResultsView(
@@ -76,17 +81,24 @@ fun PracticeResultsView(
     effort: SessionEffort? = null,
     /** The collection this session finished, for the title; null otherwise. */
     finishedScopeName: String? = null,
+    wordMilestone: WordMilestone? = null,
+    /** Settings' "End of session" demo picks what Syllie does and says; a session leaves both null. */
+    fixedVariant: CelebrationVariant? = null,
+    sampleCelebration: SessionCelebration? = null,
 ) {
     // Only a finished collection changes the actions; a finished topic is not called out.
     val finishedCollection = scopeEvents?.collectionCompleted == true
     var sheetSection by remember { mutableStateOf<ResultSection?>(null) }
-    val celebration = remember(result, effort, scopeEvents, finishedScopeName) {
-        SessionCelebration.of(result, effort, scopeEvents, finishedScopeName)
+    val celebration = remember(result, effort, scopeEvents, finishedScopeName, wordMilestone, sampleCelebration) {
+        sampleCelebration ?: SessionCelebration.of(result, effort, scopeEvents, wordMilestone, finishedScopeName)
     }
 
     SessionCelebrationView(
         celebration,
-        details = { revealed -> Details(result, effort, firstTryCount, revealed) { sheetSection = it } },
+        fixedVariant,
+        details = { revealed ->
+            Details(result, effort, wordMilestone, celebration.milestone, firstTryCount, revealed) { sheetSection = it }
+        },
     ) {
         if (finishedCollection && onChooseTopics != null) {
             PrimaryButton(stringResource(R.string.choose_another_collection), onClick = onChooseTopics)
@@ -104,7 +116,15 @@ fun PracticeResultsView(
 private const val STATS_DELAY = CELEBRATION_STAGGER * 2
 
 @Composable
-private fun Details(result: PracticeResult, effort: SessionEffort?, firstTryCount: Int, revealed: Boolean, onOpen: (ResultSection) -> Unit) {
+private fun Details(
+    result: PracticeResult,
+    effort: SessionEffort?,
+    wordMilestone: WordMilestone?,
+    celebrated: CelebrationMilestone?,
+    firstTryCount: Int,
+    revealed: Boolean,
+    onOpen: (ResultSection) -> Unit,
+) {
     val tiles = result.tiles
     val lateDelay = STATS_DELAY + MotionTokens.celebrationStagger * 3
     Column(Modifier.fillMaxWidth().padding(top = Spacing.l)) {
@@ -129,10 +149,14 @@ private fun Details(result: PracticeResult, effort: SessionEffort?, firstTryCoun
         } else {
             LegacyResultGrid(result.summary, firstTryCount, revealed, Modifier)
         }
+        // What else this session reached, besides the milestone Syllie celebrates.
         val tierUp = effort?.celebratedTierUp
         val key = tierUp?.key
-        if (tierUp != null && key != null) {
+        if (celebrated !is CelebrationMilestone.Tier && tierUp != null && key != null) {
             TierUnlockedCard(tierUp.level, key, Modifier.padding(top = Spacing.s).entrance(revealed, lateDelay))
+        }
+        if (celebrated != null && celebrated !is CelebrationMilestone.Words && wordMilestone != null) {
+            WordMilestoneCard(wordMilestone.words, Modifier.padding(top = Spacing.s).entrance(revealed, lateDelay))
         }
     }
 }
@@ -154,6 +178,22 @@ private fun TierUnlockedCard(level: Int, key: TierKey, modifier: Modifier) {
             Text(stringResource(R.string.you_unlocked_x, stringResource(key.nameRes)), style = Typography.emphasis, color = SyllColors.ink)
             Text(stringResource(key.storyRes), style = Typography.secondary, color = SyllColors.mutedInk)
         }
+    }
+}
+
+/** iOS `WordMilestoneCard`: a word milestone reached in the same session as a rarer one. */
+@Composable
+private fun WordMilestoneCard(words: Int, modifier: Modifier) {
+    Row(
+        modifier.fillMaxWidth().cardSurface().padding(Spacing.m).semantics(mergeDescendants = true) {},
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        // Lines up with the Tier card's badge.
+        Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
+            Icon(Icons.Filled.AutoAwesome, null, tint = SyllColors.reward)
+        }
+        Text(stringResource(R.string.x_words_learned, words), style = Typography.emphasis, color = SyllColors.ink, modifier = Modifier.weight(1f))
     }
 }
 

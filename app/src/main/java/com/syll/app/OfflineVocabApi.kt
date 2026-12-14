@@ -64,9 +64,8 @@ import com.syll.domain.NewWordReason
 import com.syll.network.ReviewLoad
 import com.syll.network.ScopeState
 import com.syll.network.ScopeStatus
-import com.syll.network.PlacementAnswer
 import com.syll.network.PlacementQuestion
-import com.syll.network.PlacementResult
+import com.syll.network.PlacementTest
 import com.syll.network.SettingsUpdate
 import com.syll.network.SignupResult
 import com.syll.network.UserProfile
@@ -77,7 +76,7 @@ import java.time.Instant
 
 /**
  * iOS `OfflineVocabAPI`: answers every call without a backend, for previews and the debug gallery's offline flows.
- * A new account with no plan; the bundled catalog; a three-question placement test that places at B1.
+ * A new account with no plan; the bundled catalog; a three-question placement test, one per level up to B1.
  */
 class OfflineVocabApi : VocabApi {
     override fun hasStoredSession() = true
@@ -98,22 +97,19 @@ class OfflineVocabApi : VocabApi {
 
     override suspend fun updateLevels(level: CefrLevel) {}
 
-    override suspend fun placementTest(): List<PlacementQuestion> {
+    override suspend fun placementTest(): PlacementTest {
         delay(1_200) // long enough to see the flying Syllie
-        return listOf(
-            question("q1", "clarify", "make clear", "make dirty", "make heavy", "make late"),
-            question("q2", "reluctant", "unwilling", "eager", "noisy", "careful"),
-            question("q3", "ubiquitous", "found everywhere", "very rare", "very old", "hard to see"),
+        return PlacementTest(
+            minCorrectRatio = 0.75,
+            questions = listOf(
+                question("q1", CefrLevel.A1, "clarify", "make clear", "make dirty", "make heavy", "make late"),
+                question("q2", CefrLevel.A2, "reluctant", "unwilling", "eager", "noisy", "careful"),
+                question("q3", CefrLevel.B1, "ubiquitous", "found everywhere", "very rare", "very old", "hard to see"),
+            ),
         )
     }
 
-    override suspend fun submitPlacementTest(answers: List<PlacementAnswer>): PlacementResult {
-        delay(1_200)
-        return PlacementResult(CefrLevel.B1, correctCount = answers.count { it.optionId?.endsWith("-0") == true }, totalCount = answers.size)
-    }
-
-    override suspend fun publicPlacementTest(): List<PlacementQuestion> = placementTest()
-    override suspend fun scorePlacementTest(answers: List<PlacementAnswer>): PlacementResult = submitPlacementTest(answers)
+    override suspend fun publicPlacementTest(locale: String): PlacementTest = placementTest()
     override suspend fun publicCatalog(locale: String): PublicCatalog = PublicCatalog(catalog())
 
     override suspend fun updateSettings(settings: SettingsUpdate) {}
@@ -288,10 +284,12 @@ class OfflineVocabApi : VocabApi {
     override suspend fun submitContentReport(report: com.syll.domain.report.ContentReportRequest): com.syll.network.ContentReportReceipt =
         com.syll.network.ContentReportReceipt(reportId = report.clientReportId, duplicate = false)
 
-    private fun question(id: String, prompt: String, vararg options: String) = PlacementQuestion(
+    private fun question(id: String, level: CefrLevel, prompt: String, vararg options: String) = PlacementQuestion(
         id = id,
         prompt = PlacementQuestion.Prompt(prompt),
         question = "What does this word mean?",
+        level = level,
+        correctOptionId = "$id-0",
         options = options.mapIndexed { index, text -> PlacementQuestion.Option("$id-$index", text) },
     )
 }

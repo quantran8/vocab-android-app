@@ -93,6 +93,7 @@
     <string name="business">비즈니스</string>
     <string name="business_travel">출장</string>
     <string name="buy_lifetime">평생 이용권 구매</string>
+    <string name="by_continuing_you_agree_to_our_x_and_x">계속하면 %1$s 및 %2$s에 동의하게 돼요.</string>
     <string name="by_level">레벨별</string>
     <string name="by_time">시간 기준</string>
     <string name="by_topic">주제별</string>
@@ -247,6 +248,7 @@
     <string name="elementary">초급 이하</string>
     <string name="email">이메일</string>
     <string name="empty">비어 있음</string>
+    <string name="end_of_session">세션 종료 화면</string>
     <string name="enter_the_code_you_received_to_unlock_syll_premi">받은 코드를 입력해 Syll Premium을 열어 보세요.</string>
     <string name="enter_the_email_you_signed_up_with_we_ll_send_yo">가입할 때 사용한 이메일을 입력하세요. 새 비밀번호를 설정할 수 있는 코드를 보내 드릴게요.</string>
     <string name="environment">환경</string>
@@ -480,6 +482,7 @@
     <string name="meetings">회의</string>
     <string name="memory">기억</string>
     <string name="microphone_access_is_off_you_can_turn_it_on_in_s">마이크 접근이 꺼져 있어요. 설정에서 켤 수 있어요.</string>
+    <string name="milestones">이정표</string>
     <string name="min">분</string>
     <string name="mistakes">실수</string>
     <string name="mix_topics">주제를 섞어서</string>
@@ -488,6 +491,7 @@
     <string name="monthly">월간</string>
     <string name="moods">기분</string>
     <string name="more_actions">더 보기</string>
+    <string name="most_sessions">대부분의 세션</string>
     <string name="most_sessions_start_at_x">가장 많이 시작한 시각: %1$s</string>
     <string name="my_answer_should_be_accepted">내 답도 정답이어야 해요</string>
     <string name="my_pronunciation_was_marked_wrong">내 발음이 잘못 채점됐어요</string>
@@ -629,6 +633,7 @@
     <string name="passed_on_the_first_try">첫 시도에 통과</string>
     <string name="password">비밀번호</string>
     <string name="perfect_recall_first_try_no_hints">완벽하게 떠올렸어요 — 한 번에, 힌트 없이.</string>
+    <string name="perfect_session">완벽한 세션</string>
     <string name="phrasal_verb">구동사</string>
     <string name="pick_a_piece_then_drag_it_to_the_place_it_fits">조각을 골라 모양이 맞는 자리로 끌어 놓으세요.</string>
     <string name="pick_one_you_can_change_it_any_time">하나를 선택하세요. 언제든 바꿀 수 있어요.</string>
@@ -652,12 +657,14 @@
     <string name="play">재생</string>
     <string name="play_a_turn">한 차례 플레이</string>
     <string name="play_again">다시 플레이</string>
+    <string name="play_animation">애니메이션 재생</string>
     <string name="play_another_round">한 라운드 더 플레이</string>
     <string name="play_as_premium">Premium으로 플레이</string>
     <string name="play_on">계속하기</string>
     <string name="play_pronunciation">발음 재생</string>
     <string name="play_the_x_round_again_with_3_new_hearts_rounds">하트 3개로 ‘%1$s’ 라운드를 다시 해요. 통과한 라운드는 그대로예요.</string>
     <string name="playing">재생 중</string>
+    <string name="plays_the_real_end_screen_with_example_results_a">예시 결과로 실제 종료 화면을 재생해요. 세션에는 짧은 축하가 무작위로 나오고, 이정표마다 고유한 축하가 있어요.</string>
     <string name="practice">연습</string>
     <string name="practice_again">다시 연습</string>
     <string name="practice_lab">Practice Lab</string>
@@ -997,6 +1004,7 @@
     <string name="this_turn_x">이번 차례: %1$s</string>
     <string name="this_word_is_no_longer_on_your_learning_path">이 단어는 더 이상 학습 경로에 없어요.</string>
     <string name="this_word_is_right">이 단어는 맞아요</string>
+    <string name="tier">티어</string>
     <string name="time_for_your_flow">학습할 시간이에요</string>
     <string name="time_left">남은 시간</string>
     <string name="time_s">시간(초)</string>
@@ -1088,6 +1096,7 @@
     <string name="words_due_for_review_wait_for_the_next_session">복습 예정 단어는 다음 세션에서 복습해요.</string>
     <string name="words_for_daily_conversations_and_life">일상 대화와 생활을 위한 단어</string>
     <string name="words_learned">학습한 단어</string>
+    <string name="words_learned_2">개의 단어를 학습했어요</string>
     <string name="words_mastered">완전히 익힌 단어</string>
     <string name="words_reviewed">복습한 단어</string>
     <string name="words_spoken">말한 단어</string>
@@ -1155,6 +1164,9 @@
         <item quantity="other">새 단어 **%1$d**개</item>
     </plurals>
     <string name="x_new_words_are_waiting">새 단어 %1$d개가 기다리고 있어요.</string>
+    <plurals name="x_new_words_learned">
+        <item quantity="other">새 단어 %1$d개를 배웠어요</item>
+    </plurals>
     <string name="x_new_words_left_about_x_sessions">남은 새 단어 %1$d개, 약 %2$d세션</string>
     <plurals name="x_new_words_since_you_started">
         <item quantity="other">시작한 이후 새 단어 +%1$d개</item>
@@ -1253,6 +1265,9 @@
     <plurals name="x_words_need_practice">
         <item quantity="other">연습이 필요한 단어 %1$d개</item>
     </plurals>
+    <plurals name="x_words_reviewed">
+        <item quantity="other">단어 %1$d개를 복습했어요</item>
+    </plurals>
     <string name="x_words_waiting_for_review">복습 대기 중인 단어 %1$d개</string>
     <plurals name="x_words_you_haven_t_learned_yet">
         <item quantity="other">아직 학습하지 않은 단어 %1$d개예요.</item>
@@ -1282,9 +1297,13 @@
     <string name="yearly_first_year">연간 · 첫해</string>
     <string name="you">나</string>
     <string name="you_already_knew_these">이미 알고 있던 단어예요</string>
+    <plurals name="you_already_know_all_x_words">
+        <item quantity="other">단어 %1$d개를 모두 이미 알고 있어요</item>
+    </plurals>
     <plurals name="you_already_know_these_x_words_now_learn_one_mor">
         <item quantity="other">이미 아는 단어 %1$d개예요. 이제 단어마다 뜻을 하나씩 더 배워 봐요.</item>
     </plurals>
+    <string name="you_already_know_this_word">이미 아는 단어예요</string>
     <string name="you_already_know_this_word_now_learn_one_more_me">이미 아는 단어예요. 이제 뜻을 하나 더 배워 봐요.</string>
     <string name="you_can_change_this_in_profile">프로필에서 바꿀 수 있어요.</string>
     <string name="you_can_change_your_name_again_on_x">%1$s에 이름을 다시 바꿀 수 있어요</string>

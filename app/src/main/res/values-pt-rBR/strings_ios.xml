@@ -95,6 +95,7 @@
     <string name="business">Negócios</string>
     <string name="business_travel">Viagem de negócios</string>
     <string name="buy_lifetime">Comprar vitalício</string>
+    <string name="by_continuing_you_agree_to_our_x_and_x">Ao continuar, você concorda com nossos %1$s e nossa %2$s.</string>
     <string name="by_level">Por nível</string>
     <string name="by_time">Por tempo</string>
     <string name="by_topic">Por tema</string>
@@ -249,6 +250,7 @@
     <string name="elementary">Elementar</string>
     <string name="email">E-mail</string>
     <string name="empty">Vazio</string>
+    <string name="end_of_session">Fim da sessão</string>
     <string name="enter_the_code_you_received_to_unlock_syll_premi">Digite o código que você recebeu para desbloquear o Syll Premium.</string>
     <string name="enter_the_email_you_signed_up_with_we_ll_send_yo">Digite o e-mail com que você se cadastrou. Enviaremos um código para definir uma nova senha.</string>
     <string name="environment">Meio ambiente</string>
@@ -492,6 +494,7 @@
     <string name="meetings">Reuniões</string>
     <string name="memory">Memória</string>
     <string name="microphone_access_is_off_you_can_turn_it_on_in_s">O acesso ao microfone está desativado. Você pode ativá-lo em Ajustes.</string>
+    <string name="milestones">Marcos</string>
     <string name="min">min</string>
     <string name="mistakes">Erros</string>
     <string name="mix_topics">Misturar temas</string>
@@ -500,6 +503,7 @@
     <string name="monthly">Mensal</string>
     <string name="moods">Humores</string>
     <string name="more_actions">Mais ações</string>
+    <string name="most_sessions">A maioria das sessões</string>
     <string name="most_sessions_start_at_x">A maioria das sessões começa às %1$s</string>
     <string name="my_answer_should_be_accepted">Minha resposta deveria ser aceita</string>
     <string name="my_pronunciation_was_marked_wrong">Minha pronúncia foi marcada como errada</string>
@@ -641,6 +645,7 @@
     <string name="passed_on_the_first_try">Passou na primeira tentativa</string>
     <string name="password">Senha</string>
     <string name="perfect_recall_first_try_no_hints">Lembrança perfeita — de primeira, sem dicas.</string>
+    <string name="perfect_session">Sessão perfeita</string>
     <string name="phrasal_verb">phrasal verb</string>
     <string name="pick_a_piece_then_drag_it_to_the_place_it_fits">Escolha uma peça e arraste até onde ela encaixa.</string>
     <string name="pick_one_you_can_change_it_any_time">Escolha um. Você pode mudar quando quiser.</string>
@@ -664,12 +669,14 @@
     <string name="play">Jogar</string>
     <string name="play_a_turn">Jogar uma rodada</string>
     <string name="play_again">Jogar de novo</string>
+    <string name="play_animation">Reproduzir animação</string>
     <string name="play_another_round">Jogar outra rodada</string>
     <string name="play_as_premium">Jogar como Premium</string>
     <string name="play_on">Continuar jogando</string>
     <string name="play_pronunciation">Ouvir pronúncia</string>
     <string name="play_the_x_round_again_with_3_new_hearts_rounds">Jogue de novo a rodada “%1$s” com 3 corações novos. As rodadas concluídas continuam valendo.</string>
     <string name="playing">Tocando</string>
+    <string name="plays_the_real_end_screen_with_example_results_a">Reproduz a tela final real com resultados de exemplo. Cada sessão recebe uma comemoração curta ao acaso; cada marco tem a sua.</string>
     <string name="practice">Praticar</string>
     <string name="practice_again">Praticar de novo</string>
     <string name="practice_lab">Practice Lab</string>
@@ -1017,6 +1024,7 @@
     <string name="this_turn_x">Nesta rodada: %1$s</string>
     <string name="this_word_is_no_longer_on_your_learning_path">Esta palavra não está mais no seu caminho de aprendizado.</string>
     <string name="this_word_is_right">A palavra está certa</string>
+    <string name="tier">Divisão</string>
     <string name="time_for_your_flow">Hora da sua sessão</string>
     <string name="time_left">Tempo restante</string>
     <string name="time_s">Tempo (s)</string>
@@ -1108,6 +1116,7 @@
     <string name="words_due_for_review_wait_for_the_next_session">As palavras com revisão pendente aguardam a próxima sessão.</string>
     <string name="words_for_daily_conversations_and_life">Palavras para conversas e situações do dia a dia</string>
     <string name="words_learned">Palavras aprendidas</string>
+    <string name="words_learned_2">palavras aprendidas</string>
     <string name="words_mastered">Palavras dominadas</string>
     <string name="words_reviewed">Palavras revisadas</string>
     <string name="words_spoken">Palavras faladas</string>
@@ -1187,6 +1196,11 @@
         <item quantity="other">**%1$d** palavras novas</item>
     </plurals>
     <string name="x_new_words_are_waiting">%1$d palavras novas esperam por você.</string>
+    <plurals name="x_new_words_learned">
+        <item quantity="one">Você aprendeu %1$d palavra nova</item>
+        <item quantity="many">Você aprendeu %1$d de palavras novas</item>
+        <item quantity="other">Você aprendeu %1$d palavras novas</item>
+    </plurals>
     <string name="x_new_words_left_about_x_sessions">Faltam %1$d palavras novas, cerca de %2$d sessões</string>
     <plurals name="x_new_words_since_you_started">
         <item quantity="one">+%1$d palavra nova desde o início</item>
@@ -1325,6 +1339,11 @@
         <item quantity="many">%1$d palavras precisam de prática</item>
         <item quantity="other">%1$d palavras precisam de prática</item>
     </plurals>
+    <plurals name="x_words_reviewed">
+        <item quantity="one">Você revisou %1$d palavra</item>
+        <item quantity="many">Você revisou %1$d de palavras</item>
+        <item quantity="other">Você revisou %1$d palavras</item>
+    </plurals>
     <string name="x_words_waiting_for_review">%1$d palavras aguardando revisão</string>
     <plurals name="x_words_you_haven_t_learned_yet">
         <item quantity="one">%1$d palavra que você ainda não aprendeu.</item>
@@ -1358,11 +1377,17 @@
     <string name="yearly_first_year">Anual · primeiro ano</string>
     <string name="you">Você</string>
     <string name="you_already_knew_these">Você já sabia estas</string>
+    <plurals name="you_already_know_all_x_words">
+        <item quantity="one">Você já conhece todas as %1$d palavras</item>
+        <item quantity="many">Você já conhece todas as %1$d palavras</item>
+        <item quantity="other">Você já conhece todas as %1$d palavras</item>
+    </plurals>
     <plurals name="you_already_know_these_x_words_now_learn_one_mor">
         <item quantity="one">Você já conhece estas %1$d palavras. Agora aprenda mais um significado de cada uma.</item>
         <item quantity="many">Você já conhece estas %1$d palavras. Agora aprenda mais um significado de cada uma.</item>
         <item quantity="other">Você já conhece estas %1$d palavras. Agora aprenda mais um significado de cada uma.</item>
     </plurals>
+    <string name="you_already_know_this_word">Você já conhece esta palavra</string>
     <string name="you_already_know_this_word_now_learn_one_more_me">Você já conhece esta palavra. Agora aprenda mais um significado.</string>
     <string name="you_can_change_this_in_profile">Você pode mudar isso em Perfil.</string>
     <string name="you_can_change_your_name_again_on_x">Você poderá mudar seu nome novamente em %1$s</string>

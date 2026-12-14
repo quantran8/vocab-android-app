@@ -217,6 +217,13 @@ class DailyChallengeStore(
     private var lastPicture = 0
     private var misses by mutableStateOf<Map<Int, Int>>(emptyMap())
     private var isSendingPlacements = false
+    /** The last word read, so only its own sound button moves. */
+    private var spokenWord by mutableStateOf<String?>(null)
+    /**
+     * Bumped by [say] and [stopVoice]: a recording called off while it loads also answers "not played", which is no
+     * reason to read the word with the device's voice.
+     */
+    private var voiceRequest = 0
 
     private var segmentStartedAt: Instant? = null
     /** The timed step in progress (intro, reading a word, the wager's pulse). At most one. */
@@ -230,6 +237,9 @@ class DailyChallengeStore(
     val entries: List<Entry> get() = saved.entries
     val canSpeak: Boolean get() = speech.isAvailable || audio?.canPlay == true
 
+    /** Whether this word is heard right now, read by the game itself or after a tap. */
+    fun isSpeaking(word: String): Boolean = spokenWord == word && (speech.isSpeaking || audio?.isPlaying == true)
+
     val status: Status
         get() {
             val snapshot = snapshot ?: return if (saved.active == null) Status.Hidden else Status.InProgress
@@ -237,7 +247,12 @@ class DailyChallengeStore(
             if (saved.active != null) return Status.InProgress
             return when (snapshot.state) {
                 PuzzleState.HIDDEN -> Status.Hidden
-                PuzzleState.PIECE -> Status.PlacePiece
+                // The last piece was just placed here and the server's next state hasn't arrived yet: nothing is left to place.
+                PuzzleState.PIECE -> if (snapshot.studyDaysNeeded == 0) {
+                    Status.Ready
+                } else {
+                    Status.Waiting(snapshot.studyDaysNeeded, snapshot.studyTodayCounts)
+                }
                 PuzzleState.READY -> if (snapshot.turnId == null) Status.Ready else Status.InProgress
                 PuzzleState.REPLAY -> Status.Replay(snapshot.replayRequiresAd)
                 PuzzleState.LOCKED -> Status.Locked(snapshot.wordsNeeded)
@@ -396,6 +411,9 @@ class DailyChallengeStore(
 
     /** The word's own recording when there is one, else the device's voice. */
     private fun say(word: String) {
+        spokenWord = word
+        voiceRequest += 1
+        val request = voiceRequest
         val content = saved.active?.run?.content ?: finishedRun?.content
         val url = content?.audioUrl(word)
         val audio = audio
@@ -403,10 +421,15 @@ class DailyChallengeStore(
             speech.speak(word)
             return
         }
-        scope.launch { if (!audio.play(url)) speech.speak(word) }
+        scope.launch {
+            if (request != voiceRequest) return@launch
+            val played = audio.play(url)
+            if (!played && request == voiceRequest) speech.speak(word)
+        }
     }
 
     private fun stopVoice() {
+        voiceRequest += 1
         speech.stop()
         audio?.stop()
     }
@@ -637,6 +660,8 @@ class DailyChallengeStore(
     fun advance() {
         val before = run ?: return
         lastShownRun = before
+        // A recording still loading would be heard over the next question; one already playing may finish.
+        if (!speech.isSpeaking && audio?.isPlaying != true) stopVoice()
         updateRun { it.advance() }
         if (run?.phase != Phase.Question) stopSegmentClock(before.segment)
         save()
@@ -809,7 +834,11 @@ class DailyChallengeStore(
         // Saved first: until the server has it, the piece stays placed here and is sent again on the next refresh.
         saved = saved.copy(unsentPlacements = saved.unsentPlacements + Placement(placedBoard.id, picture, piece))
         save()
-        scope.launch { sendPlacements() }
+        scope.launch {
+            sendPlacements()
+            // The learner may already be back on the main screen, which shows what a ready turn holds.
+            if (screen == Screen.HOME) prepare()
+        }
         return true
     }
 

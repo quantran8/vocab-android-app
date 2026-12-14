@@ -26,6 +26,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.Celebration
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.outlined.Info
@@ -121,6 +122,7 @@ fun AppSettingsView(onBack: () -> Unit) {
     var isConfirmingDeletion by remember { mutableStateOf(false) }
     val ranking = LocalRankingStore.current
     var leaderboardError by remember { mutableStateOf<UserMessage?>(null) }
+    var isPreviewingSessionEnd by remember { mutableStateOf(false) }
     var isChoosingYearReview by remember { mutableStateOf(false) }
     var yearReviewSample by remember { mutableStateOf<com.syll.features.yearreview.YearReviewSample?>(null) }
     var isShowingLiveYearReview by remember { mutableStateOf(false) }
@@ -217,6 +219,11 @@ fun AppSettingsView(onBack: () -> Unit) {
                 }
             }
             CardDivider()
+            // The celebration and results after a session, any variant.
+            SettingRow(Icons.Outlined.Celebration, stringResource(R.string.end_of_session), Modifier.pressScaleClickable { isPreviewingSessionEnd = true }) {
+                Chevron(null)
+            }
+            CardDivider()
             SettingRow(Icons.Outlined.Info, stringResource(R.string.about_syll), Modifier.semantics(mergeDescendants = true) {}) {
                 Text("v$version", style = Typography.secondary, color = SyllColors.mutedInk)
             }
@@ -282,6 +289,7 @@ fun AppSettingsView(onBack: () -> Unit) {
             onDismiss = { isChoosingLanguage = false },
         )
     }
+    if (isPreviewingSessionEnd) SessionEndPreview(onDismiss = { isPreviewingSessionEnd = false })
     if (isChangingPassword) ChangePasswordSheet(onDismiss = { isChangingPassword = false })
     yearReviewSample?.let { sample ->
         com.syll.features.yearreview.YearReviewDialog(onDismiss = { yearReviewSample = null }) {

@@ -94,6 +94,7 @@
     <string name="business">व्यापार</string>
     <string name="business_travel">व्यावसायिक यात्रा</string>
     <string name="buy_lifetime">लाइफ़टाइम खरीदें</string>
+    <string name="by_continuing_you_agree_to_our_x_and_x">आगे बढ़कर, आप हमारी %1$s और %2$s से सहमत होते हैं।</string>
     <string name="by_level">स्तर के अनुसार</string>
     <string name="by_time">समय से</string>
     <string name="by_topic">विषय के अनुसार</string>
@@ -248,6 +249,7 @@
     <string name="elementary">प्रारंभिक</string>
     <string name="email">ईमेल</string>
     <string name="empty">खाली</string>
+    <string name="end_of_session">सेशन का अंत</string>
     <string name="enter_the_code_you_received_to_unlock_syll_premi">Syll Premium अनलॉक करने के लिए मिला हुआ कोड डालें।</string>
     <string name="enter_the_email_you_signed_up_with_we_ll_send_yo">वह ईमेल डालें जिससे आपने साइन अप किया था। नया पासवर्ड बनाने के लिए हम आपको एक कोड भेजेंगे।</string>
     <string name="environment">पर्यावरण</string>
@@ -486,6 +488,7 @@
     <string name="meetings">मीटिंग</string>
     <string name="memory">याददाश्त</string>
     <string name="microphone_access_is_off_you_can_turn_it_on_in_s">माइक्रोफ़ोन की अनुमति बंद है। आप इसे सेटिंग्स में चालू कर सकते हैं।</string>
+    <string name="milestones">पड़ाव</string>
     <string name="min">मिनट</string>
     <string name="mistakes">गलतियाँ</string>
     <string name="mix_topics">विषयों को मिलाकर</string>
@@ -494,6 +497,7 @@
     <string name="monthly">मासिक</string>
     <string name="moods">मूड</string>
     <string name="more_actions">और विकल्प</string>
+    <string name="most_sessions">ज़्यादातर सेशन</string>
     <string name="most_sessions_start_at_x">सबसे ज़्यादा सत्र %1$s पर शुरू होते हैं</string>
     <string name="my_answer_should_be_accepted">मेरा उत्तर स्वीकार होना चाहिए</string>
     <string name="my_pronunciation_was_marked_wrong">मेरा उच्चारण गलत आंका गया</string>
@@ -635,6 +639,7 @@
     <string name="passed_on_the_first_try">पहली कोशिश में पास</string>
     <string name="password">पासवर्ड</string>
     <string name="perfect_recall_first_try_no_hints">बिल्कुल सही याद — पहली कोशिश में, बिना संकेत।</string>
+    <string name="perfect_session">परफ़ेक्ट सेशन</string>
     <string name="phrasal_verb">फ़्रेज़ल वर्ब</string>
     <string name="pick_a_piece_then_drag_it_to_the_place_it_fits">एक टुकड़ा चुनें, फिर उसे सही जगह पर खींचें।</string>
     <string name="pick_one_you_can_change_it_any_time">एक चुनें। आप इसे कभी भी बदल सकते हैं।</string>
@@ -658,12 +663,14 @@
     <string name="play">खेलें</string>
     <string name="play_a_turn">एक बारी खेलें</string>
     <string name="play_again">फिर खेलें</string>
+    <string name="play_animation">एनिमेशन चलाएँ</string>
     <string name="play_another_round">एक और राउंड खेलें</string>
     <string name="play_as_premium">Premium की तरह खेलें</string>
     <string name="play_on">आगे खेलें</string>
     <string name="play_pronunciation">उच्चारण सुनें</string>
     <string name="play_the_x_round_again_with_3_new_hearts_rounds">“%1$s” चरण 3 नए दिलों के साथ फिर से खेलें। पार किए गए चरण वैसे ही रहेंगे।</string>
     <string name="playing">चल रहा है</string>
+    <string name="plays_the_real_end_screen_with_example_results_a">उदाहरण नतीजों के साथ असली अंतिम स्क्रीन चलाता है। हर सेशन को एक छोटा जश्न अपने आप मिलता है; हर पड़ाव का अपना जश्न है।</string>
     <string name="practice">अभ्यास</string>
     <string name="practice_again">फिर से अभ्यास करें</string>
     <string name="practice_lab">Practice Lab</string>
@@ -1007,6 +1014,7 @@
     <string name="this_turn_x">इस बारी: %1$s</string>
     <string name="this_word_is_no_longer_on_your_learning_path">यह शब्द अब आपके सीखने के रास्ते में नहीं है।</string>
     <string name="this_word_is_right">यह शब्द सही है</string>
+    <string name="tier">टियर</string>
     <string name="time_for_your_flow">आपके फ़्लो का समय हो गया</string>
     <string name="time_left">बचा हुआ समय</string>
     <string name="time_s">समय (सेकंड)</string>
@@ -1098,6 +1106,7 @@
     <string name="words_due_for_review_wait_for_the_next_session">दोहराव के लिए देय शब्द अगले सत्र में आएँगे।</string>
     <string name="words_for_daily_conversations_and_life">रोज़ की बातचीत और ज़िंदगी के शब्द</string>
     <string name="words_learned">सीखे हुए शब्द</string>
+    <string name="words_learned_2">शब्द सीखे</string>
     <string name="words_mastered">महारत वाले शब्द</string>
     <string name="words_reviewed">दोहराए गए शब्द</string>
     <string name="words_spoken">बोले गए शब्द</string>
@@ -1171,6 +1180,10 @@
         <item quantity="other">**%1$d** नए शब्द</item>
     </plurals>
     <string name="x_new_words_are_waiting">%1$d नए शब्द आपका इंतज़ार कर रहे हैं।</string>
+    <plurals name="x_new_words_learned">
+        <item quantity="one">%1$d नया शब्द सीखा</item>
+        <item quantity="other">%1$d नए शब्द सीखे</item>
+    </plurals>
     <string name="x_new_words_left_about_x_sessions">%1$d नए शब्द बाकी, लगभग %2$d सत्र</string>
     <plurals name="x_new_words_since_you_started">
         <item quantity="one">शुरुआत से अब तक +%1$d नए शब्द</item>
@@ -1289,6 +1302,10 @@
         <item quantity="one">%1$d शब्द को अभ्यास की ज़रूरत है</item>
         <item quantity="other">%1$d शब्दों को अभ्यास की ज़रूरत है</item>
     </plurals>
+    <plurals name="x_words_reviewed">
+        <item quantity="one">%1$d शब्द दोहराया</item>
+        <item quantity="other">%1$d शब्द दोहराए</item>
+    </plurals>
     <string name="x_words_waiting_for_review">%1$d शब्द दोहराव के इंतज़ार में</string>
     <plurals name="x_words_you_haven_t_learned_yet">
         <item quantity="one">%1$d शब्द जो आपने अभी तक नहीं सीखा है।</item>
@@ -1320,10 +1337,15 @@
     <string name="yearly_first_year">सालाना · पहला साल</string>
     <string name="you">आप</string>
     <string name="you_already_knew_these">ये शब्द आपको पहले से आते थे</string>
+    <plurals name="you_already_know_all_x_words">
+        <item quantity="one">आप सभी %1$d शब्द पहले से जानते हैं</item>
+        <item quantity="other">आप सभी %1$d शब्द पहले से जानते हैं</item>
+    </plurals>
     <plurals name="you_already_know_these_x_words_now_learn_one_mor">
         <item quantity="one">आप ये %1$d शब्द पहले से जानते हैं। अब हर शब्द का एक और अर्थ सीखें।</item>
         <item quantity="other">आप ये %1$d शब्द पहले से जानते हैं। अब हर शब्द का एक और अर्थ सीखें।</item>
     </plurals>
+    <string name="you_already_know_this_word">आप यह शब्द पहले से जानते हैं</string>
     <string name="you_already_know_this_word_now_learn_one_more_me">आप यह शब्द पहले से जानते हैं। अब इसका एक और अर्थ सीखें।</string>
     <string name="you_can_change_this_in_profile">आप इसे प्रोफ़ाइल में बदल सकते हैं।</string>
     <string name="you_can_change_your_name_again_on_x">आप %1$s को अपना नाम फिर बदल सकते हैं</string>

@@ -125,6 +125,8 @@ data class LearnCard(
     val meaningId: String? = null,
     /** Null from an older backend: a new word. */
     val newItemKind: NewItemKind? = null,
+    /** The spelling cut into syllables, for the word's intro motion. Null when the backend has none. */
+    val syllables: List<String>? = null,
 ) {
     val isExpansion: Boolean get() = newItemKind == NewItemKind.EXPANSION
 

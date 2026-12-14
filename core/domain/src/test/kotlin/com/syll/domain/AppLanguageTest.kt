@@ -1,7 +1,6 @@
 package com.syll.domain
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Test
 
 class AppLanguageTest {
@@ -17,11 +16,14 @@ class AppLanguageTest {
     }
 
     @Test
-    fun onlyTraditionalChineseMatches() {
-        assertEquals(AppLanguage.CHINESE_TRADITIONAL, AppLanguage.fromLanguageTag("zh-Hant-TW"))
-        assertEquals(AppLanguage.CHINESE_TRADITIONAL, AppLanguage.fromLanguageTag("zh-HK"))
-        assertNull(AppLanguage.fromLanguageTag("zh-Hans-CN"))
-        assertNull(AppLanguage.fromLanguageTag("zh-CN"))
+    fun chineseTagsPickTheirScript() {
+        for (tag in listOf("zh", "zh-CN", "zh-SG", "zh-Hans", "zh-Hans-CN")) {
+            assertEquals(tag, AppLanguage.CHINESE_SIMPLIFIED, AppLanguage.fromLanguageTag(tag))
+        }
+        for (tag in listOf("zh-TW", "zh-HK", "zh-MO", "zh-Hant", "zh-Hant-TW")) {
+            assertEquals(tag, AppLanguage.CHINESE_TRADITIONAL, AppLanguage.fromLanguageTag(tag))
+        }
+        assertEquals("zh-CN", AppLanguage.CHINESE_SIMPLIFIED.uiLocale)
     }
 
     @Test
@@ -32,6 +34,6 @@ class AppLanguageTest {
     @Test
     fun deviceFallsBackToFirstKnownThenEnglish() {
         assertEquals(AppLanguage.JAPANESE, AppLanguage.fromPreferred(listOf("fr-FR", "ja-JP")))
-        assertEquals(AppLanguage.ENGLISH, AppLanguage.fromPreferred(listOf("fr-FR", "zh-CN")))
+        assertEquals(AppLanguage.ENGLISH, AppLanguage.fromPreferred(listOf("fr-FR", "de-DE")))
     }
 }

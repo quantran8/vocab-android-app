@@ -12,6 +12,7 @@ import com.syll.domain.practice.AudioClip
 import com.syll.domain.practice.CommitBody
 import com.syll.domain.practice.CommitResponse
 import com.syll.domain.practice.CommitSummary
+import com.syll.domain.practice.FinishedPart
 import com.syll.domain.practice.KnownCheck
 import com.syll.domain.practice.LearnCard
 import com.syll.domain.practice.TaskTemplate
@@ -38,6 +39,7 @@ import com.syll.domain.practice.TaskBody
 import com.syll.domain.practice.TaskPhase
 import com.syll.domain.practice.TaskPrompt
 import com.syll.domain.practice.TranscriptMatcher
+import com.syll.domain.practice.WordMilestone
 import com.syll.network.ApiError
 import com.syll.network.SpeechAllowance
 import com.syll.network.VocabApi
@@ -150,6 +152,9 @@ class PracticeSessionStore(
     var parts by mutableStateOf<List<SessionPart>>(emptyList())
         private set
     private var reviewWords = emptyList<ReviewWord>()
+    /** While the opening screen still counts the words of the part before it. */
+    var isCountingFinishedPart by mutableStateOf(false)
+        private set
     private var stepIndexState by mutableIntStateOf(0)
     var stepIndex: Int
         get() = stepIndexState
@@ -181,6 +186,9 @@ class PracticeSessionStore(
         private set
     /** LP and Tier across this session screen (both commits of a daily chain). Null from a backend without ranking. */
     var effort by mutableStateOf<SessionEffort?>(null)
+        private set
+    /** A word milestone this session reached, in either commit of a daily chain. */
+    var wordMilestone by mutableStateOf<WordMilestone?>(null)
         private set
     /** Read and cleared by the shell once the session screen is gone. */
     var followUp: FollowUp? = null
@@ -323,11 +331,44 @@ class PracticeSessionStore(
     }
 
     fun startPart() {
-        if (stage is Stage.Opening) stage = Stage.Running
+        if (stage !is Stage.Opening) return
+        isCountingFinishedPart = false
+        stage = Stage.Running
     }
 
-    private fun opening(after: SessionPart.Kind?): Stage =
-        currentPart?.let { PartOpening.of(it, after, steps, reviewWords) }?.let(Stage::Opening) ?: Stage.Running
+    /** The count is complete: one quiet cue, deliberately not the right-answer one, as some words may have been missed. */
+    fun finishedPartCounted() {
+        if ((stage as? Stage.Opening)?.opening?.finished == null) return
+        haptics.selectionChanged()
+        sounds.playCue(PART_DONE_CUE)
+    }
+
+    /** The count has played, was skipped or isn't shown (reduced motion, TalkBack): the screen rests on the next part. */
+    fun endFinishedPartCount() {
+        isCountingFinishedPart = false
+    }
+
+    /** Opens the current part, or starts it straight away when there is nothing to list. */
+    private fun openPart(after: FinishedPart?) {
+        val opening = currentPart?.let { PartOpening.of(it, after, steps, reviewWords) }
+        if (opening == null) {
+            stage = Stage.Running
+            return
+        }
+        isCountingFinishedPart = after?.words?.isNotEmpty() == true
+        if (after != null) sounds.prepareCues(listOf(PART_DONE_CUE))
+        stage = Stage.Opening(opening)
+    }
+
+    private fun finishedPart(part: SessionPart): FinishedPart {
+        if (part.kind == SessionPart.Kind.REVIEW) return FinishedPart(part.kind, reviewWords.map { it.lemma })
+        val learned = steps.slice(part.range).filterIsInstance<PlanStep.Learn>()
+        return FinishedPart(
+            part.kind,
+            words = learned.filter { it.id !in knownLearnIds && it.id in completedLearnIds }.map { it.card.word },
+            knownCount = learned.count { it.id in knownLearnIds },
+        )
+    }
 
     /**
      * Practice Lab (iOS `startSandbox`): plays bundled tasks with the same views and rules as a session. Nothing is
@@ -355,6 +396,7 @@ class PracticeSessionStore(
         knownChecks = emptyMap()
         skippedTaskIds = emptySet()
         knownLearnIds = emptySet()
+        isCountingFinishedPart = false
         this.followUp = followUp
         sessionId = null
         commitBody = null
@@ -409,10 +451,7 @@ class PracticeSessionStore(
             next != null -> {
                 val finished = currentPart
                 stepIndex = next
-                if (currentPart != finished) {
-                    stage = opening(after = finished?.kind)
-                    if (stage is Stage.Opening) haptics.success()
-                }
+                if (finished != null && currentPart != finished) openPart(after = finishedPart(finished))
             }
             isSandbox -> onSandboxEnd()
             else -> scope.launch { commit() }
@@ -647,6 +686,7 @@ class PracticeSessionStore(
         stage = Stage.Planning
         scopeEvents = null
         effort = null
+        wordMilestone = null
         try {
             val plan = api.planSession(planRequest(request))
             if (stage != Stage.Planning) return
@@ -664,7 +704,7 @@ class PracticeSessionStore(
             }
             if (stage != Stage.Planning) return
             load(plan, id, reviewWords)
-            stage = opening(after = null)
+            openPart(after = null)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -774,6 +814,7 @@ class PracticeSessionStore(
     private fun record(response: CommitResponse) {
         onCommitted()
         scopeEvents = response.scopeEvents
+        wordMilestone = response.wordMilestone ?: wordMilestone
         val lp = response.lp ?: return
         effort = (effort ?: SessionEffort()).adding(lp, response.tier)
     }
@@ -812,9 +853,10 @@ class PracticeSessionStore(
         preloadAudio(plan.steps)
         if (stage != Stage.Committing) return false
         newWords = plan.newWords
+        // Read before `load` clears the words that were reviewed.
+        val review = currentPart?.let(::finishedPart) ?: FinishedPart(SessionPart.Kind.REVIEW)
         load(plan, id)
-        stage = opening(after = SessionPart.Kind.REVIEW)
-        haptics.success()
+        openPart(after = review)
         return true
     }
 
@@ -867,6 +909,7 @@ class PracticeSessionStore(
     private val sessionLostMessage = UserMessage.Resource(R.string.this_session_is_no_longer_available_start_a_new)
 
     private companion object {
+        const val PART_DONE_CUE = "part_done"
         /** The longest a session waits for its audio before showing the first step. */
         const val AUDIO_PRELOAD_LIMIT_MS = 6_000L
 

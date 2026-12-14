@@ -93,6 +93,7 @@
     <string name="business">ธุรกิจ</string>
     <string name="business_travel">เดินทางเพื่องาน</string>
     <string name="buy_lifetime">ซื้อแบบตลอดชีพ</string>
+    <string name="by_continuing_you_agree_to_our_x_and_x">เมื่อดำเนินการต่อ ถือว่าคุณยอมรับ%1$sและ%2$sของเรา</string>
     <string name="by_level">ตามระดับ</string>
     <string name="by_time">ตามเวลา</string>
     <string name="by_topic">ตามหัวข้อ</string>
@@ -247,6 +248,7 @@
     <string name="elementary">ระดับพื้นฐาน</string>
     <string name="email">อีเมล</string>
     <string name="empty">ว่าง</string>
+    <string name="end_of_session">ตอนจบเซสชัน</string>
     <string name="enter_the_code_you_received_to_unlock_syll_premi">ใส่รหัสที่ได้รับเพื่อปลดล็อก Syll Premium</string>
     <string name="enter_the_email_you_signed_up_with_we_ll_send_yo">กรอกอีเมลที่คุณใช้สมัคร เราจะส่งรหัสให้เพื่อตั้งรหัสผ่านใหม่</string>
     <string name="environment">สิ่งแวดล้อม</string>
@@ -480,6 +482,7 @@
     <string name="meetings">การประชุม</string>
     <string name="memory">ความจำ</string>
     <string name="microphone_access_is_off_you_can_turn_it_on_in_s">การเข้าถึงไมโครโฟนปิดอยู่ เปิดได้ในการตั้งค่า</string>
+    <string name="milestones">หมุดหมาย</string>
     <string name="min">นาที</string>
     <string name="mistakes">ข้อผิดพลาด</string>
     <string name="mix_topics">สลับหัวข้อ</string>
@@ -488,6 +491,7 @@
     <string name="monthly">รายเดือน</string>
     <string name="moods">อารมณ์</string>
     <string name="more_actions">การทำงานเพิ่มเติม</string>
+    <string name="most_sessions">เซสชันส่วนใหญ่</string>
     <string name="most_sessions_start_at_x">เวลาที่เริ่มเรียนบ่อยที่สุด: %1$s</string>
     <string name="my_answer_should_be_accepted">คำตอบของฉันควรถูกยอมรับ</string>
     <string name="my_pronunciation_was_marked_wrong">การออกเสียงของฉันถูกตัดสินผิด</string>
@@ -629,6 +633,7 @@
     <string name="passed_on_the_first_try">ผ่านตั้งแต่ครั้งแรก</string>
     <string name="password">รหัสผ่าน</string>
     <string name="perfect_recall_first_try_no_hints">นึกได้สมบูรณ์แบบ — ถูกตั้งแต่ครั้งแรก ไม่ใช้คำใบ้</string>
+    <string name="perfect_session">เซสชันสมบูรณ์แบบ</string>
     <string name="phrasal_verb">กริยาวลี</string>
     <string name="pick_a_piece_then_drag_it_to_the_place_it_fits">เลือกหนึ่งชิ้น แล้วลากไปช่องที่พอดี</string>
     <string name="pick_one_you_can_change_it_any_time">เลือกหนึ่งอย่าง เปลี่ยนได้ทุกเมื่อ</string>
@@ -652,12 +657,14 @@
     <string name="play">เล่น</string>
     <string name="play_a_turn">เล่นหนึ่งรอบ</string>
     <string name="play_again">เล่นอีกครั้ง</string>
+    <string name="play_animation">เล่นแอนิเมชัน</string>
     <string name="play_another_round">เล่นอีกรอบ</string>
     <string name="play_as_premium">เล่นแบบ Premium</string>
     <string name="play_on">เล่นต่อ</string>
     <string name="play_pronunciation">เล่นเสียงอ่าน</string>
     <string name="play_the_x_round_again_with_3_new_hearts_rounds">เล่นด่าน “%1$s” ใหม่ด้วยหัวใจ 3 ดวง ด่านที่ผ่านแล้วยังนับอยู่</string>
     <string name="playing">กำลังเล่น</string>
+    <string name="plays_the_real_end_screen_with_example_results_a">เล่นหน้าจอตอนจบจริงด้วยผลลัพธ์ตัวอย่าง แต่ละเซสชันจะได้การฉลองแบบสั้นที่สุ่มมา ส่วนหมุดหมายแต่ละแบบมีการฉลองของตัวเอง</string>
     <string name="practice">ฝึก</string>
     <string name="practice_again">ฝึกอีกครั้ง</string>
     <string name="practice_lab">Practice Lab</string>
@@ -997,6 +1004,7 @@
     <string name="this_turn_x">รอบนี้: %1$s</string>
     <string name="this_word_is_no_longer_on_your_learning_path">คำนี้ไม่อยู่ในเส้นทางการเรียนของคุณแล้ว</string>
     <string name="this_word_is_right">คำนี้ถูกแล้ว</string>
+    <string name="tier">Tier</string>
     <string name="time_for_your_flow">ถึงเวลา flow ของคุณแล้ว</string>
     <string name="time_left">เวลาที่เหลือ</string>
     <string name="time_s">เวลา (วินาที)</string>
@@ -1088,6 +1096,7 @@
     <string name="words_due_for_review_wait_for_the_next_session">คำที่ถึงกำหนดทบทวนจะรอไปเซสชันถัดไป</string>
     <string name="words_for_daily_conversations_and_life">คำศัพท์สำหรับการสนทนาและชีวิตประจำวัน</string>
     <string name="words_learned">คำที่เรียนแล้ว</string>
+    <string name="words_learned_2">คำที่เรียนแล้ว</string>
     <string name="words_mastered">คำที่เชี่ยวชาญแล้ว</string>
     <string name="words_reviewed">คำที่ทบทวนแล้ว</string>
     <string name="words_spoken">คำที่ฝึกพูด</string>
@@ -1155,6 +1164,9 @@
         <item quantity="other">คำใหม่ **%1$d** คำ</item>
     </plurals>
     <string name="x_new_words_are_waiting">%1$d คำใหม่กำลังรอคุณอยู่</string>
+    <plurals name="x_new_words_learned">
+        <item quantity="other">เรียนคำใหม่แล้ว %1$d คำ</item>
+    </plurals>
     <string name="x_new_words_left_about_x_sessions">เหลือ %1$d คำใหม่ ประมาณ %2$d เซสชัน</string>
     <plurals name="x_new_words_since_you_started">
         <item quantity="other">คำใหม่ +%1$d คำตั้งแต่เริ่มเรียน</item>
@@ -1253,6 +1265,9 @@
     <plurals name="x_words_need_practice">
         <item quantity="other">%1$d คำที่ต้องฝึกเพิ่ม</item>
     </plurals>
+    <plurals name="x_words_reviewed">
+        <item quantity="other">ทบทวนแล้ว %1$d คำ</item>
+    </plurals>
     <string name="x_words_waiting_for_review">%1$d คำรอทบทวน</string>
     <plurals name="x_words_you_haven_t_learned_yet">
         <item quantity="other">คำที่คุณยังไม่ได้เรียน %1$d คำ</item>
@@ -1282,9 +1297,13 @@
     <string name="yearly_first_year">รายปี · ปีแรก</string>
     <string name="you">คุณ</string>
     <string name="you_already_knew_these">คุณรู้คำเหล่านี้อยู่แล้ว</string>
+    <plurals name="you_already_know_all_x_words">
+        <item quantity="other">คุณรู้จักทั้ง %1$d คำแล้ว</item>
+    </plurals>
     <plurals name="you_already_know_these_x_words_now_learn_one_mor">
         <item quantity="other">คุณรู้จัก %1$d คำนี้แล้ว มาเรียนเพิ่มอีกคำละหนึ่งความหมายกัน</item>
     </plurals>
+    <string name="you_already_know_this_word">คุณรู้จักคำนี้แล้ว</string>
     <string name="you_already_know_this_word_now_learn_one_more_me">คุณรู้จักคำนี้แล้ว มาเรียนเพิ่มอีกหนึ่งความหมายกัน</string>
     <string name="you_can_change_this_in_profile">เปลี่ยนได้ในโปรไฟล์</string>
     <string name="you_can_change_your_name_again_on_x">คุณจะเปลี่ยนชื่อได้อีกครั้งในวันที่ %1$s</string>

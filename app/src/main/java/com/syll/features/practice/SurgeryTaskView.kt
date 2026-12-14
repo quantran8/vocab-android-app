@@ -3,9 +3,11 @@ package com.syll.features.practice
 import kotlin.random.Random
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
+import com.syll.designsystem.components.EnglishReadingOrder
 import com.syll.designsystem.motion.MotionTokens
 import com.syll.designsystem.motion.Curves
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.graphics.graphicsLayer
@@ -36,6 +38,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
@@ -88,6 +91,8 @@ fun SurgeryTaskView(attempt: TaskAttempt) {
     val store = LocalPracticeSessionStore.current
     val motion = LocalMotion.current
     val density = LocalDensity.current
+    /** The app's direction, for the interface text inside the left-to-right board. */
+    val appDirection = LocalLayoutDirection.current
     val body = attempt.task.body as? TaskBody.Surgery ?: return
     val letters = remember(body.word) { PracticeAnswer.graphemes(body.word) }
     var selectedIndex by remember(attempt.task.id) { mutableStateOf<Int?>(null) }
@@ -177,61 +182,65 @@ fun SurgeryTaskView(attempt: TaskAttempt) {
     TaskScaffold(
         attempt,
         content = {
-            Box(Modifier.fillMaxWidth().onGloballyPositioned { frames.container = it }) {
-            Column(verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
-                BoxWithConstraints(Modifier.fillMaxWidth().padding(top = Spacing.m)) {
-                    // 38 dp at most; a long word narrows the boxes to fit one line.
-                    val width = minOf(LETTER_WIDTH, (maxWidth - LETTER_GAP * (letters.size - 1)) / letters.size)
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(LETTER_GAP, Alignment.CenterHorizontally)) {
-                        letters.forEachIndexed { index, letter ->
-                            SurgeryLetter(
-                                letter = letter,
-                                fix = fixes[index],
-                                isSelected = selectedIndex == index,
-                                label = stringResource(R.string.letter_x_of_x_x, index + 1, letters.size, fixes[index] ?: letter),
-                                deleted = stringResource(R.string.deleted),
+            EnglishReadingOrder {
+                Box(Modifier.fillMaxWidth().onGloballyPositioned { frames.container = it }) {
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
+                    BoxWithConstraints(Modifier.fillMaxWidth().padding(top = Spacing.m)) {
+                        // 38 dp at most; a long word narrows the boxes to fit one line.
+                        val width = minOf(LETTER_WIDTH, (maxWidth - LETTER_GAP * (letters.size - 1)) / letters.size)
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(LETTER_GAP, Alignment.CenterHorizontally)) {
+                            letters.forEachIndexed { index, letter ->
+                                SurgeryLetter(
+                                    letter = letter,
+                                    fix = fixes[index],
+                                    isSelected = selectedIndex == index,
+                                    label = stringResource(R.string.letter_x_of_x_x, index + 1, letters.size, fixes[index] ?: letter),
+                                    deleted = stringResource(R.string.deleted),
+                                    enabled = enabled,
+                                    onClick = { select(index) },
+                                    isLanding = landingIndex == index,
+                                    modifier = Modifier.width(width).onGloballyPositioned { frames.place(LetterFrameId.Letter(index), it) },
+                                )
+                            }
+                        }
+                    }
+                    // The keyboard comes and goes with the `snap` spring, from the bottom edge.
+                    AnimatedVisibility(
+                        visible = selectedIndex != null && isKeyboardOpen && !attempt.isFinished,
+                        enter = if (motion.reduceMotion) {
+                            fadeIn(motion.animation(MotionTokens.snap))
+                        } else {
+                            expandVertically(MotionTokens.snap.spec(), expandFrom = Alignment.Top) +
+                                slideInVertically(MotionTokens.snap.spec()) { it } + fadeIn(MotionTokens.snap.spec())
+                        },
+                        exit = if (motion.reduceMotion) {
+                            fadeOut(motion.animation(MotionTokens.snap))
+                        } else {
+                            shrinkVertically(MotionTokens.snap.spec(), shrinkTowards = Alignment.Top) +
+                                slideOutVertically(MotionTokens.snap.spec()) { it } + fadeOut(MotionTokens.snap.spec())
+                        },
+                    ) {
+                        Column(
+                            Modifier.cardSurface().padding(horizontal = Spacing.xs, vertical = Spacing.s),
+                            verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+                        ) {
+                            CompositionLocalProvider(LocalLayoutDirection provides appDirection) {
+                                    Eyebrow(stringResource(R.string.replace_with), Modifier.fillMaxWidth().padding(horizontal = Spacing.xxs))
+                                }
+                            LetterKeyboard(
                                 enabled = enabled,
-                                onClick = { select(index) },
-                                isLanding = landingIndex == index,
-                                modifier = Modifier.width(width).onGloballyPositioned { frames.place(LetterFrameId.Letter(index), it) },
+                                onLetter = ::pick,
+                                onDelete = { pick("") },
+                                onKeyPlaced = { letter, layout -> frames.place(LetterFrameId.Key(letter), layout) },
                             )
                         }
                     }
                 }
-                // The keyboard comes and goes with the `snap` spring, from the bottom edge.
-                AnimatedVisibility(
-                    visible = selectedIndex != null && isKeyboardOpen && !attempt.isFinished,
-                    enter = if (motion.reduceMotion) {
-                        fadeIn(motion.animation(MotionTokens.snap))
-                    } else {
-                        expandVertically(MotionTokens.snap.spec(), expandFrom = Alignment.Top) +
-                            slideInVertically(MotionTokens.snap.spec()) { it } + fadeIn(MotionTokens.snap.spec())
-                    },
-                    exit = if (motion.reduceMotion) {
-                        fadeOut(motion.animation(MotionTokens.snap))
-                    } else {
-                        shrinkVertically(MotionTokens.snap.spec(), shrinkTowards = Alignment.Top) +
-                            slideOutVertically(MotionTokens.snap.spec()) { it } + fadeOut(MotionTokens.snap.spec())
-                    },
-                ) {
-                    Column(
-                        Modifier.cardSurface().padding(horizontal = Spacing.xs, vertical = Spacing.s),
-                        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
-                    ) {
-                        Eyebrow(stringResource(R.string.replace_with), Modifier.padding(horizontal = Spacing.xxs))
-                        LetterKeyboard(
-                            enabled = enabled,
-                            onLetter = ::pick,
-                            onDelete = { pick("") },
-                            onKeyPlaced = { letter, layout -> frames.place(LetterFrameId.Key(letter), layout) },
-                        )
-                    }
+                // The flying letters, above the boxes and the keyboard.
+                Box(Modifier.matchParentSize()) {
+                    flyers.forEach { flyer -> key(flyer.id) { FlyingLetter(flyer) } }
                 }
-            }
-            // The flying letters, above the boxes and the keyboard.
-            Box(Modifier.matchParentSize()) {
-                flyers.forEach { flyer -> key(flyer.id) { FlyingLetter(flyer) } }
-            }
+                }
             }
         },
         action = {

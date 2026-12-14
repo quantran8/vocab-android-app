@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android-only strings (see values/strings.xml). -->
+<resources>
+    <!-- Sign in with Apple (web flow); iOS uses Apple's own button, so these are not in the iOS catalog. -->
+    <string name="continue_with_apple">使用 Apple 账号继续</string>
+    <string name="apple_sign_in_isn_t_set_up_yet">尚未设置 Apple 登录。</string>
+    <!-- Premium on Google Play (iOS says App Store and Apple ID). -->
+    <string name="subscriptions_renew_automatically_google_play">订阅会自动续订，直到你取消为止。你可以在 Google Play 的“付款和订阅”中管理或取消。</string>
+    <string name="subscriptions_renew_automatically_google_play_lifetime">订阅会自动续订，直到你取消为止。你可以在 Google Play 的“付款和订阅”中管理或取消。终身方案为一次性购买。</string>
+    <string name="renews_at_x_a_year_google_play">取消前会以每年 %1$s 自动续订。你可以在 Google Play 的“付款和订阅”中管理或取消。</string>
+    <string name="your_plan_is_managed_in_google_play">你的方案由 Google Play 管理。请在续订前取消，以免被收取下一期的费用。</string>
+    <string name="no_purchase_found_for_this_google_account">找不到此 Google 账号的购买记录。</string>
+    <string name="couldn_t_reach_google_play_please_try_again">无法连接到 Google Play，请重试。</string>
+    <!-- Dropped from the iOS catalog; Android Home still uses it. -->
+    <string name="without_limits">无限的</string>
+    <!-- Learning order list (iOS gets these from List.onMove). -->
+    <string name="move_up">上移</string>
+    <string name="move_down">下移</string>
+    <string name="drag_to_reorder">拖动以重新排序</string>
+    <string name="legal_consent">继续即表示你同意我们的%1$s和%2$s。</string>
+</resources>

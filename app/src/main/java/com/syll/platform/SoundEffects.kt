@@ -89,7 +89,7 @@ class SoundEffects(private val context: Context) : SoundEffectsPlaying {
         return pool.play(sound, 1f, 1f, 1, 0, 1f)
     }
 
-    /** Cues are named like iOS (`celebrate_flip`), so they are looked up by name. */
+    /** Cues are named like iOS (`celebrate_rise`), so they are looked up by name. */
     @SuppressLint("DiscouragedApi")
     private fun rawResource(name: String) = context.resources.getIdentifier(name, "raw", context.packageName)
 

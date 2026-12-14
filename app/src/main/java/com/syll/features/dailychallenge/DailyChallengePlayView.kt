@@ -658,7 +658,7 @@ private fun StressStage(
             Box(Modifier.fillMaxWidth().height(PROMPT_HEIGHT), contentAlignment = Alignment.Center) {
                 if (isHeardFirst) {
                     Box(Modifier.then(if (isAnswered) Modifier.clearAndSetSemantics { } else Modifier)) {
-                        AudioPlayButton(isSpeaking = false, isAvailable = store.canSpeak, isLarge = true, onClick = {
+                        AudioPlayButton(isSpeaking = store.isSpeaking(item.word), isAvailable = store.canSpeak, isLarge = true, onClick = {
                             if (!isAnswered) store.hear(item.word)
                         })
                     }

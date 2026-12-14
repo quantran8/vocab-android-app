@@ -4,6 +4,7 @@ import com.syll.domain.NewWordReason
 import com.syll.domain.practice.CommitResponse
 import com.syll.domain.practice.CommitStatus
 import com.syll.domain.practice.CommitSummary
+import com.syll.domain.practice.FinishedPart
 import com.syll.domain.practice.KnownCheck
 import com.syll.domain.practice.LearnCard
 import com.syll.domain.practice.NewItemKind
@@ -31,6 +32,7 @@ import com.syll.domain.practice.TaskOption
 import com.syll.domain.practice.TaskPhase
 import com.syll.domain.practice.TaskPrompt
 import com.syll.domain.practice.TaskTemplate
+import com.syll.domain.practice.WordMilestone
 import com.syll.features.auth.StubVocabApi
 import com.syll.domain.ranking.CommitLP
 import com.syll.domain.ranking.CommitTier
@@ -42,6 +44,8 @@ import com.syll.network.SpeechAllowance
 import java.time.Instant
 import com.syll.platform.NoOpFeedback
 import com.syll.platform.SilentAudioClips
+import com.syll.platform.SilentSoundEffects
+import com.syll.platform.SoundEffectsPlaying
 import com.syll.platform.SpeechTranscribing
 import com.syll.platform.VoiceRecording
 import kotlinx.coroutines.CoroutineScope
@@ -91,9 +95,10 @@ class PracticeSessionStoreTest {
     private val learnAndChoice = listOf(PlanStep.Learn("l1", card), PlanStep.Practice(TaskPhase.NEW_PRACTICE, choice()))
     private val review = listOf(PlanStep.Practice(TaskPhase.DUE_REVIEW, choice()))
 
-    private fun CoroutineScope.makeStore(steps: List<PlanStep>, scoring: RecordingScoring = RecordingScoring.Backend): PracticeSessionStore {
+    private fun CoroutineScope.makeStore(steps: List<PlanStep>, scoring: RecordingScoring = RecordingScoring.Backend,
+        sounds: SoundEffectsPlaying = SilentSoundEffects): PracticeSessionStore {
         api.plan = Result.success(SessionPlan("s1", SessionMode.DAILY, steps))
-        return PracticeSessionStore(api, SilentAudioClips, recorder, NoOpFeedback, this, recordingScoring = scoring, transcriber = transcriber)
+        return PracticeSessionStore(api, SilentAudioClips, recorder, NoOpFeedback, this, sounds = sounds, recordingScoring = scoring, transcriber = transcriber)
     }
 
     private suspend fun waitForStage(store: PracticeSessionStore, matches: (PracticeSessionStore.Stage) -> Boolean) {
@@ -236,6 +241,55 @@ class PracticeSessionStoreTest {
         store.startPart()
         store.markKnown()
         assertOpening(store, listOf(SessionPart.Kind.NEW_MEANINGS), after = SessionPart.Kind.NEW_WORDS)
+        val opening = (store.stage as PracticeSessionStore.Stage.Opening).opening
+        assertEquals(FinishedPart(SessionPart.Kind.NEW_WORDS, knownCount = 1), opening.finished)
+        assertFalse("Nothing was learned, so there is nothing to count", store.isCountingFinishedPart)
+    }
+
+    @Test
+    fun finishedReviewCountsItsWordsUntilTheCountEnds() = runBlocking {
+        val sounds = CueRecorder()
+        val steps = listOf(PlanStep.Practice(TaskPhase.DUE_REVIEW, choice("r1"))) + learnAndChoice
+        val store = makeStore(steps, sounds = sounds)
+        api.plan = Result.success(SessionPlan("s1", SessionMode.DAILY, steps, reviewWords = listOf(PlanReviewWord("w1", "m1", "clarify"))))
+        store.start(SessionMode.DAILY)
+        assertFalse(store.isCountingFinishedPart)
+        store.startPart()
+        // A wrong answer still counts as reviewed.
+        store.submitOption(7)
+        store.tryAgain()
+        store.submitOption(3)
+        store.advance()
+        val opening = (store.stage as PracticeSessionStore.Stage.Opening).opening
+        assertEquals(FinishedPart(SessionPart.Kind.REVIEW, words = listOf("clarify")), opening.finished)
+        assertTrue(store.isCountingFinishedPart)
+
+        store.finishedPartCounted()
+        assertEquals(listOf("part_done"), sounds.cues)
+        store.endFinishedPartCount()
+        assertFalse(store.isCountingFinishedPart)
+        assertEquals(PracticeSessionStore.Stage.Opening(opening), store.stage)
+    }
+
+    @Test
+    fun learnedWordsAreCounted() = runBlocking {
+        val store = makeStore(learnAndChoice + meaningAndChoice)
+        store.start(SessionMode.DAILY)
+        store.startPart()
+        store.advance()
+        store.submitOption(3)
+        store.advance()
+        val opening = (store.stage as PracticeSessionStore.Stage.Opening).opening
+        assertEquals(FinishedPart(SessionPart.Kind.NEW_WORDS, words = listOf(card.word)), opening.finished)
+        assertTrue(store.isCountingFinishedPart)
+    }
+
+    private class CueRecorder : SoundEffectsPlaying {
+        val cues = mutableListOf<String>()
+        override fun playCorrect() {}
+        override fun playWrong() {}
+        override fun playClick() {}
+        override fun playCue(name: String) { cues += name }
     }
 
     /** An older backend puts the last new word and the meanings in one batch; a screen inside it would cut it in two. */
@@ -257,7 +311,7 @@ class PracticeSessionStoreTest {
     private fun assertOpening(store: PracticeSessionStore, kinds: List<SessionPart.Kind>, after: SessionPart.Kind?) {
         val opening = (store.stage as PracticeSessionStore.Stage.Opening).opening
         assertEquals(kinds, opening.groups.map { it.kind })
-        assertEquals(after, opening.finished)
+        assertEquals(after, opening.finished?.kind)
     }
 
     @Test
@@ -688,7 +742,7 @@ class PracticeSessionStoreTest {
     @Test
     fun dailyChainShowsTheFirstCommitsReviewWithTheNewWords() = runBlocking {
         val store = makeStore(review)
-        api.commitResults += Result.success(CommitResponse("s1", CommitSummary(review = reviewed, newWords = NewWordSummary())))
+        api.commitResults += Result.success(CommitResponse("s1", CommitSummary(review = reviewed, newWords = NewWordSummary()), wordMilestone = WordMilestone(100)))
         api.commitResults += Result.success(CommitResponse("s2", CommitSummary(review = ReviewSummary(), newWords = learned)))
         var commits = 0
         store.onCommitted = { commits += 1 }
@@ -711,6 +765,7 @@ class PracticeSessionStoreTest {
         assertEquals(learned, finished.newWords)
         assertNull(store.pendingReviewSummary)
         assertEquals(2, commits)
+        assertEquals("a milestone of either commit is celebrated", WordMilestone(100), store.wordMilestone)
     }
 
     /** iOS `RankingTests.testSessionAddsUpReviewAndNewWordCommitsAndCelebratesTheHighestTier`. */

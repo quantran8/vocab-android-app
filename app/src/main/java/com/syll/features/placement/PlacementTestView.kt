@@ -107,24 +107,24 @@ fun PlacementTestView(
                     title = stringResource(R.string.couldn_t_load_the_test),
                     message = stage.message.text(),
                 ) {
-                    PrimaryButton(stringResource(R.string.try_again_2), onClick = { store.start() })
+                    PrimaryButton(stringResource(R.string.try_again_2), onClick = { store.retryLoad() })
                     SecondaryButton(stringResource(R.string.choose_my_level), onClick = { onChooseLevel(null) })
                 }
                 PlacementTestStore.Stage.Answering -> store.currentQuestion?.let { question ->
                     // The host's scope: the last answer submits, which swaps this screen out mid-request.
                     PlacementQuestionScreen(question, scope, onLeave = ::leave)
                 }
-                PlacementTestStore.Stage.Submitting -> StatusScreen(
+                PlacementTestStore.Stage.Saving -> StatusScreen(
                     title = stringResource(R.string.working_out_your_level),
                     isBusy = true,
                     showsFlyingSyllie = true,
                 )
-                is PlacementTestStore.Stage.SubmitFailed -> StatusScreen(
+                is PlacementTestStore.Stage.SaveFailed -> StatusScreen(
                     title = stringResource(R.string.couldn_t_get_your_result),
                     message = stage.message.text(),
                 ) {
                     if (stage.canRetry) {
-                        PrimaryButton(stringResource(R.string.try_again_2), onClick = { scope.launch { store.retrySubmit() } })
+                        PrimaryButton(stringResource(R.string.try_again_2), onClick = { scope.launch { store.retrySave() } })
                     }
                     SecondaryButton(stringResource(R.string.choose_my_level), onClick = { onChooseLevel(null) })
                 }

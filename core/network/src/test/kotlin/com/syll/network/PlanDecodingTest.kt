@@ -222,10 +222,11 @@ class PlanDecodingTest {
 
     @Test
     fun decodesLearnCardPartOfSpeech() {
-        val card = ApiJson.decodeFromString(LearnCard.serializer(), """{"word":"clarify","meaning":"làm rõ","partOfSpeech":"verb","wordId":"w","meaningId":"m"}""")
+        val card = ApiJson.decodeFromString(LearnCard.serializer(), """{"word":"clarify","meaning":"làm rõ","partOfSpeech":"verb","wordId":"w","meaningId":"m","syllables":["clar","i","fy"]}""")
         assertEquals("verb", card.partOfSpeech)
         assertEquals("w", card.wordId)
         assertEquals("m", card.meaningId)
+        assertEquals(listOf("clar", "i", "fy"), card.syllables)
     }
 
     @Test

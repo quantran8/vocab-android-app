@@ -200,7 +200,26 @@ data class CommitResponse(
     val lp: com.syll.domain.ranking.CommitLP? = null,
     val tier: com.syll.domain.ranking.CommitTier? = null,
     val ranking: com.syll.domain.ranking.CommitRanking? = null,
+    /** Set only by the commit that took the learner past a word milestone; a retry repeats it. Null from a backend without it. */
+    val wordMilestone: WordMilestone? = null,
 )
+
+/**
+ * iOS `WordMilestone`: so many different words learned in all, reached for the first time (ios_app
+ * docs/celebration-milestones.md). The server decides; the client never works it out.
+ */
+@Serializable
+data class WordMilestone(val words: Int) {
+    /** What the celebration counts up from: the milestone before this one. */
+    val countsFrom: Int
+        get() = if (words <= 1000) listOf(500, 250, 100, 50).firstOrNull { it < words } ?: 0 else words - 1000
+
+    /** The number after [step] of [steps] on the way up. The last one stops a word short: the milestone has its own moment. */
+    fun counted(step: Int, steps: Int): Int {
+        val last = maxOf(countsFrom, words - 1)
+        return countsFrom + (last - countsFrom) * minOf(step, steps) / maxOf(1, steps)
+    }
+}
 
 @Serializable
 data class CommitStatus(val status: String, val response: CommitResponse? = null)

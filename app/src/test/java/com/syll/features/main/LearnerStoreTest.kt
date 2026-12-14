@@ -45,7 +45,7 @@ class LearnerStoreTest {
             StubVocabApi.profile(
                 level = CefrLevel.B1,
                 scope = LearningScope("ielts", topicIds = listOf("ielts-science")),
-                settings = UserSettings("vi", "en-US", "UTC", dailyNewWordGoal = 40, reviewsPerSession = 12, dailySpeaking = true),
+                settings = UserSettings("en-US", "en-US", "UTC", dailyNewWordGoal = 40, reviewsPerSession = 12, dailySpeaking = true),
             ),
         )
         store.load()
@@ -69,8 +69,17 @@ class LearnerStoreTest {
         store.load()
         val update = api.settingsUpdates.single()
         assertEquals("en-US", update.uiLocale)
+        assertEquals("en-US", update.explanationLocale)
         assertEquals("UTC", update.timeZone)
         assertEquals(5, update.weeklySessionGoal)
+    }
+
+    @Test
+    fun aNewLanguageIsSentForTheAppAndTheWords() = runBlocking {
+        store.languageDidChange()
+        val update = api.settingsUpdates.single()
+        assertEquals("en-US", update.uiLocale)
+        assertEquals("en-US", update.explanationLocale)
     }
 
     @Test

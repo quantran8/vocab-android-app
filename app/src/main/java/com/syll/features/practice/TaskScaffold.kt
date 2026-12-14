@@ -454,7 +454,7 @@ fun FeedbackActionPanel(
  * (ios_app docs/DESIGN_SYSTEM.md 4.3).
  */
 @Composable
-private fun MascotActionRow(mascot: @Composable () -> Unit, action: @Composable () -> Unit) {
+internal fun MascotActionRow(mascot: @Composable () -> Unit, action: @Composable () -> Unit) {
     Layout(
         content = {
             Box { mascot() }

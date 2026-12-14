@@ -6,7 +6,7 @@ enum class IntroductionTemplateID { LETTER_CASCADE, WORD_ASSEMBLE, LETTER_WAVE, 
 /** iOS `IntroductionPresentation`: which recipe a word opens with. Presentation only, never a navigation gate. */
 data class IntroductionPresentation(
     val templateId: IntroductionTemplateID,
-    /** Curated orthographic groups for `CHUNK_MERGE` only: visual spelling chunks, not syllables. */
+    /** Spelling groups for `CHUNK_MERGE` only: the word's syllables in a live session. */
     val introChunks: List<String>? = null,
 ) {
     /** Chunk Merge with missing or malformed chunks falls back to Swipe Reveal, so the word is still shown in full. */
@@ -37,14 +37,17 @@ data class IntroductionPresentation(
 
         /**
          * iOS `VocabularyItem.introPresentation` for a word without an authored recipe: one picked from the spelling,
-         * so words vary but a given word always opens the same way (and the same way as on iOS).
+         * so words vary but a given word always opens the same way (and the same way as on iOS). Chunk Merge joins the
+         * syllables, so it is in the draw only for a word that has at least two.
          */
-        fun forTerm(term: String): IntroductionPresentation {
-            val pool = IntroductionTemplateID.entries.filter { it != IntroductionTemplateID.CHUNK_MERGE }
+        fun forTerm(term: String, syllables: List<String> = emptyList()): IntroductionPresentation {
+            val canMerge = syllables.size > 1 && areValidChunks(syllables, term)
+            val pool = IntroductionTemplateID.entries.filter { it != IntroductionTemplateID.CHUNK_MERGE || canMerge }
             // Swift: `unicodeScalars.reduce(0) { ($0 &* 31 &+ Int($1.value)) & 0x7fffffff }` on 64-bit Int.
             var pick = 0L
             term.codePoints().forEach { pick = (pick * 31 + it) and 0x7fffffff }
-            return IntroductionPresentation(pool[(pick % pool.size).toInt()])
+            val template = pool[(pick % pool.size).toInt()]
+            return IntroductionPresentation(template, syllables.takeIf { template == IntroductionTemplateID.CHUNK_MERGE })
         }
     }
 }
