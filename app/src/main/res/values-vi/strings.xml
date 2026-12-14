@@ -2,7 +2,6 @@
 <!-- Android-only strings (see values/strings.xml). -->
 <resources>
     <!-- Sign in with Apple (web flow); iOS uses Apple's own button, so these are not in the iOS catalog. -->
-    <string name="continue_with_apple">Tiếp tục với Apple</string>
     <string name="apple_sign_in_isn_t_set_up_yet">Chưa thiết lập đăng nhập bằng Apple.</string>
     <!-- Premium on Google Play (iOS says App Store and Apple ID). -->
     <string name="subscriptions_renew_automatically_google_play">Gói đăng ký tự động gia hạn cho đến khi bạn hủy. Quản lý hoặc hủy trong Google Play, mục Thanh toán và gói thuê bao.</string>
@@ -18,5 +17,4 @@
     <string name="move_up">Đưa lên</string>
     <string name="move_down">Đưa xuống</string>
     <string name="drag_to_reorder">Kéo để sắp xếp</string>
-    <string name="legal_consent">Khi tiếp tục, bạn đồng ý với %1$s và %2$s của chúng tôi.</string>
 </resources>

@@ -178,7 +178,8 @@ class StubVocabApi(var storedSession: Boolean = true) : VocabApi {
     override suspend fun assessRecording(sessionId: String, taskId: String, audio: RecordedAudio) = assessResult.getOrThrow()
     override suspend fun commitSession(sessionId: String, body: ByteArray): CommitResponse {
         commitBodies += body
-        return commitResults.removeFirst().getOrThrow()
+        // The commit goes out on the last answer, so a test that doesn't care about it may have queued none.
+        return (commitResults.removeFirstOrNull() ?: throw ApiError.Transport).getOrThrow()
     }
     override suspend fun commitStatus(sessionId: String): CommitStatus = status ?: throw ApiError.Transport
 

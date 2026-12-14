@@ -94,6 +94,7 @@
     <string name="business_travel">出張</string>
     <string name="buy_lifetime">買い切りで購入</string>
     <string name="by_continuing_you_agree_to_our_x_and_x">続行すると、%1$sと%2$sに同意したことになります。</string>
+    <string name="by_continuing_you_agree_to_the_x_and_x">続行すると、%1$sと%2$sに同意したことになります</string>
     <string name="by_level">レベル別</string>
     <string name="by_time">時間で</string>
     <string name="by_topic">トピック別</string>
@@ -172,8 +173,11 @@
     <string name="completed">完了</string>
     <string name="congratulations">おめでとうございます！</string>
     <string name="conjunction">接続詞</string>
+    <string name="consent_privacy">プライバシーポリシー</string>
+    <string name="consent_terms">利用規約</string>
     <string name="continue_daily">毎日のレッスンを続ける</string>
     <string name="continue_to_recall">思い出しへ進む</string>
+    <string name="continue_with_apple">Appleで続ける</string>
     <string name="continue_with_google">Googleで続ける</string>
     <string name="correct">正解</string>
     <string name="correct_2">正解です！</string>
@@ -451,6 +455,7 @@
     <string name="locked_2">ロック中</string>
     <string name="log_in">ログイン</string>
     <string name="log_in_again_to_delete_your_account">アカウントを削除するには、もう一度ログインしてください。</string>
+    <string name="log_in_with_email">メールアドレスでログイン</string>
     <string name="log_out">ログアウト</string>
     <string name="longest_combo">最長コンボ</string>
     <string name="look_back_at_x">%1$s年をふり返る</string>
@@ -621,9 +626,9 @@
     <string name="opens_the_word">単語を開きます。</string>
     <string name="opens_your_learning_history">学習の記録を開きます</string>
     <string name="optional_the_topics_you_choose_come_first_then_o">任意です。選んだトピックが先に出て、そのあとほかの単語が出ます。</string>
-    <string name="or">または</string>
     <string name="or_2">または</string>
     <string name="or_choose_it_yourself">または自分で選ぶ</string>
+    <string name="or_continue_with">または次の方法で続ける</string>
     <string name="or_pay_once">または一回払い</string>
     <string name="other_meanings">ほかの意味</string>
     <string name="other_meanings_of_x">“%1$s” のほかの意味</string>

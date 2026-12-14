@@ -102,6 +102,9 @@ data class SessionCelebration(
     val earnedLP: Int? = null,
 ) {
     companion object {
+        /** iOS `SessionCelebration.early`: starts before the commit answers, so it claims nothing about how the session went. */
+        fun early(earnedLP: Int?) = SessionCelebration(earnedLP = earnedLP)
+
         fun of(
             result: PracticeResult,
             effort: SessionEffort?,
@@ -172,6 +175,8 @@ private val BADGE_LIFT = 140.dp
 fun SessionCelebrationView(
     celebration: SessionCelebration,
     fixedVariant: CelebrationVariant? = null,
+    /** False while the session is still being saved: the actions wait for it. */
+    isReady: Boolean = true,
     details: @Composable (revealed: Boolean) -> Unit = {},
     actions: @Composable ColumnScope.() -> Unit,
 ) {
@@ -190,6 +195,7 @@ fun SessionCelebrationView(
     var hasStarted by remember { mutableStateOf(false) }
     var clockStarted by remember { mutableStateOf(false) }
     val actionsAlpha = remember { Animatable(0f) }
+    val showsActions = showsCopy && isReady
 
     fun reveal() {
         showsTitle = true
@@ -214,8 +220,8 @@ fun SessionCelebrationView(
         }
         reveal()
     }
-    LaunchedEffect(showsCopy) {
-        if (!showsCopy) return@LaunchedEffect
+    LaunchedEffect(showsActions) {
+        if (!showsActions) return@LaunchedEffect
         if (motion.reduceMotion) {
             actionsAlpha.animateTo(1f, MotionTokens.reducedCrossfade.spec())
         } else {
@@ -280,13 +286,13 @@ fun SessionCelebrationView(
                 }
             }
         }
-        // Laid out from the start so the scroll area keeps its size; untouchable and unread until Syllie lands.
+        // Laid out from the start so the scroll area keeps its size; untouchable and unread until Syllie lands and the session is saved.
         PinnedActionBar(
             Modifier
                 .align(Alignment.BottomCenter)
                 .onSizeChanged { barHeight = it.height }
                 .graphicsLayer { alpha = actionsAlpha.value.coerceIn(0f, 1f) }
-                .then(if (showsCopy) Modifier else Modifier.clearAndSetSemantics { }.blockTouches()),
+                .then(if (showsActions) Modifier else Modifier.clearAndSetSemantics { }.blockTouches()),
         ) {
             actions()
         }

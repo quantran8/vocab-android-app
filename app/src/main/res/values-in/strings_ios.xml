@@ -94,6 +94,7 @@
     <string name="business_travel">Perjalanan bisnis</string>
     <string name="buy_lifetime">Beli seumur hidup</string>
     <string name="by_continuing_you_agree_to_our_x_and_x">Dengan melanjutkan, kamu menyetujui %1$s dan %2$s kami.</string>
+    <string name="by_continuing_you_agree_to_the_x_and_x">Dengan melanjutkan, kamu menyetujui %1$s dan %2$s</string>
     <string name="by_level">Berdasarkan level</string>
     <string name="by_time">Berdasarkan waktu</string>
     <string name="by_topic">Berdasarkan topik</string>
@@ -172,8 +173,11 @@
     <string name="completed">selesai</string>
     <string name="congratulations">Selamat!</string>
     <string name="conjunction">kata hubung</string>
+    <string name="consent_privacy">Kebijakan Privasi</string>
+    <string name="consent_terms">Ketentuan</string>
     <string name="continue_daily">Lanjutkan Pelajaran Harian</string>
     <string name="continue_to_recall">Lanjut ke mengingat</string>
+    <string name="continue_with_apple">Lanjutkan dengan Apple</string>
     <string name="continue_with_google">Lanjutkan dengan Google</string>
     <string name="correct">Benar</string>
     <string name="correct_2">Benar!</string>
@@ -451,6 +455,7 @@
     <string name="locked_2">terkunci</string>
     <string name="log_in">Masuk</string>
     <string name="log_in_again_to_delete_your_account">Masuk lagi untuk menghapus akunmu.</string>
+    <string name="log_in_with_email">Masuk dengan email</string>
     <string name="log_out">Keluar</string>
     <string name="longest_combo">Combo terpanjang</string>
     <string name="look_back_at_x">Lihat lagi %1$s</string>
@@ -621,9 +626,9 @@
     <string name="opens_the_word">Membuka kata.</string>
     <string name="opens_your_learning_history">Membuka riwayat belajarmu</string>
     <string name="optional_the_topics_you_choose_come_first_then_o">Opsional. Topik yang kamu pilih muncul lebih dulu, lalu kata lainnya.</string>
-    <string name="or">atau</string>
     <string name="or_2">Atau</string>
     <string name="or_choose_it_yourself">Atau pilih sendiri</string>
+    <string name="or_continue_with">atau lanjutkan dengan</string>
     <string name="or_pay_once">Atau bayar sekali</string>
     <string name="other_meanings">Arti lain</string>
     <string name="other_meanings_of_x">Arti lain dari “%1$s”</string>

@@ -2,7 +2,6 @@
 <!-- Android-only strings (see values/strings.xml). -->
 <resources>
     <!-- Sign in with Apple (web flow); iOS uses Apple's own button, so these are not in the iOS catalog. -->
-    <string name="continue_with_apple">Lanjutkan dengan Apple</string>
     <string name="apple_sign_in_isn_t_set_up_yet">Masuk dengan Apple belum disiapkan.</string>
     <!-- Premium on Google Play (iOS says App Store and Apple ID). -->
     <string name="subscriptions_renew_automatically_google_play">Langganan diperpanjang otomatis sampai kamu membatalkannya. Kelola atau batalkan di Google Play, di Pembayaran &amp; langganan.</string>
@@ -18,5 +17,4 @@
     <string name="move_up">Pindahkan ke atas</string>
     <string name="move_down">Pindahkan ke bawah</string>
     <string name="drag_to_reorder">Seret untuk mengurutkan</string>
-    <string name="legal_consent">Dengan melanjutkan, kamu menyetujui %1$s dan %2$s kami.</string>
 </resources>

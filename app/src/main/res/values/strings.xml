@@ -4,8 +4,7 @@
     Same rule as iOS: every string here needs every language in values-*/strings.xml.
 -->
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Sign in with Apple (web flow); iOS uses Apple's own button, so these are not in the iOS catalog. -->
-    <string name="continue_with_apple">Continue with Apple</string>
+    <!-- Sign in with Apple (web flow); iOS signs in natively, so this is not in the iOS catalog. -->
     <string name="apple_sign_in_isn_t_set_up_yet">Apple sign-in isn’t set up yet.</string>
     <!-- Premium on Google Play (iOS says App Store and Apple ID). -->
     <string name="subscriptions_renew_automatically_google_play">Subscriptions renew automatically until you cancel. Manage or cancel them in Google Play under Payments &amp; subscriptions.</string>
@@ -23,5 +22,4 @@
     <string name="move_up">Move up</string>
     <string name="move_down">Move down</string>
     <string name="drag_to_reorder">Drag to reorder</string>
-    <string name="legal_consent">By continuing, you agree to our %1$s and %2$s.</string>
 </resources>

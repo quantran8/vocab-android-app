@@ -94,6 +94,7 @@
     <string name="business_travel">Công tác</string>
     <string name="buy_lifetime">Mua trọn đời</string>
     <string name="by_continuing_you_agree_to_our_x_and_x">Khi tiếp tục, bạn đồng ý với %1$s và %2$s của chúng tôi.</string>
+    <string name="by_continuing_you_agree_to_the_x_and_x">Khi tiếp tục, bạn đồng ý với %1$s và %2$s</string>
     <string name="by_level">Theo trình độ</string>
     <string name="by_time">Theo thời gian</string>
     <string name="by_topic">Theo chủ đề</string>
@@ -172,8 +173,11 @@
     <string name="completed">đã hoàn thành</string>
     <string name="congratulations">Chúc mừng bạn!</string>
     <string name="conjunction">liên từ</string>
+    <string name="consent_privacy">Quyền riêng tư</string>
+    <string name="consent_terms">Điều khoản</string>
     <string name="continue_daily">Tiếp tục bài hằng ngày</string>
     <string name="continue_to_recall">Tiếp tục nhớ lại</string>
+    <string name="continue_with_apple">Tiếp tục với Apple</string>
     <string name="continue_with_google">Tiếp tục với Google</string>
     <string name="correct">Đúng</string>
     <string name="correct_2">Chính xác!</string>
@@ -451,6 +455,7 @@
     <string name="locked_2">đã khoá</string>
     <string name="log_in">Đăng nhập</string>
     <string name="log_in_again_to_delete_your_account">Hãy đăng nhập lại để xóa tài khoản.</string>
+    <string name="log_in_with_email">Đăng nhập bằng email</string>
     <string name="log_out">Đăng xuất</string>
     <string name="longest_combo">Combo dài nhất</string>
     <string name="look_back_at_x">Xem lại năm %1$s</string>
@@ -619,9 +624,9 @@
     <string name="opens_the_word">Mở trang từ.</string>
     <string name="opens_your_learning_history">Mở lịch sử học của bạn</string>
     <string name="optional_the_topics_you_choose_come_first_then_o">Không bắt buộc. Chủ đề bạn chọn đến trước, rồi đến các từ khác.</string>
-    <string name="or">hoặc</string>
     <string name="or_2">Hoặc</string>
     <string name="or_choose_it_yourself">Hoặc tự chọn</string>
+    <string name="or_continue_with">hoặc tiếp tục với</string>
     <string name="or_pay_once">Hoặc trả một lần</string>
     <string name="other_meanings">Nghĩa khác</string>
     <string name="other_meanings_of_x">Các nghĩa khác của “%1$s”</string>

@@ -86,7 +86,14 @@ fun PracticeSessionView() {
         Modifier.fillMaxSize().background(SyllColors.canvas),
         transitionSpec = { fadeIn(motion.animation(MotionTokens.transition)) togetherWith fadeOut(motion.animation(MotionTokens.transition)) },
         // A part's opening screen and its steps share one flow, so the header stays put between them.
-        contentKey = { if (it is PracticeSessionStore.Stage.Opening) PracticeSessionStore.Stage.Running::class else it::class },
+        // So do the celebration and the results that fill it in: it keeps playing when the commit answers.
+        contentKey = {
+            when (it) {
+                is PracticeSessionStore.Stage.Opening -> PracticeSessionStore.Stage.Running::class
+                is PracticeSessionStore.Stage.Finished -> PracticeSessionStore.Stage.Celebrating::class
+                else -> it::class
+            }
+        },
         label = "sessionStage",
     ) { stage ->
     Box(Modifier.fillMaxSize().background(SyllColors.canvas)) {
@@ -102,7 +109,9 @@ fun PracticeSessionView() {
             // One call site, so the flow keeps its state from an opening to its steps.
             is PracticeSessionStore.Stage.Opening, PracticeSessionStore.Stage.Running ->
                 PracticeFlowView((stage as? PracticeSessionStore.Stage.Opening)?.opening)
-            is PracticeSessionStore.Stage.Finished -> SessionFinishView(stage.summary)
+            // One call site too, for the same reason.
+            PracticeSessionStore.Stage.Celebrating, is PracticeSessionStore.Stage.Finished ->
+                SessionFinishView((stage as? PracticeSessionStore.Stage.Finished)?.summary)
             is PracticeSessionStore.Stage.Failed -> when (val failure = stage.failure) {
                 is PracticeSessionStore.Failure.Planning -> StatusScreen(
                     stringResource(R.string.couldn_t_start_the_session), Modifier.safeDrawingPadding(), message = failure.message.text(),
@@ -127,7 +136,8 @@ fun PracticeSessionView() {
 
     // In the flow Back does what ✕ does; elsewhere it closes.
     val isInFlow = store.stage is PracticeSessionStore.Stage.Opening || store.stage == PracticeSessionStore.Stage.Running
-    BackHandler(enabled = !isInFlow && store.stage != PracticeSessionStore.Stage.Committing) {
+    val isSaving = store.stage == PracticeSessionStore.Stage.Committing || store.stage == PracticeSessionStore.Stage.Celebrating
+    BackHandler(enabled = !isInFlow && !isSaving) {
         store.close()
     }
 }
@@ -220,10 +230,11 @@ private fun PracticeFlowView(opening: PartOpening?) {
     val reportSent = stringResource(R.string.report_sent_thank_you)
 
     val leave: () -> Unit = {
-        if (opening != null && !store.hasUnsavedProgress) {
-            store.close()
-        } else {
-            isConfirmingExit = true
+        when {
+            (opening != null && !store.hasUnsavedProgress) || store.isSaved -> store.close()
+            // Nothing to lose by leaving: the save is under way, so end the session as "Continue" does.
+            store.isFullyAnswered -> store.advance()
+            else -> isConfirmingExit = true
         }
     }
 
@@ -414,13 +425,16 @@ private fun LearnCardStep(card: LearnCard, offersKnownCheck: Boolean = false) {
     }
 }
 
-/** iOS `SessionFinishView`: the end of a session, one screen, Syllie's celebration with the results under it. */
+/**
+ * iOS `SessionFinishView`: the end of a session, one screen, Syllie's celebration with the results under it. [summary] is
+ * null until the commit answers.
+ */
 @Composable
-private fun SessionFinishView(summary: CommitSummary) {
+private fun SessionFinishView(summary: CommitSummary?) {
     val store = LocalPracticeSessionStore.current
     val plan = LocalLearningPlanStore.current
     val appScope = LocalAppScope.current
-    val result = remember(summary) { store.result(summary) }
+    val result = remember(summary) { store.result(summary ?: CommitSummary()) }
     // The collection this session finished; a finished topic alone is not called out.
     val finishedScopeName = if (store.scopeEvents?.collectionCompleted == true) plan.current.collection?.displayName() else null
     PracticeResultsView(
@@ -434,5 +448,7 @@ private fun SessionFinishView(summary: CommitSummary) {
         effort = store.effort,
         wordMilestone = store.wordMilestone,
         finishedScopeName = finishedScopeName,
+        isSaving = summary == null,
+        celebratesEarly = store.celebratesEarly,
     )
 }

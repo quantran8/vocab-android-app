@@ -95,6 +95,7 @@
     <string name="business_travel">व्यावसायिक यात्रा</string>
     <string name="buy_lifetime">लाइफ़टाइम खरीदें</string>
     <string name="by_continuing_you_agree_to_our_x_and_x">आगे बढ़कर, आप हमारी %1$s और %2$s से सहमत होते हैं।</string>
+    <string name="by_continuing_you_agree_to_the_x_and_x">आगे बढ़कर, आप %1$s और %2$s से सहमत होते हैं</string>
     <string name="by_level">स्तर के अनुसार</string>
     <string name="by_time">समय से</string>
     <string name="by_topic">विषय के अनुसार</string>
@@ -173,8 +174,11 @@
     <string name="completed">पूरा हुआ</string>
     <string name="congratulations">बधाई हो!</string>
     <string name="conjunction">समुच्चयबोधक</string>
+    <string name="consent_privacy">गोपनीयता नीति</string>
+    <string name="consent_terms">शर्तों</string>
     <string name="continue_daily">दैनिक पाठ जारी रखें</string>
     <string name="continue_to_recall">याद करने पर जाएँ</string>
+    <string name="continue_with_apple">Apple से जारी रखें</string>
     <string name="continue_with_google">Google से जारी रखें</string>
     <string name="correct">सही</string>
     <string name="correct_2">बिल्कुल सही!</string>
@@ -457,6 +461,7 @@
     <string name="locked_2">बंद</string>
     <string name="log_in">लॉग इन करें</string>
     <string name="log_in_again_to_delete_your_account">अपना खाता हटाने के लिए फिर से लॉग इन करें।</string>
+    <string name="log_in_with_email">ईमेल से लॉग इन करें</string>
     <string name="log_out">लॉग आउट करें</string>
     <string name="longest_combo">सबसे लंबा कॉम्बो</string>
     <string name="look_back_at_x">%1$s पर फिर से नज़र डालें</string>
@@ -627,9 +632,9 @@
     <string name="opens_the_word">शब्द खोलता है।</string>
     <string name="opens_your_learning_history">आपका सीखने का इतिहास खोलता है</string>
     <string name="optional_the_topics_you_choose_come_first_then_o">वैकल्पिक। आपके चुने विषय पहले आते हैं, फिर बाकी शब्द।</string>
-    <string name="or">या</string>
     <string name="or_2">या</string>
     <string name="or_choose_it_yourself">या खुद चुनें</string>
+    <string name="or_continue_with">या इनसे जारी रखें</string>
     <string name="or_pay_once">या एक बार भुगतान करें</string>
     <string name="other_meanings">दूसरे अर्थ</string>
     <string name="other_meanings_of_x">“%1$s” के दूसरे अर्थ</string>

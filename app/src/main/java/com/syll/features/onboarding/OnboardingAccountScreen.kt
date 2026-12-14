@@ -3,7 +3,6 @@ package com.syll.features.onboarding
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -22,7 +21,6 @@ import com.syll.app.LocalAuthStore
 import com.syll.app.LocalOnboardingStore
 import com.syll.app.LocalPracticeSessionStore
 import com.syll.app.text
-import com.syll.designsystem.components.FieldErrorText
 import com.syll.designsystem.components.PrimaryButton
 import com.syll.designsystem.components.SecondaryButton
 import com.syll.designsystem.components.StatusScreen
@@ -34,7 +32,7 @@ import com.syll.features.auth.AuthFooterLink
 import com.syll.features.auth.AuthPage
 import com.syll.features.auth.AuthPageScaffold
 import com.syll.features.auth.AuthStore
-import com.syll.features.auth.LogInPage
+import com.syll.features.auth.LogInEmailPage
 import com.syll.features.auth.ResetPasswordView
 import com.syll.features.auth.SignUpView
 import com.syll.features.auth.SocialSignInButtons
@@ -68,11 +66,13 @@ private fun CreateAccountScreen() {
         page = target
     }
 
-    BackHandler(enabled = page != null) { open(if (page == AuthPage.RESET) AuthPage.LOG_IN else null) }
+    BackHandler(enabled = page != null) {
+        open(if (page == AuthPage.RESET) AuthPage.EMAIL else null)
+    }
 
     AnimatedContent(
         targetState = page,
-        transitionSpec = { motion.stepTransition(isMovingBack = targetState == null) },
+        transitionSpec = { motion.stepTransition(isMovingBack = (targetState?.depth ?: 0) < (initialState?.depth ?: 0)) },
         label = "accountPage",
         modifier = Modifier.fillMaxSize().background(SyllColors.canvas),
     ) { current ->
@@ -83,7 +83,7 @@ private fun CreateAccountScreen() {
                     AuthFooterLink(
                         prompt = stringResource(R.string.already_have_an_account),
                         link = stringResource(R.string.log_in),
-                        onClick = { open(AuthPage.LOG_IN) },
+                        onClick = { open(AuthPage.EMAIL) },
                     )
                 },
             ) {
@@ -96,15 +96,20 @@ private fun CreateAccountScreen() {
                     onClick = { open(AuthPage.SIGN_UP) },
                     modifier = Modifier.padding(top = Spacing.xl),
                 )
-                Box(Modifier.padding(top = Spacing.l)) {
-                    SocialSignInButtons(auth, appScope)
-                }
-                auth.errorMessage?.let { FieldErrorText(it.text(), Modifier.padding(top = Spacing.s)) }
+                SocialSignInButtons(
+                    auth,
+                    appScope,
+                    // Errors from a pushed page stay on that page.
+                    error = if (page == null) auth.errorMessage else null,
+                    modifier = Modifier.padding(top = Spacing.l),
+                )
                 LegalConsentNote(Modifier.fillMaxWidth().padding(top = Spacing.m))
             }
-            AuthPage.SIGN_UP -> SignUpView(email, { email = it }, onBack = { open(null) }, onLogIn = { open(AuthPage.LOG_IN) })
-            AuthPage.LOG_IN -> LogInPage(email, { email = it }, onOpen = ::open, onBack = { open(null) })
-            AuthPage.RESET -> ResetPasswordView(email, { email = it }, onBack = { open(AuthPage.LOG_IN) })
+            AuthPage.SIGN_UP -> SignUpView(email, { email = it }, onBack = { open(null) }, onLogIn = { open(AuthPage.EMAIL) })
+            // Straight to the email form: Apple and Google are already on this screen and log in an existing account too.
+            AuthPage.LOG_IN, AuthPage.EMAIL ->
+                LogInEmailPage(email, { email = it }, onForgotPassword = { open(AuthPage.RESET) }, onBack = { open(null) })
+            AuthPage.RESET -> ResetPasswordView(email, { email = it }, onBack = { open(AuthPage.EMAIL) })
         }
     }
 }

@@ -95,6 +95,7 @@
     <string name="business_travel">Business travel</string>
     <string name="buy_lifetime">Buy lifetime</string>
     <string name="by_continuing_you_agree_to_our_x_and_x">By continuing, you agree to our %1$s and %2$s.</string>
+    <string name="by_continuing_you_agree_to_the_x_and_x">By continuing, you agree to the %1$s and %2$s</string>
     <string name="by_level">By level</string>
     <string name="by_time">By time</string>
     <string name="by_topic">By topic</string>
@@ -173,8 +174,11 @@
     <string name="completed">completed</string>
     <string name="congratulations">Congratulations!</string>
     <string name="conjunction">conjunction</string>
+    <string name="consent_privacy">Privacy Policy</string>
+    <string name="consent_terms">Terms</string>
     <string name="continue_daily">Continue Daily</string>
     <string name="continue_to_recall">Continue to recall</string>
+    <string name="continue_with_apple">Continue with Apple</string>
     <string name="continue_with_google">Continue with Google</string>
     <string name="correct">Correct</string>
     <string name="correct_2">Correct!</string>
@@ -457,6 +461,7 @@
     <string name="locked_2">locked</string>
     <string name="log_in">Log in</string>
     <string name="log_in_again_to_delete_your_account">Log in again to delete your account.</string>
+    <string name="log_in_with_email">Log in with email</string>
     <string name="log_out">Log out</string>
     <string name="longest_combo">Longest combo</string>
     <string name="look_back_at_x">Look back at %1$s</string>
@@ -627,9 +632,9 @@
     <string name="opens_the_word">Opens the word.</string>
     <string name="opens_your_learning_history">Opens your learning history</string>
     <string name="optional_the_topics_you_choose_come_first_then_o">Optional. The topics you choose come first, then other words.</string>
-    <string name="or">or</string>
     <string name="or_2">Or</string>
     <string name="or_choose_it_yourself">Or choose it yourself</string>
+    <string name="or_continue_with">or continue with</string>
     <string name="or_pay_once">Or pay once</string>
     <string name="other_meanings">Other meanings</string>
     <string name="other_meanings_of_x">Other meanings of “%1$s”</string>

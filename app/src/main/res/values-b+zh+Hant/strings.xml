@@ -2,7 +2,6 @@
 <!-- Android-only strings (see values/strings.xml). -->
 <resources>
     <!-- Sign in with Apple (web flow); iOS uses Apple's own button, so these are not in the iOS catalog. -->
-    <string name="continue_with_apple">使用 Apple 帳號繼續</string>
     <string name="apple_sign_in_isn_t_set_up_yet">尚未設定 Apple 登入。</string>
     <!-- Premium on Google Play (iOS says App Store and Apple ID). -->
     <string name="subscriptions_renew_automatically_google_play">訂閱會自動續訂，直到你取消為止。你可以在 Google Play 的「付款和訂閱」中管理或取消。</string>
@@ -18,5 +17,4 @@
     <string name="move_up">上移</string>
     <string name="move_down">下移</string>
     <string name="drag_to_reorder">拖曳以重新排序</string>
-    <string name="legal_consent">繼續即表示你同意我們的%1$s和%2$s。</string>
 </resources>

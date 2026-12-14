@@ -96,6 +96,7 @@
     <string name="business_travel">Viajes de negocios</string>
     <string name="buy_lifetime">Comprar de por vida</string>
     <string name="by_continuing_you_agree_to_our_x_and_x">Al continuar, aceptas nuestras %1$s y nuestra %2$s.</string>
+    <string name="by_continuing_you_agree_to_the_x_and_x">Al continuar, aceptas las %1$s y la %2$s</string>
     <string name="by_level">Por nivel</string>
     <string name="by_time">Por tiempo</string>
     <string name="by_topic">Por tema</string>
@@ -174,8 +175,11 @@
     <string name="completed">completado</string>
     <string name="congratulations">¡Felicidades!</string>
     <string name="conjunction">conjunción</string>
+    <string name="consent_privacy">Política de privacidad</string>
+    <string name="consent_terms">Condiciones</string>
     <string name="continue_daily">Continuar lección diaria</string>
     <string name="continue_to_recall">Continuar con el recuerdo</string>
+    <string name="continue_with_apple">Continuar con Apple</string>
     <string name="continue_with_google">Continuar con Google</string>
     <string name="correct">Correcto</string>
     <string name="correct_2">¡Correcto!</string>
@@ -463,6 +467,7 @@
     <string name="locked_2">bloqueado</string>
     <string name="log_in">Iniciar sesión</string>
     <string name="log_in_again_to_delete_your_account">Vuelve a iniciar sesión para eliminar tu cuenta.</string>
+    <string name="log_in_with_email">Iniciar sesión con correo</string>
     <string name="log_out">Cerrar sesión</string>
     <string name="longest_combo">Combo más largo</string>
     <string name="look_back_at_x">Revive %1$s</string>
@@ -633,9 +638,9 @@
     <string name="opens_the_word">Abre la palabra.</string>
     <string name="opens_your_learning_history">Abre tu historial de aprendizaje</string>
     <string name="optional_the_topics_you_choose_come_first_then_o">Opcional. Los temas que elijas van primero y después las demás palabras.</string>
-    <string name="or">o</string>
     <string name="or_2">O</string>
     <string name="or_choose_it_yourself">O elígelo tú mismo</string>
+    <string name="or_continue_with">o continúa con</string>
     <string name="or_pay_once">O paga una sola vez</string>
     <string name="other_meanings">Otros significados</string>
     <string name="other_meanings_of_x">Otros significados de “%1$s”</string>

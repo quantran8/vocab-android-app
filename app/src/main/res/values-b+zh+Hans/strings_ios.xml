@@ -94,6 +94,7 @@
     <string name="business_travel">商务出行</string>
     <string name="buy_lifetime">购买终身方案</string>
     <string name="by_continuing_you_agree_to_our_x_and_x">继续即表示你同意我们的%1$s和%2$s。</string>
+    <string name="by_continuing_you_agree_to_the_x_and_x">继续即表示你同意%1$s和%2$s</string>
     <string name="by_level">按水平</string>
     <string name="by_time">按时间</string>
     <string name="by_topic">按主题</string>
@@ -172,8 +173,11 @@
     <string name="completed">已完成</string>
     <string name="congratulations">恭喜你！</string>
     <string name="conjunction">连词</string>
+    <string name="consent_privacy">隐私政策</string>
+    <string name="consent_terms">使用条款</string>
     <string name="continue_daily">继续每日课程</string>
     <string name="continue_to_recall">继续进入回想</string>
+    <string name="continue_with_apple">通过 Apple 继续</string>
     <string name="continue_with_google">使用 Google 账号继续</string>
     <string name="correct">正确</string>
     <string name="correct_2">答对了！</string>
@@ -451,6 +455,7 @@
     <string name="locked_2">已锁定</string>
     <string name="log_in">登录</string>
     <string name="log_in_again_to_delete_your_account">请重新登录才能删除你的账号。</string>
+    <string name="log_in_with_email">使用邮箱登录</string>
     <string name="log_out">退出登录</string>
     <string name="longest_combo">最长连击</string>
     <string name="look_back_at_x">回顾 %1$s 年</string>
@@ -621,9 +626,9 @@
     <string name="opens_the_word">打开这个单词。</string>
     <string name="opens_your_learning_history">打开你的学习记录</string>
     <string name="optional_the_topics_you_choose_come_first_then_o">选填。你选的主题会先出现，之后才是其他单词。</string>
-    <string name="or">或</string>
     <string name="or_2">或</string>
     <string name="or_choose_it_yourself">或自己选择</string>
+    <string name="or_continue_with">或使用以下方式继续</string>
     <string name="or_pay_once">或一次性付款</string>
     <string name="other_meanings">其他词义</string>
     <string name="other_meanings_of_x">“%1$s”的其他词义</string>

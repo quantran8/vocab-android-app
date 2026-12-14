@@ -108,6 +108,9 @@ object MotionTokens {
     const val introChunkStagger = 0.22
     const val introChunkHold = 0.45
 
+    /** Syllie hovering over the log-in buttons (repeats, reverses). */
+    val logInHover = iosEaseInOut(2.4)
+
     // Word tiles of a part's opening screen (visual only — "Start" works from the first frame)
     val partTile = iosSpring(0.36, 0.74)
     const val partTileStagger = 0.06

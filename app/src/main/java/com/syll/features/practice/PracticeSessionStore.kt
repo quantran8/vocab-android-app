@@ -64,7 +64,8 @@ data class SessionPartProgress(val part: SessionPart.Kind, val current: Int, val
 
 /**
  * iOS `PracticeSessionStore`: runs one planned session: renders steps in order, scores instantly with each task's
- * answer key, and commits the recorded events at the end. Nothing counts until the commit succeeds.
+ * answer key, and commits the recorded events at the end. Nothing counts until the commit succeeds. The commit goes
+ * out silently as soon as the last task is answered, so the results follow the last step without a wait.
  */
 class PracticeSessionStore(
     private val api: VocabApi,
@@ -91,7 +92,10 @@ class PracticeSessionStore(
         /** Before the first step of each daily part, shown until the learner starts it. */
         data class Opening(val opening: PartOpening) : Stage
         data object Running : Stage
+        /** The saving screen: a review that may go on to new words, or a retried save. */
         data object Committing : Stage
+        /** The celebration, opened before the commit has answered. [Finished] fills it in. */
+        data object Celebrating : Stage
         data class Finished(val summary: CommitSummary) : Stage
         data class Failed(val failure: Failure) : Stage
     }
@@ -223,6 +227,23 @@ class PracticeSessionStore(
 
     /** Encoded once: a retried commit must be byte-identical or the backend reports a conflict. */
     private var commitBody: ByteArray? = null
+
+    private sealed interface SaveOutcome {
+        data class Ended(val summary: CommitSummary) : SaveOutcome
+        /** A saved review, with the plan of the new words after it. */
+        data class Continues(val summary: CommitSummary, val plan: SessionPlan) : SaveOutcome
+        data class Failed(val failure: Failure) : SaveOutcome
+    }
+
+    private var isSaving = false
+    /** The server has this session: leaving it loses nothing any more. */
+    var isSaved by mutableStateOf(false)
+        private set
+    /** How the silent save ended, until the learner leaves the last step. */
+    private var saveOutcome: SaveOutcome? = null
+    /** The celebration opened before the commit answered, so its title can't depend on it. */
+    var celebratesEarly by mutableStateOf(false)
+        private set
     private var pendingAudio: RecordedAudio? = null
     private var latestReceiptId: String? = null
     /** Decided on a task's first take: its events can't mix receipts and transcripts. */
@@ -323,7 +344,10 @@ class PracticeSessionStore(
         when (val stage = stage) {
             is Stage.Failed -> when (stage.failure) {
                 is Failure.Planning -> lastRequest?.let { plan(it) }
-                is Failure.Commit -> commit()
+                is Failure.Commit -> {
+                    this.stage = Stage.Committing
+                    save()
+                }
                 is Failure.SessionLost -> Unit
             }
             else -> Unit
@@ -400,6 +424,10 @@ class PracticeSessionStore(
         this.followUp = followUp
         sessionId = null
         commitBody = null
+        isSaving = false
+        isSaved = false
+        saveOutcome = null
+        celebratesEarly = false
         isSandbox = false
         // A chain left halfway has no results screen; its review must not show up under the next session.
         pendingReviewSummary = null
@@ -443,10 +471,16 @@ class PracticeSessionStore(
         is PlanStep.Practice -> step.task.id in skippedTaskIds
     }
 
+    private val nextStepIndex: Int? get() = steps.indices.firstOrNull { it > stepIndex && !isSkipped(steps[it]) }
+
+    /** Every step is done and only "Continue" is left: the session is being saved, or already is. */
+    val isFullyAnswered: Boolean
+        get() = stage == Stage.Running && !isSandbox && currentAttempt?.isFinished == true && nextStepIndex == null
+
     private fun moveForward() {
         audio.stop()
         resetStepState()
-        val next = steps.indices.firstOrNull { it > stepIndex && !isSkipped(steps[it]) }
+        val next = nextStepIndex
         when {
             next != null -> {
                 val finished = currentPart
@@ -454,7 +488,7 @@ class PracticeSessionStore(
                 if (finished != null && currentPart != finished) openPart(after = finishedPart(finished))
             }
             isSandbox -> onSandboxEnd()
-            else -> scope.launch { commit() }
+            else -> leaveLastStep()
         }
     }
 
@@ -740,6 +774,7 @@ class PracticeSessionStore(
         skippedTaskIds = emptySet()
         knownLearnIds = emptySet()
         commitBody = null
+        isSaved = false
         attempts = plan.steps.filterIsInstance<PlanStep.Practice>().associate { it.task.id to TaskAttempt(it.task, it.phase) }
         resetStepState()
     }
@@ -754,21 +789,94 @@ class PracticeSessionStore(
         return plan.reviewWords.orEmpty().distinctBy { it.wordId }.map { ReviewWord(it.wordId, it.lemma, it.sourceTopic?.name) }
     }
 
-    private suspend fun commit() {
+    /**
+     * Sends the session while the learner is still on its last answer, so the results are usually there by "Continue".
+     * Nothing on screen changes until [leaveLastStep].
+     */
+    private fun startSaving() {
+        if (isSaving || saveOutcome != null) return
+        isSaving = true
+        scope.launch { save() }
+    }
+
+    /** Sends the commit and keeps how it ended for whoever is waiting: the last step, the celebration or the saving screen. */
+    private suspend fun save() {
+        val token = sessionToken
         val sessionId = sessionId ?: return
-        try {
+        isSaving = true
+        val outcome = commit(sessionId, token)
+        // Closed meanwhile: the session is gone from the screen and nothing here may touch the next one.
+        if (token != sessionToken) return
+        isSaving = false
+        saveOutcome = outcome
+        if (stage == Stage.Committing || stage == Stage.Celebrating) showOutcome()
+    }
+
+    private suspend fun commit(sessionId: String, token: UUID): SaveOutcome {
+        val response = try {
             val body = commitBody ?: makeCommitBody().encoded()
             commitBody = body
-            stage = Stage.Committing
-            val response = api.commitSession(sessionId, body)
-            if (stage != Stage.Committing) return
-            record(response)
-            finish(response.summary)
+            api.commitSession(sessionId, body)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            if (stage != Stage.Committing) return
-            handleCommitFailure(e.asApiError, sessionId)
+            val error = e.asApiError
+            // Already committed with other data: the saved result is the one that stands.
+            val saved = if (error.code == "SESSION_PAYLOAD_CONFLICT") savedResponse(sessionId) else null
+            saved ?: return SaveOutcome.Failed(commitFailure(error))
+        }
+        if (token != sessionToken) return SaveOutcome.Ended(response.summary)
+        isSaved = true
+        record(response)
+        val next = planNewWords() ?: return SaveOutcome.Ended(response.summary)
+        return SaveOutcome.Continues(response.summary, next)
+    }
+
+    private suspend fun savedResponse(sessionId: String): CommitResponse? = try {
+        api.commitStatus(sessionId).response
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        null
+    }
+
+    /**
+     * "Continue" on the last step: the celebration at once, even if the commit hasn't answered yet. Only a review that
+     * may go on to new words has to wait, since the celebration would be too early.
+     */
+    private fun leaveLastStep() {
+        // A silent save that failed is sent again, with the same bytes.
+        if ((saveOutcome as? SaveOutcome.Failed)?.failure is Failure.Commit) saveOutcome = null
+        if (saveOutcome != null) return showOutcome()
+        if (mayContinueToNewWords) {
+            stage = Stage.Committing
+        } else {
+            celebratesEarly = true
+            stage = Stage.Celebrating
+            haptics.success()
+        }
+        startSaving()
+    }
+
+    private fun showOutcome() {
+        val outcome = saveOutcome ?: return
+        saveOutcome = null
+        when (outcome) {
+            is SaveOutcome.Ended -> finish(outcome.summary)
+            is SaveOutcome.Continues -> {
+                val id = outcome.plan.sessionId ?: return finish(outcome.summary)
+                pendingReviewSummary = outcome.summary.review
+                newWords = outcome.plan.newWords
+                // Read before `load` clears the words that were reviewed.
+                val review = currentPart?.let(::finishedPart) ?: FinishedPart(SessionPart.Kind.REVIEW)
+                load(outcome.plan, id)
+                openPart(after = review)
+            }
+            is SaveOutcome.Failed -> {
+                // A retry that works celebrates from the start, with everything known.
+                celebratesEarly = false
+                stage = Stage.Failed(outcome.failure)
+            }
         }
     }
 
@@ -786,29 +894,10 @@ class PracticeSessionStore(
         )
     }
 
-    private suspend fun handleCommitFailure(error: ApiError, sessionId: String) {
-        if (error.code == "SESSION_PAYLOAD_CONFLICT") {
-            // Already committed with other data: the saved result is the one that stands.
-            val saved = try {
-                api.commitStatus(sessionId).response
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                null
-            }
-            if (saved != null) {
-                record(saved)
-                finish(saved.summary)
-                return
-            }
-        }
-        stage = Stage.Failed(
-            when {
-                error.isRetryable -> Failure.Commit(UserMessage.Api(error))
-                endsSession(error) || error.code == "SESSION_PAYLOAD_CONFLICT" -> Failure.SessionLost(sessionLostMessage)
-                else -> Failure.SessionLost(UserMessage.Api(error))
-            },
-        )
+    private fun commitFailure(error: ApiError): Failure = when {
+        error.isRetryable -> Failure.Commit(UserMessage.Api(error))
+        endsSession(error) || error.code == "SESSION_PAYLOAD_CONFLICT" -> Failure.SessionLost(sessionLostMessage)
+        else -> Failure.SessionLost(UserMessage.Api(error))
     }
 
     private fun record(response: CommitResponse) {
@@ -819,45 +908,41 @@ class PracticeSessionStore(
         effort = (effort ?: SessionEffort()).adding(lp, response.tier)
     }
 
-    private suspend fun finish(summary: CommitSummary) {
-        if (continueToNewWords()) {
-            pendingReviewSummary = summary.review
-            return
-        }
+    private fun finish(summary: CommitSummary) {
         // A daily chain: the review came with the first commit, the new words with this one.
         val merged = pendingReviewSummary?.let { summary.copy(review = it) } ?: summary
         pendingReviewSummary = null
+        if (stage != Stage.Celebrating) haptics.success()
         stage = Stage.Finished(merged)
-        haptics.success()
-        if (!isSandbox) onSessionFinished()
+        onSessionFinished()
     }
 
     /**
-     * A daily session goes straight from review to new words, even when the plan held only review. The review is
-     * already saved; if this plan fails or is more review, the session just ends. Only when the plan held back
-     * nothing: any `withheldReason` means asking again would loop on the same answer.
+     * A daily session goes straight from review to new words, even when the plan held only review. Only when the plan
+     * held back nothing: any `withheldReason` means asking again would loop on the same answer.
      */
-    private suspend fun continueToNewWords(): Boolean {
-        val request = lastRequest ?: return false
-        if (request.mode != SessionMode.DAILY || request.reviewOnly || newWords?.withheldReason != null) return false
-        if (!steps.all { it.isDueReview }) return false
+    private val mayContinueToNewWords: Boolean
+        get() {
+            val request = lastRequest ?: return false
+            return request.mode == SessionMode.DAILY && !request.reviewOnly && newWords?.withheldReason == null &&
+                steps.all { it.isDueReview }
+        }
+
+    /** The review is already saved; if this plan fails or is more review, the session just ends. */
+    private suspend fun planNewWords(): SessionPlan? {
+        val request = lastRequest
+        if (request == null || !mayContinueToNewWords) return null
         val plan = try {
             api.planSession(planRequest(request))
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            return false
+            return null
         }
-        val id = plan.sessionId ?: return false
-        if (plan.steps.firstOrNull()?.isDueReview != false || stage != Stage.Committing) return false
-        preloadAudio(plan.steps)
-        if (stage != Stage.Committing) return false
-        newWords = plan.newWords
-        // Read before `load` clears the words that were reviewed.
-        val review = currentPart?.let(::finishedPart) ?: FinishedPart(SessionPart.Kind.REVIEW)
-        load(plan, id)
-        openPart(after = review)
-        return true
+        if (plan.sessionId == null || plan.steps.firstOrNull()?.isDueReview != false) return null
+        // Not waited for: the part's opening screen gives the clips time, and a clip that isn't there yet loads when played.
+        scope.launch { preloadAudio(plan.steps) }
+        return plan
     }
 
     private fun resetStepState() {
@@ -876,6 +961,7 @@ class PracticeSessionStore(
         copy.elapsedMs = stepShownAt?.let { maxOf(now() - it, 0L).toInt() }
         val result = body(copy)
         attempts = attempts + (id to copy)
+        if (isFullyAnswered) startSaving()
         return result
     }
 

@@ -2,7 +2,6 @@
 <!-- Android-only strings (see values/strings.xml). -->
 <resources>
     <!-- Sign in with Apple (web flow); iOS uses Apple's own button, so these are not in the iOS catalog. -->
-    <string name="continue_with_apple">ดำเนินการต่อด้วย Apple</string>
     <string name="apple_sign_in_isn_t_set_up_yet">ยังไม่ได้ตั้งค่าการเข้าสู่ระบบด้วย Apple</string>
     <!-- Premium on Google Play (iOS says App Store and Apple ID). -->
     <string name="subscriptions_renew_automatically_google_play">การสมัครสมาชิกจะต่ออายุโดยอัตโนมัติจนกว่าคุณจะยกเลิก จัดการหรือยกเลิกได้ใน Google Play ที่การชำระเงินและการสมัครใช้บริการ</string>
@@ -18,5 +17,4 @@
     <string name="move_up">เลื่อนขึ้น</string>
     <string name="move_down">เลื่อนลง</string>
     <string name="drag_to_reorder">ลากเพื่อจัดลำดับ</string>
-    <string name="legal_consent">การดำเนินการต่อถือว่าคุณยอมรับ%1$sและ%2$sของเรา</string>
 </resources>

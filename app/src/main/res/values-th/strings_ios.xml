@@ -94,6 +94,7 @@
     <string name="business_travel">เดินทางเพื่องาน</string>
     <string name="buy_lifetime">ซื้อแบบตลอดชีพ</string>
     <string name="by_continuing_you_agree_to_our_x_and_x">เมื่อดำเนินการต่อ ถือว่าคุณยอมรับ%1$sและ%2$sของเรา</string>
+    <string name="by_continuing_you_agree_to_the_x_and_x">เมื่อดำเนินการต่อ ถือว่าคุณยอมรับ%1$sและ%2$s</string>
     <string name="by_level">ตามระดับ</string>
     <string name="by_time">ตามเวลา</string>
     <string name="by_topic">ตามหัวข้อ</string>
@@ -172,8 +173,11 @@
     <string name="completed">เสร็จแล้ว</string>
     <string name="congratulations">ยินดีด้วย!</string>
     <string name="conjunction">คำสันธาน</string>
+    <string name="consent_privacy">นโยบายความเป็นส่วนตัว</string>
+    <string name="consent_terms">ข้อกำหนด</string>
     <string name="continue_daily">เรียนประจำวันต่อ</string>
     <string name="continue_to_recall">ไปต่อที่การนึกคำ</string>
+    <string name="continue_with_apple">ดำเนินการต่อด้วย Apple</string>
     <string name="continue_with_google">ดำเนินการต่อด้วย Google</string>
     <string name="correct">ถูกต้อง</string>
     <string name="correct_2">ถูกต้อง!</string>
@@ -451,6 +455,7 @@
     <string name="locked_2">ล็อกอยู่</string>
     <string name="log_in">เข้าสู่ระบบ</string>
     <string name="log_in_again_to_delete_your_account">เข้าสู่ระบบอีกครั้งเพื่อลบบัญชีของคุณ</string>
+    <string name="log_in_with_email">เข้าสู่ระบบด้วยอีเมล</string>
     <string name="log_out">ออกจากระบบ</string>
     <string name="longest_combo">คอมโบยาวสุด</string>
     <string name="look_back_at_x">ย้อนดูปี %1$s</string>
@@ -621,9 +626,9 @@
     <string name="opens_the_word">เปิดหน้าคำศัพท์</string>
     <string name="opens_your_learning_history">เปิดประวัติการเรียนของคุณ</string>
     <string name="optional_the_topics_you_choose_come_first_then_o">ไม่บังคับ หัวข้อที่เลือกจะมาก่อน แล้วค่อยเป็นคำอื่น</string>
-    <string name="or">หรือ</string>
     <string name="or_2">หรือ</string>
     <string name="or_choose_it_yourself">หรือเลือกเอง</string>
+    <string name="or_continue_with">หรือดำเนินการต่อด้วย</string>
     <string name="or_pay_once">หรือจ่ายครั้งเดียว</string>
     <string name="other_meanings">ความหมายอื่น</string>
     <string name="other_meanings_of_x">ความหมายอื่นของ “%1$s”</string>

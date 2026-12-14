@@ -47,10 +47,16 @@ data class Motion(val reduceMotion: Boolean) {
 
     /** Whole-screen swap in `AppRoot`: fade, plus a short rise for the incoming screen. */
     fun routeTransition(enterOffsetPx: Int): ContentTransform {
+        if (reduceMotion) return fadeTransition()
         val fade = animation<Float>(MotionTokens.transition)
-        if (reduceMotion) return fadeIn(fade) togetherWith fadeOut(fade)
         val rise = slideInVertically(MotionTokens.transition.spec<IntOffset>()) { enterOffsetPx }
         return (fadeIn(fade) + rise) togetherWith fadeOut(fade)
+    }
+
+    /** A whole-screen swap without the rise, for a screen drawn up to the top edge, where it would show as a jump. */
+    fun fadeTransition(): ContentTransform {
+        val fade = animation<Float>(MotionTokens.transition)
+        return fadeIn(fade) togetherWith fadeOut(fade)
     }
 
     /**

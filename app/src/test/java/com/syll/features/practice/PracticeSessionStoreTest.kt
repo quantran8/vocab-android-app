@@ -109,7 +109,7 @@ class PracticeSessionStoreTest {
     }
 
     private suspend fun settled(store: PracticeSessionStore) = waitForStage(store) {
-        it != PracticeSessionStore.Stage.Running && it != PracticeSessionStore.Stage.Committing
+        it != PracticeSessionStore.Stage.Running && it != PracticeSessionStore.Stage.Committing && it != PracticeSessionStore.Stage.Celebrating
     }
 
     private suspend fun runToCommit(store: PracticeSessionStore) {
@@ -452,6 +452,66 @@ class PracticeSessionStoreTest {
         runToCommit(store)
         assertTrue((store.stage as PracticeSessionStore.Stage.Failed).failure is PracticeSessionStore.Failure.Commit)
         store.retry()
+        assertEquals(PracticeSessionStore.Stage.Finished(summary), store.stage)
+        assertEquals(2, api.commitBodies.size)
+        assertArrayEquals(api.commitBodies[0], api.commitBodies[1])
+    }
+
+    /** Lets the silent save finish without leaving the last step. */
+    private suspend fun settle() = repeat(200) { yield() }
+
+    private suspend fun answerLastTask(store: PracticeSessionStore) {
+        store.start(SessionMode.DAILY)
+        store.startPart()
+        store.advance()
+        store.submitOption(3)
+    }
+
+    @Test
+    fun theLastAnswerSavesSilentlyAndContinueShowsTheResults() = runBlocking {
+        val store = makeStore(learnAndChoice)
+        api.commitResults += Result.success(committed)
+        var finished = 0
+        store.onSessionFinished = { finished += 1 }
+        answerLastTask(store)
+        assertFalse(store.isSaved)
+        settle()
+        assertEquals("Nothing moves until the learner continues", PracticeSessionStore.Stage.Running, store.stage)
+        assertTrue(store.isSaved)
+        assertEquals(0, finished)
+
+        store.advance()
+        assertEquals(PracticeSessionStore.Stage.Finished(summary), store.stage)
+        assertFalse(store.celebratesEarly)
+        assertEquals(1, api.commitBodies.size)
+        assertEquals(1, finished)
+    }
+
+    @Test
+    fun continueCelebratesBeforeTheSaveAnswers() = runBlocking {
+        val store = makeStore(learnAndChoice)
+        api.commitResults += Result.success(committed)
+        answerLastTask(store)
+        store.advance()
+        assertEquals(PracticeSessionStore.Stage.Celebrating, store.stage)
+        settle()
+        assertEquals(PracticeSessionStore.Stage.Finished(summary), store.stage)
+        assertTrue(store.celebratesEarly)
+        assertEquals(1, api.commitBodies.size)
+    }
+
+    @Test
+    fun aFailedSilentSaveIsSentAgainOnContinue() = runBlocking {
+        val store = makeStore(learnAndChoice)
+        api.commitResults += Result.failure(ApiError.Transport)
+        api.commitResults += Result.success(committed)
+        answerLastTask(store)
+        settle()
+        assertEquals(PracticeSessionStore.Stage.Running, store.stage)
+        assertFalse(store.isSaved)
+
+        store.advance()
+        settle()
         assertEquals(PracticeSessionStore.Stage.Finished(summary), store.stage)
         assertEquals(2, api.commitBodies.size)
         assertArrayEquals(api.commitBodies[0], api.commitBodies[1])

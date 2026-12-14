@@ -25,15 +25,18 @@ object LegalLinks {
     val privacy: String? = BuildConfig.PRIVACY_POLICY_URL.ifEmpty { null }
 }
 
-/** "By continuing, you agree to our Terms of Use and Privacy Policy.", both names linked. */
+/**
+ * iOS `LegalConsentNote`: "By continuing, you agree to the Terms and Privacy Policy", both names linked. Short names and
+ * no blue, so it stays quieter than the links that lead somewhere in the app.
+ */
 @Composable
 fun LegalConsentNote(modifier: Modifier = Modifier, textAlign: TextAlign = TextAlign.Center) {
     val context = LocalContext.current
     val text = consentText(
-        template = stringResource(R.string.legal_consent),
+        template = stringResource(R.string.by_continuing_you_agree_to_the_x_and_x),
         links = listOf(
-            stringResource(R.string.terms_of_use) to LegalLinks.terms,
-            stringResource(R.string.privacy_policy) to LegalLinks.privacy,
+            stringResource(R.string.consent_terms) to LegalLinks.terms,
+            stringResource(R.string.consent_privacy) to LegalLinks.privacy,
         ),
         open = { context.openUrl(it) },
     )
@@ -44,7 +47,7 @@ private val placeholder = Regex("%(\\d)\\\$s")
 
 private fun consentText(template: String, links: List<Pair<String, String?>>, open: (String) -> Unit): AnnotatedString =
     buildAnnotatedString {
-        val linkStyles = TextLinkStyles(SpanStyle(color = SyllColors.link, fontWeight = FontWeight.SemiBold))
+        val linkStyles = TextLinkStyles(SpanStyle(color = SyllColors.ink700, fontWeight = FontWeight.SemiBold))
         var last = 0
         placeholder.findAll(template).forEach { match ->
             append(template.substring(last, match.range.first))

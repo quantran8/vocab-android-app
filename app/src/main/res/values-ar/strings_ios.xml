@@ -99,6 +99,7 @@
     <string name="business_travel">السفر للعمل</string>
     <string name="buy_lifetime">اشترِ مدى الحياة</string>
     <string name="by_continuing_you_agree_to_our_x_and_x">بالمتابعة، أنت توافق على %1$s و%2$s.</string>
+    <string name="by_continuing_you_agree_to_the_x_and_x">بالمتابعة، أنت توافق على %1$s و%2$s</string>
     <string name="by_level">حسب المستوى</string>
     <string name="by_time">حسب الوقت</string>
     <string name="by_topic">حسب الموضوع</string>
@@ -177,8 +178,11 @@
     <string name="completed">مكتمل</string>
     <string name="congratulations">تهانينا!</string>
     <string name="conjunction">حرف عطف</string>
+    <string name="consent_privacy">سياسة الخصوصية</string>
+    <string name="consent_terms">الشروط</string>
     <string name="continue_daily">متابعة الدرس اليومي</string>
     <string name="continue_to_recall">المتابعة إلى الاستذكار</string>
+    <string name="continue_with_apple">المتابعة باستخدام Apple</string>
     <string name="continue_with_google">المتابعة باستخدام Google</string>
     <string name="correct">صحيح</string>
     <string name="correct_2">صحيح!</string>
@@ -481,6 +485,7 @@
     <string name="locked_2">مقفل</string>
     <string name="log_in">تسجيل الدخول</string>
     <string name="log_in_again_to_delete_your_account">سجّل الدخول مرة أخرى لحذف حسابك.</string>
+    <string name="log_in_with_email">تسجيل الدخول بالبريد الإلكتروني</string>
     <string name="log_out">تسجيل الخروج</string>
     <string name="longest_combo">أطول كومبو</string>
     <string name="look_back_at_x">استعرض عام %1$s من جديد</string>
@@ -651,9 +656,9 @@
     <string name="opens_the_word">يفتح الكلمة.</string>
     <string name="opens_your_learning_history">يفتح سجل تعلّمك</string>
     <string name="optional_the_topics_you_choose_come_first_then_o">اختياري. تأتي الموضوعات التي تختارها أولًا، ثم باقي الكلمات.</string>
-    <string name="or">أو</string>
     <string name="or_2">أو</string>
     <string name="or_choose_it_yourself">أو اختره بنفسك</string>
+    <string name="or_continue_with">أو المتابعة باستخدام</string>
     <string name="or_pay_once">أو ادفع مرة واحدة</string>
     <string name="other_meanings">معانٍ أخرى</string>
     <string name="other_meanings_of_x">معانٍ أخرى لـ “%1$s”</string>

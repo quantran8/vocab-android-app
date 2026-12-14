@@ -21,6 +21,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -39,10 +40,14 @@ import com.syll.domain.ranking.SessionEffort
 import com.syll.designsystem.components.ActionButtonKind
 import com.syll.designsystem.components.PrimaryButton
 import com.syll.designsystem.components.SecondaryButton
+import com.syll.designsystem.components.SkeletonBlock
+import com.syll.designsystem.components.skeletonAccessibility
+import com.syll.designsystem.components.skeletonSweep
 import com.syll.designsystem.components.cardSurface
 import com.syll.designsystem.components.pressScaleClickable
 import com.syll.designsystem.motion.LocalMotion
 import com.syll.designsystem.motion.MotionTokens
+import com.syll.designsystem.tokens.Radii
 import com.syll.designsystem.tokens.Spacing
 import com.syll.designsystem.tokens.SyllColors
 import com.syll.designsystem.tokens.Typography
@@ -85,32 +90,57 @@ fun PracticeResultsView(
     /** Settings' "End of session" demo picks what Syllie does and says; a session leaves both null. */
     fixedVariant: CelebrationVariant? = null,
     sampleCelebration: SessionCelebration? = null,
+    /** The commit hasn't answered yet: Syllie celebrates, the numbers and actions wait. */
+    isSaving: Boolean = false,
+    /** The celebration began before the commit answered, so it keeps the title that fits any session. */
+    celebratesEarly: Boolean = false,
 ) {
     // Only a finished collection changes the actions; a finished topic is not called out.
     val finishedCollection = scopeEvents?.collectionCompleted == true
     var sheetSection by remember { mutableStateOf<ResultSection?>(null) }
-    val celebration = remember(result, effort, scopeEvents, finishedScopeName, wordMilestone, sampleCelebration) {
-        sampleCelebration ?: SessionCelebration.of(result, effort, scopeEvents, wordMilestone, finishedScopeName)
+    val celebration = remember(result, effort, scopeEvents, finishedScopeName, wordMilestone, sampleCelebration, isSaving, celebratesEarly) {
+        when {
+            sampleCelebration != null -> sampleCelebration
+            // In a daily chain the review's LP and milestone are already here; they wait for the rest.
+            isSaving -> SessionCelebration.early(earnedLP = null)
+            else -> SessionCelebration.of(result, effort, scopeEvents, wordMilestone, finishedScopeName)
+                .let { if (celebratesEarly && it.milestone == null) SessionCelebration.early(it.earnedLP) else it }
+        }
     }
 
-    SessionCelebrationView(
-        celebration,
-        fixedVariant,
-        details = { revealed ->
-            Details(result, effort, wordMilestone, celebration.milestone, firstTryCount, revealed) { sheetSection = it }
-        },
-    ) {
-        if (finishedCollection && onChooseTopics != null) {
-            PrimaryButton(stringResource(R.string.choose_another_collection), onClick = onChooseTopics)
-            SecondaryButton(stringResource(R.string.later), onClick = onDone, kind = ActionButtonKind.OUTLINE)
-        } else {
-            PrimaryButton(stringResource(R.string.done), onClick = onDone)
-            if (onPracticeAgain != null) SecondaryButton(stringResource(R.string.practice_again), onClick = onPracticeAgain)
+    // A milestone that arrives late still gets its scene, from the start.
+    key(celebration.milestone?.variant) {
+        SessionCelebrationView(
+            celebration,
+            fixedVariant,
+            isReady = !isSaving,
+            details = { revealed ->
+                if (isSaving) {
+                    SkeletonBlock(
+                        SkeletonHeight,
+                        Modifier.padding(top = Spacing.l).entrance(revealed, STATS_DELAY).skeletonSweep().skeletonAccessibility(),
+                        radius = Radii.card,
+                    )
+                } else {
+                    Details(result, effort, wordMilestone, celebration.milestone, firstTryCount, revealed) { sheetSection = it }
+                }
+            },
+        ) {
+            if (finishedCollection && onChooseTopics != null) {
+                PrimaryButton(stringResource(R.string.choose_another_collection), onClick = onChooseTopics)
+                SecondaryButton(stringResource(R.string.later), onClick = onDone, kind = ActionButtonKind.OUTLINE)
+            } else {
+                PrimaryButton(stringResource(R.string.done), onClick = onDone)
+                if (onPracticeAgain != null) SecondaryButton(stringResource(R.string.practice_again), onClick = onPracticeAgain)
+            }
         }
     }
 
     sheetSection?.let { section -> SessionResultDetailSheet(result, section, onDismiss = { sheetSection = null }) }
 }
+
+/** About the height of a tile row. */
+private val SkeletonHeight = 104.dp
 
 /** The tiles come in after the title and the LP pill. */
 private const val STATS_DELAY = CELEBRATION_STAGGER * 2

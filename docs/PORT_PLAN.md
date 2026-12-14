@@ -79,6 +79,10 @@ Deviations in Phase 2:
 - [x] Puzzle: the main screen after the last piece, the sound button moving with its word, gallery labels that grow with the title. Crowded year labels on the journey's bars. `EnglishReadingOrder` for tasks in Arabic. An example's translation that repeats the sentence is hidden. Chunk Merge for words with syllables.
 - Not ported: iOS's simulator now calls the live server by default; the Android emulator keeps `10.0.2.2:3000`. `tools/product_film` is iOS only.
 
+### Log-in redesign and silent save (iOS `2c2d91c`, `3790ea0`)
+- [x] Log-in choice page, email page, logo-only Apple and Google, the shorter consent note; the account step opens the email form directly. Silent save with the early celebration; the iOS store tests ported.
+- [ ] Not ported yet: the new Welcome (iOS `d7f97b4`, its `Welcome` artboard and `syllie.riv`, and the changes `2c2d91c` made to it).
+
 Deviation from the table below: settings use SharedPreferences behind `KeyValueStore` (synchronous like `UserDefaults`, which the ported stores assume) instead of DataStore.
 
 ## Stack
