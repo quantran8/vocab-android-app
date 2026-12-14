@@ -1,5 +1,6 @@
 package com.syll.features.ranking
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -16,28 +18,16 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.DirectionsRun
-import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.Eco
-import androidx.compose.material.icons.filled.Lightbulb
-import androidx.compose.material.icons.filled.Map
-import androidx.compose.material.icons.filled.Palette
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.SentimentVerySatisfied
-import androidx.compose.material.icons.filled.Shield
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -127,46 +117,59 @@ val TierKey.mood: SyllieMood
 
 // region Avatar
 
-/** iOS `AvatarStyle`: avatar keys come from the server's allowlist; unknown keys still draw something. */
-object AvatarStyle {
-    private val palette: Map<String, Pair<Color, ImageVector>> = mapOf(
-        "syllie_sunny" to (SyllColors.reward to Icons.Filled.WbSunny),
-        "syllie_sleepy" to (SyllColors.selectedSurface to Icons.Filled.Bedtime),
-        "syllie_curious" to (SyllColors.successSurface to Icons.Filled.Search),
-        "syllie_brave" to (SyllColors.errorSurface to Icons.Filled.Shield),
-        "syllie_calm" to (SyllColors.selectedSurface to Icons.Filled.Eco),
-        "syllie_cheerful" to (SyllColors.reward to Icons.Filled.SentimentVerySatisfied),
-        "syllie_thinker" to (SyllColors.neutralSurface to Icons.Filled.Lightbulb),
-        "syllie_explorer" to (SyllColors.successSurface to Icons.Filled.Map),
-        "syllie_reader" to (SyllColors.selectedSurface to Icons.AutoMirrored.Filled.MenuBook),
-        "syllie_artist" to (SyllColors.errorSurface to Icons.Filled.Palette),
-        "syllie_sporty" to (SyllColors.successSurface to Icons.AutoMirrored.Filled.DirectionsRun),
-        "syllie_starry" to (SyllColors.reward to Icons.Filled.Star),
-    )
+/** iOS `AvatarPattern`: the background behind the name's first letter. [letter] is white on dark patterns, ink on light ones. */
+class AvatarPattern(@DrawableRes val drawable: Int, val letter: Color)
 
-    fun background(key: String): Color = palette[key]?.first ?: SyllColors.neutralSurface
-    fun symbol(key: String): ImageVector = palette[key]?.second ?: Icons.Filled.Person
+/** Avatar keys come from the server's allowlist. The first twelve kept the names of the art they replaced. */
+object AvatarStyle {
+    val byKey: Map<String, AvatarPattern> = mapOf(
+        "syllie_sunny" to AvatarPattern(R.drawable.avatar_arc, Color.White),
+        "syllie_sleepy" to AvatarPattern(R.drawable.avatar_half, SyllColors.ink950),
+        "syllie_curious" to AvatarPattern(R.drawable.avatar_wave, Color.White),
+        "syllie_brave" to AvatarPattern(R.drawable.avatar_steps, SyllColors.ink950),
+        "syllie_calm" to AvatarPattern(R.drawable.avatar_ring, Color.White),
+        "syllie_cheerful" to AvatarPattern(R.drawable.avatar_leaf, SyllColors.ink950),
+        "syllie_thinker" to AvatarPattern(R.drawable.avatar_bands, SyllColors.ink950),
+        "syllie_explorer" to AvatarPattern(R.drawable.avatar_lens, Color.White),
+        "syllie_reader" to AvatarPattern(R.drawable.avatar_disc, SyllColors.ink950),
+        "syllie_artist" to AvatarPattern(R.drawable.avatar_peak, Color.White),
+        "syllie_sporty" to AvatarPattern(R.drawable.avatar_scallop, SyllColors.ink950),
+        "syllie_starry" to AvatarPattern(R.drawable.avatar_columns, SyllColors.ink950),
+        "pattern_sunrise" to AvatarPattern(R.drawable.avatar_sunrise, SyllColors.ink950),
+        "pattern_hills" to AvatarPattern(R.drawable.avatar_hills, SyllColors.ink950),
+        "pattern_weave" to AvatarPattern(R.drawable.avatar_weave, Color.White),
+        "pattern_diamond" to AvatarPattern(R.drawable.avatar_diamond, SyllColors.ink950),
+        "pattern_orbit" to AvatarPattern(R.drawable.avatar_orbit, Color.White),
+        "pattern_sash" to AvatarPattern(R.drawable.avatar_sash, SyllColors.ink950),
+        "pattern_sunburst" to AvatarPattern(R.drawable.avatar_sunburst, SyllColors.ink950),
+        "pattern_tide" to AvatarPattern(R.drawable.avatar_tide, Color.White),
+        "pattern_arch" to AvatarPattern(R.drawable.avatar_arch, SyllColors.ink950),
+        "pattern_corners" to AvatarPattern(R.drawable.avatar_corners, Color.White),
+        "pattern_sparkles" to AvatarPattern(R.drawable.avatar_sparkles, SyllColors.ink950),
+        "pattern_dunes" to AvatarPattern(R.drawable.avatar_dunes, Color.White),
+    )
 }
 
 /**
- * iOS `AvatarView`: a learner's chosen avatar from the server allowlist. Stand-in art until the Syllie set is drawn.
- * Without a key it shows [initial] (Blue 100 / Blue 700). [cornerRadius] null draws a circle.
+ * iOS `AvatarView`: the first letter of the learner's public [name] on the pattern they chose. A missing or unknown key
+ * shows the letter on plain Blue 100. [cornerRadius] null draws a circle.
  */
 @Composable
-fun AvatarView(key: String, modifier: Modifier = Modifier, size: Dp = Spacing.iconBadge, cornerRadius: Dp? = null, initial: String? = null) {
+fun AvatarView(key: String, name: String, modifier: Modifier = Modifier, size: Dp = Spacing.iconBadge, cornerRadius: Dp? = null) {
     val shape: Shape = cornerRadius?.let { RoundedCornerShape(it) } ?: CircleShape
-    if (key.isEmpty() && !initial.isNullOrEmpty()) {
-        Box(modifier.size(size).background(SyllColors.blue100, shape).clearAndSetSemantics { }, contentAlignment = Alignment.Center) {
-            Text(
-                initial.take(1).uppercase(),
-                style = Typography.body.copy(fontSize = (size.value * 0.4f).sp, fontWeight = FontWeight.ExtraBold),
-                color = SyllColors.blue700,
-            )
-        }
-    } else {
-        Box(modifier.size(size).background(AvatarStyle.background(key), shape).clearAndSetSemantics { }, contentAlignment = Alignment.Center) {
-            Icon(AvatarStyle.symbol(key), null, tint = SyllColors.ink, modifier = Modifier.size(size * 0.45f))
-        }
+    val pattern = AvatarStyle.byKey[key]
+    Box(
+        modifier.size(size).clip(shape).background(SyllColors.blue100).clearAndSetSemantics { },
+        contentAlignment = Alignment.Center,
+    ) {
+        pattern?.let { Image(painterResource(it.drawable), contentDescription = null, modifier = Modifier.fillMaxSize()) }
+        // In dp, not the font scale: the pattern keeps exactly this much room clear behind the letter.
+        val fontSize = with(LocalDensity.current) { (size * 0.46f).toSp() }
+        Text(
+            name.take(1).uppercase(),
+            style = Typography.body.copy(fontSize = fontSize, lineHeight = fontSize, fontWeight = FontWeight.ExtraBold),
+            color = pattern?.letter ?: SyllColors.blue700,
+        )
     }
 }
 

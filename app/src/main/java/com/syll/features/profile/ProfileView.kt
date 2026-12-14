@@ -243,7 +243,14 @@ private fun tierCard(profileSummary: TierSummary?, detail: TierDetail?): Pair<Ti
 private fun Identity(username: String?, avatarKey: String?, onEdit: () -> Unit, modifier: Modifier) {
     val name = username ?: stringResource(R.string.learner)
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(Spacing.m), verticalAlignment = Alignment.CenterVertically) {
-        AvatarView(avatarKey.orEmpty(), size = Spacing.xl * 2, cornerRadius = Radii.card, initial = name)
+        AvatarView(
+            avatarKey.orEmpty(),
+            name = name,
+            size = Spacing.xl * 2,
+            cornerRadius = Radii.card,
+            // Same action as "Edit name and avatar", which is what TalkBack reads.
+            modifier = if (username != null) Modifier.pressScaleClickable(onClick = onEdit) else Modifier,
+        )
         Text(
             name,
             style = Typography.sectionTitle.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = Typography.tightTracking.sp),

@@ -450,7 +450,7 @@ fun LeaderboardRowView(row: LeaderboardRow, onMore: (() -> Unit)? = null) {
                 maxLines = 1,
                 modifier = Modifier.width(Spacing.l + Spacing.xxs),
             )
-            AvatarView(row.avatarKey, size = Spacing.iconBadge, initial = row.username)
+            AvatarView(row.avatarKey, name = row.username, size = Spacing.iconBadge)
             Row(
                 Modifier.weight(1f),
                 horizontalArrangement = Arrangement.spacedBy(Spacing.xxs),
@@ -603,7 +603,7 @@ fun RankingIntroSheet(onEditProfile: () -> Unit, onDismiss: () -> Unit) {
                     horizontalArrangement = Arrangement.spacedBy(Spacing.s),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    AvatarView(profile.avatarKey.orEmpty(), size = Spacing.fieldHeight, initial = username)
+                    AvatarView(profile.avatarKey.orEmpty(), name = username, size = Spacing.fieldHeight)
                     Text(username, style = Typography.emphasis, color = SyllColors.ink)
                 }
             }
@@ -737,6 +737,8 @@ fun EditPublicProfileSheet(onDismiss: () -> Unit) {
                     ) {
                         AvatarView(
                             key,
+                            // The letter of the name being typed.
+                            name = canonicalName.ifEmpty { profile?.username.orEmpty() },
                             size = 56.dp,
                             modifier = Modifier
                                 .border(3.dp, if (isSelected) SyllColors.interactive else androidx.compose.ui.graphics.Color.Transparent, CircleShape)
