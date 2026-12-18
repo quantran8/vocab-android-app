@@ -108,6 +108,19 @@ object MotionTokens {
     const val introChunkStagger = 0.22
     const val introChunkHold = 0.45
 
+    // Onboarding's greeting (visual only; seconds)
+    /** No overshoot: over twenty letters bouncing in turn read as jitter. */
+    val welcomeLetter = iosSpring(0.55, 1.0)
+    /** After the stage has loaded: leaves room for its first frames and the splash's fade. */
+    const val welcomeTitleDelay = 0.35
+    /** The greeting comes at the latest this long after the screen, should the stage still be loading. */
+    const val welcomeTitleLimit = 1.5
+    const val welcomeTitleStagger = 0.03
+    /** When a letter looks at rest ([welcomeLetter]). */
+    const val welcomeLetterSettle = 0.45
+    /** From the start of `play` in the `Welcome` artboard until "hide" rustles (frame 54; Syllie peeks at frame 82). Keep in sync. */
+    const val welcomeHideLead = 0.9
+
     /** Syllie hovering over the log-in buttons (repeats, reverses). */
     val logInHover = iosEaseInOut(2.4)
 

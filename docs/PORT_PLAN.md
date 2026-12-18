@@ -81,7 +81,10 @@ Deviations in Phase 2:
 
 ### Log-in redesign and silent save (iOS `2c2d91c`, `3790ea0`)
 - [x] Log-in choice page, email page, logo-only Apple and Google, the shorter consent note; the account step opens the email form directly. Silent save with the early celebration; the iOS store tests ported.
-- [ ] Not ported yet: the new Welcome (iOS `d7f97b4`, its `Welcome` artboard and `syllie.riv`, and the changes `2c2d91c` made to it).
+
+### New Welcome and journey card (iOS `d7f97b4`, Welcome part of `2c2d91c`, `5f80af9`)
+- [x] `WelcomeScreen`: the `Welcome` artboard (view model `still`, `ready`, meanings drawn into `bounceMeaning`/`hideMeaning`/`sleepMeaning`), the greeting rising letter by letter once the stage has loaded, no consent note, "Log in" always there (signs out an account without a plan). `syllie.riv` re-copied; onboarding fades in like log-in.
+- [x] Home's journey card: study days first ("This week · dates", "2/3 study days", one row of stamps, smaller postmark at the top), then "+N new words". Android keeps its own stamp drawing.
 
 Deviation from the table below: settings use SharedPreferences behind `KeyValueStore` (synchronous like `UserDefaults`, which the ported stores assume) instead of DataStore.
 

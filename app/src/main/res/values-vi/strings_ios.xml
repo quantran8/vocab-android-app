@@ -46,7 +46,6 @@
     <string name="an_offer_for_you">Ưu đãi dành cho bạn</string>
     <string name="an_untimed_practice_round_with_example_words_it">Một lượt luyện tập không giới hạn giờ với từ ví dụ. Lượt này không được tính sao.</string>
     <string name="another_challenge_is_still_open">Một thử thách khác vẫn đang mở</string>
-    <string name="answer_a_few_quick_questions_and_i_ll_put_togeth">Trả lời vài câu hỏi ngắn, mình sẽ soạn bài học mỗi ngày vừa sức với bạn.</string>
     <string name="answer_slot_in_x">Ô trả lời trong: %1$s</string>
     <string name="answers">Lượt làm</string>
     <string name="app">Ứng dụng</string>
@@ -93,7 +92,6 @@
     <string name="business">Kinh doanh</string>
     <string name="business_travel">Công tác</string>
     <string name="buy_lifetime">Mua trọn đời</string>
-    <string name="by_continuing_you_agree_to_our_x_and_x">Khi tiếp tục, bạn đồng ý với %1$s và %2$s của chúng tôi.</string>
     <string name="by_continuing_you_agree_to_the_x_and_x">Khi tiếp tục, bạn đồng ý với %1$s và %2$s</string>
     <string name="by_level">Theo trình độ</string>
     <string name="by_time">Theo thời gian</string>
@@ -333,7 +331,6 @@
     <string name="health">Sức khỏe</string>
     <string name="hearts">Mạng</string>
     <string name="here_s_the_answer">Đáp án đây</string>
-    <string name="hi_i_m_syllie">Chào bạn, mình là Syllie</string>
     <string name="hide_password">Ẩn mật khẩu</string>
     <string name="hint_x">Gợi ý: %1$s</string>
     <string name="hiring">Tuyển dụng</string>
@@ -377,6 +374,7 @@
     <string name="join_the_leaderboard_to_see_who_s_around_you">Tham gia bảng xếp hạng để xem những ai ở quanh bạn.</string>
     <string name="journey">Hành trình</string>
     <string name="journey_ticket">Vé hành trình</string>
+    <string name="jump_up_and_down">nhún nhảy</string>
     <string name="just_x_month">Chỉ %1$s / tháng</string>
     <string name="keep_going">Làm tiếp</string>
     <string name="keep_going_at_your_own_pace">Cứ tiếp tục theo nhịp của bạn.</string>
@@ -552,6 +550,7 @@
     <string name="no_new_words_this_week_yet">Chưa có từ mới tuần này.</string>
     <string name="no_new_words_today">không có từ mới</string>
     <string name="no_new_words_yet">Chưa có từ mới.</string>
+    <string name="no_new_words_yet_2">Chưa có từ mới</string>
     <string name="no_piece_this_turn">Lượt này không có mảnh tranh.</string>
     <string name="no_piece_yet_look_at_these_words_again_then_have">Lần này chưa có mảnh tranh. Xem lại các từ này rồi thử lại nhé.</string>
     <string name="no_purchase_found_for_this_apple_id">Không tìm thấy giao dịch mua nào của Apple ID này.</string>
@@ -764,6 +763,7 @@
     <string name="report_x">Báo cáo %1$s?</string>
     <string name="reset_your_password">Đặt lại mật khẩu</string>
     <string name="resets_x">Đặt lại %1$s</string>
+    <string name="rest_with_eyes_closed">ngủ</string>
     <string name="restore_original">Khôi phục bản gốc</string>
     <string name="restore_purchases">Khôi phục giao dịch</string>
     <string name="results_screens">Màn kết quả</string>
@@ -918,6 +918,7 @@
     <string name="start_recording">Bắt đầu ghi âm</string>
     <string name="starts_a_practice_round">Bắt đầu một lượt luyện tập.</string>
     <string name="starts_this_step">Bắt đầu bước này</string>
+    <string name="stay_out_of_sight">trốn</string>
     <string name="steady">Vừa sức</string>
     <string name="steady_effort">Nỗ lực đều đặn</string>
     <string name="step_x_of_x">Bước %1$d/%2$d</string>
@@ -926,7 +927,7 @@
     <string name="stop_recording">Dừng ghi âm</string>
     <string name="story">Story</string>
     <string name="study_days">Ngày học</string>
-    <string name="study_days_this_week">Ngày học tuần này</string>
+    <string name="study_days_2">ngày học</string>
     <string name="study_now">Học ngay</string>
     <string name="study_time">Giờ học</string>
     <string name="study_today_to_play_again">Học hôm nay để chơi tiếp</string>
@@ -1004,6 +1005,7 @@
     <string name="this_session_is_no_longer_available_start_a_new">Buổi học này không còn khả dụng. Hãy bắt đầu buổi mới để tiếp tục.</string>
     <string name="this_subscription_belongs_to_another_syll_accoun">Gói đăng ký này thuộc về một tài khoản Syll khác. Hãy đăng nhập tài khoản đó để sử dụng.</string>
     <string name="this_turn_x">Lượt này: %1$s</string>
+    <string name="this_week">Tuần này</string>
     <string name="this_word_is_no_longer_on_your_learning_path">Từ này không còn trong lộ trình học của bạn.</string>
     <string name="this_word_is_right">Từ này đúng rồi</string>
     <string name="tier">Bậc</string>
@@ -1078,6 +1080,7 @@
     <string name="weekly_rank">Hạng tuần</string>
     <string name="weekly_ranking">Xếp hạng tuần</string>
     <string name="weeks_on_goal_x_x">Tuần đạt mục tiêu: %1$d/%2$d</string>
+    <string name="welcome_to_syll">Chào mừng\nđến với Syll</string>
     <string name="what_s_wrong">Bạn thấy vấn đề gì?</string>
     <string name="where_you_started">Điểm bắt đầu của bạn</string>
     <string name="where_you_started_and_where_you_are">Điểm bắt đầu và điểm kết thúc</string>
@@ -1164,6 +1167,9 @@
     <string name="x_new_words">%1$d từ mới</string>
     <plurals name="x_new_words_2">
         <item quantity="other">**%1$d** từ mới</item>
+    </plurals>
+    <plurals name="x_new_words_3">
+        <item quantity="other">+%1$d từ mới</item>
     </plurals>
     <string name="x_new_words_are_waiting">%1$d từ mới đang chờ bạn.</string>
     <plurals name="x_new_words_learned">

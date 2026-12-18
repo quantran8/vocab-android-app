@@ -46,7 +46,6 @@
     <string name="an_offer_for_you">Uma oferta para você</string>
     <string name="an_untimed_practice_round_with_example_words_it">Uma rodada de prática sem tempo, com palavras de exemplo. Não rende estrelas.</string>
     <string name="another_challenge_is_still_open">Outro desafio ainda está aberto</string>
-    <string name="answer_a_few_quick_questions_and_i_ll_put_togeth">Responda a algumas perguntas rápidas e eu monto uma lição diária que combina com você.</string>
     <string name="answer_slot_in_x">Espaço da resposta em: %1$s</string>
     <string name="answers">Respostas</string>
     <string name="app">App</string>
@@ -95,7 +94,6 @@
     <string name="business">Negócios</string>
     <string name="business_travel">Viagem de negócios</string>
     <string name="buy_lifetime">Comprar vitalício</string>
-    <string name="by_continuing_you_agree_to_our_x_and_x">Ao continuar, você concorda com nossos %1$s e nossa %2$s.</string>
     <string name="by_continuing_you_agree_to_the_x_and_x">Ao continuar, você concorda com os %1$s e a %2$s</string>
     <string name="by_level">Por nível</string>
     <string name="by_time">Por tempo</string>
@@ -339,7 +337,6 @@
     <string name="health">Saúde</string>
     <string name="hearts">Corações</string>
     <string name="here_s_the_answer">Aqui está a resposta</string>
-    <string name="hi_i_m_syllie">Oi, eu sou o Syllie</string>
     <string name="hide_password">Ocultar senha</string>
     <string name="hint_x">Dica: %1$s</string>
     <string name="hiring">Contratação</string>
@@ -387,6 +384,7 @@
     <string name="join_the_leaderboard_to_see_who_s_around_you">Participe do ranking para ver quem está perto de você.</string>
     <string name="journey">Jornada</string>
     <string name="journey_ticket">Bilhete de viagem</string>
+    <string name="jump_up_and_down">pular</string>
     <string name="just_x_month">Apenas %1$s / mês</string>
     <string name="keep_going">Continue</string>
     <string name="keep_going_at_your_own_pace">Continue no seu ritmo.</string>
@@ -566,6 +564,7 @@
     <string name="no_new_words_this_week_yet">Ainda não há palavras novas nesta semana.</string>
     <string name="no_new_words_today">sem palavras novas hoje</string>
     <string name="no_new_words_yet">Ainda não há palavras novas.</string>
+    <string name="no_new_words_yet_2">Ainda não há palavras novas</string>
     <string name="no_piece_this_turn">Nenhuma peça nesta rodada.</string>
     <string name="no_piece_yet_look_at_these_words_again_then_have">Ainda sem peça. Reveja estas palavras e tente de novo.</string>
     <string name="no_purchase_found_for_this_apple_id">Nenhuma compra encontrada para este Apple ID.</string>
@@ -780,6 +779,7 @@
     <string name="report_x">Denunciar %1$s?</string>
     <string name="reset_your_password">Redefina sua senha</string>
     <string name="resets_x">Reinicia %1$s</string>
+    <string name="rest_with_eyes_closed">dormir</string>
     <string name="restore_original">Restaurar original</string>
     <string name="restore_purchases">Restaurar compras</string>
     <string name="results_screens">Telas de resultado</string>
@@ -939,6 +939,7 @@
     <string name="start_recording">Iniciar gravação</string>
     <string name="starts_a_practice_round">Inicia uma rodada de prática.</string>
     <string name="starts_this_step">Inicia esta etapa</string>
+    <string name="stay_out_of_sight">esconder-se</string>
     <string name="steady">Equilibrado</string>
     <string name="steady_effort">Esforço constante</string>
     <string name="step_x_of_x">Etapa %1$d de %2$d</string>
@@ -947,7 +948,7 @@
     <string name="stop_recording">Parar gravação</string>
     <string name="story">Story</string>
     <string name="study_days">Dias de estudo</string>
-    <string name="study_days_this_week">Dias de estudo nesta semana</string>
+    <string name="study_days_2">dias de estudo</string>
     <string name="study_now">Estudar agora</string>
     <string name="study_time">Horário de estudo</string>
     <string name="study_today_to_play_again">Estude hoje para jogar de novo</string>
@@ -1027,6 +1028,7 @@
     <string name="this_session_is_no_longer_available_start_a_new">Esta sessão não está mais disponível. Inicie uma nova para continuar.</string>
     <string name="this_subscription_belongs_to_another_syll_accoun">Esta assinatura pertence a outra conta do Syll. Entre nessa conta para usá-la.</string>
     <string name="this_turn_x">Nesta rodada: %1$s</string>
+    <string name="this_week">Esta semana</string>
     <string name="this_word_is_no_longer_on_your_learning_path">Esta palavra não está mais no seu caminho de aprendizado.</string>
     <string name="this_word_is_right">A palavra está certa</string>
     <string name="tier">Divisão</string>
@@ -1101,6 +1103,7 @@
     <string name="weekly_rank">Posição semanal</string>
     <string name="weekly_ranking">Ranking semanal</string>
     <string name="weeks_on_goal_x_x">Semanas com a meta cumprida: %1$d/%2$d</string>
+    <string name="welcome_to_syll">Boas-vindas ao Syll</string>
     <string name="what_s_wrong">O que está errado?</string>
     <string name="where_you_started">Onde você começou</string>
     <string name="where_you_started_and_where_you_are">Onde você começou e onde está</string>
@@ -1199,6 +1202,11 @@
         <item quantity="one">**%1$d** palavra nova</item>
         <item quantity="many">**%1$d** palavras novas</item>
         <item quantity="other">**%1$d** palavras novas</item>
+    </plurals>
+    <plurals name="x_new_words_3">
+        <item quantity="one">+%1$d palavra nova</item>
+        <item quantity="many">+%1$d palavras novas</item>
+        <item quantity="other">+%1$d palavras novas</item>
     </plurals>
     <string name="x_new_words_are_waiting">%1$d palavras novas esperam por você.</string>
     <plurals name="x_new_words_learned">

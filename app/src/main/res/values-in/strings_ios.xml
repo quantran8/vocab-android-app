@@ -46,7 +46,6 @@
     <string name="an_offer_for_you">Penawaran untukmu</string>
     <string name="an_untimed_practice_round_with_example_words_it">Satu ronde latihan tanpa batas waktu dengan kata contoh. Ronde ini tidak memberi bintang.</string>
     <string name="another_challenge_is_still_open">Tantangan lain masih terbuka</string>
-    <string name="answer_a_few_quick_questions_and_i_ll_put_togeth">Jawab beberapa pertanyaan singkat, lalu aku akan menyusun pelajaran harian yang cocok untukmu.</string>
     <string name="answer_slot_in_x">Kolom jawaban di: %1$s</string>
     <string name="answers">Jawaban</string>
     <string name="app">Aplikasi</string>
@@ -93,7 +92,6 @@
     <string name="business">Bisnis</string>
     <string name="business_travel">Perjalanan bisnis</string>
     <string name="buy_lifetime">Beli seumur hidup</string>
-    <string name="by_continuing_you_agree_to_our_x_and_x">Dengan melanjutkan, kamu menyetujui %1$s dan %2$s kami.</string>
     <string name="by_continuing_you_agree_to_the_x_and_x">Dengan melanjutkan, kamu menyetujui %1$s dan %2$s</string>
     <string name="by_level">Berdasarkan level</string>
     <string name="by_time">Berdasarkan waktu</string>
@@ -333,7 +331,6 @@
     <string name="health">Kesehatan</string>
     <string name="hearts">Nyawa</string>
     <string name="here_s_the_answer">Ini jawabannya</string>
-    <string name="hi_i_m_syllie">Hai, aku Syllie</string>
     <string name="hide_password">Sembunyikan kata sandi</string>
     <string name="hint_x">Petunjuk: %1$s</string>
     <string name="hiring">Perekrutan</string>
@@ -377,6 +374,7 @@
     <string name="join_the_leaderboard_to_see_who_s_around_you">Gabung ke papan peringkat untuk melihat siapa saja di sekitarmu.</string>
     <string name="journey">Perjalanan</string>
     <string name="journey_ticket">Tiket perjalanan</string>
+    <string name="jump_up_and_down">melompat-lompat</string>
     <string name="just_x_month">Hanya %1$s / bulan</string>
     <string name="keep_going">Lanjutkan</string>
     <string name="keep_going_at_your_own_pace">Lanjutkan sesuai kecepatanmu sendiri.</string>
@@ -554,6 +552,7 @@
     <string name="no_new_words_this_week_yet">Belum ada kata baru minggu ini.</string>
     <string name="no_new_words_today">tidak ada kata baru hari ini</string>
     <string name="no_new_words_yet">Belum ada kata baru.</string>
+    <string name="no_new_words_yet_2">Belum ada kata baru</string>
     <string name="no_piece_this_turn">Tidak ada keping kali ini.</string>
     <string name="no_piece_yet_look_at_these_words_again_then_have">Belum dapat keping. Lihat lagi kata-kata ini, lalu coba lagi.</string>
     <string name="no_purchase_found_for_this_apple_id">Tidak ada pembelian untuk Apple ID ini.</string>
@@ -766,6 +765,7 @@
     <string name="report_x">Laporkan %1$s?</string>
     <string name="reset_your_password">Atur ulang kata sandimu</string>
     <string name="resets_x">Diatur ulang %1$s</string>
+    <string name="rest_with_eyes_closed">tidur</string>
     <string name="restore_original">Pulihkan versi asli</string>
     <string name="restore_purchases">Pulihkan pembelian</string>
     <string name="results_screens">Layar hasil</string>
@@ -921,6 +921,7 @@
     <string name="start_recording">Mulai merekam</string>
     <string name="starts_a_practice_round">Memulai ronde latihan.</string>
     <string name="starts_this_step">Memulai langkah ini</string>
+    <string name="stay_out_of_sight">bersembunyi</string>
     <string name="steady">Sedang</string>
     <string name="steady_effort">Usaha Konsisten</string>
     <string name="step_x_of_x">Langkah %1$d dari %2$d</string>
@@ -929,7 +930,7 @@
     <string name="stop_recording">Hentikan perekaman</string>
     <string name="story">Story</string>
     <string name="study_days">Hari belajar</string>
-    <string name="study_days_this_week">Hari belajar minggu ini</string>
+    <string name="study_days_2">hari belajar</string>
     <string name="study_now">Belajar sekarang</string>
     <string name="study_time">Waktu belajar</string>
     <string name="study_today_to_play_again">Belajar hari ini untuk main lagi</string>
@@ -1007,6 +1008,7 @@
     <string name="this_session_is_no_longer_available_start_a_new">Sesi ini sudah tidak tersedia. Mulai sesi baru untuk melanjutkan.</string>
     <string name="this_subscription_belongs_to_another_syll_accoun">Langganan ini milik akun Syll lain. Masuk ke akun itu untuk memakainya.</string>
     <string name="this_turn_x">Giliran ini: %1$s</string>
+    <string name="this_week">Minggu ini</string>
     <string name="this_word_is_no_longer_on_your_learning_path">Kata ini sudah tidak ada di jalur belajarmu.</string>
     <string name="this_word_is_right">Kata ini sudah benar</string>
     <string name="tier">Tier</string>
@@ -1081,6 +1083,7 @@
     <string name="weekly_rank">Peringkat mingguan</string>
     <string name="weekly_ranking">Peringkat mingguan</string>
     <string name="weeks_on_goal_x_x">Minggu capai target: %1$d/%2$d</string>
+    <string name="welcome_to_syll">Selamat datang\ndi Syll</string>
     <string name="what_s_wrong">Apa yang salah?</string>
     <string name="where_you_started">Titik awalmu</string>
     <string name="where_you_started_and_where_you_are">Titik awal dan titik akhirmu</string>
@@ -1167,6 +1170,9 @@
     <string name="x_new_words">%1$d kata baru</string>
     <plurals name="x_new_words_2">
         <item quantity="other">**%1$d** kata baru</item>
+    </plurals>
+    <plurals name="x_new_words_3">
+        <item quantity="other">+%1$d kata baru</item>
     </plurals>
     <string name="x_new_words_are_waiting">%1$d kata baru menunggumu.</string>
     <plurals name="x_new_words_learned">

@@ -37,8 +37,8 @@ import com.syll.designsystem.motion.MotionTokens
 import com.syll.designsystem.tokens.Spacing
 import com.syll.designsystem.tokens.SyllColors
 
-/** iOS `LinearGradient.sky`: Blue 200 → 100 → 50. */
-private val SkyGradient = Brush.verticalGradient(0f to SyllColors.blue200, 0.48f to SyllColors.blue100, 1f to SyllColors.blue50)
+/** iOS `LinearGradient.sky`, the sky of Welcome and log-in: Blue 200 → 100 → 50. */
+internal val SkyGradient = Brush.verticalGradient(0f to SyllColors.blue200, 0.48f to SyllColors.blue100, 1f to SyllColors.blue50)
 
 /** The `Syllie` artboard is 520 × 430 and his body takes about 79% of its width: 188 dp at this height. */
 internal val MaxSkySyllieHeight = 197.dp

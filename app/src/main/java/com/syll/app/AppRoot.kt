@@ -147,8 +147,8 @@ fun AppRoot() {
         Box(Modifier.fillMaxSize().background(SyllColors.canvas)) {
             AnimatedContent(
                 targetState = route,
-                // Log-in's sky reaches the top edge.
-                transitionSpec = { if (targetState == RouteID.Auth) motion.fadeTransition() else motion.routeTransition(enterOffsetPx) },
+                // Welcome's and log-in's sky reaches the top edge, where the rise of `routeTransition` would show as a jump.
+                transitionSpec = { if (targetState == RouteID.Auth || targetState == RouteID.Onboarding) motion.fadeTransition() else motion.routeTransition(enterOffsetPx) },
                 label = "route",
             ) { current ->
                 when (current) {

@@ -46,7 +46,6 @@
     <string name="an_offer_for_you">あなたへの特別オファー</string>
     <string name="an_untimed_practice_round_with_example_words_it">例の単語で行う時間無制限の練習ラウンドです。星は獲得できません。</string>
     <string name="another_challenge_is_still_open">別のチャレンジがまだ進行中です</string>
-    <string name="answer_a_few_quick_questions_and_i_ll_put_togeth">いくつかの簡単な質問に答えてください。あなたに合った毎日のレッスンを用意します。</string>
     <string name="answer_slot_in_x">回答欄の場所: %1$s</string>
     <string name="answers">回答</string>
     <string name="app">アプリ</string>
@@ -93,7 +92,6 @@
     <string name="business">ビジネス</string>
     <string name="business_travel">出張</string>
     <string name="buy_lifetime">買い切りで購入</string>
-    <string name="by_continuing_you_agree_to_our_x_and_x">続行すると、%1$sと%2$sに同意したことになります。</string>
     <string name="by_continuing_you_agree_to_the_x_and_x">続行すると、%1$sと%2$sに同意したことになります</string>
     <string name="by_level">レベル別</string>
     <string name="by_time">時間で</string>
@@ -333,7 +331,6 @@
     <string name="health">健康</string>
     <string name="hearts">ハート</string>
     <string name="here_s_the_answer">答えはこちら</string>
-    <string name="hi_i_m_syllie">こんにちは、Syllieです</string>
     <string name="hide_password">パスワードを非表示</string>
     <string name="hint_x">ヒント: %1$s</string>
     <string name="hiring">採用</string>
@@ -377,6 +374,7 @@
     <string name="join_the_leaderboard_to_see_who_s_around_you">リーダーボードに参加すると、周りの学習者が見られます。</string>
     <string name="journey">ジャーニー</string>
     <string name="journey_ticket">旅のチケット</string>
+    <string name="jump_up_and_down">ぴょんぴょん跳ねる</string>
     <string name="just_x_month">月あたりわずか%1$s</string>
     <string name="keep_going">続ける</string>
     <string name="keep_going_at_your_own_pace">自分のペースで続けましょう。</string>
@@ -554,6 +552,7 @@
     <string name="no_new_words_this_week_yet">今週はまだ新しい単語がありません。</string>
     <string name="no_new_words_today">今日は新しい単語なし</string>
     <string name="no_new_words_yet">まだ新しい単語がありません。</string>
+    <string name="no_new_words_yet_2">まだ新しい単語がありません</string>
     <string name="no_piece_this_turn">今回はピースなしです。</string>
     <string name="no_piece_yet_look_at_these_words_again_then_have">まだピースはありません。この単語を見直して、もう一度挑戦しましょう。</string>
     <string name="no_purchase_found_for_this_apple_id">このApple IDの購入は見つかりませんでした。</string>
@@ -766,6 +765,7 @@
     <string name="report_x">%1$sを報告しますか？</string>
     <string name="reset_your_password">パスワードをリセット</string>
     <string name="resets_x">%1$sにリセット</string>
+    <string name="rest_with_eyes_closed">眠る</string>
     <string name="restore_original">元に戻す</string>
     <string name="restore_purchases">購入を復元</string>
     <string name="results_screens">結果画面</string>
@@ -921,6 +921,7 @@
     <string name="start_recording">録音を開始</string>
     <string name="starts_a_practice_round">練習ラウンドを開始します。</string>
     <string name="starts_this_step">このステップを開始します</string>
+    <string name="stay_out_of_sight">隠れる</string>
     <string name="steady">ほどよく</string>
     <string name="steady_effort">着実な努力</string>
     <string name="step_x_of_x">ステップ %1$d / %2$d</string>
@@ -929,7 +930,7 @@
     <string name="stop_recording">録音を停止</string>
     <string name="story">ストーリー</string>
     <string name="study_days">学習日数</string>
-    <string name="study_days_this_week">今週の学習日数</string>
+    <string name="study_days_2">学習日</string>
     <string name="study_now">今すぐ学習</string>
     <string name="study_time">学習時間帯</string>
     <string name="study_today_to_play_again">今日学習するとまた遊べます</string>
@@ -1007,6 +1008,7 @@
     <string name="this_session_is_no_longer_available_start_a_new">このセッションは利用できなくなりました。続けるには、新しいセッションを始めてください。</string>
     <string name="this_subscription_belongs_to_another_syll_accoun">このサブスクリプションは別の Syll アカウントのものです。そのアカウントでログインしてご利用ください。</string>
     <string name="this_turn_x">今回：%1$s</string>
+    <string name="this_week">今週</string>
     <string name="this_word_is_no_longer_on_your_learning_path">この単語は学習プランから外れています。</string>
     <string name="this_word_is_right">この単語で正しい</string>
     <string name="tier">ティア</string>
@@ -1081,6 +1083,7 @@
     <string name="weekly_rank">週間順位</string>
     <string name="weekly_ranking">週間ランキング</string>
     <string name="weeks_on_goal_x_x">目標達成した週：%1$d/%2$d</string>
+    <string name="welcome_to_syll">Syllへようこそ</string>
     <string name="what_s_wrong">どこに問題がありますか？</string>
     <string name="where_you_started">あなたの出発点</string>
     <string name="where_you_started_and_where_you_are">出発点と今いる場所</string>
@@ -1167,6 +1170,9 @@
     <string name="x_new_words">新しい単語 %1$d語</string>
     <plurals name="x_new_words_2">
         <item quantity="other">新しい単語 **%1$d**</item>
+    </plurals>
+    <plurals name="x_new_words_3">
+        <item quantity="other">新しい単語 +%1$d語</item>
     </plurals>
     <string name="x_new_words_are_waiting">新しい単語が%1$d語待っています。</string>
     <plurals name="x_new_words_learned">

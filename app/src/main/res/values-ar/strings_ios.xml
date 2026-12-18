@@ -46,7 +46,6 @@
     <string name="an_offer_for_you">عرض خاص لك</string>
     <string name="an_untimed_practice_round_with_example_words_it">جولة تدريب بلا وقت محدد بكلمات للتجربة. لا تمنح نجومًا.</string>
     <string name="another_challenge_is_still_open">هناك تحدٍّ آخر لا يزال مفتوحًا</string>
-    <string name="answer_a_few_quick_questions_and_i_ll_put_togeth">أجب عن بضعة أسئلة سريعة وسأعدّ لك درسًا يوميًا يناسبك.</string>
     <string name="answer_slot_in_x">خانة الإجابة في: %1$s</string>
     <string name="answers">الإجابات</string>
     <string name="app">التطبيق</string>
@@ -98,7 +97,6 @@
     <string name="business">الأعمال</string>
     <string name="business_travel">السفر للعمل</string>
     <string name="buy_lifetime">اشترِ مدى الحياة</string>
-    <string name="by_continuing_you_agree_to_our_x_and_x">بالمتابعة، أنت توافق على %1$s و%2$s.</string>
     <string name="by_continuing_you_agree_to_the_x_and_x">بالمتابعة، أنت توافق على %1$s و%2$s</string>
     <string name="by_level">حسب المستوى</string>
     <string name="by_time">حسب الوقت</string>
@@ -348,7 +346,6 @@
     <string name="health">الصحة</string>
     <string name="hearts">القلوب</string>
     <string name="here_s_the_answer">هذه هي الإجابة</string>
-    <string name="hi_i_m_syllie">مرحبًا، أنا Syllie</string>
     <string name="hide_password">إخفاء كلمة المرور</string>
     <string name="hint_x">تلميح: %1$s</string>
     <string name="hiring">التوظيف</string>
@@ -402,6 +399,7 @@
     <string name="join_the_leaderboard_to_see_who_s_around_you">انضم إلى لوحة الصدارة لترى من حولك.</string>
     <string name="journey">الرحلة</string>
     <string name="journey_ticket">تذكرة الرحلة</string>
+    <string name="jump_up_and_down">يقفز</string>
     <string name="just_x_month">فقط %1$s / شهريًا</string>
     <string name="keep_going">واصل</string>
     <string name="keep_going_at_your_own_pace">واصل بالوتيرة التي تناسبك.</string>
@@ -584,6 +582,7 @@
     <string name="no_new_words_this_week_yet">لا توجد كلمات جديدة هذا الأسبوع بعد.</string>
     <string name="no_new_words_today">لا كلمات جديدة اليوم</string>
     <string name="no_new_words_yet">لا توجد كلمات جديدة بعد.</string>
+    <string name="no_new_words_yet_2">لا توجد كلمات جديدة بعد</string>
     <string name="no_piece_this_turn">لا قطعة في هذه الجولة.</string>
     <string name="no_piece_yet_look_at_these_words_again_then_have">لا قطعة بعد. راجع هذه الكلمات ثم حاول مجددًا.</string>
     <string name="no_purchase_found_for_this_apple_id">لم يتم العثور على أي عملية شراء لمعرّف Apple هذا.</string>
@@ -801,6 +800,7 @@
     <string name="report_x">هل تريد الإبلاغ عن %1$s؟</string>
     <string name="reset_your_password">إعادة تعيين كلمة المرور</string>
     <string name="resets_x">يُعاد الضبط %1$s</string>
+    <string name="rest_with_eyes_closed">ينام</string>
     <string name="restore_original">استعادة الأصل</string>
     <string name="restore_purchases">استعادة المشتريات</string>
     <string name="results_screens">شاشات النتائج</string>
@@ -966,6 +966,7 @@
     <string name="start_recording">ابدأ التسجيل</string>
     <string name="starts_a_practice_round">يبدأ جولة تدريب.</string>
     <string name="starts_this_step">يبدأ هذه الخطوة</string>
+    <string name="stay_out_of_sight">يختبئ</string>
     <string name="steady">متوازن</string>
     <string name="steady_effort">جهد ثابت</string>
     <string name="step_x_of_x">الخطوة %1$d من %2$d</string>
@@ -974,7 +975,7 @@
     <string name="stop_recording">إيقاف التسجيل</string>
     <string name="story">قصة</string>
     <string name="study_days">أيام الدراسة</string>
-    <string name="study_days_this_week">أيام الدراسة هذا الأسبوع</string>
+    <string name="study_days_2">أيام دراسة</string>
     <string name="study_now">تعلّم الآن</string>
     <string name="study_time">وقت الدراسة</string>
     <string name="study_today_to_play_again">تعلّم اليوم لتلعب مجددًا</string>
@@ -1057,6 +1058,7 @@
     <string name="this_session_is_no_longer_available_start_a_new">هذه الجلسة لم تعد متاحة. ابدأ جلسة جديدة للمتابعة.</string>
     <string name="this_subscription_belongs_to_another_syll_accoun">هذا الاشتراك يخص حساب Syll آخر. سجّل الدخول إلى ذلك الحساب لاستخدامه.</string>
     <string name="this_turn_x">هذه الجولة: %1$s</string>
+    <string name="this_week">هذا الأسبوع</string>
     <string name="this_word_is_no_longer_on_your_learning_path">هذه الكلمة لم تعد في مسار تعلّمك.</string>
     <string name="this_word_is_right">هذه الكلمة صحيحة</string>
     <string name="tier">الفئة</string>
@@ -1131,6 +1133,7 @@
     <string name="weekly_rank">الترتيب الأسبوعي</string>
     <string name="weekly_ranking">الترتيب الأسبوعي</string>
     <string name="weeks_on_goal_x_x">أسابيع تحقيق الهدف: %1$d/%2$d</string>
+    <string name="welcome_to_syll">مرحبًا بك في Syll</string>
     <string name="what_s_wrong">ما المشكلة؟</string>
     <string name="where_you_started">من أين بدأت</string>
     <string name="where_you_started_and_where_you_are">من أين بدأت وأين وصلت</string>
@@ -1247,6 +1250,14 @@
         <item quantity="few">**%1$d** كلمات جديدة</item>
         <item quantity="many">**%1$d** كلمة جديدة</item>
         <item quantity="other">**%1$d** كلمة جديدة</item>
+    </plurals>
+    <plurals name="x_new_words_3">
+        <item quantity="zero">+%1$d كلمة جديدة</item>
+        <item quantity="one">+%1$d كلمة جديدة</item>
+        <item quantity="two">+%1$d كلمتان جديدتان</item>
+        <item quantity="few">+%1$d كلمات جديدة</item>
+        <item quantity="many">+%1$d كلمة جديدة</item>
+        <item quantity="other">+%1$d كلمة جديدة</item>
     </plurals>
     <string name="x_new_words_are_waiting">الكلمات الجديدة بانتظارك: %1$d</string>
     <plurals name="x_new_words_learned">

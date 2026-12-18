@@ -69,7 +69,6 @@ import com.syll.designsystem.motion.LocalMotion
 import com.syll.designsystem.tokens.Spacing
 import com.syll.designsystem.tokens.SyllColors
 import com.syll.designsystem.tokens.Typography
-import com.syll.features.auth.AuthFooterLink
 import com.syll.features.auth.AuthStore
 import com.syll.features.placement.PlacementTestView
 import com.syll.features.plan.CollectionList
@@ -86,7 +85,6 @@ import com.syll.features.plan.TopicPicker
 import com.syll.features.plan.displayName
 import com.syll.features.plan.learningDaysSummary
 import com.syll.features.plan.reminderTimeText
-import com.syll.features.legal.LegalConsentNote
 import kotlinx.coroutines.launch
 import java.time.LocalTime
 
@@ -134,55 +132,6 @@ private fun screenOf(step: OnboardingStore.Step) = when (step) {
     OnboardingStore.Step.READY -> Screen.READY
     OnboardingStore.Step.ACCOUNT -> Screen.ACCOUNT
     else -> Screen.SETUP
-}
-
-// Welcome
-
-@Composable
-private fun WelcomeScreen() {
-    val store = LocalOnboardingStore.current
-    val auth = LocalAuthStore.current
-    Column(Modifier.fillMaxSize().statusBarsPadding()) {
-        Column(
-            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Spacing.xl, vertical = Spacing.l),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-        ) {
-            Spacer(Modifier.weight(1f))
-            // At this frame his body is about 160 dp wide.
-            SyllieView(SyllieMood.HAPPY, Modifier.size(267.dp, 220.dp))
-            ScreenTitle(stringResource(R.string.hi_i_m_syllie), Modifier.padding(top = Spacing.l))
-            Text(
-                stringResource(R.string.answer_a_few_quick_questions_and_i_ll_put_togeth),
-                style = Typography.body,
-                color = SyllColors.bodyInk,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = Spacing.s),
-            )
-            auth.accountDeletedNotice?.let {
-                Text(it.text(), style = Typography.secondary, color = SyllColors.ink, textAlign = TextAlign.Center, modifier = Modifier.padding(top = Spacing.l))
-            }
-            Spacer(Modifier.weight(1f))
-        }
-        PinnedActionBar {
-            PrimaryButton(stringResource(R.string.get_started), onClick = {
-                auth.clearError()
-                store.begin()
-            })
-            LegalConsentNote(Modifier.fillMaxWidth())
-        }
-        // Signed in already (an account that hasn't finished onboarding), there is nothing to log in to.
-        if (auth.phase == AuthStore.Phase.SIGNED_OUT) {
-            AuthFooterLink(
-                prompt = stringResource(R.string.already_have_an_account),
-                link = stringResource(R.string.log_in),
-                onClick = {
-                    auth.clearError()
-                    store.openSignIn()
-                },
-            )
-        }
-    }
 }
 
 /** iOS `OnboardingTitle`: a step's question (28 sp extrabold) and an optional line under it. */

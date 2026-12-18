@@ -46,7 +46,6 @@
     <string name="an_offer_for_you">ข้อเสนอสำหรับคุณ</string>
     <string name="an_untimed_practice_round_with_example_words_it">รอบฝึกแบบไม่จับเวลาด้วยคำศัพท์ตัวอย่าง รอบนี้ไม่ได้ดาว</string>
     <string name="another_challenge_is_still_open">ยังมีอีกชาเลนจ์ที่เปิดอยู่</string>
-    <string name="answer_a_few_quick_questions_and_i_ll_put_togeth">ตอบคำถามสั้น ๆ ไม่กี่ข้อ แล้วเราจะจัดบทเรียนประจำวันที่เหมาะกับคุณ</string>
     <string name="answer_slot_in_x">ช่องคำตอบใน: %1$s</string>
     <string name="answers">คำตอบ</string>
     <string name="app">แอป</string>
@@ -93,7 +92,6 @@
     <string name="business">ธุรกิจ</string>
     <string name="business_travel">เดินทางเพื่องาน</string>
     <string name="buy_lifetime">ซื้อแบบตลอดชีพ</string>
-    <string name="by_continuing_you_agree_to_our_x_and_x">เมื่อดำเนินการต่อ ถือว่าคุณยอมรับ%1$sและ%2$sของเรา</string>
     <string name="by_continuing_you_agree_to_the_x_and_x">เมื่อดำเนินการต่อ ถือว่าคุณยอมรับ%1$sและ%2$s</string>
     <string name="by_level">ตามระดับ</string>
     <string name="by_time">ตามเวลา</string>
@@ -333,7 +331,6 @@
     <string name="health">สุขภาพ</string>
     <string name="hearts">หัวใจ</string>
     <string name="here_s_the_answer">นี่คือเฉลย</string>
-    <string name="hi_i_m_syllie">สวัสดี ฉันคือ Syllie</string>
     <string name="hide_password">ซ่อนรหัสผ่าน</string>
     <string name="hint_x">คำใบ้: %1$s</string>
     <string name="hiring">การจ้างงาน</string>
@@ -377,6 +374,7 @@
     <string name="join_the_leaderboard_to_see_who_s_around_you">เข้าร่วมอันดับเพื่อดูว่าใครอยู่รอบตัวคุณ</string>
     <string name="journey">เส้นทาง</string>
     <string name="journey_ticket">ตั๋วการเดินทาง</string>
+    <string name="jump_up_and_down">เด้ง</string>
     <string name="just_x_month">เพียง %1$s / เดือน</string>
     <string name="keep_going">ไปต่อ</string>
     <string name="keep_going_at_your_own_pace">ไปต่อตามจังหวะของคุณ</string>
@@ -554,6 +552,7 @@
     <string name="no_new_words_this_week_yet">สัปดาห์นี้ยังไม่มีคำใหม่</string>
     <string name="no_new_words_today">วันนี้ไม่มีคำใหม่</string>
     <string name="no_new_words_yet">ยังไม่มีคำใหม่</string>
+    <string name="no_new_words_yet_2">ยังไม่มีคำใหม่</string>
     <string name="no_piece_this_turn">รอบนี้ไม่ได้ชิ้นส่วน</string>
     <string name="no_piece_yet_look_at_these_words_again_then_have">ยังไม่ได้ชิ้นส่วน ดูคำเหล่านี้อีกครั้งแล้วลองใหม่นะ</string>
     <string name="no_purchase_found_for_this_apple_id">ไม่พบการซื้อสำหรับ Apple ID นี้</string>
@@ -766,6 +765,7 @@
     <string name="report_x">รายงาน %1$s ไหม</string>
     <string name="reset_your_password">รีเซ็ตรหัสผ่านของคุณ</string>
     <string name="resets_x">รีเซ็ต %1$s</string>
+    <string name="rest_with_eyes_closed">นอนหลับ</string>
     <string name="restore_original">กู้คืนต้นฉบับ</string>
     <string name="restore_purchases">กู้คืนการซื้อ</string>
     <string name="results_screens">หน้าจอผลลัพธ์</string>
@@ -921,6 +921,7 @@
     <string name="start_recording">เริ่มบันทึกเสียง</string>
     <string name="starts_a_practice_round">เริ่มรอบฝึก</string>
     <string name="starts_this_step">เริ่มขั้นตอนนี้</string>
+    <string name="stay_out_of_sight">ซ่อน</string>
     <string name="steady">พอดี</string>
     <string name="steady_effort">พยายามสม่ำเสมอ</string>
     <string name="step_x_of_x">ขั้นตอนที่ %1$d จาก %2$d</string>
@@ -929,7 +930,7 @@
     <string name="stop_recording">หยุดบันทึกเสียง</string>
     <string name="story">สตอรี่</string>
     <string name="study_days">วันที่เรียน</string>
-    <string name="study_days_this_week">วันที่เรียนสัปดาห์นี้</string>
+    <string name="study_days_2">วันที่เรียน</string>
     <string name="study_now">เรียนเลย</string>
     <string name="study_time">ช่วงเวลาเรียน</string>
     <string name="study_today_to_play_again">เรียนวันนี้เพื่อเล่นต่อ</string>
@@ -1007,6 +1008,7 @@
     <string name="this_session_is_no_longer_available_start_a_new">เซสชันนี้ไม่พร้อมใช้งานอีกต่อไป เริ่มเซสชันใหม่เพื่อไปต่อ</string>
     <string name="this_subscription_belongs_to_another_syll_accoun">การสมัครนี้เป็นของบัญชี Syll อื่น ลงชื่อเข้าใช้บัญชีนั้นเพื่อใช้งาน</string>
     <string name="this_turn_x">รอบนี้: %1$s</string>
+    <string name="this_week">สัปดาห์นี้</string>
     <string name="this_word_is_no_longer_on_your_learning_path">คำนี้ไม่อยู่ในเส้นทางการเรียนของคุณแล้ว</string>
     <string name="this_word_is_right">คำนี้ถูกแล้ว</string>
     <string name="tier">Tier</string>
@@ -1081,6 +1083,7 @@
     <string name="weekly_rank">อันดับสัปดาห์</string>
     <string name="weekly_ranking">อันดับประจำสัปดาห์</string>
     <string name="weeks_on_goal_x_x">สัปดาห์ที่ถึงเป้า: %1$d/%2$d</string>
+    <string name="welcome_to_syll">ยินดีต้อนรับสู่ Syll</string>
     <string name="what_s_wrong">มีอะไรผิดพลาด</string>
     <string name="where_you_started">จุดเริ่มต้นของคุณ</string>
     <string name="where_you_started_and_where_you_are">จุดเริ่มต้นและจุดหมาย</string>
@@ -1167,6 +1170,9 @@
     <string name="x_new_words">%1$d คำใหม่</string>
     <plurals name="x_new_words_2">
         <item quantity="other">คำใหม่ **%1$d** คำ</item>
+    </plurals>
+    <plurals name="x_new_words_3">
+        <item quantity="other">+%1$d คำใหม่</item>
     </plurals>
     <string name="x_new_words_are_waiting">%1$d คำใหม่กำลังรอคุณอยู่</string>
     <plurals name="x_new_words_learned">

@@ -46,7 +46,6 @@
     <string name="an_offer_for_you">आपके लिए एक ऑफ़र</string>
     <string name="an_untimed_practice_round_with_example_words_it">उदाहरण शब्दों के साथ बिना समय-सीमा का अभ्यास राउंड। इसमें सितारे नहीं मिलते।</string>
     <string name="another_challenge_is_still_open">एक और चुनौती अभी खुली है</string>
-    <string name="answer_a_few_quick_questions_and_i_ll_put_togeth">कुछ छोटे सवालों के जवाब दें, मैं आपके लिए सही दैनिक पाठ तैयार कर दूँगा।</string>
     <string name="answer_slot_in_x">उत्तर का खाना: %1$s</string>
     <string name="answers">उत्तर</string>
     <string name="app">ऐप</string>
@@ -94,7 +93,6 @@
     <string name="business">व्यापार</string>
     <string name="business_travel">व्यावसायिक यात्रा</string>
     <string name="buy_lifetime">लाइफ़टाइम खरीदें</string>
-    <string name="by_continuing_you_agree_to_our_x_and_x">आगे बढ़कर, आप हमारी %1$s और %2$s से सहमत होते हैं।</string>
     <string name="by_continuing_you_agree_to_the_x_and_x">आगे बढ़कर, आप %1$s और %2$s से सहमत होते हैं</string>
     <string name="by_level">स्तर के अनुसार</string>
     <string name="by_time">समय से</string>
@@ -336,7 +334,6 @@
     <string name="health">स्वास्थ्य</string>
     <string name="hearts">दिल</string>
     <string name="here_s_the_answer">यह रहा उत्तर</string>
-    <string name="hi_i_m_syllie">नमस्ते, मैं Syllie हूँ</string>
     <string name="hide_password">पासवर्ड छिपाएँ</string>
     <string name="hint_x">संकेत: %1$s</string>
     <string name="hiring">भर्ती</string>
@@ -382,6 +379,7 @@
     <string name="join_the_leaderboard_to_see_who_s_around_you">आपके आस-पास कौन है, यह देखने के लिए लीडरबोर्ड से जुड़ें।</string>
     <string name="journey">यात्रा</string>
     <string name="journey_ticket">यात्रा टिकट</string>
+    <string name="jump_up_and_down">उछलना</string>
     <string name="just_x_month">सिर्फ़ %1$s / माह</string>
     <string name="keep_going">जारी रखें</string>
     <string name="keep_going_at_your_own_pace">अपनी रफ़्तार से आगे बढ़ते रहें।</string>
@@ -560,6 +558,7 @@
     <string name="no_new_words_this_week_yet">इस सप्ताह अभी कोई नया शब्द नहीं।</string>
     <string name="no_new_words_today">आज कोई नया शब्द नहीं</string>
     <string name="no_new_words_yet">अभी कोई नया शब्द नहीं।</string>
+    <string name="no_new_words_yet_2">अभी कोई नया शब्द नहीं</string>
     <string name="no_piece_this_turn">इस बारी कोई टुकड़ा नहीं मिला।</string>
     <string name="no_piece_yet_look_at_these_words_again_then_have">अभी कोई टुकड़ा नहीं मिला। इन शब्दों को फिर देखें और दोबारा कोशिश करें।</string>
     <string name="no_purchase_found_for_this_apple_id">इस Apple ID के लिए कोई खरीद नहीं मिली।</string>
@@ -773,6 +772,7 @@
     <string name="report_x">%1$s की रिपोर्ट करें?</string>
     <string name="reset_your_password">अपना पासवर्ड रीसेट करें</string>
     <string name="resets_x">%1$s को रीसेट होगा</string>
+    <string name="rest_with_eyes_closed">सोना</string>
     <string name="restore_original">मूल रूप वापस लाएँ</string>
     <string name="restore_purchases">खरीदारी बहाल करें</string>
     <string name="results_screens">नतीजे की स्क्रीन</string>
@@ -930,6 +930,7 @@
     <string name="start_recording">रिकॉर्डिंग शुरू करें</string>
     <string name="starts_a_practice_round">अभ्यास राउंड शुरू करता है।</string>
     <string name="starts_this_step">यह चरण शुरू करता है</string>
+    <string name="stay_out_of_sight">छिपना</string>
     <string name="steady">संतुलित</string>
     <string name="steady_effort">लगातार मेहनत</string>
     <string name="step_x_of_x">चरण %1$d / %2$d</string>
@@ -938,7 +939,7 @@
     <string name="stop_recording">रिकॉर्डिंग रोकें</string>
     <string name="story">स्टोरी</string>
     <string name="study_days">पढ़ाई के दिन</string>
-    <string name="study_days_this_week">इस सप्ताह के अध्ययन दिवस</string>
+    <string name="study_days_2">अध्ययन दिवस</string>
     <string name="study_now">अभी पढ़ें</string>
     <string name="study_time">पढ़ाई का समय</string>
     <string name="study_today_to_play_again">फिर खेलने के लिए आज पढ़ें</string>
@@ -1017,6 +1018,7 @@
     <string name="this_session_is_no_longer_available_start_a_new">यह सत्र अब उपलब्ध नहीं है। जारी रखने के लिए नया सत्र शुरू करें।</string>
     <string name="this_subscription_belongs_to_another_syll_accoun">यह सदस्यता किसी दूसरे Syll खाते की है। इसे इस्तेमाल करने के लिए उस खाते में साइन इन करें।</string>
     <string name="this_turn_x">इस बारी: %1$s</string>
+    <string name="this_week">इस सप्ताह</string>
     <string name="this_word_is_no_longer_on_your_learning_path">यह शब्द अब आपके सीखने के रास्ते में नहीं है।</string>
     <string name="this_word_is_right">यह शब्द सही है</string>
     <string name="tier">टियर</string>
@@ -1091,6 +1093,7 @@
     <string name="weekly_rank">साप्ताहिक रैंक</string>
     <string name="weekly_ranking">साप्ताहिक रैंकिंग</string>
     <string name="weeks_on_goal_x_x">लक्ष्य पूरे हफ़्ते: %1$d/%2$d</string>
+    <string name="welcome_to_syll">Syll में\nआपका स्वागत है</string>
     <string name="what_s_wrong">क्या गलत है?</string>
     <string name="where_you_started">आपने कहाँ से शुरू किया</string>
     <string name="where_you_started_and_where_you_are">आपने कहाँ से शुरू किया और अब कहाँ हैं</string>
@@ -1183,6 +1186,10 @@
     <plurals name="x_new_words_2">
         <item quantity="one">**%1$d** नया शब्द</item>
         <item quantity="other">**%1$d** नए शब्द</item>
+    </plurals>
+    <plurals name="x_new_words_3">
+        <item quantity="one">+%1$d नया शब्द</item>
+        <item quantity="other">+%1$d नए शब्द</item>
     </plurals>
     <string name="x_new_words_are_waiting">%1$d नए शब्द आपका इंतज़ार कर रहे हैं।</string>
     <plurals name="x_new_words_learned">

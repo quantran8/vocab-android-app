@@ -46,7 +46,6 @@
     <string name="an_offer_for_you">An offer for you</string>
     <string name="an_untimed_practice_round_with_example_words_it">An untimed practice round with example words. It earns no stars.</string>
     <string name="another_challenge_is_still_open">Another challenge is still open</string>
-    <string name="answer_a_few_quick_questions_and_i_ll_put_togeth">Answer a few quick questions and I’ll put together a daily lesson that suits you.</string>
     <string name="answer_slot_in_x">Answer slot in: %1$s</string>
     <string name="answers">Answers</string>
     <string name="app">App</string>
@@ -94,7 +93,6 @@
     <string name="business">Business</string>
     <string name="business_travel">Business travel</string>
     <string name="buy_lifetime">Buy lifetime</string>
-    <string name="by_continuing_you_agree_to_our_x_and_x">By continuing, you agree to our %1$s and %2$s.</string>
     <string name="by_continuing_you_agree_to_the_x_and_x">By continuing, you agree to the %1$s and %2$s</string>
     <string name="by_level">By level</string>
     <string name="by_time">By time</string>
@@ -336,7 +334,6 @@
     <string name="health">Health</string>
     <string name="hearts">Hearts</string>
     <string name="here_s_the_answer">Here’s the answer</string>
-    <string name="hi_i_m_syllie">Hi, I’m Syllie</string>
     <string name="hide_password">Hide password</string>
     <string name="hint_x">Hint: %1$s</string>
     <string name="hiring">Hiring</string>
@@ -382,6 +379,7 @@
     <string name="join_the_leaderboard_to_see_who_s_around_you">Join the leaderboard to see who’s around you.</string>
     <string name="journey">Journey</string>
     <string name="journey_ticket">Journey ticket</string>
+    <string name="jump_up_and_down">jump up and down</string>
     <string name="just_x_month">Just %1$s / month</string>
     <string name="keep_going">Keep going</string>
     <string name="keep_going_at_your_own_pace">Keep going at your own pace.</string>
@@ -560,6 +558,7 @@
     <string name="no_new_words_this_week_yet">No new words this week yet.</string>
     <string name="no_new_words_today">no new words today</string>
     <string name="no_new_words_yet">No new words yet.</string>
+    <string name="no_new_words_yet_2">No new words yet</string>
     <string name="no_piece_this_turn">No piece this turn.</string>
     <string name="no_piece_yet_look_at_these_words_again_then_have">No piece yet. Look at these words again, then have another go.</string>
     <string name="no_purchase_found_for_this_apple_id">No purchase found for this Apple ID.</string>
@@ -773,6 +772,7 @@
     <string name="report_x">Report %1$s?</string>
     <string name="reset_your_password">Reset your password</string>
     <string name="resets_x">Resets %1$s</string>
+    <string name="rest_with_eyes_closed">rest with eyes closed</string>
     <string name="restore_original">Restore original</string>
     <string name="restore_purchases">Restore purchases</string>
     <string name="results_screens">Results screens</string>
@@ -930,6 +930,7 @@
     <string name="start_recording">Start recording</string>
     <string name="starts_a_practice_round">Starts a practice round.</string>
     <string name="starts_this_step">Starts this step</string>
+    <string name="stay_out_of_sight">stay out of sight</string>
     <string name="steady">Steady</string>
     <string name="steady_effort">Steady Effort</string>
     <string name="step_x_of_x">Step %1$d of %2$d</string>
@@ -938,7 +939,7 @@
     <string name="stop_recording">Stop recording</string>
     <string name="story">Story</string>
     <string name="study_days">Study days</string>
-    <string name="study_days_this_week">Study days this week</string>
+    <string name="study_days_2">study days</string>
     <string name="study_now">Study now</string>
     <string name="study_time">Study time</string>
     <string name="study_today_to_play_again">Study today to play again</string>
@@ -1017,6 +1018,7 @@
     <string name="this_session_is_no_longer_available_start_a_new">This session is no longer available. Start a new one to keep going.</string>
     <string name="this_subscription_belongs_to_another_syll_accoun">This subscription belongs to another Syll account. Sign in to that account to use it.</string>
     <string name="this_turn_x">This turn: %1$s</string>
+    <string name="this_week">This week</string>
     <string name="this_word_is_no_longer_on_your_learning_path">This word is no longer on your learning path.</string>
     <string name="this_word_is_right">This word is right</string>
     <string name="tier">Tier</string>
@@ -1091,6 +1093,7 @@
     <string name="weekly_rank">Weekly rank</string>
     <string name="weekly_ranking">Weekly ranking</string>
     <string name="weeks_on_goal_x_x">Weeks on goal: %1$d/%2$d</string>
+    <string name="welcome_to_syll">Welcome to Syll</string>
     <string name="what_s_wrong">What’s wrong?</string>
     <string name="where_you_started">Where you started</string>
     <string name="where_you_started_and_where_you_are">Where you started and where you are</string>
@@ -1183,6 +1186,10 @@
     <plurals name="x_new_words_2">
         <item quantity="one">**%1$d** new word</item>
         <item quantity="other">**%1$d** new words</item>
+    </plurals>
+    <plurals name="x_new_words_3">
+        <item quantity="one">+%1$d new word</item>
+        <item quantity="other">+%1$d new words</item>
     </plurals>
     <string name="x_new_words_are_waiting">%1$d new words are waiting.</string>
     <plurals name="x_new_words_learned">

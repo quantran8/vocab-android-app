@@ -46,7 +46,6 @@
     <string name="an_offer_for_you">专属于你的优惠</string>
     <string name="an_untimed_practice_round_with_example_words_it">不计时的示例单词练习，不会获得星星。</string>
     <string name="another_challenge_is_still_open">还有另一个挑战尚未结束</string>
-    <string name="answer_a_few_quick_questions_and_i_ll_put_togeth">回答几个简单的问题，我就能为你安排合适的每日课程。</string>
     <string name="answer_slot_in_x">答案栏中的字：%1$s</string>
     <string name="answers">答案</string>
     <string name="app">App</string>
@@ -93,7 +92,6 @@
     <string name="business">商务</string>
     <string name="business_travel">商务出行</string>
     <string name="buy_lifetime">购买终身方案</string>
-    <string name="by_continuing_you_agree_to_our_x_and_x">继续即表示你同意我们的%1$s和%2$s。</string>
     <string name="by_continuing_you_agree_to_the_x_and_x">继续即表示你同意%1$s和%2$s</string>
     <string name="by_level">按水平</string>
     <string name="by_time">按时间</string>
@@ -333,7 +331,6 @@
     <string name="health">健康</string>
     <string name="hearts">爱心</string>
     <string name="here_s_the_answer">答案在这里</string>
-    <string name="hi_i_m_syllie">嗨，我是 Syllie</string>
     <string name="hide_password">隐藏密码</string>
     <string name="hint_x">提示：%1$s</string>
     <string name="hiring">求职面试</string>
@@ -377,6 +374,7 @@
     <string name="join_the_leaderboard_to_see_who_s_around_you">加入排行榜，看看你身边有谁。</string>
     <string name="journey">旅程</string>
     <string name="journey_ticket">旅程票</string>
+    <string name="jump_up_and_down">蹦跳</string>
     <string name="just_x_month">每月只需 %1$s</string>
     <string name="keep_going">继续加油</string>
     <string name="keep_going_at_your_own_pace">按照自己的节奏继续前进。</string>
@@ -554,6 +552,7 @@
     <string name="no_new_words_this_week_yet">本周还没有新单词。</string>
     <string name="no_new_words_today">今天没有新单词</string>
     <string name="no_new_words_yet">还没有新单词。</string>
+    <string name="no_new_words_yet_2">还没有新单词</string>
     <string name="no_piece_this_turn">这回合没有拼图。</string>
     <string name="no_piece_yet_look_at_these_words_again_then_have">还没拿到拼图。再看看这些单词，然后再试一次。</string>
     <string name="no_purchase_found_for_this_apple_id">找不到此 Apple ID 的购买项目。</string>
@@ -766,6 +765,7 @@
     <string name="report_x">要举报%1$s吗？</string>
     <string name="reset_your_password">重置你的密码</string>
     <string name="resets_x">%1$s重置</string>
+    <string name="rest_with_eyes_closed">睡觉</string>
     <string name="restore_original">还原原始版本</string>
     <string name="restore_purchases">恢复购买</string>
     <string name="results_screens">结果界面</string>
@@ -921,6 +921,7 @@
     <string name="start_recording">开始录音</string>
     <string name="starts_a_practice_round">开始一轮练习。</string>
     <string name="starts_this_step">开始这一步</string>
+    <string name="stay_out_of_sight">躲藏</string>
     <string name="steady">适中</string>
     <string name="steady_effort">稳步努力</string>
     <string name="step_x_of_x">第 %1$d 步，共 %2$d 步</string>
@@ -929,7 +930,7 @@
     <string name="stop_recording">停止录音</string>
     <string name="story">快拍</string>
     <string name="study_days">学习天数</string>
-    <string name="study_days_this_week">本周学习天数</string>
+    <string name="study_days_2">学习日</string>
     <string name="study_now">立即学习</string>
     <string name="study_time">学习时段</string>
     <string name="study_today_to_play_again">今天学习就能再玩</string>
@@ -1007,6 +1008,7 @@
     <string name="this_session_is_no_longer_available_start_a_new">这次练习已无法使用。请开始新的练习继续。</string>
     <string name="this_subscription_belongs_to_another_syll_accoun">此订阅属于另一个 Syll 账号。请登录该账号使用。</string>
     <string name="this_turn_x">这回合：%1$s</string>
+    <string name="this_week">本周</string>
     <string name="this_word_is_no_longer_on_your_learning_path">这个单词已不在你的学习路径中。</string>
     <string name="this_word_is_right">这个词是对的</string>
     <string name="tier">段位</string>
@@ -1081,6 +1083,7 @@
     <string name="weekly_rank">每周排名</string>
     <string name="weekly_ranking">每周排名</string>
     <string name="weeks_on_goal_x_x">达成目标的周数：%1$d/%2$d</string>
+    <string name="welcome_to_syll">欢迎来到 Syll</string>
     <string name="what_s_wrong">哪里有问题？</string>
     <string name="where_you_started">你的起点</string>
     <string name="where_you_started_and_where_you_are">起点与现在</string>
@@ -1167,6 +1170,9 @@
     <string name="x_new_words">%1$d 个新单词</string>
     <plurals name="x_new_words_2">
         <item quantity="other">**%1$d** 个新单词</item>
+    </plurals>
+    <plurals name="x_new_words_3">
+        <item quantity="other">+%1$d 个新单词</item>
     </plurals>
     <string name="x_new_words_are_waiting">有 %1$d 个新单词等你学。</string>
     <plurals name="x_new_words_learned">

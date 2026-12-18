@@ -4,6 +4,10 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.ui.draw.scale
+import com.syll.designsystem.components.Eyebrow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -86,11 +90,8 @@ import java.time.format.FormatStyle
 import java.time.format.TextStyle
 import java.time.temporal.ChronoUnit
 import java.util.Locale
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.offset
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
@@ -100,9 +101,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.semantics.heading
 import kotlinx.coroutines.coroutineScope
 import com.syll.features.words.WordDetailSheet
@@ -132,8 +130,8 @@ import com.syll.designsystem.tokens.Borders
 // iOS `LearningJourneyCard` / `LearningJourneyView` (backend FRONTEND_FLOW §17). History only: these start nothing.
 
 /**
- * iOS `LearningJourneyCard`: Home's journey block, after "Learning" (docs/ui-mockup.html, 1.1). This week's new
- * words and study days, the days drawn as a stamp card. "See details" (and the whole card) opens the journey page. A
+ * iOS `LearningJourneyCard`: Home's journey block, after "Learning" (docs/ui-mockup.html, 1.1). This week's study
+ * days as a stamp card, then its new words. "See details" (and the whole card) opens the journey page. A
  * failed load shows a retry line and never zeros.
  */
 @Composable
@@ -148,9 +146,9 @@ fun LearningJourneyCard(onOpen: () -> Unit, modifier: Modifier = Modifier) {
         when {
             summary != null -> Column(Modifier.fillMaxWidth().cardSurface().pressScaleClickable(onClick = onOpen)) {
                 if (summary.hasHistory) {
-                    NewWordsBlock(summary.week)
-                    CardDivider()
                     StudyDaysBlock(summary.week)
+                    CardDivider()
+                    NewWordsBlock(summary.week)
                 } else {
                     EmptyJourneyRow()
                 }
@@ -176,62 +174,22 @@ fun LearningJourneyCard(onOpen: () -> Unit, modifier: Modifier = Modifier) {
 @Composable
 private fun JourneyCardSkeleton() {
     Column(Modifier.cardSurface().skeletonSweep().skeletonAccessibility()) {
-        Column(Modifier.padding(Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            JourneyFigureSkeleton()
-            SkeletonLine(Typography.secondary)
+        Column(Modifier.padding(Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                SkeletonLine(Typography.eyebrow, 152.dp)
+                SkeletonLine(Typography.screenTitle.copy(fontWeight = FontWeight.ExtraBold), 112.dp)
+            }
+            StampRow(3) { _, width -> EmptyStampSlot(width) }
         }
         CardDivider()
-        Column(Modifier.padding(Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            JourneyFigureSkeleton()
-            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) { repeat(3) { EmptyStampSlot(56.dp) } }
+        Column(Modifier.padding(Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
+            SkeletonLine(Typography.emphasis, 96.dp)
+            SkeletonLine(Typography.secondary)
         }
     }
 }
 
-@Composable
-private fun JourneyFigureSkeleton() {
-    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
-        SkeletonLine(Typography.screenTitle.copy(fontWeight = FontWeight.ExtraBold), 56.dp)
-        SkeletonLine(Typography.micro, 136.dp)
-    }
-}
-
-/** The count and caption shared by both blocks, so they read as peers. */
-@Composable
-private fun JourneyFigure(value: String, caption: String) {
-    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
-        Text(value, style = Typography.screenTitle.copy(fontWeight = FontWeight.ExtraBold, fontFeatureSettings = "tnum"), color = SyllColors.ink)
-        Text(caption, style = Typography.micro.copy(fontWeight = FontWeight.SemiBold), color = SyllColors.mutedInk)
-    }
-}
-
-/** "+24 · New words this week", then the newest words by name so the number says what it is made of. */
-@Composable
-private fun NewWordsBlock(week: LearningJourney.Week) {
-    val words = week.recentWords.orEmpty()
-    val names = if (words.isEmpty()) {
-        null
-    } else {
-        val list = words.joinToString(", ") { it.lemma }
-        buildAnnotatedString {
-            val emphasised = SpanStyle(fontWeight = FontWeight.SemiBold, color = SyllColors.ink800)
-            if (week.otherNewWords > 0) {
-                val sentence = stringResource(R.string.x_and_x_more, list, week.otherNewWords)
-                val at = sentence.indexOf(list)
-                append(sentence)
-                if (at >= 0) addStyle(emphasised, at, at + list.length)
-            } else {
-                withStyle(emphasised) { append(list) }
-            }
-        }
-    }
-    Column(Modifier.fillMaxWidth().padding(Spacing.m).semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        JourneyFigure("+${formatNumber(week.newWords)}", stringResource(R.string.new_words_this_week))
-        names?.let { Text(it, style = Typography.secondary, color = SyllColors.mutedInk, maxLines = 2, overflow = TextOverflow.Ellipsis) }
-    }
-}
-
-/** "2/3 · Study days this week" with its stamps right under it: the stamps are that count. */
+/** The week (it dates the whole card), "2/3 study days", and the stamps that are that count. */
 @Composable
 private fun StudyDaysBlock(week: LearningJourney.Week) {
     val goal = week.weeklySessionGoal
@@ -243,45 +201,90 @@ private fun StudyDaysBlock(week: LearningJourney.Week) {
     }
     val days = week.studiedDays.mapNotNull { it.localDate?.dayOfWeek?.getDisplayName(TextStyle.FULL, locale) }
     val label = if (days.isEmpty()) summary else stringResource(R.string.x_studied_on_x, summary, days.joinToString(", "))
-    Column(
-        Modifier.fillMaxWidth().padding(Spacing.m).clearAndSetSemantics { contentDescription = label },
-        verticalArrangement = Arrangement.spacedBy(Spacing.s),
-    ) {
-        Row(verticalAlignment = Alignment.Top) {
-            Box(Modifier.weight(1f)) {
-                JourneyFigure(if (goal != null) "${week.activeDays}/$goal" else "${week.activeDays}", stringResource(R.string.study_days_this_week))
+    val figureStyle = Typography.screenTitle.copy(fontWeight = FontWeight.ExtraBold, fontFeatureSettings = "tnum")
+    Box(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = label }) {
+        Column(Modifier.fillMaxWidth().padding(Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            Column(
+                Modifier.padding(end = if (week.goalReached) POSTMARK_SIZE * POSTMARK_SCALE else 0.dp),
+                verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+            ) {
+                Eyebrow("${stringResource(R.string.this_week)} · ${weekRange(week)}")
+                if (goal != null) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                        Text("${week.activeDays}/$goal", style = figureStyle, color = SyllColors.ink, modifier = Modifier.alignByBaseline())
+                        Text(
+                            stringResource(R.string.study_days_2),
+                            style = Typography.secondary.copy(fontWeight = FontWeight.SemiBold),
+                            color = SyllColors.mutedInk,
+                            modifier = Modifier.alignByBaseline(),
+                        )
+                    }
+                } else {
+                    Text(pluralStringResource(R.plurals.x_study_days, week.activeDays, week.activeDays), style = figureStyle, color = SyllColors.ink)
+                }
             }
-            Text(weekRange(week), style = Typography.micro.copy(fontWeight = FontWeight.Bold), color = SyllColors.ink400)
+            StampCard(week)
         }
-        StampCard(week)
+        if (week.goalReached) {
+            Box(Modifier.align(Alignment.TopEnd).padding(Spacing.s).size(POSTMARK_SIZE * POSTMARK_SCALE), contentAlignment = Alignment.Center) {
+                Postmark(Modifier.wrapContentSize(unbounded = true).scale(POSTMARK_SCALE))
+            }
+        }
+    }
+}
+
+/** "+24 new words", then the newest words by name so the number says what it is made of. */
+@Composable
+private fun NewWordsBlock(week: LearningJourney.Week) {
+    val words = week.recentWords.orEmpty()
+    val names = when {
+        words.isEmpty() -> null
+        week.otherNewWords > 0 -> stringResource(R.string.x_and_x_more, words.joinToString(", ") { it.lemma }, week.otherNewWords)
+        else -> words.joinToString(", ") { it.lemma }
+    }
+    Column(Modifier.fillMaxWidth().padding(Spacing.m).semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
+        Text(
+            if (week.newWords > 0) pluralStringResource(R.plurals.x_new_words_3, week.newWords, week.newWords) else stringResource(R.string.no_new_words_yet_2),
+            style = Typography.emphasis.copy(fontFeatureSettings = "tnum"),
+            color = SyllColors.ink,
+        )
+        names?.let { Text(it, style = Typography.secondary, color = SyllColors.mutedInk, maxLines = 2, overflow = TextOverflow.Ellipsis) }
     }
 }
 
 /**
  * One stamp per day learned in as many slots as the goal: never the seven weekdays, so a planned day off is never a
- * miss. Stamps past the goal are green; a postmark is struck once the goal is met.
+ * miss. Stamps past the goal are green.
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun StampCard(week: LearningJourney.Week, stampWidth: Dp = 56.dp) {
+private fun StampCard(week: LearningJourney.Week) {
     val studied = week.studiedDays
     val goal = week.weeklySessionGoal ?: studied.size
-    val slots = maxOf(goal, studied.size)
     val locale = appLocale()
-    Row(verticalAlignment = Alignment.Top) {
-        FlowRow(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            repeat(slots) { index ->
-                if (index < studied.size) {
-                    val label = studied[index].localDate?.dayOfWeek?.getDisplayName(TextStyle.SHORT, locale).orEmpty()
-                    Stamp(label, isBonus = index >= goal, index = index, width = stampWidth)
-                } else {
-                    EmptyStampSlot(stampWidth)
-                }
-            }
+    StampRow(maxOf(goal, studied.size)) { index, width ->
+        if (index < studied.size) {
+            val label = studied[index].localDate?.dayOfWeek?.getDisplayName(TextStyle.SHORT, locale).orEmpty()
+            Stamp(label, isBonus = index >= goal, index = index, width = width)
+        } else {
+            EmptyStampSlot(width)
         }
-        if (week.goalReached) Postmark(Modifier.offset(y = -Spacing.l))
     }
 }
+
+/** Always one row: stamps share the width equally, up to their design size. */
+@Composable
+private fun StampRow(count: Int, slot: @Composable (index: Int, width: Dp) -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val width = if (count == 0) STAMP_WIDTH else minOf(STAMP_WIDTH, (maxWidth - Spacing.xs * (count - 1)) / count)
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+            repeat(count) { slot(it, width) }
+        }
+    }
+}
+
+private val STAMP_WIDTH = 56.dp
+private val POSTMARK_SIZE = 72.dp
+private const val POSTMARK_SCALE = 0.82f
 
 @Composable
 internal fun Stamp(label: String, isBonus: Boolean, index: Int, width: Dp, hole: Color = Color.White) {
